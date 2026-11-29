@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest';
 import { faWinter } from './fixtures/faDeclarations';
+import { economyPolicy } from './fixtures/economyWorld';
 import { cpuContractsRequest } from '../annualCpuContracts';
-import { reduceEconomyCommand, fromAnnualState, toAnnualState } from '../contractEconomy';
+import { createAnnualNewGameWorld, reduceEconomyCommand, fromAnnualState, toAnnualState } from '../contractEconomy';
 import { validateEconomySave, economyOverwriteIssue } from '../economyPersistence';
 
 function qualifiedCpuWinter() {
@@ -29,13 +30,42 @@ it('CPU budget failure declares qualified domestic FA with formal ranks, market 
  expect(economyOverwriteIssue(w,n)).toBeNull();
  expect(reduceEconomyCommand(n,cpuContractsRequest(w))).toMatchObject({ok:true,replayed:true,world:n});
 });
-it('CPU FA rank boundary tie rejects the whole batch with no published children or changed revision',()=>{
+it.each([[2,3],[9,10]])('CPU FA boundary tie %s/%s completes the batch with formal evidence', (a,b)=>{
  const w=qualifiedCpuWinter(),records=w.contractEconomy.engine.spending.ledger.records;
- // Salary positions 3 and 4 share a number: this crosses compensation A/B.
- records.find(r=>r.contract.playerId===3).contract.annualSalaryManYen=records.find(r=>r.contract.playerId===2).contract.annualSalaryManYen;
+ records.find(r=>r.contract.playerId===b).contract.annualSalaryManYen=records.find(r=>r.contract.playerId===a).contract.annualSalaryManYen;
  const source=fromAnnualState(w,toAnnualState(w)),before=structuredClone(source);
- const result=reduceEconomyCommand(source,cpuContractsRequest(source));
- expect(result).toMatchObject({ok:false,replayed:false,world:source});expect(result.error).toContain('ランク境界');expect(source).toEqual(before);
+ const result=reduceEconomyCommand(source,cpuContractsRequest(source));expect(result.ok,result.error).toBe(true);expect(source).toEqual(before);
+ const n=JSON.parse(JSON.stringify(result.world));expect(validateEconomySave(n)).toBe('annual');
+ expect(n.contractEconomy.engine.faDeclarations).toHaveLength(12);
+ expect(n.faPool.find(p=>p.id===a).marketEntry.compensationRank).toBe(a===2?'A':'B');
+ expect(n.faPool.find(p=>p.id===b).marketEntry.compensationRank).toBe(a===2?'B':'C');
+ expect(n.contractEconomy.engine.spending.ledger).toEqual(source.contractEconomy.engine.spending.ledger);expect(n.teams[1]).toEqual(source.teams[1]);
+ expect(reduceEconomyCommand(n,cpuContractsRequest(source))).toMatchObject({ok:true,replayed:true,world:n});
+});
+it('missing FA ranking information rejects the whole CPU batch without publishing earlier children',()=>{
+ const source=qualifiedCpuWinter();
+ // Club salary rank information for player 11 is needed even when declaring 0.
+ const p=source.teams[0].farm.find(p=>p.id===11);delete p.age;
+ const before=structuredClone(source),result=reduceEconomyCommand(source,cpuContractsRequest(source));
+ expect(result).toMatchObject({ok:false,replayed:false,world:source});expect(result.error).toContain('根拠');expect(source).toEqual(before);
  expect(source.contractEconomy.engine.transactions.some(t=>t.cpuContracts||JSON.parse(t.id)[0]==='cpu-contract-child')).toBe(false);
  expect(validateEconomySave(source)).toBe('annual');
+});
+
+it('settles all eleven CPU clubs with three-plus ties and rejects a late-club defect atomically',()=>{
+ const template=faWinter().teams;
+ const teams=[template[1],...Array.from({length:11},(_,i)=>({id:i+2,name:'CPU '+i,players:template[0].players.slice(0,4).map((p,j)=>({...p,id:`cpu-${i}-${j}`,salary:1000})),farm:[]}))];
+ let w=createAnnualNewGameWorld({teams,myId:1,faPool:[],saveId:'eleven-tied-clubs',season:2026,policy:economyPolicy(teams,2026,1000000),randomRoot:{algorithmVersion:1,seed:'eleven'}});
+ w.contractEconomy.clock={season:2026,phase:'offseason',date:'2026-12-01',offseasonTurn:0};w.contractEconomy.engine.spending.budgetSeason=2027;
+ for(const rows of [w.contractEconomy.engine.spending.authorizations,w.contractEconomy.budgetPolicies])for(const a of rows)if(a.teamId!==1&&a.season>=2027)a.approvedManYen=0;
+ w=fromAnnualState(w,toAnnualState(w));const before=structuredClone(w),req=cpuContractsRequest(w),r=reduceEconomyCommand(w,req);
+ expect(r.ok,r.error).toBe(true);expect(w).toEqual(before);
+ const n=JSON.parse(JSON.stringify(r.world));expect(validateEconomySave(n)).toBe('annual');expect(n.faPool).toHaveLength(44);
+ expect(n.contractEconomy.engine.faDeclarationContexts).toHaveLength(11);
+ expect(new Set(n.contractEconomy.engine.transactions.at(-1).cpuContracts.rows.map(r=>r.teamId)).size).toBe(11);
+ expect(n.teams[0]).toEqual(w.teams[0]);expect(n.contractEconomy.engine.spending.ledger).toEqual(w.contractEconomy.engine.spending.ledger);
+ for(let i=0;i<11;i++)for(let j=0;j<4;j++)expect(n.faPool.find(p=>p.id===`cpu-${i}-${j}`).marketEntry.compensationRank).toBe(j<3?'A':'B');
+ expect(economyOverwriteIssue(w,n)).toBeNull();expect(reduceEconomyCommand(n,req)).toMatchObject({ok:true,replayed:true,world:n});
+ delete w.teams.at(-1).players[3].age;const broken=structuredClone(w);
+ expect(reduceEconomyCommand(w,req)).toMatchObject({ok:false,world:w});expect(w).toEqual(broken);
 });
