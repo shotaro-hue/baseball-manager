@@ -20,24 +20,28 @@ schemaVersion1 / DB5 / gate OFF、main直接push/merge禁止、既存テスト�
 ## Task 1: 来季編成と需要
 Files: src/engine/annualCpuReinforcement.js / __tests__/annualCpuReinforcement.test.js
 Interface: evaluateCpuReinforcements(state,{humanTeamId}) -> {ok,season,teams}; team report roster/needs/candidates/plan.
-- [ ] RED: 継続/満了/加入/未確定/重複/育成の正式台帳fixtureと人間除外。
-- [ ] 来季雇用索引、既存人数と能力比較、主位置の人数と副位置単一評価を実装。
-- [ ] GREEN: npx vitest run src/engine/__tests__/annualCpuReinforcement.test.js。
+- [x] RED: 継続/満了/加入/未確定/重複/育成の正式台帳fixtureと人間除外。
+- [x] 来季雇用索引、既存人数と能力比較、主位置の人数と副位置単一評価を実装。
+- [x] GREEN: npx vitest run src/engine/__tests__/annualCpuReinforcement.test.js。
 
 ## Task 2: 候補・契約・計画
 Files: same; shared annual quote implementation only if measured performance requires it.
 Interface: candidate playerId/teamId/proposal/annualCosts/compensation/priority/status/reasons; plan distinct selected IDs.
-- [ ] RED: 先発対外野、捕手6、充足時改善、若手/年齢/期間、空市場/見送り。
-- [ ] RED: 当年/将来予算、70枠、新人/留保、A/B/C、同時候補。
-- [ ] 既存市場年俸/最低額、共通quote、金銭補償、非金銭人的リスク、仮想計画を実装。
-- [ ] GREEN: focused tests + annual acquisition/compensation/CPU regression。
+- [x] RED: 先発対外野、捕手6、充足時改善、若手/年齢/期間、空市場/見送り。
+- [x] RED: 当年/将来予算、70枠、新人/留保、A/B/C、同時候補。
+- [x] 既存市場年俸/最低額、共通quote、金銭補償、非金銭人的リスク、仮想計画を実装。
+- [x] GREEN: focused tests + annual acquisition/compensation/CPU regression。
 
 ## Task 3: 保存・実データ・文書・review/CI
 Files: new integration test, docs/validation/cpu-reinforcement/*, ROADMAP/SPEC.
-- [ ] RED: 保存復元、旧annual、順序不変、入力非変更、通常12球団producer経路。
-- [ ] 実11球団の人数/需要/上位/条件/制約/見送りを記録。係数はこの結果で確認。
-- [ ] GREEN: focused tests + build。既存必須全セットは最終HEAD CIで確認。
-- [ ] 独立review→再現/修正→専用branch push→PR→全14 checks確認。マージせず停止。
+- [x] RED: 保存復元、旧annual、順序不変、入力非変更、通常12球団producer経路。
+- [x] 実11球団の人数/需要/上位/条件/制約/見送りを記録。係数はこの結果で確認。
+- [x] GREEN: focused tests + build。既存必須全セットは最終HEAD CIで確認。
+- [ ] 専用branch push→PR→最終HEADの全14 checks確認。マージせず停止。
+- [x] 独立reviewのP2 4件を作者側でも再現→回帰修正。
+
+Ruling: 通常quoteの候補ごとの全状態検査は実データで100秒超。隔離済み状態の検査を共有し、同じ獲得/全年度審査を実行するpreviewを共通取引内に追加した。費用計算や保存正本は増やさない。
+Ruling: 初期データの外野主位置は左翼へ集約されるため外野の共有層6人と3番手能力で比較する。位置別の精密な同時割当最適化は次工程の長期校正へ残す。
 
 ## Execution record
 依頼とAGENTS.mdは合意済み範囲を再承認せず一括実装する指示。追加承認は挟まない。新規専用checkout/branchで作業。

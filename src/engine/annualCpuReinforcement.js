@@ -1,4 +1,4 @@
-import { CPU_FA_BUDGET_RESERVE_RATIO, MIN_SALARY_IKUSEI, MIN_SALARY_SHIHAKA, MAX_SHIHAKA_TOTAL } from '../constants';
+import { CPU_FA_BUDGET_RESERVE_RATIO, MIN_SALARY_IKUSEI, MIN_SALARY_SHIHAKA, MAX_SHIHAKA_TOTAL, MAX_ROSTER } from '../constants';
 import { contractEmploymentAt } from './contractLedger';
 import { createSeasonContract } from './seasonContract';
 import { projectAnnualState, createAnnualAcquisitionPreview } from './annualTransactions';
@@ -8,7 +8,7 @@ import { ownedPlayers, isIkuseiPlayer } from './renewalRules';
 import { ownedDraftCurrent } from './draftReports';
 import { evaluateOrganizationNeeds } from './organizationNeeds';
 import { evaluateRosterCapacity } from './rosterCapacity';
-import { roleOf, roleComparison, CPU_ROSTER_TARGET, CONTINGENCY_UPDATE_MARGIN } from './rosterPlanning';
+import { roleOf, roleComparison, CPU_ROSTER_TARGET, CONTINGENCY_UPDATE_MARGIN, reservesCatcherSlot } from './rosterPlanning';
 import { activeMinimum, depthMinimum } from './cpuRosterCycle';
 import { getFrontOfficePlanPublic } from './trade';
 import { proficiencyAt, canAddToActiveRoster } from './rosterAutomation';
@@ -17,7 +17,12 @@ import { faCashCompensationManYen, requiresFaCompensation } from './faCompensati
 const order = (a,b) => JSON.stringify(a)<JSON.stringify(b)?-1:JSON.stringify(a)>JSON.stringify(b)?1:0;
 const sortIds = ids => [...new Set(ids)].sort(order);
 const clone = x => JSON.parse(JSON.stringify(x));
-const roles = ['先発','中継ぎ','抑え','捕手','遊撃手','二塁手','三塁手','一塁手','左翼手','中堅手','右翼手'];
+const outfield = ['左翼手','中堅手','右翼手','外野手'];
+const planningRole = p => p._reinforcementRole??(!p.isPitcher&&outfield.includes(p.pos)?'外野手':roleOf(p));
+const roles = ['先発','中継ぎ','抑え','捕手','遊撃手','二塁手','三塁手','一塁手','外野手'];
+const minimum = p => p.pos==='外野手'?3:activeMinimum(p);
+const proficiency = (p,role) => role==='外野手'?Math.max(...outfield.map(pos=>proficiencyAt(p,pos))):proficiencyAt(p,role);
+const layerRow = p => ({p:{...p,pos:planningRole(p)},current:p._reinforcementCurrent??ownedDraftCurrent(p),future:p._reinforcementFuture??p.potential});
 const sample = role => ({isPitcher:['先発','中継ぎ','抑え'].includes(role),pos:role,subtype:role});
 const round = n => Math.round(n*100)/100;
 
@@ -47,9 +52,12 @@ function nextRosters(state) {
     const uncertain=sortIds([...ownedPlayers(t),...capacity.acceptedPicks,...capacity.acceptedDevelopmentPicks,
       ...state.spending.reservations.filter(h=>h.proposal.teamId===t.id).map(h=>({id:h.proposal.contract.playerId}))]
       .filter(p=>!future.has(p.id)).map(p=>p.id));
+    const reserved=sortIds([...capacity.acceptedPicks.map(p=>p.id),...state.spending.reservations
+      .filter(h=>h.proposal.teamId===t.id&&(h.proposal.contract.registrationType??(isIkuseiPlayer(people.get(h.proposal.contract.playerId))?'development':'controlled'))==='controlled')
+      .map(h=>h.proposal.contract.playerId)].filter(id=>!future.has(id)));
     return {...t,players:all.filter(p=>p._nextActive),farm:all.filter(p=>!p._nextActive),
       nextRoster:{playerIds:all.map(p=>p.id),controlledCount:all.filter(p=>!isIkuseiPlayer(p)).length,
-        developmentCount:all.filter(isIkuseiPlayer).length,uncertainPlayerIds:uncertain}};
+        developmentCount:all.filter(isIkuseiPlayer).length,uncertainPlayerIds:uncertain,reservedControlledPlayerIds:reserved}};
   });
 }
 
@@ -57,13 +65,13 @@ function needsFor(team) {
   const all=ownedPlayers(team),controlled=all.filter(p=>!isIkuseiPlayer(p));
   const organization=evaluateOrganizationNeeds(team);
   return roles.map(role=>{
-    const p=sample(role),peers=controlled.filter(x=>roleOf(x)===role),current=peers.map(p=>({p,current:ownedDraftCurrent(p),future:p.potential}));
-    const comparison=roleComparison(current,p,activeMinimum(p));
-    const futureComparison=roleComparison(all.filter(x=>roleOf(x)===role).map(p=>({p,current:ownedDraftCurrent(p),future:p.potential})),p,activeMinimum(p));
+    const p=sample(role),peers=controlled.filter(x=>planningRole(x)===role),current=peers.map(layerRow);
+    const comparison=roleComparison(current,p,minimum(p));
+    const futureComparison=roleComparison(all.filter(x=>planningRole(x)===role).map(layerRow),p,minimum(p));
     const existing=Object.values(organization.roles??{}).find(r=>r.label===role);
-    const countMinimum=Math.max(depthMinimum(p),existing?.organizationMinimum??0);
-    return {role,count:peers.length,developmentCount:all.filter(p=>isIkuseiPlayer(p)&&roleOf(p)===role).length,
-      countMinimum,countShortage:Math.max(0,countMinimum-peers.length),operatingMinimum:activeMinimum(p),
+    const countMinimum=Math.max(role==='外野手'?minimum(p)*2:depthMinimum(p),existing?.organizationMinimum??0);
+    return {role,count:peers.length,developmentCount:all.filter(p=>isIkuseiPlayer(p)&&planningRole(p)===role).length,
+      countMinimum,countShortage:Math.max(0,countMinimum-peers.length),operatingMinimum:minimum(p),
       currentBaseline:round(comparison.currentBaseline),futureBaseline:round(futureComparison.futureBaseline),
       abilityShortage:round(Math.max(0,60-comparison.currentBaseline)),
       youngCount:peers.filter(p=>(p.age??25)<=24).length,veteranCount:peers.filter(p=>(p.age??25)>=31).length};
@@ -74,14 +82,14 @@ function additionValue(team,p,needs) {
   const mode=getFrontOfficePlanPublic(team).mode;
   const all=ownedPlayers(team),controlled=all.filter(p=>!isIkuseiPlayer(p));
   const evaluate=need=>{
-    const proficiency=p.isPitcher?100:proficiencyAt(p,need.role);
-    const current=ownedDraftCurrent({...p,pos:need.role})*(.5+proficiency/200);
-    const future=(p.potential??60)*(.5+proficiency/200);
+    const fitness=p.isPitcher?100:proficiency(p,need.role);
+    const current=ownedDraftCurrent(need.role==='外野手'?p:{...p,pos:need.role})*(.5+fitness/200);
+    const future=(p.potential??60)*(.5+fitness/200);
     const currentGain=isIkuseiPlayer(p)?0:Math.max(0,current-need.currentBaseline);
     const youngGain=(p.age??25)<=24?Math.max(0,future-need.futureBaseline):0;
     const active=team.players.filter(x=>x.id!==p.id);
     // Allow a genuine foreign upgrade to replace a weaker foreign in its role.
-    const replace=active.filter(x=>x.isForeign&&roleOf(x)===need.role&&ownedDraftCurrent(x)<current).sort((a,b)=>ownedDraftCurrent(a)-ownedDraftCurrent(b))[0];
+    const replace=active.filter(x=>x.isForeign&&planningRole(x)===need.role&&ownedDraftCurrent(x)<current).sort((a,b)=>ownedDraftCurrent(a)-ownedDraftCurrent(b))[0];
     const operating=canAddToActiveRoster(p,active.filter(x=>x.id!==replace?.id));
     const countBonus=!isIkuseiPlayer(p)&&operating&&need.countShortage>0&&current>=50?20+5*Math.min(4,need.countShortage):0;
     const reasons=[];
@@ -94,11 +102,11 @@ function additionValue(team,p,needs) {
     const currentWeight=mode==='contend'?1.4:mode==='rebuild'?.8:1;
     const futureWeight=mode==='rebuild'?.8:.4;
     const value=countBonus+(operating?currentGain*currentWeight:0)+youngGain*futureWeight-Math.max(0,(p.age??25)-32);
-    return {role:need.role,current:round(current),currentGain:round(currentGain),futureGain:round(youngGain),countBonus,
-      value:round(value),reasons,...(!operating&&!isIkuseiPlayer(p)?{registrationReason:'active-registration-unavailable'}:{})};
+    return {role:need.role,current:round(current),currentGain:round(currentGain),futureGain:round(youngGain),future:round(future),countBonus,
+      value:round(value),reasons,operating,replaceForeignId:replace?.id??null,...(!operating&&!isIkuseiPlayer(p)?{registrationReason:'active-registration-unavailable'}:{})};
   };
   // A utility player has one best use, never a separate person in each role.
-  const options=needs.filter(n=>p.isPitcher?n.role===roleOf(p):!sample(n.role).isPitcher&&proficiencyAt(p,n.role)>=50).map(evaluate);
+  const options=needs.filter(n=>p.isPitcher?n.role===roleOf(p):!sample(n.role).isPitcher&&proficiency(p,n.role)>=50).map(evaluate);
   return options.sort((a,b)=>Number(b.reasons.length>0)-Number(a.reasons.length>0)||b.value-a.value||order(a.role,b.role))[0]
     ?? {role:roleOf(p),current:0,currentGain:0,futureGain:0,countBonus:0,value:0,reasons:[]};
 }
@@ -111,6 +119,10 @@ function proposalFor(state,team,p,years) {
       agreementPhase:'offseason',purpose:'acquisition',termYears:years,annualSalaryManYen:salary,guaranteed:true,
       registrationType:isIkuseiPlayer(p)?'development':'controlled'})};
 }
+
+const acquisitionScore = (value,proposal,compensation) => round(value/(1+proposal.contract.annualSalaryManYen/5000
+  +compensation.cashManYen/5000+proposal.contract.annualSalaryManYen*(proposal.contract.termYears-1)/15000)
+  -(compensation.personnelRisk?5:0));
 
 function candidateFor(state,team,p,needs,preview) {
   const value=additionValue(team,p,needs),attempts=[];
@@ -126,20 +138,23 @@ function candidateFor(state,team,p,needs,preview) {
     const annualCosts=Array.from({length:term},(_,i)=>({season:state.season+1+i,salaryManYen:proposal.contract.annualSalaryManYen,
       compensationManYen:i===0?cash:0}));
     Object.assign(result,{proposal,annualCosts,compensation,totalSalaryManYen:proposal.contract.annualSalaryManYen*term});
-    result.score=round(value.value/(1+proposal.contract.annualSalaryManYen/5000+cash/5000+proposal.contract.annualSalaryManYen*(term-1)/15000)
-      -(compensation.personnelRisk?5:0));
+    result.score=acquisitionScore(value.value,proposal,compensation);
     if(!value.reasons.length||result.score<=0)return {...result,reasons:['no-marginal-upgrade']};
+    const slots=MAX_SHIHAKA_TOTAL-team.nextRoster.controlledCount-team.nextRoster.reservedControlledPlayerIds.length;
+    if(!isIkuseiPlayer(p)&&slots<=0)return {...result,status:'constrained',reasons:[...value.reasons,'roster-full-with-reservations']};
+    if(reservesCatcherSlot(team,{...p,pos:value.role},{remainingSlots:slots}))return {...result,status:'constrained',reasons:[...value.reasons,'catcher-reserve']};
     const q=preview.quote(proposal);
     attempts.push({years:term,ok:q.ok,...(!q.ok?{reason:q.error}:{})});
     if(q.ok)return {...result,status:'available'};
   }
   return {...result,status:'constrained',reasons:[...value.reasons,attempts.at(-1).reason]};
 }
-const ranked = candidates => candidates.sort((a,b)=>(b.score??-Infinity)-(a.score??-Infinity)||order(a.playerId,b.playerId)).map((c,i)=>({...c,priority:i+1}));
+const statusOrder = {available:0,constrained:1,skip:2};
+const ranked = candidates => candidates.sort((a,b)=>statusOrder[a.status]-statusOrder[b.status]||(b.score??-Infinity)-(a.score??-Infinity)||order(a.playerId,b.playerId)).map((c,i)=>({...c,priority:i+1}));
 
 function planFor(state,team,candidates,rows,preview) {
   let projected=team;
-  const playerIds=[],skipped=[],proposals=[];
+  const playerIds=[],skipped=[],proposals=[],selections=[];
   // Hold the established 15% contingency of *available annual headroom*, not
   // the legacy wallet. All accounting itself stays inside the common quote.
   const headroom=new Map(rows.filter(r=>r.teamId===team.id).map(r=>[r.season,Math.max(0,r.remainingManYen)]));
@@ -148,12 +163,15 @@ function planFor(state,team,candidates,rows,preview) {
     const needs=needsFor(projected);
     const choices=ranked([...remaining.values()].map(c=>{
       const p=state.faPool.find(p=>p.id===c.playerId),v=additionValue(projected,p,needs);
-      return {...c,...v,score:round(c.score*(Math.max(0,v.value)/Math.max(1,c.value)))};
+      return {...c,...v,score:acquisitionScore(v.value,c.proposal,c.compensation)};
     }));
     const c=choices[0];remaining.delete(c.playerId);
     if(!c.reasons.length||c.score<=0){skipped.push({playerId:c.playerId,reason:'need-covered'});continue;}
     const p=state.faPool.find(p=>p.id===c.playerId);
-    if(!isIkuseiPlayer(p)&&ownedPlayers(projected).filter(p=>!isIkuseiPlayer(p)).length>=MAX_SHIHAKA_TOTAL){skipped.push({playerId:p.id,reason:'roster-full'});continue;}
+    if(!isIkuseiPlayer(p)&&ownedPlayers(projected).filter(p=>!isIkuseiPlayer(p)).length+team.nextRoster.reservedControlledPlayerIds.length>=MAX_SHIHAKA_TOTAL){skipped.push({playerId:p.id,reason:'roster-full'});continue;}
+    const assigned={...projected,players:projected.players.map(p=>({...p,pos:planningRole(p)})),farm:projected.farm.map(p=>({...p,pos:planningRole(p)}))};
+    const slots=MAX_SHIHAKA_TOTAL-ownedPlayers(projected).filter(p=>!isIkuseiPlayer(p)).length-team.nextRoster.reservedControlledPlayerIds.length;
+    if(reservesCatcherSlot(assigned,{...p,pos:c.role},{remainingSlots:slots})){skipped.push({playerId:p.id,reason:'catcher-reserve'});continue;}
     // This result is discarded: no caller state, ledger, real hold or receipt
     // is published. The future offer stage must quote again at its revision.
     const q=preview.quote(c.proposal,proposals);
@@ -161,10 +179,19 @@ function planFor(state,team,candidates,rows,preview) {
     if(q.rows.some(r=>r.teamId===team.id&&r.remainingManYen<(headroom.get(r.season)??0)*CPU_FA_BUDGET_RESERVE_RATIO)) {
       skipped.push({playerId:p.id,reason:'reinforcement-contingency'});continue;
     }
-    playerIds.push(p.id);proposals.push(clone(c.proposal));
-    projected={...projected,farm:[...projected.farm,{...p,isFA:false}]};
+    playerIds.push(p.id);proposals.push(clone(c.proposal));selections.push({playerId:p.id,role:c.role,score:c.score,reasons:c.reasons});
+    const addition={...p,isFA:false,_reinforcementRole:c.role,_reinforcementCurrent:c.current,_reinforcementFuture:c.future};
+    if(p.isForeign&&c.operating) {
+      // Share the actual foreign place (including the 4-of-one-side rule)
+      // across the plan; a second arrival cannot spend the same place again.
+      const displaced=projected.players.find(p=>p.id===c.replaceForeignId)
+        ??(projected.players.length>=MAX_ROSTER?[...projected.players].filter(p=>!p.isForeign)
+          .sort((a,b)=>ownedDraftCurrent(a)-ownedDraftCurrent(b)||order(a.id,b.id))[0]:null);
+      projected={...projected,players:[...projected.players.filter(p=>p.id!==displaced?.id),addition],
+        farm:[...projected.farm,...(displaced?[displaced]:[])]};
+    }else projected={...projected,farm:[...projected.farm,addition]};
   }
-  return {playerIds,proposals,skipped,scope:'club-only-no-competition-or-consent'};
+  return {playerIds,proposals,selections,skipped,scope:'club-only-no-competition-or-consent'};
 }
 
 /** Read-only derived handoff for GM-01's later CPU offer stage. No persistence,

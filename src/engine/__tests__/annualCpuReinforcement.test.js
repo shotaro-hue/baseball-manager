@@ -98,3 +98,34 @@ it('keeps a pending FA offer uncertain and avoids proposing it a second time',()
  s=success(apply(s,{id:'already-pending',type:'offer-fa',proposal}));const r=report(s);
  expect(r.roster.playerIds).not.toContain('a');expect(r.roster.uncertainPlayerIds).toContain('a');expect(r.candidates[0].status).toBe('skip');expect(r.plan.playerIds).toEqual([]);
 });
+it('treats the real-data left-field primary convention as shared outfield depth rather than fictitious center/right vacancies',()=>{
+ const s=fixture(Array.from({length:8},(_,i)=>player(i,'左翼手',80,{positions:{左翼手:100,中堅手:80,右翼手:80}})),[free('ordinary','右翼手',65),free('starter','先発',78)]),r=report(s);
+ expect(r.needs.find(n=>n.role==='外野手')).toMatchObject({count:8,countShortage:0});expect(r.candidates[0].playerId).toBe('starter');expect(r.candidates.find(c=>c.playerId==='ordinary').status).toBe('skip');
+});
+it('ranks actionable candidates ahead of skipped high absolute scores',()=>{
+ const r=report(fixture([], [free('skip','先発',90,{isIkusei:true,age:27}),free('usable','先発',75)]));
+ expect(r.candidates[0].playerId).toBe('usable');expect(r.candidates.at(-1).status).toBe('skip');
+});
+it('keeps the last controlled slot available for an already pending offer without calling it confirmed strength',()=>{
+ let s=fixture(Array.from({length:69},(_,i)=>player(i,'先発',70)),[free('a','先発',95),free('b','先発',95)]);
+ const p=report(s).candidates.find(c=>c.playerId==='a').proposal;s=success(apply(s,{id:'pending-last-slot',type:'offer-fa',proposal:p}));
+ const r=report(s);expect(r.roster.controlledCount).toBe(69);expect(r.candidates.find(c=>c.playerId==='b').status).toBe('constrained');expect(r.plan.playerIds).toEqual([]);
+});
+it('covers a secondary role once in the plan and preserves the final catcher vacancy',()=>{
+ const r=report(fixture(squad('遊撃手'),['a','b','c'].map(id=>free(`utility-${id}`,'左翼手',70,{positions:{遊撃手:100}}))));
+ expect(r.plan.proposals.filter(p=>p.contract.playerId.startsWith('utility'))).toHaveLength(2);
+ const roster=Array.from({length:5},(_,i)=>player(`c-${i}`,'捕手',70));
+ const full=[...Array.from({length:64},(_,i)=>player(i,'先発',70)),...roster];
+ const f=report(fixture(full,[free('pitching-star','先発',95),free('catcher','捕手',70)]));
+ expect(f.candidates.find(c=>c.playerId==='pitching-star').status).toBe('constrained');expect(f.plan.playerIds).toEqual(['catcher']);
+});
+it('recalculates the full compensation penalty after another acquisition covers the current upgrade',()=>{
+ const s=fixture([player('old','遊撃手',70),player('young-peer','遊撃手',70,{age:22,potential:70})],[free('star','遊撃手',95,{age:29,salary:600}),
+  free('compensated','遊撃手',85,{age:22,potential:80,daysOnActiveRoster:1200,entryType:'高卒',marketEntry:{id:'fa',kind:'domestic-fa',enteredDate:'2026-12-01',originTeamId:0,compensationRank:'A',compensationBasis:{previousAnnualSalaryManYen:600,exercise:'first'}}})]);
+ const r=report(s);expect(r.candidates.every(c=>c.status==='available')).toBe(true);expect(r.plan.playerIds).toEqual(['star']);
+});
+it('shares the fourth foreign active place between planned additions, while preserving farm-only possibilities',()=>{
+ const s=fixture([player('lf','左翼手',95,{isForeign:true}),player('first','一塁手',95,{isForeign:true}),player('sp','先発',95,{isForeign:true})],
+  [free('ss','遊撃手',80,{age:29,isForeign:true}),free('second','二塁手',80,{age:29,isForeign:true})]);
+ const r=report(s);expect(r.candidates.every(c=>c.status==='available')).toBe(true);expect(r.plan.playerIds).toHaveLength(1);
+});
