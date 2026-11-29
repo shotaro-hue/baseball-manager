@@ -98,14 +98,18 @@ function classificationPlayers(state) {
 // absence of its source information is not a zero-day/young-player advantage.
 function rankingKeys(player,season) {
   if(player.eligibility===undefined && (
-    (player.birthDate===undefined && (!Number.isSafeInteger(player.age) || player.age<0))
-    || (player.daysOnActiveRoster===undefined && (!Number.isFinite(player.serviceYears) || player.serviceYears<0))
+    (player.birthDate==null && (!Number.isSafeInteger(player.age) || player.age<0))
+    || ((player.daysOnActiveRoster===undefined || (player.daysOnActiveRoster===0 && player.dataQuality?.serviceTime==='game-baseline-unknown'))
+      && (!Number.isFinite(player.serviceYears) || player.serviceYears<0))
     || (player.daysOnActiveRoster!==undefined && (!Number.isFinite(player.daysOnActiveRoster) || player.daysOnActiveRoster<0))))
     fail('FA順位の累積登録日数・生年月日の根拠がありません。');
   const p=initializePlayerEligibility(player,{year:season});
   return {registrationDays:p.eligibility.fa.days,birthDate:p.birthDate};
 }
 const compareIds = (a,b) => typeof a===typeof b ? (a<b?-1:a>b?1:0) : (typeof a<typeof b?-1:1);
+// FA regulation 10.2 still excludes foreign entrants exempted from the roster
+// quota under agreement 82(4). Do not change their roster quota flag itself.
+const rankForeign = p => Boolean(p.isForeign) || p.foreignQuotaStatus==='exempt';
 const compareRank = (a,b) => b.annualSalaryManYen-a.annualSalaryManYen
   || a.registrationDays-b.registrationDays || (a.birthDate>b.birthDate?-1:a.birthDate<b.birthDate?1:0)
   || compareIds(a.playerId,b.playerId);
@@ -114,9 +118,10 @@ function rankingFor(state,teamId,season,at) {
   const members=at(season).filter(e=>e.teamId===teamId).map(e=>{
     const p=metadata.find(p=>p?.id===e.contract.playerId && p.contractId===employmentContractId(e.contract));
     if(!p)fail('年俸順位の元名簿・外国人区分を確認できません。');
+    const isForeign=rankForeign(p);
     return {playerId:e.contract.playerId,contractId:employmentContractId(e.contract),annualSalaryManYen:e.annualSalaryManYen,
-      registrationType:e.registrationType,isForeign:Boolean(p.isForeign),
-      ...(e.registrationType==='controlled' && !p.isForeign ? rankingKeys(p,season) : {})};
+      registrationType:e.registrationType,isForeign,
+      ...(e.registrationType==='controlled' && !isForeign ? rankingKeys(p,season) : {})};
   });
   return {ruleVersion:2,season,teamId,date:day(season,'11-30'),members:ordered(members)};
 }
@@ -139,18 +144,26 @@ function inspectRanking(state,r,at) {
       if(m.birthDate>=b.date)fail();
     } else if(m.registrationDays!==undefined || m.birthDate!==undefined)fail();
   }
-  if (r.season===state.season) {
-    const metadata=at.metadata??=classificationPlayers(state);
+  if (r.season===state.season || currentRule) {
+    const historical=r.season!==state.season;
+    // Current rosters keep accumulating service after the closing year. Only
+    // same-season immutable departures can corroborate historical tie keys.
+    const metadata=historical
+      ? (at.historicalMetadata??=[...(state.offseasonDepartures??[]),...(state.postingDepartures??[]),...declarations(state),
+        ...(state.retirementReservations??[]).filter(d=>d.finalization).map(d=>({season:d.season,player:d.finalization.player}))])
+        .filter(d=>d.season===r.season).map(d=>d.player)
+      : (at.metadata??=classificationPlayers(state));
     for (const member of b.members) {
       const p=metadata.find(p=>p?.id===member.playerId && p.contractId===member.contractId);
-      if (!p || Boolean(p.isForeign)!==member.isForeign) fail('FA順位の外国人区分が元名簿・退団証跡と一致しません。');
+      if(historical && !p)continue;
+      if (!p || (currentRule?rankForeign(p):Boolean(p.isForeign))!==member.isForeign) fail('FA順位の外国人区分が元名簿・退団証跡と一致しません。');
       if(currentRule && member.registrationType==='controlled' && !member.isForeign
         && stable(rankingKeys(p,r.season))!==stable({registrationDays:member.registrationDays,birthDate:member.birthDate}))
         fail('FA順位の累積登録日数・生年月日が元名簿・退団証跡と一致しません。');
     }
   }
   const own=b.members.find(m=>m.playerId===r.player.id && m.contractId===r.sourceContractId);
-  if(!own || own.isForeign!==Boolean(r.player.isForeign) || own.registrationType!=='controlled')fail();
+  if(!own || own.isForeign!==(currentRule?rankForeign(r.player):Boolean(r.player.isForeign)) || own.registrationType!=='controlled')fail();
   if(own.isForeign)return 'exempt';
   const peers=b.members.filter(m=>m.registrationType==='controlled' && !m.isForeign);
   const rank=n=>n<=3?'A':n<=10?'B':'C';
