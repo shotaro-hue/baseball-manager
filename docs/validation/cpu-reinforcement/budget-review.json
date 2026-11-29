@@ -1,0 +1,5368 @@
+{
+  "reviewedHead": "096ee3b2b4c53ac04fedd9ecfbc814229dde0dbe",
+  "sourceSha256": "099d7fef72793c9067aa326caf3575e4cd792c870d612be98984e783a5268daa",
+  "reviewedEvaluatorSha256": "b9633e90c9b02b001eee62fe2a85f31aba2a7d5e0509de6d3e3cfb46128583e3",
+  "marketSize": 109,
+  "before": {
+    "elapsedMs": 11895.666883,
+    "teams": [
+      {
+        "teamId": 1,
+        "controlledCount": 66,
+        "developmentCount": 15,
+        "planCount": 1,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          }
+        ],
+        "candidateStatuses": {
+          "available": 9,
+          "skip": 100
+        },
+        "candidateConstraintReasons": [],
+        "skippedReasons": {
+          "need-covered": 8
+        },
+        "beforeRows": [
+          {
+            "teamId": 1,
+            "season": 2027,
+            "approvedManYen": 413970,
+            "salaryManYen": 300960,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 113010
+          },
+          {
+            "teamId": 1,
+            "season": 2028,
+            "approvedManYen": 413542,
+            "salaryManYen": 134620,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 7560,
+            "remainingManYen": 271362
+          },
+          {
+            "teamId": 1,
+            "season": 2029,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2030,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2031,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2032,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2033,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2034,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 1,
+            "season": 2027,
+            "approvedManYen": 413970,
+            "salaryManYen": 300960,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 1100,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 111910
+          },
+          {
+            "teamId": 1,
+            "season": 2028,
+            "approvedManYen": 413542,
+            "salaryManYen": 134620,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 7560,
+            "remainingManYen": 271362
+          },
+          {
+            "teamId": 1,
+            "season": 2029,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2030,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2031,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2032,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2033,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2034,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          }
+        ]
+      },
+      {
+        "teamId": 10,
+        "controlledCount": 64,
+        "developmentCount": 16,
+        "planCount": 1,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          }
+        ],
+        "candidateStatuses": {
+          "available": 9,
+          "skip": 100
+        },
+        "candidateConstraintReasons": [],
+        "skippedReasons": {
+          "need-covered": 8
+        },
+        "beforeRows": [
+          {
+            "teamId": 10,
+            "season": 2027,
+            "approvedManYen": 441771,
+            "salaryManYen": 345680,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 420,
+            "remainingManYen": 95671
+          },
+          {
+            "teamId": 10,
+            "season": 2028,
+            "approvedManYen": 337884,
+            "salaryManYen": 211740,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 7980,
+            "remainingManYen": 118164
+          },
+          {
+            "teamId": 10,
+            "season": 2029,
+            "approvedManYen": 337884,
+            "salaryManYen": 50000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 261004
+          },
+          {
+            "teamId": 10,
+            "season": 2030,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2031,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2032,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2033,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2034,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 10,
+            "season": 2027,
+            "approvedManYen": 441771,
+            "salaryManYen": 345680,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 1100,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 94991
+          },
+          {
+            "teamId": 10,
+            "season": 2028,
+            "approvedManYen": 337884,
+            "salaryManYen": 211740,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 7980,
+            "remainingManYen": 118164
+          },
+          {
+            "teamId": 10,
+            "season": 2029,
+            "approvedManYen": 337884,
+            "salaryManYen": 50000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 261004
+          },
+          {
+            "teamId": 10,
+            "season": 2030,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2031,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2032,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2033,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2034,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          }
+        ]
+      },
+      {
+        "teamId": 11,
+        "controlledCount": 63,
+        "developmentCount": 27,
+        "planCount": 4,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "mr4es0a",
+            "name": "上田 大河",
+            "salary": 1250,
+            "years": 1
+          },
+          {
+            "playerId": "h8ul5qx",
+            "name": "齋藤 大翔",
+            "salary": 1000,
+            "years": 1
+          },
+          {
+            "playerId": "oh8y2o1",
+            "name": "菅井 信也",
+            "salary": 1400,
+            "years": 1
+          }
+        ],
+        "candidateStatuses": {
+          "available": 12,
+          "constrained": 1,
+          "skip": 96
+        },
+        "candidateConstraintReasons": [
+          "current-upgrade",
+          "全対象年度の追加余力が不足しています。"
+        ],
+        "skippedReasons": {
+          "need-covered": 8
+        },
+        "beforeRows": [
+          {
+            "teamId": 11,
+            "season": 2027,
+            "approvedManYen": 272799,
+            "salaryManYen": 252540,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 840,
+            "remainingManYen": 19419
+          },
+          {
+            "teamId": 11,
+            "season": 2028,
+            "approvedManYen": 271736,
+            "salaryManYen": 98540,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8820,
+            "remainingManYen": 164376
+          },
+          {
+            "teamId": 11,
+            "season": 2029,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2030,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2031,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2032,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2033,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2034,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 11,
+            "season": 2027,
+            "approvedManYen": 272799,
+            "salaryManYen": 252540,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 4750,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 15509
+          },
+          {
+            "teamId": 11,
+            "season": 2028,
+            "approvedManYen": 271736,
+            "salaryManYen": 98540,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8820,
+            "remainingManYen": 164376
+          },
+          {
+            "teamId": 11,
+            "season": 2029,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2030,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2031,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2032,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2033,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2034,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          }
+        ]
+      },
+      {
+        "teamId": 2,
+        "controlledCount": 64,
+        "developmentCount": 12,
+        "planCount": 3,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "mr4es0a",
+            "name": "上田 大河",
+            "salary": 1250,
+            "years": 1
+          },
+          {
+            "playerId": "h8ul5qx",
+            "name": "齋藤 大翔",
+            "salary": 1000,
+            "years": 1
+          }
+        ],
+        "candidateStatuses": {
+          "available": 13,
+          "skip": 96
+        },
+        "candidateConstraintReasons": [],
+        "skippedReasons": {
+          "need-covered": 10
+        },
+        "beforeRows": [
+          {
+            "teamId": 2,
+            "season": 2027,
+            "approvedManYen": 261024,
+            "salaryManYen": 203360,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 420,
+            "remainingManYen": 57244
+          },
+          {
+            "teamId": 2,
+            "season": 2028,
+            "approvedManYen": 212157,
+            "salaryManYen": 115160,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 6300,
+            "remainingManYen": 90697
+          },
+          {
+            "teamId": 2,
+            "season": 2029,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2030,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2031,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2032,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2033,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2034,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 2,
+            "season": 2027,
+            "approvedManYen": 261024,
+            "salaryManYen": 203360,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 3350,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 54314
+          },
+          {
+            "teamId": 2,
+            "season": 2028,
+            "approvedManYen": 212157,
+            "salaryManYen": 115160,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 6300,
+            "remainingManYen": 90697
+          },
+          {
+            "teamId": 2,
+            "season": 2029,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2030,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2031,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2032,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2033,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2034,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          }
+        ]
+      },
+      {
+        "teamId": 3,
+        "controlledCount": 61,
+        "developmentCount": 12,
+        "planCount": 3,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "oh8y2o1",
+            "name": "菅井 信也",
+            "salary": 1400,
+            "years": 1
+          },
+          {
+            "playerId": "mr4es0a",
+            "name": "上田 大河",
+            "salary": 1250,
+            "years": 1
+          }
+        ],
+        "candidateStatuses": {
+          "available": 7,
+          "constrained": 2,
+          "skip": 100
+        },
+        "candidateConstraintReasons": [
+          "organization-shortage",
+          "全対象年度の追加余力が不足しています。",
+          "current-upgrade"
+        ],
+        "skippedReasons": {
+          "全対象年度の追加余力が不足しています。": 4
+        },
+        "beforeRows": [
+          {
+            "teamId": 3,
+            "season": 2027,
+            "approvedManYen": 330136,
+            "salaryManYen": 324760,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 1680,
+            "remainingManYen": 3696
+          },
+          {
+            "teamId": 3,
+            "season": 2028,
+            "approvedManYen": 323455,
+            "salaryManYen": 201960,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 9240,
+            "remainingManYen": 112255
+          },
+          {
+            "teamId": 3,
+            "season": 2029,
+            "approvedManYen": 323455,
+            "salaryManYen": 84000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26460,
+            "remainingManYen": 212995
+          },
+          {
+            "teamId": 3,
+            "season": 2030,
+            "approvedManYen": 323455,
+            "salaryManYen": 50000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 246575
+          },
+          {
+            "teamId": 3,
+            "season": 2031,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          },
+          {
+            "teamId": 3,
+            "season": 2032,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          },
+          {
+            "teamId": 3,
+            "season": 2033,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          },
+          {
+            "teamId": 3,
+            "season": 2034,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 3,
+            "season": 2027,
+            "approvedManYen": 330136,
+            "salaryManYen": 324760,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 3750,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 420,
+            "remainingManYen": 1206
+          },
+          {
+            "teamId": 3,
+            "season": 2028,
+            "approvedManYen": 323455,
+            "salaryManYen": 201960,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 9240,
+            "remainingManYen": 112255
+          },
+          {
+            "teamId": 3,
+            "season": 2029,
+            "approvedManYen": 323455,
+            "salaryManYen": 84000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26460,
+            "remainingManYen": 212995
+          },
+          {
+            "teamId": 3,
+            "season": 2030,
+            "approvedManYen": 323455,
+            "salaryManYen": 50000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 246575
+          },
+          {
+            "teamId": 3,
+            "season": 2031,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          },
+          {
+            "teamId": 3,
+            "season": 2032,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          },
+          {
+            "teamId": 3,
+            "season": 2033,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          },
+          {
+            "teamId": 3,
+            "season": 2034,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          }
+        ]
+      },
+      {
+        "teamId": 4,
+        "controlledCount": 60,
+        "developmentCount": 40,
+        "planCount": 7,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "mr4es0a",
+            "name": "上田 大河",
+            "salary": 1250,
+            "years": 1
+          },
+          {
+            "playerId": "oh8y2o1",
+            "name": "菅井 信也",
+            "salary": 1400,
+            "years": 1
+          },
+          {
+            "playerId": "oi70xxn",
+            "name": "龍山 暖",
+            "salary": 600,
+            "years": 1
+          },
+          {
+            "playerId": "bbjv46a",
+            "name": "牧野 翔矢",
+            "salary": 1000,
+            "years": 1
+          },
+          {
+            "playerId": "lm9d65l",
+            "name": "松本 晴",
+            "salary": 3600,
+            "years": 1
+          },
+          {
+            "playerId": "d38qoi0",
+            "name": "武内 夏暉",
+            "salary": 3850,
+            "years": 1
+          }
+        ],
+        "candidateStatuses": {
+          "available": 17,
+          "skip": 92
+        },
+        "candidateConstraintReasons": [],
+        "skippedReasons": {
+          "need-covered": 10
+        },
+        "beforeRows": [
+          {
+            "teamId": 4,
+            "season": 2027,
+            "approvedManYen": 417298,
+            "salaryManYen": 253760,
+            "guaranteeManYen": 44000,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 2100,
+            "remainingManYen": 117438
+          },
+          {
+            "teamId": 4,
+            "season": 2028,
+            "approvedManYen": 396746,
+            "salaryManYen": 143440,
+            "guaranteeManYen": 44000,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8400,
+            "remainingManYen": 200906
+          },
+          {
+            "teamId": 4,
+            "season": 2029,
+            "approvedManYen": 396746,
+            "salaryManYen": 30000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 339866
+          },
+          {
+            "teamId": 4,
+            "season": 2030,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2031,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2032,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2033,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2034,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 4,
+            "season": 2027,
+            "approvedManYen": 417298,
+            "salaryManYen": 253760,
+            "guaranteeManYen": 44000,
+            "oneOffManYen": 0,
+            "reservedManYen": 12800,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 106738
+          },
+          {
+            "teamId": 4,
+            "season": 2028,
+            "approvedManYen": 396746,
+            "salaryManYen": 143440,
+            "guaranteeManYen": 44000,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8400,
+            "remainingManYen": 200906
+          },
+          {
+            "teamId": 4,
+            "season": 2029,
+            "approvedManYen": 396746,
+            "salaryManYen": 30000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 339866
+          },
+          {
+            "teamId": 4,
+            "season": 2030,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2031,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2032,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2033,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2034,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          }
+        ]
+      },
+      {
+        "teamId": 5,
+        "controlledCount": 63,
+        "developmentCount": 14,
+        "planCount": 4,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "mr4es0a",
+            "name": "上田 大河",
+            "salary": 1250,
+            "years": 1
+          },
+          {
+            "playerId": "oh8y2o1",
+            "name": "菅井 信也",
+            "salary": 1400,
+            "years": 1
+          },
+          {
+            "playerId": "lm9d65l",
+            "name": "松本 晴",
+            "salary": 3600,
+            "years": 2
+          }
+        ],
+        "candidateStatuses": {
+          "available": 10,
+          "constrained": 1,
+          "skip": 98
+        },
+        "candidateConstraintReasons": [
+          "current-upgrade",
+          "全対象年度の追加余力が不足しています。"
+        ],
+        "skippedReasons": {
+          "need-covered": 6
+        },
+        "beforeRows": [
+          {
+            "teamId": 5,
+            "season": 2027,
+            "approvedManYen": 224277,
+            "salaryManYen": 181740,
+            "guaranteeManYen": 20000,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 840,
+            "remainingManYen": 21697
+          },
+          {
+            "teamId": 5,
+            "season": 2028,
+            "approvedManYen": 226296,
+            "salaryManYen": 108200,
+            "guaranteeManYen": 20000,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8820,
+            "remainingManYen": 89276
+          },
+          {
+            "teamId": 5,
+            "season": 2029,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2030,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2031,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2032,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2033,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2034,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 5,
+            "season": 2027,
+            "approvedManYen": 224277,
+            "salaryManYen": 181740,
+            "guaranteeManYen": 20000,
+            "oneOffManYen": 0,
+            "reservedManYen": 7350,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 15187
+          },
+          {
+            "teamId": 5,
+            "season": 2028,
+            "approvedManYen": 226296,
+            "salaryManYen": 108200,
+            "guaranteeManYen": 20000,
+            "oneOffManYen": 0,
+            "reservedManYen": 3600,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8400,
+            "remainingManYen": 86096
+          },
+          {
+            "teamId": 5,
+            "season": 2029,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2030,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2031,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2032,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2033,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2034,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          }
+        ]
+      },
+      {
+        "teamId": 6,
+        "controlledCount": 41,
+        "developmentCount": 34,
+        "planCount": 0,
+        "proposalTerms": [],
+        "candidateStatuses": {
+          "constrained": 21,
+          "skip": 88
+        },
+        "candidateConstraintReasons": [
+          "organization-shortage",
+          "全対象年度の追加余力が不足しています。",
+          "future-upgrade",
+          "current-upgrade"
+        ],
+        "skippedReasons": {},
+        "beforeRows": [
+          {
+            "teamId": 6,
+            "season": 2027,
+            "approvedManYen": 547022,
+            "salaryManYen": 536940,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 10080,
+            "remainingManYen": 2
+          },
+          {
+            "teamId": 6,
+            "season": 2028,
+            "approvedManYen": 383892,
+            "salaryManYen": 326240,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 14280,
+            "remainingManYen": 43372
+          },
+          {
+            "teamId": 6,
+            "season": 2029,
+            "approvedManYen": 383892,
+            "salaryManYen": 95000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26460,
+            "remainingManYen": 262432
+          },
+          {
+            "teamId": 6,
+            "season": 2030,
+            "approvedManYen": 383892,
+            "salaryManYen": 40000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 317012
+          },
+          {
+            "teamId": 6,
+            "season": 2031,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          },
+          {
+            "teamId": 6,
+            "season": 2032,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          },
+          {
+            "teamId": 6,
+            "season": 2033,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          },
+          {
+            "teamId": 6,
+            "season": 2034,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 6,
+            "season": 2027,
+            "approvedManYen": 547022,
+            "salaryManYen": 536940,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 10080,
+            "remainingManYen": 2
+          },
+          {
+            "teamId": 6,
+            "season": 2028,
+            "approvedManYen": 383892,
+            "salaryManYen": 326240,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 14280,
+            "remainingManYen": 43372
+          },
+          {
+            "teamId": 6,
+            "season": 2029,
+            "approvedManYen": 383892,
+            "salaryManYen": 95000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26460,
+            "remainingManYen": 262432
+          },
+          {
+            "teamId": 6,
+            "season": 2030,
+            "approvedManYen": 383892,
+            "salaryManYen": 40000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 317012
+          },
+          {
+            "teamId": 6,
+            "season": 2031,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          },
+          {
+            "teamId": 6,
+            "season": 2032,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          },
+          {
+            "teamId": 6,
+            "season": 2033,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          },
+          {
+            "teamId": 6,
+            "season": 2034,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          }
+        ]
+      },
+      {
+        "teamId": 7,
+        "controlledCount": 65,
+        "developmentCount": 11,
+        "planCount": 2,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "oh8y2o1",
+            "name": "菅井 信也",
+            "salary": 1400,
+            "years": 1
+          }
+        ],
+        "candidateStatuses": {
+          "available": 10,
+          "skip": 99
+        },
+        "candidateConstraintReasons": [],
+        "skippedReasons": {
+          "need-covered": 8
+        },
+        "beforeRows": [
+          {
+            "teamId": 7,
+            "season": 2027,
+            "approvedManYen": 259488,
+            "salaryManYen": 206100,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 53388
+          },
+          {
+            "teamId": 7,
+            "season": 2028,
+            "approvedManYen": 181011,
+            "salaryManYen": 79100,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8820,
+            "remainingManYen": 93091
+          },
+          {
+            "teamId": 7,
+            "season": 2029,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2030,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2031,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2032,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2033,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2034,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 7,
+            "season": 2027,
+            "approvedManYen": 259488,
+            "salaryManYen": 206100,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 2500,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 50888
+          },
+          {
+            "teamId": 7,
+            "season": 2028,
+            "approvedManYen": 181011,
+            "salaryManYen": 79100,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8820,
+            "remainingManYen": 93091
+          },
+          {
+            "teamId": 7,
+            "season": 2029,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2030,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2031,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2032,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2033,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2034,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          }
+        ]
+      },
+      {
+        "teamId": 8,
+        "controlledCount": 21,
+        "developmentCount": 12,
+        "planCount": 0,
+        "proposalTerms": [],
+        "candidateStatuses": {
+          "constrained": 22,
+          "skip": 87
+        },
+        "candidateConstraintReasons": [
+          "organization-shortage",
+          "current-upgrade",
+          "全対象年度の追加余力が不足しています。",
+          "future-upgrade"
+        ],
+        "skippedReasons": {},
+        "beforeRows": [
+          {
+            "teamId": 8,
+            "season": 2027,
+            "approvedManYen": 177306,
+            "salaryManYen": 158760,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 18480,
+            "remainingManYen": 66
+          },
+          {
+            "teamId": 8,
+            "season": 2028,
+            "approvedManYen": 159220,
+            "salaryManYen": 35580,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 22680,
+            "remainingManYen": 100960
+          },
+          {
+            "teamId": 8,
+            "season": 2029,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2030,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2031,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2032,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2033,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2034,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 8,
+            "season": 2027,
+            "approvedManYen": 177306,
+            "salaryManYen": 158760,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 18480,
+            "remainingManYen": 66
+          },
+          {
+            "teamId": 8,
+            "season": 2028,
+            "approvedManYen": 159220,
+            "salaryManYen": 35580,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 22680,
+            "remainingManYen": 100960
+          },
+          {
+            "teamId": 8,
+            "season": 2029,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2030,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2031,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2032,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2033,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2034,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          }
+        ]
+      },
+      {
+        "teamId": 9,
+        "controlledCount": 62,
+        "developmentCount": 20,
+        "planCount": 0,
+        "proposalTerms": [],
+        "candidateStatuses": {
+          "constrained": 10,
+          "skip": 99
+        },
+        "candidateConstraintReasons": [
+          "organization-shortage",
+          "全対象年度の追加余力が不足しています。",
+          "current-upgrade"
+        ],
+        "skippedReasons": {},
+        "beforeRows": [
+          {
+            "teamId": 9,
+            "season": 2027,
+            "approvedManYen": 239983,
+            "salaryManYen": 238560,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 1260,
+            "remainingManYen": 163
+          },
+          {
+            "teamId": 9,
+            "season": 2028,
+            "approvedManYen": 240837,
+            "salaryManYen": 90300,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8400,
+            "remainingManYen": 142137
+          },
+          {
+            "teamId": 9,
+            "season": 2029,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2030,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2031,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2032,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2033,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2034,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 9,
+            "season": 2027,
+            "approvedManYen": 239983,
+            "salaryManYen": 238560,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 1260,
+            "remainingManYen": 163
+          },
+          {
+            "teamId": 9,
+            "season": 2028,
+            "approvedManYen": 240837,
+            "salaryManYen": 90300,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8400,
+            "remainingManYen": 142137
+          },
+          {
+            "teamId": 9,
+            "season": 2029,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2030,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2031,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2032,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2033,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2034,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "elapsedMs": 9488.12818700001,
+    "teams": [
+      {
+        "teamId": 1,
+        "controlledCount": 66,
+        "developmentCount": 15,
+        "planCount": 1,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          }
+        ],
+        "candidateStatuses": {
+          "available": 9,
+          "skip": 100
+        },
+        "candidateConstraintReasons": [],
+        "skippedReasons": {
+          "need-covered": 8
+        },
+        "beforeRows": [
+          {
+            "teamId": 1,
+            "season": 2027,
+            "approvedManYen": 413970,
+            "salaryManYen": 300960,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 113010
+          },
+          {
+            "teamId": 1,
+            "season": 2028,
+            "approvedManYen": 413542,
+            "salaryManYen": 134620,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 7560,
+            "remainingManYen": 271362
+          },
+          {
+            "teamId": 1,
+            "season": 2029,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2030,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2031,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2032,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2033,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2034,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 1,
+            "season": 2027,
+            "approvedManYen": 413970,
+            "salaryManYen": 300960,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 1100,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 111910
+          },
+          {
+            "teamId": 1,
+            "season": 2028,
+            "approvedManYen": 413542,
+            "salaryManYen": 134620,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 7560,
+            "remainingManYen": 271362
+          },
+          {
+            "teamId": 1,
+            "season": 2029,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2030,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2031,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2032,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2033,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          },
+          {
+            "teamId": 1,
+            "season": 2034,
+            "approvedManYen": 413542,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 386242
+          }
+        ]
+      },
+      {
+        "teamId": 10,
+        "controlledCount": 64,
+        "developmentCount": 16,
+        "planCount": 1,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          }
+        ],
+        "candidateStatuses": {
+          "available": 9,
+          "skip": 100
+        },
+        "candidateConstraintReasons": [],
+        "skippedReasons": {
+          "need-covered": 8
+        },
+        "beforeRows": [
+          {
+            "teamId": 10,
+            "season": 2027,
+            "approvedManYen": 441771,
+            "salaryManYen": 345680,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 420,
+            "remainingManYen": 95671
+          },
+          {
+            "teamId": 10,
+            "season": 2028,
+            "approvedManYen": 337884,
+            "salaryManYen": 211740,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 7980,
+            "remainingManYen": 118164
+          },
+          {
+            "teamId": 10,
+            "season": 2029,
+            "approvedManYen": 337884,
+            "salaryManYen": 50000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 261004
+          },
+          {
+            "teamId": 10,
+            "season": 2030,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2031,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2032,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2033,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2034,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 10,
+            "season": 2027,
+            "approvedManYen": 441771,
+            "salaryManYen": 345680,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 1100,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 94991
+          },
+          {
+            "teamId": 10,
+            "season": 2028,
+            "approvedManYen": 337884,
+            "salaryManYen": 211740,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 7980,
+            "remainingManYen": 118164
+          },
+          {
+            "teamId": 10,
+            "season": 2029,
+            "approvedManYen": 337884,
+            "salaryManYen": 50000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 261004
+          },
+          {
+            "teamId": 10,
+            "season": 2030,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2031,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2032,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2033,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          },
+          {
+            "teamId": 10,
+            "season": 2034,
+            "approvedManYen": 337884,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 310584
+          }
+        ]
+      },
+      {
+        "teamId": 11,
+        "controlledCount": 63,
+        "developmentCount": 27,
+        "planCount": 4,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "mr4es0a",
+            "name": "上田 大河",
+            "salary": 1250,
+            "years": 1
+          },
+          {
+            "playerId": "h8ul5qx",
+            "name": "齋藤 大翔",
+            "salary": 1000,
+            "years": 1
+          },
+          {
+            "playerId": "oh8y2o1",
+            "name": "菅井 信也",
+            "salary": 1400,
+            "years": 1
+          }
+        ],
+        "candidateStatuses": {
+          "available": 12,
+          "constrained": 1,
+          "skip": 96
+        },
+        "candidateConstraintReasons": [
+          "current-upgrade",
+          "全対象年度の追加余力が不足しています。"
+        ],
+        "skippedReasons": {
+          "need-covered": 8
+        },
+        "beforeRows": [
+          {
+            "teamId": 11,
+            "season": 2027,
+            "approvedManYen": 272799,
+            "salaryManYen": 252540,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 840,
+            "remainingManYen": 19419
+          },
+          {
+            "teamId": 11,
+            "season": 2028,
+            "approvedManYen": 271736,
+            "salaryManYen": 98540,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8820,
+            "remainingManYen": 164376
+          },
+          {
+            "teamId": 11,
+            "season": 2029,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2030,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2031,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2032,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2033,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2034,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 11,
+            "season": 2027,
+            "approvedManYen": 272799,
+            "salaryManYen": 252540,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 4750,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 15509
+          },
+          {
+            "teamId": 11,
+            "season": 2028,
+            "approvedManYen": 271736,
+            "salaryManYen": 98540,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8820,
+            "remainingManYen": 164376
+          },
+          {
+            "teamId": 11,
+            "season": 2029,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2030,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2031,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2032,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2033,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          },
+          {
+            "teamId": 11,
+            "season": 2034,
+            "approvedManYen": 271736,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 244436
+          }
+        ]
+      },
+      {
+        "teamId": 2,
+        "controlledCount": 64,
+        "developmentCount": 12,
+        "planCount": 3,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "mr4es0a",
+            "name": "上田 大河",
+            "salary": 1250,
+            "years": 1
+          },
+          {
+            "playerId": "h8ul5qx",
+            "name": "齋藤 大翔",
+            "salary": 1000,
+            "years": 1
+          }
+        ],
+        "candidateStatuses": {
+          "available": 13,
+          "skip": 96
+        },
+        "candidateConstraintReasons": [],
+        "skippedReasons": {
+          "need-covered": 10
+        },
+        "beforeRows": [
+          {
+            "teamId": 2,
+            "season": 2027,
+            "approvedManYen": 261024,
+            "salaryManYen": 203360,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 420,
+            "remainingManYen": 57244
+          },
+          {
+            "teamId": 2,
+            "season": 2028,
+            "approvedManYen": 212157,
+            "salaryManYen": 115160,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 6300,
+            "remainingManYen": 90697
+          },
+          {
+            "teamId": 2,
+            "season": 2029,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2030,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2031,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2032,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2033,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2034,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 2,
+            "season": 2027,
+            "approvedManYen": 261024,
+            "salaryManYen": 203360,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 3350,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 54314
+          },
+          {
+            "teamId": 2,
+            "season": 2028,
+            "approvedManYen": 212157,
+            "salaryManYen": 115160,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 6300,
+            "remainingManYen": 90697
+          },
+          {
+            "teamId": 2,
+            "season": 2029,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2030,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2031,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2032,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2033,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          },
+          {
+            "teamId": 2,
+            "season": 2034,
+            "approvedManYen": 212157,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 184857
+          }
+        ]
+      },
+      {
+        "teamId": 3,
+        "controlledCount": 61,
+        "developmentCount": 12,
+        "planCount": 3,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "oh8y2o1",
+            "name": "菅井 信也",
+            "salary": 1400,
+            "years": 1
+          },
+          {
+            "playerId": "mr4es0a",
+            "name": "上田 大河",
+            "salary": 1250,
+            "years": 1
+          }
+        ],
+        "candidateStatuses": {
+          "available": 7,
+          "constrained": 2,
+          "skip": 100
+        },
+        "candidateConstraintReasons": [
+          "organization-shortage",
+          "全対象年度の追加余力が不足しています。",
+          "current-upgrade"
+        ],
+        "skippedReasons": {
+          "全対象年度の追加余力が不足しています。": 4
+        },
+        "beforeRows": [
+          {
+            "teamId": 3,
+            "season": 2027,
+            "approvedManYen": 330136,
+            "salaryManYen": 324760,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 1680,
+            "remainingManYen": 3696
+          },
+          {
+            "teamId": 3,
+            "season": 2028,
+            "approvedManYen": 323455,
+            "salaryManYen": 201960,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 9240,
+            "remainingManYen": 112255
+          },
+          {
+            "teamId": 3,
+            "season": 2029,
+            "approvedManYen": 323455,
+            "salaryManYen": 84000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26460,
+            "remainingManYen": 212995
+          },
+          {
+            "teamId": 3,
+            "season": 2030,
+            "approvedManYen": 323455,
+            "salaryManYen": 50000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 246575
+          },
+          {
+            "teamId": 3,
+            "season": 2031,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          },
+          {
+            "teamId": 3,
+            "season": 2032,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          },
+          {
+            "teamId": 3,
+            "season": 2033,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          },
+          {
+            "teamId": 3,
+            "season": 2034,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 3,
+            "season": 2027,
+            "approvedManYen": 330136,
+            "salaryManYen": 324760,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 3750,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 420,
+            "remainingManYen": 1206
+          },
+          {
+            "teamId": 3,
+            "season": 2028,
+            "approvedManYen": 323455,
+            "salaryManYen": 201960,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 9240,
+            "remainingManYen": 112255
+          },
+          {
+            "teamId": 3,
+            "season": 2029,
+            "approvedManYen": 323455,
+            "salaryManYen": 84000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26460,
+            "remainingManYen": 212995
+          },
+          {
+            "teamId": 3,
+            "season": 2030,
+            "approvedManYen": 323455,
+            "salaryManYen": 50000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 246575
+          },
+          {
+            "teamId": 3,
+            "season": 2031,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          },
+          {
+            "teamId": 3,
+            "season": 2032,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          },
+          {
+            "teamId": 3,
+            "season": 2033,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          },
+          {
+            "teamId": 3,
+            "season": 2034,
+            "approvedManYen": 323455,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 296155
+          }
+        ]
+      },
+      {
+        "teamId": 4,
+        "controlledCount": 60,
+        "developmentCount": 40,
+        "planCount": 7,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "mr4es0a",
+            "name": "上田 大河",
+            "salary": 1250,
+            "years": 1
+          },
+          {
+            "playerId": "oh8y2o1",
+            "name": "菅井 信也",
+            "salary": 1400,
+            "years": 1
+          },
+          {
+            "playerId": "oi70xxn",
+            "name": "龍山 暖",
+            "salary": 600,
+            "years": 1
+          },
+          {
+            "playerId": "bbjv46a",
+            "name": "牧野 翔矢",
+            "salary": 1000,
+            "years": 1
+          },
+          {
+            "playerId": "lm9d65l",
+            "name": "松本 晴",
+            "salary": 3600,
+            "years": 1
+          },
+          {
+            "playerId": "d38qoi0",
+            "name": "武内 夏暉",
+            "salary": 3850,
+            "years": 1
+          }
+        ],
+        "candidateStatuses": {
+          "available": 17,
+          "skip": 92
+        },
+        "candidateConstraintReasons": [],
+        "skippedReasons": {
+          "need-covered": 10
+        },
+        "beforeRows": [
+          {
+            "teamId": 4,
+            "season": 2027,
+            "approvedManYen": 417298,
+            "salaryManYen": 253760,
+            "guaranteeManYen": 44000,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 2100,
+            "remainingManYen": 117438
+          },
+          {
+            "teamId": 4,
+            "season": 2028,
+            "approvedManYen": 396746,
+            "salaryManYen": 143440,
+            "guaranteeManYen": 44000,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8400,
+            "remainingManYen": 200906
+          },
+          {
+            "teamId": 4,
+            "season": 2029,
+            "approvedManYen": 396746,
+            "salaryManYen": 30000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 339866
+          },
+          {
+            "teamId": 4,
+            "season": 2030,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2031,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2032,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2033,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2034,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 4,
+            "season": 2027,
+            "approvedManYen": 417298,
+            "salaryManYen": 253760,
+            "guaranteeManYen": 44000,
+            "oneOffManYen": 0,
+            "reservedManYen": 12800,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 106738
+          },
+          {
+            "teamId": 4,
+            "season": 2028,
+            "approvedManYen": 396746,
+            "salaryManYen": 143440,
+            "guaranteeManYen": 44000,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8400,
+            "remainingManYen": 200906
+          },
+          {
+            "teamId": 4,
+            "season": 2029,
+            "approvedManYen": 396746,
+            "salaryManYen": 30000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 339866
+          },
+          {
+            "teamId": 4,
+            "season": 2030,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2031,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2032,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2033,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          },
+          {
+            "teamId": 4,
+            "season": 2034,
+            "approvedManYen": 396746,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 369446
+          }
+        ]
+      },
+      {
+        "teamId": 5,
+        "controlledCount": 63,
+        "developmentCount": 14,
+        "planCount": 4,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "mr4es0a",
+            "name": "上田 大河",
+            "salary": 1250,
+            "years": 1
+          },
+          {
+            "playerId": "oh8y2o1",
+            "name": "菅井 信也",
+            "salary": 1400,
+            "years": 1
+          },
+          {
+            "playerId": "lm9d65l",
+            "name": "松本 晴",
+            "salary": 3600,
+            "years": 1
+          }
+        ],
+        "candidateStatuses": {
+          "available": 10,
+          "constrained": 1,
+          "skip": 98
+        },
+        "candidateConstraintReasons": [
+          "current-upgrade",
+          "全対象年度の追加余力が不足しています。"
+        ],
+        "skippedReasons": {
+          "need-covered": 6
+        },
+        "beforeRows": [
+          {
+            "teamId": 5,
+            "season": 2027,
+            "approvedManYen": 224277,
+            "salaryManYen": 181740,
+            "guaranteeManYen": 20000,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 840,
+            "remainingManYen": 21697
+          },
+          {
+            "teamId": 5,
+            "season": 2028,
+            "approvedManYen": 226296,
+            "salaryManYen": 108200,
+            "guaranteeManYen": 20000,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8820,
+            "remainingManYen": 89276
+          },
+          {
+            "teamId": 5,
+            "season": 2029,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2030,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2031,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2032,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2033,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2034,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 5,
+            "season": 2027,
+            "approvedManYen": 224277,
+            "salaryManYen": 181740,
+            "guaranteeManYen": 20000,
+            "oneOffManYen": 0,
+            "reservedManYen": 7350,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 15187
+          },
+          {
+            "teamId": 5,
+            "season": 2028,
+            "approvedManYen": 226296,
+            "salaryManYen": 108200,
+            "guaranteeManYen": 20000,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8820,
+            "remainingManYen": 89276
+          },
+          {
+            "teamId": 5,
+            "season": 2029,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2030,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2031,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2032,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2033,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          },
+          {
+            "teamId": 5,
+            "season": 2034,
+            "approvedManYen": 226296,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 198996
+          }
+        ]
+      },
+      {
+        "teamId": 6,
+        "controlledCount": 41,
+        "developmentCount": 34,
+        "planCount": 0,
+        "proposalTerms": [],
+        "candidateStatuses": {
+          "constrained": 21,
+          "skip": 88
+        },
+        "candidateConstraintReasons": [
+          "organization-shortage",
+          "全対象年度の追加余力が不足しています。",
+          "future-upgrade",
+          "current-upgrade"
+        ],
+        "skippedReasons": {},
+        "beforeRows": [
+          {
+            "teamId": 6,
+            "season": 2027,
+            "approvedManYen": 547022,
+            "salaryManYen": 536940,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 10080,
+            "remainingManYen": 2
+          },
+          {
+            "teamId": 6,
+            "season": 2028,
+            "approvedManYen": 383892,
+            "salaryManYen": 326240,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 14280,
+            "remainingManYen": 43372
+          },
+          {
+            "teamId": 6,
+            "season": 2029,
+            "approvedManYen": 383892,
+            "salaryManYen": 95000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26460,
+            "remainingManYen": 262432
+          },
+          {
+            "teamId": 6,
+            "season": 2030,
+            "approvedManYen": 383892,
+            "salaryManYen": 40000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 317012
+          },
+          {
+            "teamId": 6,
+            "season": 2031,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          },
+          {
+            "teamId": 6,
+            "season": 2032,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          },
+          {
+            "teamId": 6,
+            "season": 2033,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          },
+          {
+            "teamId": 6,
+            "season": 2034,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 6,
+            "season": 2027,
+            "approvedManYen": 547022,
+            "salaryManYen": 536940,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 10080,
+            "remainingManYen": 2
+          },
+          {
+            "teamId": 6,
+            "season": 2028,
+            "approvedManYen": 383892,
+            "salaryManYen": 326240,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 14280,
+            "remainingManYen": 43372
+          },
+          {
+            "teamId": 6,
+            "season": 2029,
+            "approvedManYen": 383892,
+            "salaryManYen": 95000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26460,
+            "remainingManYen": 262432
+          },
+          {
+            "teamId": 6,
+            "season": 2030,
+            "approvedManYen": 383892,
+            "salaryManYen": 40000,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 26880,
+            "remainingManYen": 317012
+          },
+          {
+            "teamId": 6,
+            "season": 2031,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          },
+          {
+            "teamId": 6,
+            "season": 2032,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          },
+          {
+            "teamId": 6,
+            "season": 2033,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          },
+          {
+            "teamId": 6,
+            "season": 2034,
+            "approvedManYen": 383892,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 356592
+          }
+        ]
+      },
+      {
+        "teamId": 7,
+        "controlledCount": 65,
+        "developmentCount": 11,
+        "planCount": 2,
+        "proposalTerms": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "oh8y2o1",
+            "name": "菅井 信也",
+            "salary": 1400,
+            "years": 1
+          }
+        ],
+        "candidateStatuses": {
+          "available": 10,
+          "skip": 99
+        },
+        "candidateConstraintReasons": [],
+        "skippedReasons": {
+          "need-covered": 8
+        },
+        "beforeRows": [
+          {
+            "teamId": 7,
+            "season": 2027,
+            "approvedManYen": 259488,
+            "salaryManYen": 206100,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 53388
+          },
+          {
+            "teamId": 7,
+            "season": 2028,
+            "approvedManYen": 181011,
+            "salaryManYen": 79100,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8820,
+            "remainingManYen": 93091
+          },
+          {
+            "teamId": 7,
+            "season": 2029,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2030,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2031,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2032,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2033,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2034,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 7,
+            "season": 2027,
+            "approvedManYen": 259488,
+            "salaryManYen": 206100,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 2500,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 0,
+            "remainingManYen": 50888
+          },
+          {
+            "teamId": 7,
+            "season": 2028,
+            "approvedManYen": 181011,
+            "salaryManYen": 79100,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8820,
+            "remainingManYen": 93091
+          },
+          {
+            "teamId": 7,
+            "season": 2029,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2030,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2031,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2032,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2033,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          },
+          {
+            "teamId": 7,
+            "season": 2034,
+            "approvedManYen": 181011,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 153711
+          }
+        ]
+      },
+      {
+        "teamId": 8,
+        "controlledCount": 21,
+        "developmentCount": 12,
+        "planCount": 0,
+        "proposalTerms": [],
+        "candidateStatuses": {
+          "constrained": 22,
+          "skip": 87
+        },
+        "candidateConstraintReasons": [
+          "organization-shortage",
+          "current-upgrade",
+          "全対象年度の追加余力が不足しています。",
+          "future-upgrade"
+        ],
+        "skippedReasons": {},
+        "beforeRows": [
+          {
+            "teamId": 8,
+            "season": 2027,
+            "approvedManYen": 177306,
+            "salaryManYen": 158760,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 18480,
+            "remainingManYen": 66
+          },
+          {
+            "teamId": 8,
+            "season": 2028,
+            "approvedManYen": 159220,
+            "salaryManYen": 35580,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 22680,
+            "remainingManYen": 100960
+          },
+          {
+            "teamId": 8,
+            "season": 2029,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2030,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2031,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2032,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2033,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2034,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 8,
+            "season": 2027,
+            "approvedManYen": 177306,
+            "salaryManYen": 158760,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 18480,
+            "remainingManYen": 66
+          },
+          {
+            "teamId": 8,
+            "season": 2028,
+            "approvedManYen": 159220,
+            "salaryManYen": 35580,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 22680,
+            "remainingManYen": 100960
+          },
+          {
+            "teamId": 8,
+            "season": 2029,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2030,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2031,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2032,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2033,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          },
+          {
+            "teamId": 8,
+            "season": 2034,
+            "approvedManYen": 159220,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 131920
+          }
+        ]
+      },
+      {
+        "teamId": 9,
+        "controlledCount": 62,
+        "developmentCount": 20,
+        "planCount": 0,
+        "proposalTerms": [],
+        "candidateStatuses": {
+          "constrained": 10,
+          "skip": 99
+        },
+        "candidateConstraintReasons": [
+          "organization-shortage",
+          "全対象年度の追加余力が不足しています。",
+          "current-upgrade"
+        ],
+        "skippedReasons": {},
+        "beforeRows": [
+          {
+            "teamId": 9,
+            "season": 2027,
+            "approvedManYen": 239983,
+            "salaryManYen": 238560,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 1260,
+            "remainingManYen": 163
+          },
+          {
+            "teamId": 9,
+            "season": 2028,
+            "approvedManYen": 240837,
+            "salaryManYen": 90300,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8400,
+            "remainingManYen": 142137
+          },
+          {
+            "teamId": 9,
+            "season": 2029,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2030,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2031,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2032,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2033,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2034,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          }
+        ],
+        "afterRows": [
+          {
+            "teamId": 9,
+            "season": 2027,
+            "approvedManYen": 239983,
+            "salaryManYen": 238560,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 1260,
+            "remainingManYen": 163
+          },
+          {
+            "teamId": 9,
+            "season": 2028,
+            "approvedManYen": 240837,
+            "salaryManYen": 90300,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 8400,
+            "remainingManYen": 142137
+          },
+          {
+            "teamId": 9,
+            "season": 2029,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2030,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2031,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2032,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2033,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          },
+          {
+            "teamId": 9,
+            "season": 2034,
+            "approvedManYen": 240837,
+            "salaryManYen": 0,
+            "guaranteeManYen": 0,
+            "oneOffManYen": 0,
+            "reservedManYen": 0,
+            "staffManYen": 0,
+            "renewalPlanReserveManYen": 0,
+            "minimumRosterReserveManYen": 27300,
+            "remainingManYen": 213537
+          }
+        ]
+      }
+    ]
+  }
+}

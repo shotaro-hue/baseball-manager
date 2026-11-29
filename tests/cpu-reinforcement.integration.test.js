@@ -28,6 +28,7 @@ it('evaluates all eleven CPU clubs through real offseason producers and cold sav
  const random=vi.spyOn(Math,'random').mockImplementation(createFarmRng(['cpu-reinforcement',20261129]));
  try {
   const world=realWorld,before=JSON.stringify(world),state=toAnnualState(world),start=performance.now();
+  if(process.env.CPU_REINFORCEMENT_SOURCE)writeFileSync(process.env.CPU_REINFORCEMENT_SOURCE,JSON.stringify(world));
   random.mockImplementation(()=>{throw Error('evaluation must not draw');});
   const r=evaluateCpuReinforcements(state,{humanTeamId:world.myId}),elapsedMs=performance.now()-start;
   expect(r.ok,r.error).toBe(true);expect(r.teams).toHaveLength(11);expect(r.teams.every(t=>t.teamId!==world.myId)).toBe(true);expect(JSON.stringify(world)).toBe(before);
