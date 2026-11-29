@@ -1,0 +1,43 @@
+# CPU reinforcement implementation plan
+
+> **For agentic workers:** Use superpowers:executing-plans inline; independent whole-branch reviewer at finish.
+
+**Goal:** CPU来季補強需要と実行可能な契約案をread-onlyで返す。
+**Architecture:** annual正本→来季名簿→既存比較→共通quote→球団内仮想計画。派生結果は永続化しない。
+**Tech Stack:** JavaScript / Vitest / existing annual engine.
+**Spec:** docs/superpowers/specs/2026-11-29-cpu-reinforcement.md
+
+## Global constraints
+schemaVersion1 / DB5 / gate OFF、main直接push/merge禁止、既存テスト削除/緩和/skip禁止。
+
+## Review focus
+- 確定加入と留保の混同、旧台帳の未記録区分
+- 副位置の人数重複と外国人の即戦力過大評価
+- 保証残債・将来年度・既存留保の欠落
+- 全候補と同時獲得計画、追加後の捕手過剰
+- mutable/cold入力の非変更、実データでの計算量
+
+## Task 1: 来季編成と需要
+Files: src/engine/annualCpuReinforcement.js / __tests__/annualCpuReinforcement.test.js
+Interface: evaluateCpuReinforcements(state,{humanTeamId}) -> {ok,season,teams}; team report roster/needs/candidates/plan.
+- [ ] RED: 継続/満了/加入/未確定/重複/育成の正式台帳fixtureと人間除外。
+- [ ] 来季雇用索引、既存人数と能力比較、主位置の人数と副位置単一評価を実装。
+- [ ] GREEN: npx vitest run src/engine/__tests__/annualCpuReinforcement.test.js。
+
+## Task 2: 候補・契約・計画
+Files: same; shared annual quote implementation only if measured performance requires it.
+Interface: candidate playerId/teamId/proposal/annualCosts/compensation/priority/status/reasons; plan distinct selected IDs.
+- [ ] RED: 先発対外野、捕手6、充足時改善、若手/年齢/期間、空市場/見送り。
+- [ ] RED: 当年/将来予算、70枠、新人/留保、A/B/C、同時候補。
+- [ ] 既存市場年俸/最低額、共通quote、金銭補償、非金銭人的リスク、仮想計画を実装。
+- [ ] GREEN: focused tests + annual acquisition/compensation/CPU regression。
+
+## Task 3: 保存・実データ・文書・review/CI
+Files: new integration test, docs/validation/cpu-reinforcement/*, ROADMAP/SPEC.
+- [ ] RED: 保存復元、旧annual、順序不変、入力非変更、通常12球団producer経路。
+- [ ] 実11球団の人数/需要/上位/条件/制約/見送りを記録。係数はこの結果で確認。
+- [ ] GREEN: focused tests + build。既存必須全セットは最終HEAD CIで確認。
+- [ ] 独立review→再現/修正→専用branch push→PR→全14 checks確認。マージせず停止。
+
+## Execution record
+依頼とAGENTS.mdは合意済み範囲を再承認せず一括実装する指示。追加承認は挟まない。新規専用checkout/branchで作業。

@@ -8,8 +8,8 @@ import {newDraftRules} from './draftConference';
 
 // Two operating teams, plus the established six-catcher organization minimum.
 // These are protection floors, never target roster sizes or release quotas.
-const activeMinimum=p=>p.isPitcher?({'先発':6,'中継ぎ':3,'抑え':1}[roleOf(p)]??1):p.pos==='捕手'?3:1;
-const depthMinimum=p=>Math.max(MIN_TOTAL_BY_POS[roleOf(p)]??0,activeMinimum(p)*2);
+export const activeMinimum=p=>p.isPitcher?({'先発':6,'中継ぎ':3,'抑え':1}[roleOf(p)]??1):p.pos==='捕手'?3:1;
+export const depthMinimum=p=>Math.max(MIN_TOTAL_BY_POS[roleOf(p)]??0,activeMinimum(p)*2);
 const measured=value=>Number.isFinite(value)?value:null;
 function usage(p,context){
  const first=measured(p.stats?.[p.isPitcher?'BF':'PA']);

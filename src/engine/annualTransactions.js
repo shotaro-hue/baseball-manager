@@ -372,11 +372,11 @@ function reserveAnnualProposal(state, kind, proposal, replaceId, project = withF
     { kind, proposal, ...(replaceId !== undefined ? { replaceId } : {}) });
 }
 
-function faCandidate(state, c) {
+function faCandidate(state, c, project = withFloors, snapshot = value => value) {
   const proposal = c.proposal ?? state.spending.reservations.find(h => h.kind === 'offer' && h.proposal.id === c.proposalId)?.proposal;
   const marketPlayer = state.faPool.find(p => p.id === proposal?.contract.playerId);
   if (['join-fa', 'settle-fa-compensation'].includes(c.type) || proposal?.marketEntry || marketPlayer?.marketEntry || state.phase === 'offseason')
-    return explicitAcquisitionCandidate(state, c, reserveAnnualProposal);
+    return explicitAcquisitionCandidate(state, c, (state, kind, proposal) => reserveAnnualProposal(state, kind, proposal, undefined, project, snapshot));
   const proposing = c.type === 'offer-fa';
   let p = c.proposal;
   if (!proposing) p = state.spending.reservations.find(h => h.proposal.id === c.proposalId && h.kind === 'offer')?.proposal;
@@ -715,6 +715,33 @@ export function projectAnnualState(state) { return withFloors(state); }
 export function quoteFaProtectionList(state, selector) {
   try { return { ok: true, protection: faProtectionView(withFloors(state), selector) }; }
   catch (error) { return { ok: false, error: error.message }; }
+}
+
+// Isolated read-only batch preview. The same market validator, reservation,
+// roster floors and spending admission as quoteAnnualTransaction run for each
+// proposal; only the unchanged source inspection is shared. Never return a
+// candidate state, and never trust later mutations to the caller's source.
+export function createAnnualAcquisitionPreview(input) {
+  const isolated = structuredClone(input);
+  const { state: checked, teams, players } = inspect({ ...isolated,
+    spending: snapshotAnnualSpendingProposals(isolated.spending) });
+  const capacities = new Map();
+  const project = state => withRosterFloors(state, teams, players, capacities);
+  const source = project(checked);
+  return { quote(proposal, priorProposals = []) {
+    try {
+      let state = source;
+      for (const p of [...priorProposals, proposal]) {
+        const c = commandFor({ id: JSON.stringify(['quote', p.id]), type: 'offer-fa', proposal: p });
+        if (state.transactions.some(t => t.id === c.id)) fail('提示済みの取引IDです。');
+        const after = faCandidate(state, c, project, snapshotAnnualSpendingProposals);
+        const assessment = assessTransactionSpending(state, after, 'spend', false);
+        if (!assessment.ok) fail(assessment.error);
+        state = after;
+      }
+      return { ok: true, rows: structuredClone(quoteAnnualSpendingPlan(state.spending)), replayed: false };
+    } catch (error) { return { ok: false, error: error.message }; }
+  } };
 }
 
 export function quoteAnnualTransaction(state, command) {
