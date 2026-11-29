@@ -93,37 +93,84 @@ function classificationPlayers(state) {
     ...declarations(state).map(d=>d.player),...(state.acquisitions??[]).map(a=>a.player),
     ...(state.faPersonnelMoves??[]).map(m=>m.player),...state.faPool];
 }
+// Use cumulative days, never the post-exercise qualifying balance. Legacy
+// players use the existing explicit 120->145/tenure and birth-date model;
+// absence of its source information is not a zero-day/young-player advantage.
+function rankingKeys(player,season) {
+  if(player.eligibility===undefined && (
+    (player.birthDate==null && (!Number.isSafeInteger(player.age) || player.age<0))
+    || ((player.daysOnActiveRoster===undefined || (player.daysOnActiveRoster===0 && player.dataQuality?.serviceTime==='game-baseline-unknown'))
+      && (!Number.isFinite(player.serviceYears) || player.serviceYears<0))
+    || (player.daysOnActiveRoster!==undefined && (!Number.isFinite(player.daysOnActiveRoster) || player.daysOnActiveRoster<0))))
+    fail('FA順位の累積登録日数・生年月日の根拠がありません。');
+  const p=initializePlayerEligibility(player,{year:season});
+  return {registrationDays:p.eligibility.fa.days,birthDate:p.birthDate};
+}
+const compareIds = (a,b) => typeof a===typeof b ? (a<b?-1:a>b?1:0) : (typeof a<typeof b?-1:1);
+// FA regulation 10.2 still excludes foreign entrants exempted from the roster
+// quota under agreement 82(4). Do not change their roster quota flag itself.
+const rankForeign = p => Boolean(p.isForeign) || p.foreignQuotaStatus==='exempt';
+const compareRank = (a,b) => b.annualSalaryManYen-a.annualSalaryManYen
+  || a.registrationDays-b.registrationDays || (a.birthDate>b.birthDate?-1:a.birthDate<b.birthDate?1:0)
+  || compareIds(a.playerId,b.playerId);
 function rankingFor(state,teamId,season,at) {
   const metadata=at.metadata??=classificationPlayers(state);
   const members=at(season).filter(e=>e.teamId===teamId).map(e=>{
     const p=metadata.find(p=>p?.id===e.contract.playerId && p.contractId===employmentContractId(e.contract));
     if(!p)fail('年俸順位の元名簿・外国人区分を確認できません。');
+    const isForeign=rankForeign(p);
     return {playerId:e.contract.playerId,contractId:employmentContractId(e.contract),annualSalaryManYen:e.annualSalaryManYen,
-      registrationType:e.registrationType,isForeign:Boolean(p.isForeign)};
+      registrationType:e.registrationType,isForeign,
+      ...(e.registrationType==='controlled' && !isForeign ? rankingKeys(p,season) : {})};
   });
-  return {season,teamId,date:day(season,'11-30'),members:ordered(members)};
+  return {ruleVersion:2,season,teamId,date:day(season,'11-30'),members:ordered(members)};
 }
 function inspectRanking(state,r,at) {
   const b=r.ranking;
   if (!b || b.season!==r.season || b.teamId!==r.teamId || b.date!==day(r.season,'11-30') || !Array.isArray(b.members)) fail();
   const actual=at(r.season).filter(e=>e.teamId===r.teamId).map(e=>({playerId:e.contract.playerId,contractId:employmentContractId(e.contract),
     annualSalaryManYen:e.annualSalaryManYen,registrationType:e.registrationType}));
-  if (stable(ordered(b.members.map(({isForeign,...m})=>m)))!==stable(ordered(actual))
+  const currentRule=b.ruleVersion===2;
+  if (stable(ordered(b.members.map(m=>{
+    const {isForeign,...rest}=m;
+    if(currentRule){delete rest.registrationDays;delete rest.birthDate;}
+    return rest;
+  })))!==stable(ordered(actual))
     || b.members.some(m=>typeof m.isForeign!=='boolean') || stable(ordered(b.members))!==stable(b.members)) fail();
-  if (r.season===state.season) {
-    const metadata=at.metadata??=classificationPlayers(state);
+  if(currentRule)for(const m of b.members) {
+    if(m.registrationType==='controlled' && !m.isForeign) {
+      if(!Number.isFinite(m.registrationDays) || m.registrationDays<0)fail();
+      parseContractDate(m.birthDate);
+      if(m.birthDate>=b.date)fail();
+    } else if(m.registrationDays!==undefined || m.birthDate!==undefined)fail();
+  }
+  if (r.season===state.season || currentRule) {
+    const historical=r.season!==state.season;
+    // Current rosters keep accumulating service after the closing year. Only
+    // same-season immutable departures can corroborate historical tie keys.
+    const metadata=historical
+      ? (at.historicalMetadata??=[...(state.offseasonDepartures??[]),...(state.postingDepartures??[]),...declarations(state),
+        ...(state.retirementReservations??[]).filter(d=>d.finalization).map(d=>({season:d.season,player:d.finalization.player}))])
+        .filter(d=>d.season===r.season).map(d=>d.player)
+      : (at.metadata??=classificationPlayers(state));
     for (const member of b.members) {
       const p=metadata.find(p=>p?.id===member.playerId && p.contractId===member.contractId);
-      if (!p || Boolean(p.isForeign)!==member.isForeign) fail('FA順位の外国人区分が元名簿・退団証跡と一致しません。');
+      if(historical && !p)continue;
+      if (!p || (currentRule?rankForeign(p):Boolean(p.isForeign))!==member.isForeign) fail('FA順位の外国人区分が元名簿・退団証跡と一致しません。');
+      if(currentRule && member.registrationType==='controlled' && !member.isForeign
+        && stable(rankingKeys(p,r.season))!==stable({registrationDays:member.registrationDays,birthDate:member.birthDate}))
+        fail('FA順位の累積登録日数・生年月日が元名簿・退団証跡と一致しません。');
     }
   }
   const own=b.members.find(m=>m.playerId===r.player.id && m.contractId===r.sourceContractId);
-  if(!own || own.isForeign!==Boolean(r.player.isForeign) || own.registrationType!=='controlled')fail();
+  if(!own || own.isForeign!==(currentRule?rankForeign(r.player):Boolean(r.player.isForeign)) || own.registrationType!=='controlled')fail();
   if(own.isForeign)return 'exempt';
   const peers=b.members.filter(m=>m.registrationType==='controlled' && !m.isForeign);
+  const rank=n=>n<=3?'A':n<=10?'B':'C';
+  if(currentRule)return rank(1+peers.filter(m=>compareRank(m,own)<0).length);
+  // Frozen pre-normalization declarations keep their original rule and bytes.
   const first=1+peers.filter(m=>m.annualSalaryManYen>own.annualSalaryManYen).length;
   const last=first+peers.filter(m=>m.annualSalaryManYen===own.annualSalaryManYen).length-1;
-  const rank=n=>n<=3?'A':n<=10?'B':'C';
   if(rank(first)!==rank(last))fail('同額年俸がFA補償ランク境界をまたぐため、宣言を確定できません。');
   return rank(first);
 }
@@ -153,9 +200,10 @@ export function inspectAnnualFaDeclarations(state) {
   if(!Array.isArray(list) || !Array.isArray(contexts) || (state.version!==2 && (list.length||origins.length||contexts.length)))fail();
   const contextIds=new Set(),contextKeys=new Set();
   for(const b of contexts){
-    const key=stable([b?.teamId,b?.season]);
+    const key=stable([b?.teamId,b?.season,b?.ruleVersion??1]);
     if(!b || !id(b.id) || contextIds.has(String(b.id)) || contextKeys.has(key)
-      || Object.keys(b).sort().join(',')!=='date,id,members,season,teamId'
+      || (b.ruleVersion!==undefined && b.ruleVersion!==2)
+      || Object.keys(b).sort().join(',')!==(b.ruleVersion===2?'date,id,members,ruleVersion,season,teamId':'date,id,members,season,teamId')
       || !list.some(d=>b.id===JSON.stringify([d.id,'fa-ranking']) && d.teamId===b.teamId && d.season===b.season && d.ranking?.id===b.id))fail();
     contextIds.add(String(b.id));contextKeys.add(key);
   }
@@ -200,7 +248,7 @@ export function createFaDeclaration(state,c,signature) {
     && contractEmploymentAt(state.spending.ledger,r.effectiveDate).some(e=>employmentContractId(e.contract)===employmentContractId(r.contract))))
     fail('受諾済み将来契約があるためFA宣言できません。');
   const at=employmentLookup(state),contexts=state.faDeclarationContexts??[];
-  const ranking=contexts.find(b=>b.teamId===c.teamId && b.season===state.season)
+  const ranking=contexts.find(b=>b.teamId===c.teamId && b.season===state.season && b.ruleVersion===2)
     ?? {id:JSON.stringify([c.id,'fa-ranking']),...rankingFor(state,c.teamId,state.season,at)};
   const d=expectedRecord(state,c,initializePlayerEligibility(player,{year:state.season}),state.season,ranking,inspectOrigins(state),at);
   const p={...d.player,salary:d.sourceAnnualSalaryManYen,isFA:true,isWaiverReleased:false,contractYearsLeft:0,marketEntry:d.marketEntry,

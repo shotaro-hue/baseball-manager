@@ -2,7 +2,7 @@ import { beforeEach,afterEach,it,expect,vi } from 'vitest';
 import { IDBFactory,IDBKeyRange } from 'fake-indexeddb';
 import * as saves from '../src/engine/saveload';
 import { faWinter,declaration } from '../src/engine/__tests__/fixtures/faDeclarations';
-import { reduceEconomyCommand } from '../src/engine/contractEconomy';
+import { fromAnnualState,toAnnualState,reduceEconomyCommand } from '../src/engine/contractEconomy';
 import { nativeFaExerciseOrigins } from '../src/engine/annualFaDeclarations';
 import { validateEconomySave } from '../src/engine/economyPersistence';
 import { gameStateReducer,G } from '../src/hooks/gameStateReducer';
@@ -70,4 +70,27 @@ it('reuses one immutable closing snapshot for two committed declarations and rej
   bad.contractEconomy.engine.faDeclarationContexts[0].members[0].isForeign=true;
   expect((await saves.saveGame(bad)).ok).toBe(false);expect(roots()).toEqual(saved);
   surface();const loaded=await saves.loadGame();expect(validateEconomySave(loaded)).toBe('annual');expect(loaded.contractEconomy.engine.faDeclarations).toHaveLength(2);
+});
+
+it.each([false,true])('saves tied boundary ranks after failed publication, cold reload, retry and second declaration (external=%s)',async large=>{
+ const w=current.world,records=w.contractEconomy.engine.spending.ledger.records;
+ records.find(r=>r.contract.playerId===3).contract.annualSalaryManYen=records.find(r=>r.contract.playerId===2).contract.annualSalaryManYen;
+ current.world=fromAnnualState(w,toAnnualState(w));
+ const options={skipCompression:large};if(large)current.world.padding='large'.repeat(20000);
+ expect((await saves.saveGame(current.world,options)).ok).toBe(true);
+ const old=current.world,c=declaration(old,2),next=candidate(c),before=roots(),write=localStorage.setItem;
+ localStorage.setItem=(k,v)=>{if(k===primary)throw Error('full');write(k,v);};
+ expect((await saves.commitEconomyCandidate(next,expected,bindings,options)).ok).toBe(false);
+ expect(roots()).toEqual(before);expect(current.world).toBe(old);localStorage.setItem=write;
+ surface();current.world=await saves.loadGame();
+ const retry=candidate(c);expect((await saves.commitEconomyCandidate(retry,expected,bindings,options)).ok).toBe(true);
+ const first=structuredClone(current.world.contractEconomy.engine.faDeclarations[0]);
+ expected={...expected,baseRevision:1,progressToken:current.progressToken};
+ expect((await saves.commitEconomyCandidate(candidate(declaration(current.world,3)),expected,bindings,options)).ok).toBe(true);
+ surface();const loaded=await saves.loadGame();expect(validateEconomySave(loaded)).toBe('annual');
+ expect(loaded.contractEconomy.engine.faDeclarations[0]).toEqual(first);
+ expect(loaded.faPool.map(p=>p.marketEntry.compensationRank)).toEqual(['A','B']);
+ expect(loaded.contractEconomy.engine.faDeclarationContexts).toHaveLength(1);
+ const root=roots();expect(reduceEconomyCommand(loaded,c)).toMatchObject({ok:true,replayed:true,world:loaded});expect(roots()).toEqual(root);
+ expect(loaded.teams[0].history).toHaveLength(2);
 });

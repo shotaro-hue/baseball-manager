@@ -26,8 +26,13 @@ export function validateMarketPlayer(player) {
   if (player.isRetired || player._retireNow || player.isFA === false) fail('市場の選手は引退・加入済みです。');
   if (entry.kind !== 'released') {
     const progress = getFaProgress(player);
+    // Older declarations for quota-exempt foreign entrants may already carry
+    // A/B/C debt. Preserve those ranks; accept new exempt listings only with
+    // formal declaration evidence (validated by inspectAnnualFaDeclarations).
+    const validExemption = player.isForeign ? entry.compensationRank==='exempt'
+      : entry.compensationRank!=='exempt' || (player.foreignQuotaStatus==='exempt' && player.faDeclarationId!==undefined);
     if (isIkuseiPlayer(player) || !progress.recorded || !progress[entry.kind === 'domestic-fa' ? 'domestic' : 'overseas'].eligible
-      || (entry.compensationRank === 'exempt') !== Boolean(player.isForeign) || player.isWaiverReleased)
+      || !validExemption || player.isWaiverReleased)
       fail('FA宣言市場と資格・補償区分が一致しません。');
   }
   return entry;

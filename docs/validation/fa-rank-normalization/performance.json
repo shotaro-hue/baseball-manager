@@ -1,0 +1,59 @@
+{
+  "sourcePlayers": 1006,
+  "sourceCpuPlayers": 930,
+  "beforeMain": "3ee2fdd5c86b23d6b11cd8cfdbdf0badaf178c6d",
+  "before": {
+    "runs": [
+      {
+        "elapsedMs": 12538.948586,
+        "validationMs": 615.3098420000006,
+        "sha256": "971e899c8e4f72c36c1db476ee24e0af448d39a95320dc8eda4ee47bd62152d6",
+        "declarations": 2
+      },
+      {
+        "elapsedMs": 12110.003578,
+        "validationMs": 577.4965910000028,
+        "sha256": "971e899c8e4f72c36c1db476ee24e0af448d39a95320dc8eda4ee47bd62152d6",
+        "declarations": 2
+      },
+      {
+        "elapsedMs": 11585.359836,
+        "validationMs": 584.6481780000031,
+        "sha256": "971e899c8e4f72c36c1db476ee24e0af448d39a95320dc8eda4ee47bd62152d6",
+        "declarations": 2
+      }
+    ]
+  },
+  "after": {
+    "runs": [
+      {
+        "elapsedMs": 12247.239992,
+        "validationMs": 645.04918,
+        "sha256": "2d5980bbd8ad8f6a45048cb836dc87176404f0046bb269d11c9444e09daacea8",
+        "declarations": 2
+      },
+      {
+        "elapsedMs": 11911.386062,
+        "validationMs": 563.7569560000011,
+        "sha256": "2d5980bbd8ad8f6a45048cb836dc87176404f0046bb269d11c9444e09daacea8",
+        "declarations": 2
+      },
+      {
+        "elapsedMs": 11632.750383000002,
+        "validationMs": 569.8943290000025,
+        "sha256": "2d5980bbd8ad8f6a45048cb836dc87176404f0046bb269d11c9444e09daacea8",
+        "declarations": 2
+      }
+    ]
+  },
+  "elapsedMs": {
+    "beforeMedian": 12110.003578,
+    "afterMedian": 11911.386062,
+    "changePercent": -1.6401111256550305
+  },
+  "validationMs": {
+    "beforeMedian": 584.6481780000031,
+    "afterMedian": 569.8943290000025,
+    "changePercent": -2.523543141872331
+  }
+}

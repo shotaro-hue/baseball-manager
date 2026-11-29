@@ -78,9 +78,10 @@ describe('A1-2c-3 common FA declaration',()=>{
   });
   it.each(['isRetired','_retireNow'])('rejects retired flag %s',field=>{const w=faWinter();w.teams[0].players[0][field]=true;denied(w,declaration(w));});
   it('rejects development and continuing contracts',()=>{for(const opts of [{development:true},{years:3}]){const w=faWinter(opts);denied(w,declaration(w));}});
-  it.each([[2,3],[9,10]])('refuses an equal-salary block crossing the %s/%s rank boundary', (a,b)=>{
+  it.each([[2,3],[9,10]])('resolves an equal-salary block crossing the %s/%s rank boundary', (a,b)=>{
     let w=faWinter(),r=engine(w).spending.ledger.records[b];r.contract.annualSalaryManYen=engine(w).spending.ledger.records[a].contract.annualSalaryManYen;
-    w=fromAnnualState(w,toAnnualState(w));denied(w,declaration(w,a));
+    w=fromAnnualState(w,toAnnualState(w));const n=apply(w,declaration(w,a));
+    expect(n.faPool[0].marketEntry.compensationRank).toBe(a===2?'A':'B');expect(validateEconomySave(n)).toBe('annual');
   });
   it('permits ties wholly within one compensation rank, excluding development and foreign salary peers',()=>{
     let w=faWinter();engine(w).spending.ledger.records[1].contract.annualSalaryManYen=12000;
