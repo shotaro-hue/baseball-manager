@@ -124,7 +124,9 @@ const acquisitionScore = (value,proposal,compensation) => round(value/(1+proposa
   +compensation.cashManYen/5000+proposal.contract.annualSalaryManYen*(proposal.contract.termYears-1)/15000)
   -(compensation.personnelRisk?5:0));
 
-function candidateFor(state,team,p,needs,preview) {
+// The same bounded term policy and official quote serve independent candidates
+// and the sequential plan. A plan adds only its reserve policy to admission.
+function candidateFor(state,team,p,needs,preview,{priorProposals=[],reserveRows,headroom,includeRows=false}={}) {
   const value=additionValue(team,p,needs),attempts=[];
   const result={playerId:p.id,teamId:team.id,name:p.name??String(p.id),...value,attempts,status:'skip'};
   if(state.spending.reservations.some(h=>h.kind==='offer'&&h.proposal.teamId===team.id&&h.proposal.contract.playerId===p.id))return {...result,reasons:['pending-offer']};
@@ -140,20 +142,36 @@ function candidateFor(state,team,p,needs,preview) {
     Object.assign(result,{proposal,annualCosts,compensation,totalSalaryManYen:proposal.contract.annualSalaryManYen*term});
     result.score=acquisitionScore(value.value,proposal,compensation);
     if(!value.reasons.length||result.score<=0)return {...result,reasons:['no-marginal-upgrade']};
-    const slots=MAX_SHIHAKA_TOTAL-team.nextRoster.controlledCount-team.nextRoster.reservedControlledPlayerIds.length;
+    const slots=MAX_SHIHAKA_TOTAL-ownedPlayers(team).filter(p=>!isIkuseiPlayer(p)).length-team.nextRoster.reservedControlledPlayerIds.length;
     if(!isIkuseiPlayer(p)&&slots<=0)return {...result,status:'constrained',reasons:[...value.reasons,'roster-full-with-reservations']};
-    if(reservesCatcherSlot(team,{...p,pos:value.role},{remainingSlots:slots}))return {...result,status:'constrained',reasons:[...value.reasons,'catcher-reserve']};
-    const q=preview.quote(proposal);
-    attempts.push({years:term,ok:q.ok,...(!q.ok?{reason:q.error}:{})});
-    if(q.ok)return {...result,status:'available'};
+    const assigned={...team,players:team.players.map(p=>({...p,pos:planningRole(p)})),farm:team.farm.map(p=>({...p,pos:planningRole(p)}))};
+    if(reservesCatcherSlot(assigned,{...p,pos:value.role},{remainingSlots:slots}))return {...result,status:'constrained',reasons:[...value.reasons,'catcher-reserve']};
+    const q=preview.quote(proposal,priorProposals);
+    const reserveIssue=q.ok&&reserveRows&&reserveIssueFor(team.id,reserveRows,q.rows,headroom);
+    const ok=q.ok&&!reserveIssue;
+    attempts.push({years:term,ok,...(!ok?{reason:q.ok?reserveIssue:q.error}:{})});
+    if(ok)return {...result,status:'available',...(includeRows?{quoteRows:q.rows}:{})};
   }
   return {...result,status:'constrained',reasons:[...value.reasons,attempts.at(-1).reason]};
 }
 const statusOrder = {available:0,constrained:1,skip:2};
 const ranked = candidates => candidates.sort((a,b)=>statusOrder[a.status]-statusOrder[b.status]||(b.score??-Infinity)-(a.score??-Infinity)||order(a.playerId,b.playerId)).map((c,i)=>({...c,priority:i+1}));
 
+function reserveIssueFor(teamId,beforeRows,afterRows,headroom) {
+  const before=new Map(beforeRows.filter(r=>r.teamId===teamId).map(r=>[r.season,r]));
+  // Compare the common quote's financial rows, not contract dates. Salary,
+  // compensation, existing holds and minimum-roster funding can offset each
+  // other. Unchanged debt and improvements consume no additional contingency.
+  return afterRows.some(row=>{
+    const old=before.get(row.season);
+    return row.teamId===teamId&&old&&Object.keys(row).some(k=>row[k]!==old[k])
+      &&row.remainingManYen<old.remainingManYen
+      &&row.remainingManYen<(headroom.get(row.season)??0)*CPU_FA_BUDGET_RESERVE_RATIO;
+  })?'reinforcement-contingency':null;
+}
+
 function planFor(state,team,candidates,rows,preview) {
-  let projected=team;
+  let projected=team,planRows=rows;
   const playerIds=[],skipped=[],proposals=[],selections=[];
   // Hold the established 15% contingency of *available annual headroom*, not
   // the legacy wallet. All accounting itself stays inside the common quote.
@@ -165,21 +183,15 @@ function planFor(state,team,candidates,rows,preview) {
       const p=state.faPool.find(p=>p.id===c.playerId),v=additionValue(projected,p,needs);
       return {...c,...v,score:acquisitionScore(v.value,c.proposal,c.compensation)};
     }));
-    const c=choices[0];remaining.delete(c.playerId);
-    if(!c.reasons.length||c.score<=0){skipped.push({playerId:c.playerId,reason:'need-covered'});continue;}
-    const p=state.faPool.find(p=>p.id===c.playerId);
-    if(!isIkuseiPlayer(p)&&ownedPlayers(projected).filter(p=>!isIkuseiPlayer(p)).length+team.nextRoster.reservedControlledPlayerIds.length>=MAX_SHIHAKA_TOTAL){skipped.push({playerId:p.id,reason:'roster-full'});continue;}
-    const assigned={...projected,players:projected.players.map(p=>({...p,pos:planningRole(p)})),farm:projected.farm.map(p=>({...p,pos:planningRole(p)}))};
-    const slots=MAX_SHIHAKA_TOTAL-ownedPlayers(projected).filter(p=>!isIkuseiPlayer(p)).length-team.nextRoster.reservedControlledPlayerIds.length;
-    if(reservesCatcherSlot(assigned,{...p,pos:c.role},{remainingSlots:slots})){skipped.push({playerId:p.id,reason:'catcher-reserve'});continue;}
-    // This result is discarded: no caller state, ledger, real hold or receipt
-    // is published. The future offer stage must quote again at its revision.
-    const q=preview.quote(c.proposal,proposals);
-    if(!q.ok){skipped.push({playerId:p.id,reason:q.error});continue;}
-    if(q.rows.some(r=>r.teamId===team.id&&r.remainingManYen<(headroom.get(r.season)??0)*CPU_FA_BUDGET_RESERVE_RATIO)) {
-      skipped.push({playerId:p.id,reason:'reinforcement-contingency'});continue;
+    const choice=choices[0];remaining.delete(choice.playerId);
+    const p=state.faPool.find(p=>p.id===choice.playerId);
+    const {quoteRows,...c}=candidateFor(state,projected,p,needs,preview,
+      {priorProposals:proposals,reserveRows:planRows,headroom,includeRows:true});
+    if(c.status!=='available') {
+      skipped.push({playerId:p.id,reason:c.status==='skip'?'need-covered':c.reasons.at(-1),attempts:c.attempts});continue;
     }
-    playerIds.push(p.id);proposals.push(clone(c.proposal));selections.push({playerId:p.id,role:c.role,score:c.score,reasons:c.reasons});
+    planRows=quoteRows;
+    playerIds.push(p.id);proposals.push(clone(c.proposal));selections.push({playerId:p.id,role:c.role,score:c.score,reasons:c.reasons,attempts:c.attempts});
     const addition={...p,isFA:false,_reinforcementRole:c.role,_reinforcementCurrent:c.current,_reinforcementFuture:c.future};
     if(p.isForeign&&c.operating) {
       // Share the actual foreign place (including the 4-of-one-side rule)
