@@ -1,5 +1,7 @@
 # ROADMAP — NPB Franchise Manager
 
+> 2026-11-29 PR #565レビュー追補: 台帳上の来季契約済み選手はCPU更改/放出候補から除き、戦力/人数/ポジション評価には残す。全員継続時も最終予算quoteを返す。次工程ではFA補償の同額年俸がA/B・B/C境界をまたぐとCPU全11球団の整理が原子的に停止する問題を解決する。同一条件で決定的、保存復元後も不変、既存の契約/FA履歴を維持する順位規則が必要で、**CPUのFA・自由契約選手獲得に着手する前の必須課題**。今回のFA判定仕様は変更しない。[検証と限界](./docs/validation/annual-cpu-contracts/README.md)。
+
 > 2026-11-21 GM-01 A1-3c-2: annual契約画面からCPU更改・満了/自由契約・国内/海外FA宣言を正式台帳/市場へ一括保存する。新規nativeは成長→posting→CPU整理、自球団判断は維持。schema1/DB5/公開OFF、通常annual Worker・翌春/年度切替・年度完走は未接続。[設計](./docs/superpowers/specs/2026-11-21-annual-cpu-contracts-design.md) / [検証と限界](./docs/validation/annual-cpu-contracts/README.md)。
 
 > 2026-11-20 GM-01 A1-3c-1: #563後の先行分割。契約更改画面のオフ1ターン進行と既存更改/獲得回答を一candidate・一revisionで保存し、旧成長前pendingの回答も接続。[設計](./docs/superpowers/specs/2026-11-20-offseason-turns-design.md) / [検証](./docs/validation/offseason-turns/README.md)。CPU更改/満了判断/FA市場供給・工程完了判定は次PR。今回提出後に停止。A1-3c全体・年度完走は未完成、公開OFF/schema1/DB5。最終HEAD/必須CIは提出PR本文が正本。

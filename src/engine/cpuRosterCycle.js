@@ -20,11 +20,14 @@ function usage(p,context){
 }
 
 /** Derived before renewals. A release needs both redundant retained depth and
- * a distinct observed rookie upgrade. No candidate, no release. */
+ * a distinct observed rookie upgrade. No candidate, no release. Ledger-backed
+ * contractedPlayerIds exclude decisions only; owned strength/depth stays intact. */
 export function planCpuRenewals(team,context={}){
  const owned=ownedPlayers(team).filter(p=>!isIkuseiPlayer(p));
  const capacity=evaluateRosterCapacity(team,context),releaseIds=[],replacements=[];
  if(!capacity.ok)return {releaseIds,replacements,decisions:[],rookieReserve:0,reason:'invalid-capacity'};
+ const contractedPlayerIds=new Set(context.contractedPlayerIds||[]);
+ const canRenew=p=>renewalEligible(p,context.year)&&!contractedPlayerIds.has(p.id);
  const layer=owned.map(p=>({p,current:ownedDraftCurrent(p),future:p.potential,usage:usage(p,context)}));
  const protectedIds=new Set(['lineup','lineupDh','lineupNoDh','rotation'].flatMap(key=>team[key]||[]));
  for(const row of layer){
@@ -37,9 +40,9 @@ export function planCpuRenewals(team,context={}){
  const pool=(context.draftPool||[]).filter(p=>!p._drafted&&!Object.hasOwn(context.drafted||{},p.id)&&!unavailable.has(p.id));
  const candidates=pool.map(p=>({p,...draftReport(context.evaluation,p.id,team.id)}))
   .filter(r=>Number.isFinite(r.current)&&Number.isFinite(r.future));
- const decisions=layer.map(x=>({id:x.p.id,action:'retain',reason:!renewalEligible(x.p,context.year)?'ongoing-contract':protectedIds.has(x.p.id)?'operating-core':'no-accessible-upgrade',
+ const decisions=layer.map(x=>({id:x.p.id,action:'retain',reason:!canRenew(x.p)?'ongoing-contract':protectedIds.has(x.p.id)?'operating-core':'no-accessible-upgrade',
   current:x.current,future:measured(x.future),age:x.p.age,salary:x.p.salary,usage:x.usage}));
- const expiring=layer.filter(x=>renewalEligible(x.p,context.year)&&!protectedIds.has(x.p.id))
+ const expiring=layer.filter(x=>canRenew(x.p)&&!protectedIds.has(x.p.id))
   .sort((a,b)=>a.current-b.current||(a.usage.first??0)-(b.usage.first??0)||(a.usage.farm??0)-(b.usage.farm??0)||b.p.salary-a.p.salary);
  let rookieReserve=0;
  for(const row of expiring){

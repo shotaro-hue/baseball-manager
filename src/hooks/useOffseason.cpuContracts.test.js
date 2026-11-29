@@ -8,6 +8,7 @@ import { useGameState } from './useGameState';
 import { useOffseason } from './useOffseason';
 import { saveGame, loadGame } from '../engine/saveload';
 import { renewalFixture } from '../engine/__tests__/fixtures/renewalWorld';
+import { allContinuingCpuWorld } from '../engine/__tests__/fixtures/cpuCommittedWorld';
 import { growthSource, growthCommand } from '../engine/__tests__/fixtures/yearEndGrowth';
 import { createInitialTeams } from '../engine/bootstrapTeams';
 import { cpuContractsRequest } from '../engine/annualCpuContracts';
@@ -56,6 +57,22 @@ it('rejects duplicate operations and old session callbacks',async()=>{
  expect(await duplicate).toMatchObject({ok:false,reason:'economy_commit_pending'});
  const loaded=await loadGame();act(()=>gs.hydrateSavedWorld(loaded,{progressToken:gs.getProgressToken(),sessionToken:gs.getProgressSessionToken()}));
  expect(await run(callback)).toMatchObject({ok:false,reason:'economy_session_conflict'});
+});
+it('saves an all-continuing CPU batch after failure and restores without duplicate contracts or spending',async()=>{
+ await setup(allContinuingCpuWorld());
+ const request=cpuContractsRequest(gs),before=structuredClone(gs.contractEconomy),teams=structuredClone(gs.teams),market=structuredClone(gs.faPool);
+ const root=storage.get(primary),write=localStorage.setItem;
+ localStorage.setItem=(k,v)=>{if(k===primary)throw Error('full');write(k,v);};
+ expect(await run(()=>os.handleCpuContracts())).toMatchObject({ok:false});expect(gs.contractEconomy).toEqual(before);expect(storage.get(primary)).toBe(root);
+ localStorage.setItem=write;
+ const old=await loadGame();act(()=>gs.hydrateSavedWorld(old,{progressToken:gs.getProgressToken(),sessionToken:gs.getProgressSessionToken()}));
+ expect(await run(()=>os.handleCpuContracts())).toMatchObject({ok:true});
+ const loaded=await loadGame();expect(loaded.contractEconomy).toEqual(gs.contractEconomy);
+ expect(loaded.contractEconomy.engine.spending).toEqual(before.engine.spending);
+ expect(loaded.contractEconomy.engine.transactions).toHaveLength(before.engine.transactions.length+1);
+ expect(loaded.teams).toEqual(teams);expect(loaded.faPool).toEqual(market);
+ act(()=>gs.hydrateSavedWorld(loaded,{progressToken:gs.getProgressToken(),sessionToken:gs.getProgressSessionToken()}));
+ const saved=storage.get(primary);expect(await run(()=>gs.commitCpuContractsRequest(request,gs.getProgressSessionToken()))).toMatchObject({ok:true,replayed:true});expect(storage.get(primary)).toBe(saved);
 });
 let realWorld;
 beforeAll(() => {

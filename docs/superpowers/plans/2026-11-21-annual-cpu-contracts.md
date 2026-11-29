@@ -36,3 +36,13 @@ Interfaces: commitCpuContractsRequest(request,session), handleCpuContracts()。
 - [x] 指摘を再現・修正。関連テストとbuild確認。
 - [ ] SPEC/ROADMAP/検証記録を更新。専用branchにcommit/push、PR作成。
 - [ ] 最新HEADの必須CIを確認し、開発者のマージ判断を待つ。
+
+### PR #565 レビュー指摘の追補（2026-11-29）
+ユーザー指定HEAD `507df26b` のP2/P3を先に再現し、成立した場合だけ修正する。
+対象は契約済み選手の計画上の除外と、取引0件時の予算返却。FA同額境界は仕様を変えず、CPU市場獲得前の課題として記録する。
+
+- [x] `annualCpuContracts.reviewFix.test.js` に旧年締結の弱い契約済み選手、他選手の予算、他球団の代替候補、全員継続のquote/apply/replayの回帰を追加しREDを確認。
+- [x] 台帳の来季雇用から計画対象の除外IDを渡し、ロスター全体の人数・能力・ポジション評価を維持する。既存legacy plannerの既定動作と保存形式を変えない。
+- [x] `createCpuContractsSteps` は取引0件でも最終spendingに対応する既存quote形式のrowsを返す。架空の取引や空配列で代用しない。
+- [ ] 旧保存由来の契約、保存・復元、実12球団の統合テスト、既存E2Eと全必須CIを検証する。既存の時間上限・並列数・retryは維持。
+- [ ] 別コンテキストで修正差分をレビューし、同じPRへ追加コミットする。新規PR・main push・merge・auto-mergeは禁止。

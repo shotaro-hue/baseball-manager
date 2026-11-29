@@ -55,6 +55,7 @@ export function* createCpuContractsSteps(state,c,signature,applySteps) {
     fail('先に海外挑戦の希望確認とCPUポスティングを保存してください。');
   const employed = contractEmploymentAt(state.spending.ledger,`${state.season}-11-30`);
   const future = new Map(contractEmploymentAt(state.spending.ledger,nextDate(state.season)).map(e=>[e.contract.playerId,e]));
+  const contractedPlayerIds = new Set(future.keys());
   const forecastAmounts=new Map(activeRenewalPlans(state.spending).map(p=>[JSON.stringify([p.teamId,p.playerId,p.season]),p.amountManYen]));
   const growth = state.transactions.find(t=>t.id===yearEndGrowthId(state.season))?.yearEndGrowth;
   const plans = new Map(), unavailableProspectIds = new Set();
@@ -65,7 +66,7 @@ export function* createCpuContractsSteps(state,c,signature,applySteps) {
       const e=employed.find(e=>e.teamId===t.id&&e.contract.playerId===p.id);
       return e?.contract.endSeason===state.season&&!future.has(p.id)?{...p,contractYearsLeft:1,contractSignedYear:state.season-1}:p;
     })]))};
-    const plan = planCpuRenewals(forPlan,{...state.draftContext,year:state.season,teams:state.teams,unavailableProspectIds});
+    const plan = planCpuRenewals(forPlan,{...state.draftContext,year:state.season,teams:state.teams,unavailableProspectIds,contractedPlayerIds});
     if(plan.reason==='invalid-capacity') fail('CPU球団の登録枠・編成候補を確認できません。');
     plans.set(t.id,plan);plan.replacements.forEach(r=>unavailableProspectIds.add(r.prospectId));
   }
@@ -152,7 +153,8 @@ export function* createCpuContractsSteps(state,c,signature,applySteps) {
     rows.push({...row,outcome,reason});
   }
   const cpuContracts={version:1,season:state.season,humanTeamId:c.humanTeamId,rows};
-  return {...result,replayed:false,state:{...result.state,transactions:[...result.state.transactions,{id:c.id,signature,cpuContracts}]}};
+  return {...result,rows:quoteAnnualSpendingPlan(result.state.spending),replayed:false,
+    state:{...result.state,transactions:[...result.state.transactions,{id:c.id,signature,cpuContracts}]}};
 }
 
 export function inspectCpuContracts(state) {
