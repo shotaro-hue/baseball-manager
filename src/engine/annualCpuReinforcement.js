@@ -1,5 +1,5 @@
 import { CPU_FA_BUDGET_RESERVE_RATIO, MIN_SALARY_IKUSEI, MIN_SALARY_SHIHAKA, MAX_SHIHAKA_TOTAL, MAX_ROSTER } from '../constants';
-import { contractEmploymentAt } from './contractLedger';
+import { nextAnnualRosters } from './annualNextRosters';
 import { createSeasonContract } from './seasonContract';
 import { projectAnnualState, createAnnualAcquisitionPreview } from './annualTransactions';
 import { quoteAnnualSpendingPlan, snapshotAnnualSpendingProposals } from './annualSpending';
@@ -15,7 +15,6 @@ import { proficiencyAt, canAddToActiveRoster } from './rosterAutomation';
 import { faCashCompensationManYen, requiresFaCompensation } from './faCompensation';
 
 const order = (a,b) => JSON.stringify(a)<JSON.stringify(b)?-1:JSON.stringify(a)>JSON.stringify(b)?1:0;
-const sortIds = ids => [...new Set(ids)].sort(order);
 const clone = x => JSON.parse(JSON.stringify(x));
 const outfield = ['左翼手','中堅手','右翼手','外野手'];
 const planningRole = p => p._reinforcementRole??(!p.isPitcher&&outfield.includes(p.pos)?'外野手':roleOf(p));
@@ -26,40 +25,6 @@ const layerRow = p => ({p:{...p,pos:planningRole(p)},current:p._reinforcementCur
 const sample = role => ({isPitcher:['先発','中継ぎ','抑え'].includes(role),pos:role,subtype:role});
 const round = n => Math.round(n*100)/100;
 
-// Only official future employment and binding rookie reservations are strength.
-// Assignment-only rookies and unanswered renewal/FA offers remain uncertain;
-// their slots, money and guarantees are still charged by the common quote.
-function nextRosters(state) {
-  const people = new Map(state.teams.flatMap(ownedPlayers).map(p=>[p.id,p]));
-  for(const p of state.draftContext.draftPool) if(!people.has(p.id)) people.set(p.id,p);
-  for(const h of state.acquisitions??[]) if(!h.joinedDate) people.set(h.player.id,h.player);
-  for(const h of state.faPersonnelMoves??[]) if(!h.joinedDate) people.set(h.player.id,h.player);
-  const employed = contractEmploymentAt(state.spending.ledger,`${state.season+1}-02-01`);
-  return state.teams.map(t=>{
-    const future=new Map();
-    const add=(p,registrationType,active=false)=>{
-      if(!p)throw Error('来季契約の選手情報が見つかりません。');
-      const development=registrationType===undefined?isIkuseiPlayer(p):registrationType==='development';
-      future.set(p.id,{...p,isFA:false,isIkusei:development,育成:development,_nextActive:active&&!development});
-    };
-    for(const e of employed.filter(e=>e.teamId===t.id))add(people.get(e.contract.playerId),e.registrationType,t.players.some(p=>p.id===e.contract.playerId));
-    for(const h of state.spending.reservations.filter(h=>h.kind==='rookie'&&h.proposal.teamId===t.id)) {
-      const c=h.proposal.contract;
-      if(c.startSeason<=state.season+1&&c.endSeason>=state.season+1&&!future.has(c.playerId))add(people.get(c.playerId),c.registrationType);
-    }
-    const all=[...future.values()].sort((a,b)=>order(a.id,b.id));
-    const capacity=evaluateRosterCapacity(t,{...state.draftContext,teams:state.teams});
-    const uncertain=sortIds([...ownedPlayers(t),...capacity.acceptedPicks,...capacity.acceptedDevelopmentPicks,
-      ...state.spending.reservations.filter(h=>h.proposal.teamId===t.id).map(h=>({id:h.proposal.contract.playerId}))]
-      .filter(p=>!future.has(p.id)).map(p=>p.id));
-    const reserved=sortIds([...capacity.acceptedPicks.map(p=>p.id),...state.spending.reservations
-      .filter(h=>h.proposal.teamId===t.id&&(h.proposal.contract.registrationType??(isIkuseiPlayer(people.get(h.proposal.contract.playerId))?'development':'controlled'))==='controlled')
-      .map(h=>h.proposal.contract.playerId)].filter(id=>!future.has(id)));
-    return {...t,players:all.filter(p=>p._nextActive),farm:all.filter(p=>!p._nextActive),
-      nextRoster:{playerIds:all.map(p=>p.id),controlledCount:all.filter(p=>!isIkuseiPlayer(p)).length,
-        developmentCount:all.filter(isIkuseiPlayer).length,uncertainPlayerIds:uncertain,reservedControlledPlayerIds:reserved}};
-  });
-}
 
 function needsFor(team) {
   const all=ownedPlayers(team),controlled=all.filter(p=>!isIkuseiPlayer(p));
@@ -213,7 +178,7 @@ export function evaluateCpuReinforcements(input,{humanTeamId}={}) {
     if(input.phase!=='offseason'||!input.teams.some(t=>t.id===humanTeamId))throw Error('オフシーズンと人間操作球団を確認してください。');
     const checked=projectAnnualState(input);
     const state={...checked,spending:snapshotAnnualSpendingProposals(checked.spending)};
-    const teams=nextRosters(state),rows=quoteAnnualSpendingPlan(state.spending),preview=createAnnualAcquisitionPreview(state);
+    const teams=nextAnnualRosters(state),rows=quoteAnnualSpendingPlan(state.spending),preview=createAnnualAcquisitionPreview(state);
     const reports=teams.filter(t=>t.id!==humanTeamId).sort((a,b)=>order(a.id,b.id)).map(team=>{
       const needs=needsFor(team),candidates=ranked([...state.faPool].sort((a,b)=>order(a.id,b.id)).map(p=>candidateFor(state,team,p,needs,preview)));
       const plan=planFor(state,team,candidates,rows,preview);

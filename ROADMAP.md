@@ -1,5 +1,7 @@
 # ROADMAP — NPB Franchise Manager
 
+2026-11-30 CPU編成健全性: #567後のID順更改を来季確定役割/受諾費用による優先審査へ変更。5seed×11CPUで人数悪化0、西武21→42/SB41→58を確認。一方、別seedのSB7人×2/19人が残り、既存保証と正式予算policyの不足を正常扱いしない。**次は初年度production policy・継続負担/最低編成費の設計校正。CPU市場競争/年度完走の本番接続はその後**。schema1/DB5/公開OFF維持。[監査・残存課題](./docs/validation/cpu-roster-health/README.md) / [設計](./docs/superpowers/specs/2026-11-30-cpu-roster-health-design.md)。最終HEADのCIはPR本文を正本とする。
+
 2026-11-29 GM-01 CPU市場接続の補強評価工程: 来季確定戦力と未確定選手を分離し、既存planner比較・共通quoteによる候補/契約案/球団内仮想計画を追加。read-only APIまで完了し、正式CPU提示/競争/受諾/補償精算・翌春/通常annual Workerは未接続。公開OFF/schema1/DB5を維持。次はCPU提示・競争。実データと検証は[記録](./docs/validation/cpu-reinforcement/README.md)、最終HEAD CI/独立レビューはPR本文を正本とする。
 
 > 2026-11-29 FA補償ランク正常化: 新宣言は11/30台帳年俸→累積登録日数昇順→若年順→安定ID。同額境界を正常処理し、枠免除外国人も新順位から除外する。旧context/宣言/債務は維持、schema1/DB5/公開OFF。次は既存plannerを使うCPU補強需要・候補評価。CPU市場獲得/年度完走は未完成。[仕様・制度差分](./docs/superpowers/specs/2026-11-29-fa-rank-normalization.md) / [検証](./docs/validation/fa-rank-normalization/README.md)。

@@ -1,11 +1,12 @@
 import { activeRenewalPlans } from './renewalPlanning';
 import { quoteAnnualSpendingPlan } from './annualSpending';
 import { MIN_SALARY_SHIHAKA } from '../constants';
-import { CPU_RENEWAL_ROUNDS, CPU_TEAM_ROUND2_GAP_CLOSE } from '../constants';
-import { calcPlayerDemand, evaluateRenewalOffer, getFaProgress } from './contract';
+import { CPU_RENEWAL_ROUNDS } from '../constants';
+import { nextAnnualRosters } from './annualNextRosters';
+import { cpuRenewalOptions, nextCpuRenewal } from './annualCpuRenewalPriority';
+import { calcPlayerDemand, getFaProgress } from './contract';
 import { planCpuRenewals } from './cpuRosterCycle';
-import { ownedPlayers, isIkuseiPlayer, ikuseiContractYears } from './renewalRules';
-import { renewalSalaryFloor } from './salaryDemand';
+import { ownedPlayers, isIkuseiPlayer } from './renewalRules';
 import { createSeasonContract, employmentContractId } from './seasonContract';
 import { contractEmploymentAt } from './contractLedger';
 import { yearEndGrowthId, requiresYearEndGrowth } from './annualYearEndGrowth';
@@ -73,7 +74,17 @@ export function* createCpuContractsSteps(state,c,signature,applySteps) {
   let result = {state};const rows=[];
   const subjects = state.teams.filter(t=>cpuIds.has(t.id)).flatMap(t=>ownedPlayers(t).map(p=>({team:t,player:p})))
     .sort((a,b)=>order([a.team.id,a.player.id],[b.team.id,b.player.id]));
-  for (const {team,player:p} of subjects) {
+  const retained=new Map(nextAnnualRosters(state).map(t=>[t.id,ownedPlayers(t)]));
+  for(const subject of subjects) {
+    if(future.has(subject.player.id))continue;
+    const demand=calcPlayerDemand(subject.player,{year:state.season,team:subject.team,teams:state.teams},growth?.rows.find(r=>r.playerId===subject.player.id)?.salary);
+    subject.demand=demand;subject.options=cpuRenewalOptions(subject.player,subject.team,state.teams,demand);
+  }
+  while(subjects.length) {
+    const teamId=subjects[0].team.id;
+    const subject=nextCpuRenewal(subjects.filter(s=>s.team.id===teamId),retained.get(teamId),subjects[0].team);
+    subjects.splice(subjects.indexOf(subject),1);
+    const {team,player:p}=subject;
     yield;
     const current = employed.find(e=>e.teamId===team.id && e.contract.playerId===p.id);
     if(!current || p.isRetired || p._retireNow) fail();
@@ -91,54 +102,48 @@ export function* createCpuContractsSteps(state,c,signature,applySteps) {
     else if(!isIkuseiPlayer(p) && overseas>=70 && progress.recorded && progress.overseas.eligible) {
       outcome='overseas-fa';reason='海外志向と海外FA資格による本人の宣言';
     } else {
-      const demand=calcPlayerDemand(p,{year:state.season,team,teams:state.teams},growth?.rows.find(r=>r.playerId===p.id)?.salary);
+      const demand=subject.demand;
       if(!Number.isSafeInteger(demand.demandSalary) || demand.demandSalary<=0) fail('CPU更改の要求年俸を確認できません。');
       row.demand=demand;
-      const initial=Math.min(demand.demandSalary,Math.max(renewalSalaryFloor(p),Math.round(demand.demandSalary*.85/100)*100));
-      const gap=Math.max(0,demand.demandSalary-initial);
       let signed=false;
-      for(let round=1;round<=CPU_RENEWAL_ROUNDS&&!signed;round++) {
-        const salary=round===1?initial:round===2?Math.min(demand.demandSalary,Math.round((initial+gap*CPU_TEAM_ROUND2_GAP_CLOSE)/100)*100):demand.demandSalary;
-        const terms=p.age<=28 && (!isIkuseiPlayer(p)||ikuseiContractYears(p)>=2)?[2,1]:[1];
-        for(const years of terms) {
-          const evaluation=evaluateRenewalOffer(p,{salary,years},team,state.teams,demand,round);
-          if(!evaluation.valid) fail(evaluation.reason);
-          // Do not reserve money for a condition the player already declines.
-          // These bounded hypothetical rounds still retain the shared score.
-          if(!evaluation.accepted) {attempts.push({round,salary,years,evaluation,admitted:false,reason:evaluation.reason});continue;}
-          // A read-only upper bound can reject an impossible offer before
-          // constructing its hold. Refund its own forecast and at most one
-          // controlled vacancy floor; never admit through this shortcut.
-          const budgetRows=quoteAnnualSpendingPlan(result.state.spending);
-          const impossible=Array.from({length:years},(_,i)=>state.season+1+i).some(season=>{
-            const row=budgetRows.find(r=>r.teamId===team.id&&r.season===season);
-            if(!row)return true;
-            const refund=forecastAmounts.get(JSON.stringify([team.id,p.id,season]))??0;
-            const vacancy=isIkuseiPlayer(p)?0:Math.min(MIN_SALARY_SHIHAKA,row.minimumRosterReserveManYen);
-            return BigInt(row.remainingManYen)+BigInt(refund)+BigInt(vacancy)<BigInt(salary);
-          });
-          if(impossible){attempts.push({round,salary,years,evaluation,admitted:false,reason:'対象年度の支出許可・計画留保では提示額を確保できません。'});continue;}
-          const proposalId=childId(c.id,p.id,`proposal-${round}-${years}`);
-          const proposal={id:proposalId,type:'sign',teamId:team.id,effectiveDate:nextDate(state.season),
-            contract:createSeasonContract({contractId:childId(c.id,p.id,`contract-${round}-${years}`),playerId:p.id,signedSeason:state.season,
-              agreementPhase:'offseason',purpose:'renewal',termYears:years,annualSalaryManYen:salary,guaranteed:true,
-              registrationType:isIkuseiPlayer(p)?'development':'controlled'})};
-          const offer={id:childId(c.id,p.id,`offer-${round}-${years}`),type:'offer-renewal',contractId,proposal};
-          let offered;
-          try {offered=yield* applySteps(result.state,offer);} catch(error) {
-            attempts.push({round,salary,years,evaluation,admitted:false,reason:error.message});continue;
-          }
-          const budget=offered.rows.find(r=>r.teamId===team.id&&r.season===state.season+1);
-          if(!budget || budget.remainingManYen<Math.max(0,plans.get(team.id).rookieReserve-budget.minimumRosterReserveManYen)) {
-            attempts.push({round,salary,years,evaluation,admitted:false,reason:'補強候補の年俸留保を維持できません。'});continue;
-          }
-          transactionIds.push(offer.id);
-          const answer={id:childId(c.id,p.id,`answer-${round}-${years}`),type:evaluation.accepted?'accept-renewal':'reject-renewal',proposalId,
-            ...(evaluation.accepted?{contractId}:{})};
-          result=yield* applySteps(offered.state,answer);transactionIds.push(answer.id);
-          attempts.push({round,salary,years,evaluation,admitted:true,proposalId});
-          if(evaluation.accepted) {signed=true;outcome='renewed';reason='要求額・受諾評価と全契約年度の予算審査を通過';break;}
+      for(const {round,salary,years,evaluation} of subject.options) {
+        if(signed)break;
+        if(!evaluation.valid) fail(evaluation.reason);
+        // Do not reserve money for a condition the player already declines.
+        // These bounded hypothetical rounds still retain the shared score.
+        if(!evaluation.accepted) {attempts.push({round,salary,years,evaluation,admitted:false,reason:evaluation.reason});continue;}
+        // A read-only upper bound can reject an impossible offer before
+        // constructing its hold. Refund its own forecast and at most one
+        // controlled vacancy floor; never admit through this shortcut.
+        const budgetRows=quoteAnnualSpendingPlan(result.state.spending);
+        const impossible=Array.from({length:years},(_,i)=>state.season+1+i).some(season=>{
+          const row=budgetRows.find(r=>r.teamId===team.id&&r.season===season);
+          if(!row)return true;
+          const refund=forecastAmounts.get(JSON.stringify([team.id,p.id,season]))??0;
+          const vacancy=isIkuseiPlayer(p)?0:Math.min(MIN_SALARY_SHIHAKA,row.minimumRosterReserveManYen);
+          return BigInt(row.remainingManYen)+BigInt(refund)+BigInt(vacancy)<BigInt(salary);
+        });
+        if(impossible){attempts.push({round,salary,years,evaluation,admitted:false,reason:'対象年度の支出許可・計画留保では提示額を確保できません。'});continue;}
+        const proposalId=childId(c.id,p.id,`proposal-${round}-${years}`);
+        const proposal={id:proposalId,type:'sign',teamId:team.id,effectiveDate:nextDate(state.season),
+          contract:createSeasonContract({contractId:childId(c.id,p.id,`contract-${round}-${years}`),playerId:p.id,signedSeason:state.season,
+            agreementPhase:'offseason',purpose:'renewal',termYears:years,annualSalaryManYen:salary,guaranteed:true,
+            registrationType:isIkuseiPlayer(p)?'development':'controlled'})};
+        const offer={id:childId(c.id,p.id,`offer-${round}-${years}`),type:'offer-renewal',contractId,proposal};
+        let offered;
+        try {offered=yield* applySteps(result.state,offer);} catch(error) {
+          attempts.push({round,salary,years,evaluation,admitted:false,reason:error.message});continue;
         }
+        const budget=offered.rows.find(r=>r.teamId===team.id&&r.season===state.season+1);
+        if(!budget || budget.remainingManYen<Math.max(0,plans.get(team.id).rookieReserve-budget.minimumRosterReserveManYen)) {
+          attempts.push({round,salary,years,evaluation,admitted:false,reason:'補強候補の年俸留保を維持できません。'});continue;
+        }
+        transactionIds.push(offer.id);
+        const answer={id:childId(c.id,p.id,`answer-${round}-${years}`),type:evaluation.accepted?'accept-renewal':'reject-renewal',proposalId,
+          ...(evaluation.accepted?{contractId}:{})};
+        result=yield* applySteps(offered.state,answer);transactionIds.push(answer.id);
+        attempts.push({round,salary,years,evaluation,admitted:true,proposalId});
+        if(evaluation.accepted) {retained.get(team.id).push(p);signed=true;outcome='renewed';reason='要求額・受諾評価と全契約年度の予算審査を通過';break;}
       }
       if(!signed) {
         outcome=!isIkuseiPlayer(p)&&progress.recorded&&progress.domestic.eligible?'domestic-fa':'expiry';
