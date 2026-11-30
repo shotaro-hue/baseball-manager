@@ -92,6 +92,17 @@ export function cpuRosterPlan(team,context={}){
 }
 const prospectValue=(p,report)=>(p.age??25)<=24?Math.max(report.current,report.current*.65+report.future*.35):report.current;
 
+// Shared policy only; money and final registration admission belong to each
+// caller's existing transaction system.
+export function catcherDepthGap(team, acceptedPicks = []) {
+ return Math.max(0,MIN_TOTAL_BY_POS['捕手']-[...ownedPlayers(team).filter(p=>!isIkuseiPlayer(p)),...acceptedPicks]
+  .filter(p=>!p.isPitcher&&p.pos==='捕手').length);
+}
+export function reservesCatcherSlot(team, player, {remainingSlots,acceptedPicks=[]}) {
+ const gap=catcherDepthGap(team,acceptedPicks);
+ return !isIkuseiPlayer(player)&&!( !player.isPitcher&&player.pos==='捕手')&&gap>0&&remainingSlots<=gap;
+}
+
 /** A planning guard, not a replacement for ranking or transaction validation. */
 export function assessCpuAddition(team,player,context={}){
  const plan=context.cpuPlan??cpuRosterPlan(team,context);let draftRemaining=plan.draftRemaining;
@@ -113,10 +124,10 @@ export function assessCpuAddition(team,player,context={}){
  if(development)return result(true,'development-contract',projectedCount);
  const owned=ownedPlayers(team).filter(p=>!isIkuseiPlayer(p));
  const isCatcher=p=>!p.isPitcher&&p.pos==='捕手';
- const catcherGap=Math.max(0,MIN_TOTAL_BY_POS['捕手']-[...owned,...plan.acceptedPicks].filter(isCatcher).length);
+ const catcherGap=catcherDepthGap(team,plan.acceptedPicks);
  // Keep the last real slots available for an existing catcher-depth deficit.
  // Accepted picks cover the reservation; refused/development ownership does not.
- if(!isCatcher(player)&&catcherGap>0&&plan.remainingSlots<=catcherGap)return result(false,'catcher-reserve',projectedCount);
+ if(reservesCatcherSlot(team,player,plan))return result(false,'catcher-reserve',projectedCount);
  if(projectedCount<=CPU_ROSTER_TARGET)return result(true,'normal-target',projectedCount);
  if(isCatcher(player)&&catcherGap>0)return result(true,'catcher-depth-shortage',projectedCount);
  const organization=context.organization??evaluateOrganizationNeeds(team,context);

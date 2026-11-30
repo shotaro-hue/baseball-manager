@@ -1,5 +1,7 @@
 # Baseball Manager 2025 — 仕様書
 
+> 2026-11-29 GM-01 CPU補強評価: 正式来季雇用・確定新人/加入、既存編成比較、共通全年度見積で候補と球団内仮想計画をread-only生成。正式提示/競争/受諾/補償/Workerへは未接続、公開OFF/schema1/DB5。[設計](./docs/superpowers/specs/2026-11-29-cpu-reinforcement.md) / [実11球団・検証](./docs/validation/cpu-reinforcement/README.md)。
+
 > 2026-11-29 FA補償ランク: 新規annual宣言は版付き順位根拠で同額境界を確定。旧ランク/履歴を再計算しない。人的補償制度の2026改定全体は別検討。[仕様・一次情報](./docs/superpowers/specs/2026-11-29-fa-rank-normalization.md)。
 
 > 2026-11-21 GM-01 A1-3c-2: annual契約画面からCPU更改・満了/自由契約・国内/海外FA宣言を正式台帳/市場へ一括保存する。新規nativeは成長→posting→CPU整理、自球団判断は維持。schema1/DB5/公開OFF、通常annual Worker・翌春/年度切替・年度完走は未接続。[設計](./docs/superpowers/specs/2026-11-21-annual-cpu-contracts-design.md) / [検証と限界](./docs/validation/annual-cpu-contracts/README.md)。

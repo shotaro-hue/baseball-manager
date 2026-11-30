@@ -1,0 +1,3547 @@
+{
+  "seed": 20261129,
+  "initialPlayers": 1059,
+  "marketSize": 109,
+  "elapsedMs": 9090.612768000003,
+  "teams": [
+    {
+      "teamId": 1,
+      "roster": {
+        "controlledCount": 66,
+        "developmentCount": 15,
+        "uncertainCount": 0,
+        "reservedControlledCount": 0
+      },
+      "needs": [
+        {
+          "role": "先発",
+          "count": 8,
+          "developmentCount": 0,
+          "countMinimum": 12,
+          "countShortage": 4,
+          "operatingMinimum": 6,
+          "currentBaseline": 62.82,
+          "futureBaseline": 82,
+          "abilityShortage": 0,
+          "youngCount": 1,
+          "veteranCount": 4
+        },
+        {
+          "role": "中継ぎ",
+          "count": 24,
+          "developmentCount": 8,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 68.54,
+          "futureBaseline": 78,
+          "abilityShortage": 0,
+          "youngCount": 8,
+          "veteranCount": 4
+        },
+        {
+          "role": "抑え",
+          "count": 2,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 71.4,
+          "futureBaseline": 71.4,
+          "abilityShortage": 0,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "捕手",
+          "count": 7,
+          "developmentCount": 2,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 62.3,
+          "futureBaseline": 70,
+          "abilityShortage": 0,
+          "youngCount": 3,
+          "veteranCount": 1
+        },
+        {
+          "role": "遊撃手",
+          "count": 4,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 54.65,
+          "futureBaseline": 67,
+          "abilityShortage": 5.35,
+          "youngCount": 3,
+          "veteranCount": 1
+        },
+        {
+          "role": "二塁手",
+          "count": 2,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 54.62,
+          "futureBaseline": 60,
+          "abilityShortage": 5.38,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "三塁手",
+          "count": 5,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 55.8,
+          "futureBaseline": 67,
+          "abilityShortage": 4.2,
+          "youngCount": 2,
+          "veteranCount": 3
+        },
+        {
+          "role": "一塁手",
+          "count": 6,
+          "developmentCount": 4,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 50.12,
+          "futureBaseline": 73,
+          "abilityShortage": 9.88,
+          "youngCount": 2,
+          "veteranCount": 3
+        },
+        {
+          "role": "外野手",
+          "count": 8,
+          "developmentCount": 1,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 49.28,
+          "futureBaseline": 66,
+          "abilityShortage": 10.72,
+          "youngCount": 1,
+          "veteranCount": 1
+        }
+      ],
+      "decision": "reinforce",
+      "reason": "marginal-upgrades",
+      "candidates": [
+        {
+          "playerId": "wjg5rik",
+          "name": "前田 悠伍",
+          "role": "先発",
+          "score": 32.79,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1100,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1100,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "mr4es0a",
+          "name": "上田 大河",
+          "role": "先発",
+          "score": 32,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1250,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1250,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "oh8y2o1",
+          "name": "菅井 信也",
+          "role": "先発",
+          "score": 31.25,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1400,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1400,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "lm9d65l",
+          "name": "松本 晴",
+          "role": "先発",
+          "score": 26.28,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 3600,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 3600,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "d38qoi0",
+          "name": "武内 夏暉",
+          "role": "先発",
+          "score": 24.95,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 3850,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 3850,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        }
+      ],
+      "plan": {
+        "playerIds": [
+          "wjg5rik"
+        ],
+        "proposals": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          }
+        ],
+        "selections": [
+          {
+            "playerId": "wjg5rik",
+            "role": "先発",
+            "score": 32.79,
+            "reasons": [
+              "organization-shortage"
+            ]
+          }
+        ],
+        "skipped": [
+          {
+            "playerId": "mr4es0a",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "oh8y2o1",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "lm9d65l",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "d38qoi0",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "hdmztlh",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "inn86rh",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "xf759o2",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "k7r58az",
+            "reason": "need-covered"
+          }
+        ],
+        "scope": "club-only-no-competition-or-consent"
+      }
+    },
+    {
+      "teamId": 10,
+      "roster": {
+        "controlledCount": 64,
+        "developmentCount": 16,
+        "uncertainCount": 0,
+        "reservedControlledCount": 0
+      },
+      "needs": [
+        {
+          "role": "先発",
+          "count": 11,
+          "developmentCount": 0,
+          "countMinimum": 12,
+          "countShortage": 1,
+          "operatingMinimum": 6,
+          "currentBaseline": 65.5,
+          "futureBaseline": 91,
+          "abilityShortage": 0,
+          "youngCount": 4,
+          "veteranCount": 3
+        },
+        {
+          "role": "中継ぎ",
+          "count": 19,
+          "developmentCount": 11,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 68,
+          "futureBaseline": 79,
+          "abilityShortage": 0,
+          "youngCount": 7,
+          "veteranCount": 8
+        },
+        {
+          "role": "抑え",
+          "count": 2,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 72.9,
+          "futureBaseline": 88,
+          "abilityShortage": 0,
+          "youngCount": 1,
+          "veteranCount": 1
+        },
+        {
+          "role": "捕手",
+          "count": 6,
+          "developmentCount": 0,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 61.2,
+          "futureBaseline": 63,
+          "abilityShortage": 0,
+          "youngCount": 2,
+          "veteranCount": 0
+        },
+        {
+          "role": "遊撃手",
+          "count": 3,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 53.14,
+          "futureBaseline": 65,
+          "abilityShortage": 6.86,
+          "youngCount": 2,
+          "veteranCount": 0
+        },
+        {
+          "role": "二塁手",
+          "count": 2,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 52.4,
+          "futureBaseline": 60,
+          "abilityShortage": 7.6,
+          "youngCount": 0,
+          "veteranCount": 1
+        },
+        {
+          "role": "三塁手",
+          "count": 4,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 54.76,
+          "futureBaseline": 65,
+          "abilityShortage": 5.24,
+          "youngCount": 1,
+          "veteranCount": 0
+        },
+        {
+          "role": "一塁手",
+          "count": 10,
+          "developmentCount": 2,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 59,
+          "futureBaseline": 68,
+          "abilityShortage": 1,
+          "youngCount": 4,
+          "veteranCount": 0
+        },
+        {
+          "role": "外野手",
+          "count": 7,
+          "developmentCount": 3,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 49.86,
+          "futureBaseline": 64,
+          "abilityShortage": 10.14,
+          "youngCount": 2,
+          "veteranCount": 1
+        }
+      ],
+      "decision": "reinforce",
+      "reason": "marginal-upgrades",
+      "candidates": [
+        {
+          "playerId": "wjg5rik",
+          "name": "前田 悠伍",
+          "role": "先発",
+          "score": 20.49,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1100,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1100,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "mr4es0a",
+          "name": "上田 大河",
+          "role": "先発",
+          "score": 20,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1250,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1250,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "oh8y2o1",
+          "name": "菅井 信也",
+          "role": "先発",
+          "score": 19.53,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1400,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1400,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "lm9d65l",
+          "name": "松本 晴",
+          "role": "先発",
+          "score": 16,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 3600,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 3600,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "d38qoi0",
+          "name": "武内 夏暉",
+          "role": "先発",
+          "score": 14.96,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 3850,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 3850,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        }
+      ],
+      "plan": {
+        "playerIds": [
+          "wjg5rik"
+        ],
+        "proposals": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          }
+        ],
+        "selections": [
+          {
+            "playerId": "wjg5rik",
+            "role": "先発",
+            "score": 20.49,
+            "reasons": [
+              "organization-shortage"
+            ]
+          }
+        ],
+        "skipped": [
+          {
+            "playerId": "k7r58az",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "lm9d65l",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "d38qoi0",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "hdmztlh",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "inn86rh",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "mr4es0a",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "oh8y2o1",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "xf759o2",
+            "reason": "need-covered"
+          }
+        ],
+        "scope": "club-only-no-competition-or-consent"
+      }
+    },
+    {
+      "teamId": 11,
+      "roster": {
+        "controlledCount": 63,
+        "developmentCount": 27,
+        "uncertainCount": 0,
+        "reservedControlledCount": 0
+      },
+      "needs": [
+        {
+          "role": "先発",
+          "count": 9,
+          "developmentCount": 0,
+          "countMinimum": 12,
+          "countShortage": 3,
+          "operatingMinimum": 6,
+          "currentBaseline": 64.44,
+          "futureBaseline": 87,
+          "abilityShortage": 0,
+          "youngCount": 4,
+          "veteranCount": 1
+        },
+        {
+          "role": "中継ぎ",
+          "count": 25,
+          "developmentCount": 14,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 68.52,
+          "futureBaseline": 80,
+          "abilityShortage": 0,
+          "youngCount": 8,
+          "veteranCount": 4
+        },
+        {
+          "role": "抑え",
+          "count": 1,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 1,
+          "operatingMinimum": 1,
+          "currentBaseline": 73.34,
+          "futureBaseline": 73.34,
+          "abilityShortage": 0,
+          "youngCount": 0,
+          "veteranCount": 1
+        },
+        {
+          "role": "捕手",
+          "count": 6,
+          "developmentCount": 2,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 61.8,
+          "futureBaseline": 71,
+          "abilityShortage": 0,
+          "youngCount": 2,
+          "veteranCount": 0
+        },
+        {
+          "role": "遊撃手",
+          "count": 1,
+          "developmentCount": 1,
+          "countMinimum": 2,
+          "countShortage": 1,
+          "operatingMinimum": 1,
+          "currentBaseline": 54.45,
+          "futureBaseline": 63,
+          "abilityShortage": 5.55,
+          "youngCount": 1,
+          "veteranCount": 0
+        },
+        {
+          "role": "二塁手",
+          "count": 4,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 53.29,
+          "futureBaseline": 60,
+          "abilityShortage": 6.71,
+          "youngCount": 0,
+          "veteranCount": 2
+        },
+        {
+          "role": "三塁手",
+          "count": 3,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 47.86,
+          "futureBaseline": 60,
+          "abilityShortage": 12.14,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "一塁手",
+          "count": 6,
+          "developmentCount": 7,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 49.24,
+          "futureBaseline": 73,
+          "abilityShortage": 10.76,
+          "youngCount": 2,
+          "veteranCount": 0
+        },
+        {
+          "role": "外野手",
+          "count": 8,
+          "developmentCount": 3,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 49.44,
+          "futureBaseline": 69,
+          "abilityShortage": 10.56,
+          "youngCount": 4,
+          "veteranCount": 2
+        }
+      ],
+      "decision": "reinforce",
+      "reason": "marginal-upgrades",
+      "candidates": [
+        {
+          "playerId": "wjg5rik",
+          "name": "前田 悠伍",
+          "role": "先発",
+          "score": 28.69,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1100,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1100,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "mr4es0a",
+          "name": "上田 大河",
+          "role": "先発",
+          "score": 28,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1250,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1250,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "oh8y2o1",
+          "name": "菅井 信也",
+          "role": "先発",
+          "score": 27.34,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1400,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1400,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "h8ul5qx",
+          "name": "齋藤 大翔",
+          "role": "遊撃手",
+          "score": 22.5,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1000,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1000,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "lm9d65l",
+          "name": "松本 晴",
+          "role": "先発",
+          "score": 22.43,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 3600,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 3600,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        }
+      ],
+      "plan": {
+        "playerIds": [
+          "wjg5rik",
+          "mr4es0a",
+          "h8ul5qx",
+          "oh8y2o1"
+        ],
+        "proposals": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "mr4es0a",
+            "name": "上田 大河",
+            "salary": 1250,
+            "years": 1
+          },
+          {
+            "playerId": "h8ul5qx",
+            "name": "齋藤 大翔",
+            "salary": 1000,
+            "years": 1
+          },
+          {
+            "playerId": "oh8y2o1",
+            "name": "菅井 信也",
+            "salary": 1400,
+            "years": 1
+          }
+        ],
+        "selections": [
+          {
+            "playerId": "wjg5rik",
+            "role": "先発",
+            "score": 28.69,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "mr4es0a",
+            "role": "先発",
+            "score": 24,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "h8ul5qx",
+            "role": "遊撃手",
+            "score": 22.5,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "oh8y2o1",
+            "role": "先発",
+            "score": 19.53,
+            "reasons": [
+              "organization-shortage"
+            ]
+          }
+        ],
+        "skipped": [
+          {
+            "playerId": "lm9d65l",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "k7r58az",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "d38qoi0",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "hkgzwwb",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "hdmztlh",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "inn86rh",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "pyykkwl",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "xf759o2",
+            "reason": "need-covered"
+          }
+        ],
+        "scope": "club-only-no-competition-or-consent"
+      }
+    },
+    {
+      "teamId": 2,
+      "roster": {
+        "controlledCount": 64,
+        "developmentCount": 12,
+        "uncertainCount": 0,
+        "reservedControlledCount": 0
+      },
+      "needs": [
+        {
+          "role": "先発",
+          "count": 9,
+          "developmentCount": 0,
+          "countMinimum": 12,
+          "countShortage": 3,
+          "operatingMinimum": 6,
+          "currentBaseline": 63.34,
+          "futureBaseline": 76,
+          "abilityShortage": 0,
+          "youngCount": 4,
+          "veteranCount": 2
+        },
+        {
+          "role": "中継ぎ",
+          "count": 22,
+          "developmentCount": 6,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 69.98,
+          "futureBaseline": 86,
+          "abilityShortage": 0,
+          "youngCount": 10,
+          "veteranCount": 2
+        },
+        {
+          "role": "抑え",
+          "count": 2,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 71.08,
+          "futureBaseline": 71.08,
+          "abilityShortage": 0,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "捕手",
+          "count": 6,
+          "developmentCount": 2,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 63.05,
+          "futureBaseline": 72,
+          "abilityShortage": 0,
+          "youngCount": 3,
+          "veteranCount": 1
+        },
+        {
+          "role": "遊撃手",
+          "count": 1,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 1,
+          "operatingMinimum": 1,
+          "currentBaseline": 53.75,
+          "futureBaseline": 60,
+          "abilityShortage": 6.25,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "二塁手",
+          "count": 3,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 52.22,
+          "futureBaseline": 67,
+          "abilityShortage": 7.78,
+          "youngCount": 2,
+          "veteranCount": 1
+        },
+        {
+          "role": "三塁手",
+          "count": 3,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 48.92,
+          "futureBaseline": 58,
+          "abilityShortage": 11.08,
+          "youngCount": 2,
+          "veteranCount": 0
+        },
+        {
+          "role": "一塁手",
+          "count": 9,
+          "developmentCount": 2,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 50.96,
+          "futureBaseline": 71,
+          "abilityShortage": 9.04,
+          "youngCount": 4,
+          "veteranCount": 1
+        },
+        {
+          "role": "外野手",
+          "count": 9,
+          "developmentCount": 2,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 48.9,
+          "futureBaseline": 68,
+          "abilityShortage": 11.1,
+          "youngCount": 2,
+          "veteranCount": 2
+        }
+      ],
+      "decision": "reinforce",
+      "reason": "marginal-upgrades",
+      "candidates": [
+        {
+          "playerId": "wjg5rik",
+          "name": "前田 悠伍",
+          "role": "先発",
+          "score": 28.69,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1100,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1100,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "mr4es0a",
+          "name": "上田 大河",
+          "role": "先発",
+          "score": 28,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1250,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1250,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "oh8y2o1",
+          "name": "菅井 信也",
+          "role": "先発",
+          "score": 27.34,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1400,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1400,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "h8ul5qx",
+          "name": "齋藤 大翔",
+          "role": "遊撃手",
+          "score": 23.54,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1000,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1000,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "lm9d65l",
+          "name": "松本 晴",
+          "role": "先発",
+          "score": 23.07,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 3600,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 3600,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        }
+      ],
+      "plan": {
+        "playerIds": [
+          "wjg5rik",
+          "mr4es0a",
+          "h8ul5qx"
+        ],
+        "proposals": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "mr4es0a",
+            "name": "上田 大河",
+            "salary": 1250,
+            "years": 1
+          },
+          {
+            "playerId": "h8ul5qx",
+            "name": "齋藤 大翔",
+            "salary": 1000,
+            "years": 1
+          }
+        ],
+        "selections": [
+          {
+            "playerId": "wjg5rik",
+            "role": "先発",
+            "score": 28.69,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "mr4es0a",
+            "role": "先発",
+            "score": 24,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "h8ul5qx",
+            "role": "遊撃手",
+            "score": 23.54,
+            "reasons": [
+              "organization-shortage"
+            ]
+          }
+        ],
+        "skipped": [
+          {
+            "playerId": "oh8y2o1",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "d38qoi0",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "lm9d65l",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "hdmztlh",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "inn86rh",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "xf759o2",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "k7r58az",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "hkgzwwb",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "yuikjit",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "pyykkwl",
+            "reason": "need-covered"
+          }
+        ],
+        "scope": "club-only-no-competition-or-consent"
+      }
+    },
+    {
+      "teamId": 3,
+      "roster": {
+        "controlledCount": 61,
+        "developmentCount": 12,
+        "uncertainCount": 0,
+        "reservedControlledCount": 0
+      },
+      "needs": [
+        {
+          "role": "先発",
+          "count": 8,
+          "developmentCount": 1,
+          "countMinimum": 12,
+          "countShortage": 4,
+          "operatingMinimum": 6,
+          "currentBaseline": 62.68,
+          "futureBaseline": 70,
+          "abilityShortage": 0,
+          "youngCount": 1,
+          "veteranCount": 0
+        },
+        {
+          "role": "中継ぎ",
+          "count": 20,
+          "developmentCount": 4,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 70.02,
+          "futureBaseline": 93,
+          "abilityShortage": 0,
+          "youngCount": 10,
+          "veteranCount": 4
+        },
+        {
+          "role": "抑え",
+          "count": 1,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 1,
+          "operatingMinimum": 1,
+          "currentBaseline": 65.3,
+          "futureBaseline": 65.3,
+          "abilityShortage": 0,
+          "youngCount": 0,
+          "veteranCount": 1
+        },
+        {
+          "role": "捕手",
+          "count": 8,
+          "developmentCount": 0,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 63.35,
+          "futureBaseline": 72,
+          "abilityShortage": 0,
+          "youngCount": 4,
+          "veteranCount": 3
+        },
+        {
+          "role": "遊撃手",
+          "count": 3,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 53.03,
+          "futureBaseline": 60,
+          "abilityShortage": 6.97,
+          "youngCount": 0,
+          "veteranCount": 1
+        },
+        {
+          "role": "二塁手",
+          "count": 3,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 54.79,
+          "futureBaseline": 60,
+          "abilityShortage": 5.21,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "三塁手",
+          "count": 2,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 52.06,
+          "futureBaseline": 69,
+          "abilityShortage": 7.94,
+          "youngCount": 1,
+          "veteranCount": 1
+        },
+        {
+          "role": "一塁手",
+          "count": 8,
+          "developmentCount": 3,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 52.92,
+          "futureBaseline": 71,
+          "abilityShortage": 7.08,
+          "youngCount": 5,
+          "veteranCount": 1
+        },
+        {
+          "role": "外野手",
+          "count": 8,
+          "developmentCount": 4,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 50.88,
+          "futureBaseline": 73,
+          "abilityShortage": 9.12,
+          "youngCount": 3,
+          "veteranCount": 1
+        }
+      ],
+      "decision": "reinforce",
+      "reason": "marginal-upgrades",
+      "candidates": [
+        {
+          "playerId": "wjg5rik",
+          "name": "前田 悠伍",
+          "role": "先発",
+          "score": 32.79,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1100,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1100,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "oh8y2o1",
+          "name": "菅井 信也",
+          "role": "先発",
+          "score": 32.5,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1400,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1400,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "mr4es0a",
+          "name": "上田 大河",
+          "role": "先発",
+          "score": 32,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1250,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1250,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "lm9d65l",
+          "name": "松本 晴",
+          "role": "先発",
+          "score": 26.36,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 3600,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 3600,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "d38qoi0",
+          "name": "武内 夏暉",
+          "role": "先発",
+          "score": 24.03,
+          "status": "available",
+          "reasons": [
+            "organization-shortage",
+            "future-upgrade"
+          ],
+          "salary": 3850,
+          "years": 2,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 3850,
+              "compensationManYen": 0
+            },
+            {
+              "season": 2028,
+              "salaryManYen": 3850,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        }
+      ],
+      "plan": {
+        "playerIds": [
+          "wjg5rik",
+          "oh8y2o1",
+          "mr4es0a"
+        ],
+        "proposals": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "oh8y2o1",
+            "name": "菅井 信也",
+            "salary": 1400,
+            "years": 1
+          },
+          {
+            "playerId": "mr4es0a",
+            "name": "上田 大河",
+            "salary": 1250,
+            "years": 1
+          }
+        ],
+        "selections": [
+          {
+            "playerId": "wjg5rik",
+            "role": "先発",
+            "score": 32.79,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "oh8y2o1",
+            "role": "先発",
+            "score": 28.59,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "mr4es0a",
+            "role": "先発",
+            "score": 24,
+            "reasons": [
+              "organization-shortage"
+            ]
+          }
+        ],
+        "skipped": [
+          {
+            "playerId": "lm9d65l",
+            "reason": "全対象年度の追加余力が不足しています。"
+          },
+          {
+            "playerId": "d38qoi0",
+            "reason": "全対象年度の追加余力が不足しています。"
+          },
+          {
+            "playerId": "hdmztlh",
+            "reason": "全対象年度の追加余力が不足しています。"
+          },
+          {
+            "playerId": "inn86rh",
+            "reason": "全対象年度の追加余力が不足しています。"
+          }
+        ],
+        "scope": "club-only-no-competition-or-consent"
+      }
+    },
+    {
+      "teamId": 4,
+      "roster": {
+        "controlledCount": 60,
+        "developmentCount": 40,
+        "uncertainCount": 0,
+        "reservedControlledCount": 0
+      },
+      "needs": [
+        {
+          "role": "先発",
+          "count": 7,
+          "developmentCount": 0,
+          "countMinimum": 12,
+          "countShortage": 5,
+          "operatingMinimum": 6,
+          "currentBaseline": 59.76,
+          "futureBaseline": 83,
+          "abilityShortage": 0.24,
+          "youngCount": 2,
+          "veteranCount": 1
+        },
+        {
+          "role": "中継ぎ",
+          "count": 22,
+          "developmentCount": 23,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 69.4,
+          "futureBaseline": 80,
+          "abilityShortage": 0,
+          "youngCount": 6,
+          "veteranCount": 3
+        },
+        {
+          "role": "抑え",
+          "count": 1,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 1,
+          "operatingMinimum": 1,
+          "currentBaseline": 77.56,
+          "futureBaseline": 77.56,
+          "abilityShortage": 0,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "捕手",
+          "count": 4,
+          "developmentCount": 4,
+          "countMinimum": 6,
+          "countShortage": 2,
+          "operatingMinimum": 3,
+          "currentBaseline": 65.05,
+          "futureBaseline": 73,
+          "abilityShortage": 0,
+          "youngCount": 1,
+          "veteranCount": 1
+        },
+        {
+          "role": "遊撃手",
+          "count": 2,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 58.69,
+          "futureBaseline": 69,
+          "abilityShortage": 1.31,
+          "youngCount": 1,
+          "veteranCount": 0
+        },
+        {
+          "role": "二塁手",
+          "count": 3,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 55.26,
+          "futureBaseline": 65,
+          "abilityShortage": 4.74,
+          "youngCount": 2,
+          "veteranCount": 1
+        },
+        {
+          "role": "三塁手",
+          "count": 4,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 48.54,
+          "futureBaseline": 59,
+          "abilityShortage": 11.46,
+          "youngCount": 1,
+          "veteranCount": 1
+        },
+        {
+          "role": "一塁手",
+          "count": 9,
+          "developmentCount": 7,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 52.02,
+          "futureBaseline": 70,
+          "abilityShortage": 7.98,
+          "youngCount": 3,
+          "veteranCount": 2
+        },
+        {
+          "role": "外野手",
+          "count": 8,
+          "developmentCount": 6,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 49.3,
+          "futureBaseline": 67,
+          "abilityShortage": 10.7,
+          "youngCount": 3,
+          "veteranCount": 1
+        }
+      ],
+      "decision": "reinforce",
+      "reason": "marginal-upgrades",
+      "candidates": [
+        {
+          "playerId": "wjg5rik",
+          "name": "前田 悠伍",
+          "role": "先発",
+          "score": 35.02,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1100,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1100,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "oh8y2o1",
+          "name": "菅井 信也",
+          "role": "先発",
+          "score": 32.81,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1400,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1400,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "mr4es0a",
+          "name": "上田 大河",
+          "role": "先発",
+          "score": 32,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1250,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1250,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "lm9d65l",
+          "name": "松本 晴",
+          "role": "先発",
+          "score": 28.06,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 3600,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 3600,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "oi70xxn",
+          "name": "龍山 暖",
+          "role": "捕手",
+          "score": 26.79,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 600,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 600,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        }
+      ],
+      "plan": {
+        "playerIds": [
+          "wjg5rik",
+          "mr4es0a",
+          "oh8y2o1",
+          "oi70xxn",
+          "bbjv46a",
+          "lm9d65l",
+          "d38qoi0"
+        ],
+        "proposals": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "mr4es0a",
+            "name": "上田 大河",
+            "salary": 1250,
+            "years": 1
+          },
+          {
+            "playerId": "oh8y2o1",
+            "name": "菅井 信也",
+            "salary": 1400,
+            "years": 1
+          },
+          {
+            "playerId": "oi70xxn",
+            "name": "龍山 暖",
+            "salary": 600,
+            "years": 1
+          },
+          {
+            "playerId": "bbjv46a",
+            "name": "牧野 翔矢",
+            "salary": 1000,
+            "years": 1
+          },
+          {
+            "playerId": "lm9d65l",
+            "name": "松本 晴",
+            "salary": 3600,
+            "years": 1
+          },
+          {
+            "playerId": "d38qoi0",
+            "name": "武内 夏暉",
+            "salary": 3850,
+            "years": 1
+          }
+        ],
+        "selections": [
+          {
+            "playerId": "wjg5rik",
+            "role": "先発",
+            "score": 35.02,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "mr4es0a",
+            "role": "先発",
+            "score": 32,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "oh8y2o1",
+            "role": "先発",
+            "score": 27.34,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "oi70xxn",
+            "role": "捕手",
+            "score": 26.79,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "bbjv46a",
+            "role": "捕手",
+            "score": 20.83,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "lm9d65l",
+            "role": "先発",
+            "score": 20.79,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "d38qoi0",
+            "role": "先発",
+            "score": 16.67,
+            "reasons": [
+              "organization-shortage"
+            ]
+          }
+        ],
+        "skipped": [
+          {
+            "playerId": "k7r58az",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "yuikjit",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "6zyueii",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "hdmztlh",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "inn86rh",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "l5fwxv3",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "m29jrtg",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "xf759o2",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "z1cadlr",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "yvgemg5",
+            "reason": "need-covered"
+          }
+        ],
+        "scope": "club-only-no-competition-or-consent"
+      }
+    },
+    {
+      "teamId": 5,
+      "roster": {
+        "controlledCount": 63,
+        "developmentCount": 14,
+        "uncertainCount": 0,
+        "reservedControlledCount": 0
+      },
+      "needs": [
+        {
+          "role": "先発",
+          "count": 6,
+          "developmentCount": 1,
+          "countMinimum": 12,
+          "countShortage": 6,
+          "operatingMinimum": 6,
+          "currentBaseline": 55.72,
+          "futureBaseline": 93,
+          "abilityShortage": 4.28,
+          "youngCount": 2,
+          "veteranCount": 2
+        },
+        {
+          "role": "中継ぎ",
+          "count": 22,
+          "developmentCount": 5,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 69.02,
+          "futureBaseline": 78,
+          "abilityShortage": 0,
+          "youngCount": 9,
+          "veteranCount": 1
+        },
+        {
+          "role": "抑え",
+          "count": 2,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 79.04,
+          "futureBaseline": 79.04,
+          "abilityShortage": 0,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "捕手",
+          "count": 6,
+          "developmentCount": 2,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 59.5,
+          "futureBaseline": 60,
+          "abilityShortage": 0.5,
+          "youngCount": 1,
+          "veteranCount": 3
+        },
+        {
+          "role": "遊撃手",
+          "count": 4,
+          "developmentCount": 1,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 51.31,
+          "futureBaseline": 65,
+          "abilityShortage": 8.69,
+          "youngCount": 2,
+          "veteranCount": 1
+        },
+        {
+          "role": "二塁手",
+          "count": 5,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 55.07,
+          "futureBaseline": 55,
+          "abilityShortage": 4.93,
+          "youngCount": 1,
+          "veteranCount": 1
+        },
+        {
+          "role": "三塁手",
+          "count": 4,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 49.48,
+          "futureBaseline": 67,
+          "abilityShortage": 10.52,
+          "youngCount": 2,
+          "veteranCount": 1
+        },
+        {
+          "role": "一塁手",
+          "count": 5,
+          "developmentCount": 3,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 50,
+          "futureBaseline": 72,
+          "abilityShortage": 10,
+          "youngCount": 1,
+          "veteranCount": 4
+        },
+        {
+          "role": "外野手",
+          "count": 9,
+          "developmentCount": 2,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 50.32,
+          "futureBaseline": 66,
+          "abilityShortage": 9.68,
+          "youngCount": 3,
+          "veteranCount": 1
+        }
+      ],
+      "decision": "reinforce",
+      "reason": "marginal-upgrades",
+      "candidates": [
+        {
+          "playerId": "wjg5rik",
+          "name": "前田 悠伍",
+          "role": "先発",
+          "score": 38.33,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1100,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1100,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "oh8y2o1",
+          "name": "菅井 信也",
+          "role": "先発",
+          "score": 35.97,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1400,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1400,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "mr4es0a",
+          "name": "上田 大河",
+          "role": "先発",
+          "score": 32.18,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1250,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1250,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "lm9d65l",
+          "name": "松本 晴",
+          "role": "先発",
+          "score": 26.68,
+          "status": "available",
+          "reasons": [
+            "organization-shortage",
+            "current-upgrade"
+          ],
+          "salary": 3600,
+          "years": 2,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 3600,
+              "compensationManYen": 0
+            },
+            {
+              "season": 2028,
+              "salaryManYen": 3600,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "xf759o2",
+          "name": "渡邉 勇太朗",
+          "role": "先発",
+          "score": 25.46,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 4300,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 4300,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        }
+      ],
+      "plan": {
+        "playerIds": [
+          "wjg5rik",
+          "mr4es0a",
+          "oh8y2o1",
+          "lm9d65l"
+        ],
+        "proposals": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "mr4es0a",
+            "name": "上田 大河",
+            "salary": 1250,
+            "years": 1
+          },
+          {
+            "playerId": "oh8y2o1",
+            "name": "菅井 信也",
+            "salary": 1400,
+            "years": 1
+          },
+          {
+            "playerId": "lm9d65l",
+            "name": "松本 晴",
+            "salary": 3600,
+            "years": 2
+          }
+        ],
+        "selections": [
+          {
+            "playerId": "wjg5rik",
+            "role": "先発",
+            "score": 38.33,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "mr4es0a",
+            "role": "先発",
+            "score": 32,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "oh8y2o1",
+            "role": "先発",
+            "score": 31.83,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "lm9d65l",
+            "role": "先発",
+            "score": 21.05,
+            "reasons": [
+              "organization-shortage"
+            ]
+          }
+        ],
+        "skipped": [
+          {
+            "playerId": "d38qoi0",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "hdmztlh",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "inn86rh",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "xf759o2",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "k7r58az",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "nqfd9zq",
+            "reason": "need-covered"
+          }
+        ],
+        "scope": "club-only-no-competition-or-consent"
+      }
+    },
+    {
+      "teamId": 6,
+      "roster": {
+        "controlledCount": 41,
+        "developmentCount": 34,
+        "uncertainCount": 0,
+        "reservedControlledCount": 0
+      },
+      "needs": [
+        {
+          "role": "先発",
+          "count": 7,
+          "developmentCount": 0,
+          "countMinimum": 12,
+          "countShortage": 5,
+          "operatingMinimum": 6,
+          "currentBaseline": 62.04,
+          "futureBaseline": 62.04,
+          "abilityShortage": 0,
+          "youngCount": 0,
+          "veteranCount": 2
+        },
+        {
+          "role": "中継ぎ",
+          "count": 13,
+          "developmentCount": 21,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 67.88,
+          "futureBaseline": 86,
+          "abilityShortage": 0,
+          "youngCount": 8,
+          "veteranCount": 1
+        },
+        {
+          "role": "抑え",
+          "count": 1,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 1,
+          "operatingMinimum": 1,
+          "currentBaseline": 74.26,
+          "futureBaseline": 74.26,
+          "abilityShortage": 0,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "捕手",
+          "count": 4,
+          "developmentCount": 1,
+          "countMinimum": 6,
+          "countShortage": 2,
+          "operatingMinimum": 3,
+          "currentBaseline": 60.1,
+          "futureBaseline": 70,
+          "abilityShortage": 0,
+          "youngCount": 1,
+          "veteranCount": 1
+        },
+        {
+          "role": "遊撃手",
+          "count": 3,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 55.77,
+          "futureBaseline": 69,
+          "abilityShortage": 4.23,
+          "youngCount": 1,
+          "veteranCount": 0
+        },
+        {
+          "role": "二塁手",
+          "count": 1,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 1,
+          "operatingMinimum": 1,
+          "currentBaseline": 53.49,
+          "futureBaseline": 60,
+          "abilityShortage": 6.51,
+          "youngCount": 0,
+          "veteranCount": 1
+        },
+        {
+          "role": "三塁手",
+          "count": 2,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 53.14,
+          "futureBaseline": 60,
+          "abilityShortage": 6.86,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "一塁手",
+          "count": 6,
+          "developmentCount": 8,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 54.4,
+          "futureBaseline": 73,
+          "abilityShortage": 5.6,
+          "youngCount": 4,
+          "veteranCount": 2
+        },
+        {
+          "role": "外野手",
+          "count": 4,
+          "developmentCount": 4,
+          "countMinimum": 6,
+          "countShortage": 2,
+          "operatingMinimum": 3,
+          "currentBaseline": 51.18,
+          "futureBaseline": 68,
+          "abilityShortage": 8.82,
+          "youngCount": 0,
+          "veteranCount": 2
+        }
+      ],
+      "decision": "pass",
+      "reason": "constraints-or-no-upgrade",
+      "candidates": [
+        {
+          "playerId": "wjg5rik",
+          "name": "前田 悠伍",
+          "role": "先発",
+          "score": 35.1,
+          "status": "constrained",
+          "reasons": [
+            "organization-shortage",
+            "全対象年度の追加余力が不足しています。"
+          ],
+          "salary": 1100,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1100,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "oh8y2o1",
+          "name": "菅井 信也",
+          "role": "先発",
+          "score": 34.98,
+          "status": "constrained",
+          "reasons": [
+            "organization-shortage",
+            "future-upgrade",
+            "全対象年度の追加余力が不足しています。"
+          ],
+          "salary": 1400,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1400,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "mr4es0a",
+          "name": "上田 大河",
+          "role": "先発",
+          "score": 32.62,
+          "status": "constrained",
+          "reasons": [
+            "organization-shortage",
+            "全対象年度の追加余力が不足しています。"
+          ],
+          "salary": 1250,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1250,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "d38qoi0",
+          "name": "武内 夏暉",
+          "role": "先発",
+          "score": 29.67,
+          "status": "constrained",
+          "reasons": [
+            "organization-shortage",
+            "future-upgrade",
+            "全対象年度の追加余力が不足しています。"
+          ],
+          "salary": 3850,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 3850,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "wkmjnb3",
+          "name": "林 冠臣",
+          "role": "外野手",
+          "score": 27.83,
+          "status": "constrained",
+          "reasons": [
+            "organization-shortage",
+            "全対象年度の追加余力が不足しています。"
+          ],
+          "salary": 950,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 950,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        }
+      ],
+      "plan": {
+        "playerIds": [],
+        "proposals": [],
+        "selections": [],
+        "skipped": [],
+        "scope": "club-only-no-competition-or-consent"
+      }
+    },
+    {
+      "teamId": 7,
+      "roster": {
+        "controlledCount": 65,
+        "developmentCount": 11,
+        "uncertainCount": 0,
+        "reservedControlledCount": 0
+      },
+      "needs": [
+        {
+          "role": "先発",
+          "count": 7,
+          "developmentCount": 0,
+          "countMinimum": 12,
+          "countShortage": 5,
+          "operatingMinimum": 6,
+          "currentBaseline": 58.38,
+          "futureBaseline": 77,
+          "abilityShortage": 1.62,
+          "youngCount": 2,
+          "veteranCount": 2
+        },
+        {
+          "role": "中継ぎ",
+          "count": 24,
+          "developmentCount": 4,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 69.06,
+          "futureBaseline": 80,
+          "abilityShortage": 0,
+          "youngCount": 10,
+          "veteranCount": 5
+        },
+        {
+          "role": "抑え",
+          "count": 1,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 1,
+          "operatingMinimum": 1,
+          "currentBaseline": 72.1,
+          "futureBaseline": 72.1,
+          "abilityShortage": 0,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "捕手",
+          "count": 7,
+          "developmentCount": 2,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 59.7,
+          "futureBaseline": 71,
+          "abilityShortage": 0.3,
+          "youngCount": 1,
+          "veteranCount": 2
+        },
+        {
+          "role": "遊撃手",
+          "count": 3,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 55.57,
+          "futureBaseline": 67,
+          "abilityShortage": 4.43,
+          "youngCount": 3,
+          "veteranCount": 0
+        },
+        {
+          "role": "二塁手",
+          "count": 3,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 54.73,
+          "futureBaseline": 68,
+          "abilityShortage": 5.27,
+          "youngCount": 1,
+          "veteranCount": 0
+        },
+        {
+          "role": "三塁手",
+          "count": 2,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 47.56,
+          "futureBaseline": 60,
+          "abilityShortage": 12.44,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "一塁手",
+          "count": 9,
+          "developmentCount": 2,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 52.64,
+          "futureBaseline": 73,
+          "abilityShortage": 7.36,
+          "youngCount": 4,
+          "veteranCount": 2
+        },
+        {
+          "role": "外野手",
+          "count": 9,
+          "developmentCount": 3,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 50.88,
+          "futureBaseline": 72,
+          "abilityShortage": 9.12,
+          "youngCount": 5,
+          "veteranCount": 1
+        }
+      ],
+      "decision": "reinforce",
+      "reason": "marginal-upgrades",
+      "candidates": [
+        {
+          "playerId": "wjg5rik",
+          "name": "前田 悠伍",
+          "role": "先発",
+          "score": 36.15,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1100,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1100,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "oh8y2o1",
+          "name": "菅井 信也",
+          "role": "先発",
+          "score": 33.89,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1400,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1400,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "mr4es0a",
+          "name": "上田 大河",
+          "role": "先発",
+          "score": 32,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 1250,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1250,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "lm9d65l",
+          "name": "松本 晴",
+          "role": "先発",
+          "score": 28.86,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 3600,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 3600,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "d38qoi0",
+          "name": "武内 夏暉",
+          "role": "先発",
+          "score": 28.36,
+          "status": "available",
+          "reasons": [
+            "organization-shortage"
+          ],
+          "salary": 3850,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 3850,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        }
+      ],
+      "plan": {
+        "playerIds": [
+          "wjg5rik",
+          "oh8y2o1"
+        ],
+        "proposals": [
+          {
+            "playerId": "wjg5rik",
+            "name": "前田 悠伍",
+            "salary": 1100,
+            "years": 1
+          },
+          {
+            "playerId": "oh8y2o1",
+            "name": "菅井 信也",
+            "salary": 1400,
+            "years": 1
+          }
+        ],
+        "selections": [
+          {
+            "playerId": "wjg5rik",
+            "role": "先発",
+            "score": 36.15,
+            "reasons": [
+              "organization-shortage"
+            ]
+          },
+          {
+            "playerId": "oh8y2o1",
+            "role": "先発",
+            "score": 33.28,
+            "reasons": [
+              "organization-shortage"
+            ]
+          }
+        ],
+        "skipped": [
+          {
+            "playerId": "mr4es0a",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "lm9d65l",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "d38qoi0",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "xf759o2",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "hdmztlh",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "inn86rh",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "k7r58az",
+            "reason": "need-covered"
+          },
+          {
+            "playerId": "yuikjit",
+            "reason": "need-covered"
+          }
+        ],
+        "scope": "club-only-no-competition-or-consent"
+      }
+    },
+    {
+      "teamId": 8,
+      "roster": {
+        "controlledCount": 21,
+        "developmentCount": 12,
+        "uncertainCount": 0,
+        "reservedControlledCount": 0
+      },
+      "needs": [
+        {
+          "role": "先発",
+          "count": 0,
+          "developmentCount": 1,
+          "countMinimum": 12,
+          "countShortage": 12,
+          "operatingMinimum": 6,
+          "currentBaseline": 0,
+          "futureBaseline": 61.76,
+          "abilityShortage": 60,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "中継ぎ",
+          "count": 8,
+          "developmentCount": 5,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 66.98,
+          "futureBaseline": 91,
+          "abilityShortage": 0,
+          "youngCount": 4,
+          "veteranCount": 2
+        },
+        {
+          "role": "抑え",
+          "count": 1,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 1,
+          "operatingMinimum": 1,
+          "currentBaseline": 68.08,
+          "futureBaseline": 68.08,
+          "abilityShortage": 0,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "捕手",
+          "count": 0,
+          "developmentCount": 2,
+          "countMinimum": 6,
+          "countShortage": 6,
+          "operatingMinimum": 3,
+          "currentBaseline": 0,
+          "futureBaseline": 64,
+          "abilityShortage": 60,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "遊撃手",
+          "count": 1,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 1,
+          "operatingMinimum": 1,
+          "currentBaseline": 51.55,
+          "futureBaseline": 60,
+          "abilityShortage": 8.45,
+          "youngCount": 0,
+          "veteranCount": 1
+        },
+        {
+          "role": "二塁手",
+          "count": 2,
+          "developmentCount": 1,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 51.88,
+          "futureBaseline": 59,
+          "abilityShortage": 8.12,
+          "youngCount": 1,
+          "veteranCount": 1
+        },
+        {
+          "role": "三塁手",
+          "count": 1,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 1,
+          "operatingMinimum": 1,
+          "currentBaseline": 48.76,
+          "futureBaseline": 60,
+          "abilityShortage": 11.24,
+          "youngCount": 0,
+          "veteranCount": 1
+        },
+        {
+          "role": "一塁手",
+          "count": 2,
+          "developmentCount": 2,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 52.7,
+          "futureBaseline": 69,
+          "abilityShortage": 7.3,
+          "youngCount": 1,
+          "veteranCount": 0
+        },
+        {
+          "role": "外野手",
+          "count": 6,
+          "developmentCount": 1,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 48.88,
+          "futureBaseline": 63,
+          "abilityShortage": 11.12,
+          "youngCount": 3,
+          "veteranCount": 1
+        }
+      ],
+      "decision": "pass",
+      "reason": "constraints-or-no-upgrade",
+      "candidates": [
+        {
+          "playerId": "oi70xxn",
+          "name": "龍山 暖",
+          "role": "捕手",
+          "score": 90,
+          "status": "constrained",
+          "reasons": [
+            "organization-shortage",
+            "current-upgrade",
+            "全対象年度の追加余力が不足しています。"
+          ],
+          "salary": 600,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 600,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "wjg5rik",
+          "name": "前田 悠伍",
+          "role": "先発",
+          "score": 86.05,
+          "status": "constrained",
+          "reasons": [
+            "organization-shortage",
+            "current-upgrade",
+            "全対象年度の追加余力が不足しています。"
+          ],
+          "salary": 1100,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1100,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "bbjv46a",
+          "name": "牧野 翔矢",
+          "role": "捕手",
+          "score": 83.88,
+          "status": "constrained",
+          "reasons": [
+            "organization-shortage",
+            "current-upgrade",
+            "全対象年度の追加余力が不足しています。"
+          ],
+          "salary": 1000,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1000,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "oh8y2o1",
+          "name": "菅井 信也",
+          "role": "先発",
+          "score": 83.33,
+          "status": "constrained",
+          "reasons": [
+            "organization-shortage",
+            "current-upgrade",
+            "future-upgrade",
+            "全対象年度の追加余力が不足しています。"
+          ],
+          "salary": 1400,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1400,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "l5fwxv3",
+          "name": "小島 大河",
+          "role": "捕手",
+          "score": 78.56,
+          "status": "constrained",
+          "reasons": [
+            "organization-shortage",
+            "current-upgrade",
+            "全対象年度の追加余力が不足しています。"
+          ],
+          "salary": 1600,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1600,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        }
+      ],
+      "plan": {
+        "playerIds": [],
+        "proposals": [],
+        "selections": [],
+        "skipped": [],
+        "scope": "club-only-no-competition-or-consent"
+      }
+    },
+    {
+      "teamId": 9,
+      "roster": {
+        "controlledCount": 62,
+        "developmentCount": 20,
+        "uncertainCount": 0,
+        "reservedControlledCount": 0
+      },
+      "needs": [
+        {
+          "role": "先発",
+          "count": 8,
+          "developmentCount": 1,
+          "countMinimum": 12,
+          "countShortage": 4,
+          "operatingMinimum": 6,
+          "currentBaseline": 60,
+          "futureBaseline": 85,
+          "abilityShortage": 0,
+          "youngCount": 2,
+          "veteranCount": 2
+        },
+        {
+          "role": "中継ぎ",
+          "count": 24,
+          "developmentCount": 9,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 68.54,
+          "futureBaseline": 87,
+          "abilityShortage": 0,
+          "youngCount": 10,
+          "veteranCount": 3
+        },
+        {
+          "role": "抑え",
+          "count": 1,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 1,
+          "operatingMinimum": 1,
+          "currentBaseline": 69.04,
+          "futureBaseline": 86,
+          "abilityShortage": 0,
+          "youngCount": 1,
+          "veteranCount": 0
+        },
+        {
+          "role": "捕手",
+          "count": 6,
+          "developmentCount": 1,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 62.35,
+          "futureBaseline": 67,
+          "abilityShortage": 0,
+          "youngCount": 3,
+          "veteranCount": 1
+        },
+        {
+          "role": "遊撃手",
+          "count": 3,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 55,
+          "futureBaseline": 60,
+          "abilityShortage": 5,
+          "youngCount": 0,
+          "veteranCount": 0
+        },
+        {
+          "role": "二塁手",
+          "count": 2,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 52.45,
+          "futureBaseline": 60,
+          "abilityShortage": 7.55,
+          "youngCount": 0,
+          "veteranCount": 1
+        },
+        {
+          "role": "三塁手",
+          "count": 2,
+          "developmentCount": 0,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 47,
+          "futureBaseline": 60,
+          "abilityShortage": 13,
+          "youngCount": 0,
+          "veteranCount": 1
+        },
+        {
+          "role": "一塁手",
+          "count": 7,
+          "developmentCount": 5,
+          "countMinimum": 2,
+          "countShortage": 0,
+          "operatingMinimum": 1,
+          "currentBaseline": 51,
+          "futureBaseline": 72,
+          "abilityShortage": 9,
+          "youngCount": 2,
+          "veteranCount": 1
+        },
+        {
+          "role": "外野手",
+          "count": 9,
+          "developmentCount": 4,
+          "countMinimum": 6,
+          "countShortage": 0,
+          "operatingMinimum": 3,
+          "currentBaseline": 50.12,
+          "futureBaseline": 72,
+          "abilityShortage": 9.88,
+          "youngCount": 3,
+          "veteranCount": 2
+        }
+      ],
+      "decision": "pass",
+      "reason": "constraints-or-no-upgrade",
+      "candidates": [
+        {
+          "playerId": "wjg5rik",
+          "name": "前田 悠伍",
+          "role": "先発",
+          "score": 34.82,
+          "status": "constrained",
+          "reasons": [
+            "organization-shortage",
+            "全対象年度の追加余力が不足しています。"
+          ],
+          "salary": 1100,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1100,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "oh8y2o1",
+          "name": "菅井 信也",
+          "role": "先発",
+          "score": 32.63,
+          "status": "constrained",
+          "reasons": [
+            "organization-shortage",
+            "全対象年度の追加余力が不足しています。"
+          ],
+          "salary": 1400,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1400,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "mr4es0a",
+          "name": "上田 大河",
+          "role": "先発",
+          "score": 32,
+          "status": "constrained",
+          "reasons": [
+            "organization-shortage",
+            "全対象年度の追加余力が不足しています。"
+          ],
+          "salary": 1250,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 1250,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "lm9d65l",
+          "name": "松本 晴",
+          "role": "先発",
+          "score": 27.92,
+          "status": "constrained",
+          "reasons": [
+            "organization-shortage",
+            "全対象年度の追加余力が不足しています。"
+          ],
+          "salary": 3600,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 3600,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        },
+        {
+          "playerId": "d38qoi0",
+          "name": "武内 夏暉",
+          "role": "先発",
+          "score": 26.54,
+          "status": "constrained",
+          "reasons": [
+            "organization-shortage",
+            "全対象年度の追加余力が不足しています。"
+          ],
+          "salary": 3850,
+          "years": 1,
+          "annualCosts": [
+            {
+              "season": 2027,
+              "salaryManYen": 3850,
+              "compensationManYen": 0
+            }
+          ],
+          "compensation": {
+            "cashManYen": 0,
+            "personnelRisk": false,
+            "rank": null
+          }
+        }
+      ],
+      "plan": {
+        "playerIds": [],
+        "proposals": [],
+        "selections": [],
+        "skipped": [],
+        "scope": "club-only-no-competition-or-consent"
+      }
+    }
+  ]
+}
