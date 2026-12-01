@@ -1,0 +1,33 @@
+
+ RUN  v2.1.9 /workspace/baseball-manager
+
+ ❯ src/engine/__tests__/postingMarketInputs.test.js (10 tests | 1 failed | 9 skipped) 645ms
+   × extracts real master identity and measured career inputs without changing the roster 644ms
+     → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/__tests__/postingMarketInputs.test.js > extracts real master identity and measured career inputs without changing the roster
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/engine/__tests__/postingMarketInputs.test.js:64:117
+     62|   const f = postingMarketInputs(toAnnualState(w), 'request');
+     63|   expect(f.sourcePlayerId).toBe(p.realPlayerId); expect(f.sourcePlayer…
+     64|   expect(f.personality.overseas.recorded).toBe(false); expect(f.perfor…
+       |                                                                                                                     ^
+     65|   expect(w.teams).toEqual(before);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  15:37:36
+   Duration  4.45s (transform 2.32s, setup 0ms, collect 3.55s, tests 645ms, environment 0ms, prepare 87ms)
+

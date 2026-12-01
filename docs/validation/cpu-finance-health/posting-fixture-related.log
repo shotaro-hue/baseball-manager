@@ -1,0 +1,30 @@
+
+ RUN  v2.1.9 /workspace/baseball-manager
+
+ ✓ src/hooks/useGameState.economyPosting.test.js (24 tests) 8011ms
+   ✓ recovers a published retirement/posting result on the same screen without another publication 691ms
+   ✓ generates annual wishes through the inbox, saves them once, then uses the existing GM decision and market path 1064ms
+   ✓ keeps generation confirmation on write failure and retries the same wishes 680ms
+   ✓ uses real opening-roster identities and pairs controlled approval with development rejection 545ms
+   ✓ annual retirement entry saves the CPU posting phase but blocks unfinished year processing with an actionable reason 456ms
+   ✓ annual entry publishes reserved retirements, career details and CPU posting in one durable root 607ms
+   ✓ keeps both retirement career and posting unpublished after failure, and retries the same candidate 964ms
+   ✓ holds the retirement/posting barrier and rejects old sessions, duplicate preparation and unmount 351ms
+   ✓ holds the common mutation barrier while the annual posting candidate yields, including duplicate calls 469ms
+ ✓ src/engine/__tests__/generatedPostingMarket.test.js (23 tests) 2516ms
+   ✓ uses actual opening-roster qualifications and abilities, preserving unknown overseas preferences 307ms
+   ✓ keeps generated no-offer, its inputs and old-scope replay across two historical seasons 311ms
+   ✓ evaluates actual starter pitching abilities and saved performance through the native command 306ms
+ ✓ src/components/hub/HubShell.navigation.test.js (22 tests) 188ms
+ ✓ src/engine/__tests__/postingMarketInputs.test.js (11 tests) 1468ms
+   ✓ extracts real master identity and measured career inputs without changing the roster 399ms
+   ✓ keeps an unrecorded real career missing regardless of active or farm placement 303ms
+ ✓ src/engine/__tests__/postingMarketModel.test.js (16 tests) 1051ms
+ ✓ src/engine/__tests__/postingMarketNumericCompatibility.test.js (15 tests) 565ms
+ ✓ src/engine/__tests__/postingMarketNumbers.test.js (12 tests) 4ms
+
+ Test Files  7 passed (7)
+      Tests  123 passed (123)
+   Start at  15:38:42
+   Duration  27.21s (transform 3.36s, setup 0ms, collect 11.93s, tests 13.80s, environment 1ms, prepare 400ms)
+
