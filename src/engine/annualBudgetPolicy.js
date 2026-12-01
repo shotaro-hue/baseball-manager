@@ -21,7 +21,8 @@ export function annualBudgetHorizon(spending) {
 }
 function approval(input, policy, precedingApproved) {
   const { allocationPercent, smoothingYears, maxChangePercent } = policy;
-  if (!id(policy.policyVersion) || ![allocationPercent, maxChangePercent].every(n => Number.isInteger(n) && n >= 0 && n <= 100)
+  if (!id(policy.policyVersion) || !(Number.isInteger(allocationPercent) && allocationPercent >= 0 && allocationPercent <= 100)
+    || !(maxChangePercent === null || Number.isInteger(maxChangePercent) && maxChangePercent >= 0 && maxChangePercent <= 100)
     || !Number.isInteger(smoothingYears) || smoothingYears < 1 || smoothingYears > 3
     || !['profile', 'observed'].includes(input.source) || !Array.isArray(input.operatingSurplusesManYen)
     || input.operatingSurplusesManYen.length !== smoothingYears || !input.operatingSurplusesManYen.every(Number.isSafeInteger)
@@ -32,7 +33,7 @@ function approval(input, policy, precedingApproved) {
   const effectivePrevious=precedingApproved === undefined ? input.previousApprovedManYen : precedingApproved;
   const total = input.operatingSurplusesManYen.reduce((a,n)=>a+BigInt(n),0n);
   let amount = (total > 0n ? total : 0n) * BigInt(allocationPercent) / BigInt(100 * smoothingYears) + BigInt(input.supportManYen);
-  if (effectivePrevious !== null) {
+  if (effectivePrevious !== null && maxChangePercent !== null) {
     const prior=BigInt(effectivePrevious), lower=(prior*BigInt(100-maxChangePercent)+99n)/100n, upper=prior*BigInt(100+maxChangePercent)/100n;
     amount = amount < lower ? lower : amount > upper ? upper : amount;
   }
@@ -47,15 +48,27 @@ function quoteBudgetPolicy(world, policy, budgetSeason) {
     || !year(world.year) || !year(budgetSeason) || world.year !== e.clock?.season
     || spending?.budgetSeason !== world.year + Number(e.clock?.phase === 'offseason') || !Array.isArray(policy?.forecasts)) fail();
   const supplements = inspectAnnualIncome(toAnnualState(world)); // Never repair an invalid input world.
-  const end=annualBudgetHorizon({...spending,budgetSeason}), teams=new Map(), typed=new Set();
-  for (const t of world.teams) { if(!id(t.id)||typed.has(String(t.id)))fail(); typed.add(String(t.id)); teams.set(t.id,t); }
+  const end=annualBudgetHorizon({...spending,budgetSeason});
+  return quoteApprovals(world.teams.map(t=>t.id),budgetSeason,end,policy,supplements);
+}
+
+// New-game only. No synthetic world/ledger and no legacy wallet as evidence.
+export function quoteInitialAnnualBudgetPolicy(teams, season, policy) {
+  if(!year(season)||!year(season+7)||!policy||!Array.isArray(teams)||!teams.length)fail();
+  return quoteApprovals(teams.map(t=>t?.id),season,season+7,policy,[]);
+}
+
+function quoteApprovals(teamIds,budgetSeason,end,policy,supplements) {
+  const teams=new Set(),typed=new Set();
+  for(const teamId of teamIds){if(!id(teamId)||typed.has(String(teamId)))fail();typed.add(String(teamId));teams.add(teamId);}
+  if(!Array.isArray(policy.forecasts))fail();
   const forecasts=new Map();
   for(const f of policy.forecasts){
     if(!f||!teams.has(f.teamId)||!year(f.season)||f.season<budgetSeason||f.season>end||forecasts.has(key(f.teamId,f.season)))fail();
     forecasts.set(key(f.teamId,f.season),f);
   }
   const authorizations=[],budgetPolicies=[],rosterRequirements=[];
-  for(const teamId of teams.keys()){
+  for(const teamId of teams){
     let precedingApproved;
     for(let season=budgetSeason;season<=end;season++){
       const f=forecasts.get(key(teamId,season));if(!f)fail();

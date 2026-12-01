@@ -1,6 +1,6 @@
 import { TEAM_DEFS, SEASON_GAMES } from '../constants';
 import { toAnnualState } from './contractEconomy';
-import { annualBudgetHorizon, quoteNextAnnualBudgetPolicy } from './annualBudgetPolicy';
+import { annualBudgetHorizon, quoteNextAnnualBudgetPolicy, quoteInitialAnnualBudgetPolicy } from './annualBudgetPolicy';
 import { validateClubFinance, startClubFinance, forecastClubFinance } from './clubFinance';
 import { generateSeasonSchedule } from './scheduleGen';
 
@@ -108,4 +108,40 @@ export function forecastNextAnnualBudget(world, { policy: inputPolicy, financeHi
     smoothingYears: settings.smoothingYears, maxChangePercent: settings.maxChangePercent, forecasts };
   const quote = quoteNextAnnualBudgetPolicy(world, policy);
   return { budgetSeason, endSeason, policy, evidence, quote };
+}
+
+// Explicit candidate, never automatically installed into a new or saved game.
+// 100% is the modeled operating resource AFTER non-payroll costs, not revenue.
+export const OPERATING_SURPLUS_BUDGET_SETTINGS = Object.freeze({ policyVersion: 'operating-surplus-v1',
+  allocationPercent: 100, smoothingYears: 1, maxChangePercent: null });
+
+// New-game profile estimates. There is no observed history to smooth here;
+// callers must select the settings and each club's support explicitly.
+export function forecastInitialAnnualBudget(teams, season, settings) {
+  if (!Number.isInteger(season) || season < 1 || season + 7 > 9999 || !Array.isArray(teams)
+    || settings?.smoothingYears !== 1 || !Array.isArray(settings.supports)) fail();
+  const ordered = [...teams].sort((a,b)=>a.id-b.id);
+  if (ordered.length !== TEAM_DEFS.length || ordered.some((t,i)=>t.id!==TEAM_DEFS[i].id || t.league!==TEAM_DEFS[i].league)) fail();
+  const supports = new Map();
+  for (const row of settings.supports) {
+    if (!row || !ordered.some(t=>t.id===row.teamId) || supports.has(row.teamId) || !money(row.supportManYen)) fail();
+    supports.set(row.teamId,row.supportManYen);
+  }
+  if (supports.size !== ordered.length) fail();
+  const forecasts=[], evidence=[], schedules=new Map();
+  for (const team of ordered) for (let year=season; year<=season+7; year++) {
+    if (!schedules.has(year)) schedules.set(year,generateSeasonSchedule(year,ordered));
+    // Same neutral performance and known commercial profile as future samples
+    // in forecastNextAnnualBudget. Never treat prior-season receipts as opening income.
+    const normal=startClubFinance({...team,wins:0,losses:0,draws:0},year);
+    const estimate=forecastClubFinance(normal,schedules.get(year));
+    const range=estimate.operatingSurplus;
+    forecasts.push({teamId:team.id,season:year,source:'profile',operatingSurplusesManYen:[range.min],
+      supportManYen:supports.get(team.id),previousApprovedManYen:null});
+    evidence.push({teamId:team.id,season:year,source:'estimated',basis:'profile',range:{...range},
+      revenue:estimate.revenue,operatingCosts:estimate.operatingCosts,completeSchedule:estimate.completeSchedule});
+  }
+  const policy={policyVersion:settings.policyVersion,allocationPercent:settings.allocationPercent,
+    smoothingYears:settings.smoothingYears,maxChangePercent:settings.maxChangePercent,forecasts};
+  return {budgetSeason:season,endSeason:season+7,policy,evidence,quote:quoteInitialAnnualBudgetPolicy(ordered,season,policy)};
 }
