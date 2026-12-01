@@ -1,0 +1,96 @@
+
+ RUN  v2.1.9 /workspace/baseball-manager
+
+ ❯ src/engine/__tests__/annualOperatingBudget.test.js (8 tests | 8 failed) 122ms
+   × generates revenue-backed initial approvals instead of the million fixture and carries the same rule to next year 10ms
+     → expected undefined to be type of 'function'
+   × keeps the real SB guarantee and initial funding deficit visible under the candidate 1ms
+     → expected undefined to be type of 'function'
+   × allows explicit unrestricted changes to recover from zero without reinterpreting numeric change limits 107ms
+     → 年度予算の根拠・係数・全審査年度を確認してください。
+   × refuses missing-policy initial observations without repairing the source 1ms
+     → expected undefined to be type of 'function'
+   × refuses incomplete initial observations without repairing the source 1ms
+     → expected undefined to be type of 'function'
+   × refuses bad-year initial observations without repairing the source 1ms
+     → expected undefined to be type of 'function'
+   × refuses unsupported-smoothing initial observations without repairing the source 0ms
+     → expected undefined to be type of 'function'
+   × refuses invalid-percent initial observations without repairing the source 0ms
+     → expected undefined to be type of 'function'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/__tests__/annualOperatingBudget.test.js > generates revenue-backed initial approvals instead of the million fixture and carries the same rule to next year
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ src/engine/__tests__/annualOperatingBudget.test.js:17:77
+     15|  randomRoot:{algorithmVersion:1,seed:'operating-budget'}});}
+     16| it('generates revenue-backed initial approvals instead of the million …
+     17|  const {forecastInitialAnnualBudget:initial}=await module();expect(ini…
+       |                                                                             ^
+     18|  const t=teams(),before=structuredClone(t),r=initial(t,2026,settings(t…
+     19|  w.schedule=generateSeasonSchedule(w.year,w.teams);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/engine/__tests__/annualOperatingBudget.test.js > keeps the real SB guarantee and initial funding deficit visible under the candidate
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ src/engine/__tests__/annualOperatingBudget.test.js:31:77
+     29| });
+     30| it('keeps the real SB guarantee and initial funding deficit visible un…
+     31|  const {forecastInitialAnnualBudget:initial}=await module();expect(ini…
+       |                                                                             ^
+     32|  const t=teams(),w=create(t,initial(t,2026,settings(t)).quote),s=toAnn…
+     33|  const sb=quoteAnnualSpendingPlan(s.spending).find(r=>r.teamId===6&&r.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/engine/__tests__/annualOperatingBudget.test.js > allows explicit unrestricted changes to recover from zero without reinterpreting numeric change limits
+Error: 年度予算の根拠・係数・全審査年度を確認してください。
+ ❯ fail src/engine/annualBudgetPolicy.js:6:28
+      4| import { inspectAnnualIncome } from './annualIncome';
+      5| 
+      6| const fail = () => { throw new Error('年度予算の根拠・係数・全審査年度…
+       |                            ^
+      7| const year = n => Number.isInteger(n) && n >= 1 && n <= 9999;
+      8| const money = n => Number.isSafeInteger(n) && n >= 0;
+ ❯ approval src/engine/annualBudgetPolicy.js:30:63
+ ❯ quoteBudgetPolicy src/engine/annualBudgetPolicy.js:62:28
+ ❯ quoteAnnualBudgetPolicy src/engine/annualBudgetPolicy.js:78:10
+ ❯ src/engine/__tests__/annualOperatingBudget.test.js:43:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/engine/__tests__/annualOperatingBudget.test.js > refuses missing-policy initial observations without repairing the source
+ FAIL  src/engine/__tests__/annualOperatingBudget.test.js > refuses incomplete initial observations without repairing the source
+ FAIL  src/engine/__tests__/annualOperatingBudget.test.js > refuses bad-year initial observations without repairing the source
+ FAIL  src/engine/__tests__/annualOperatingBudget.test.js > refuses unsupported-smoothing initial observations without repairing the source
+ FAIL  src/engine/__tests__/annualOperatingBudget.test.js > refuses invalid-percent initial observations without repairing the source
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ src/engine/__tests__/annualOperatingBudget.test.js:48:77
+     46| });
+     47| it.each(['missing-policy','incomplete','bad-year','unsupported-smoothi…
+     48|  const {forecastInitialAnnualBudget:initial}=await module();expect(ini…
+       |                                                                             ^
+     49|  let t=teams(),season=2026,p=settings(t);if(kind==='missing-policy')p=…
+     50|  if(kind==='bad-year')season=0;if(kind==='unsupported-smoothing')p.smo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  15:11:31
+   Duration  5.16s (transform 3.24s, setup 0ms, collect 4.47s, tests 122ms, environment 0ms, prepare 146ms)
+
