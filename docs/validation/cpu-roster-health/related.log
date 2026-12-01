@@ -1,0 +1,30 @@
+
+ RUN  v2.1.9 /workspace/baseball-manager
+
+ ✓ src/engine/__tests__/annualCpuContracts.test.js (13 tests) 1263ms
+   ✓ refuses new CPU settlement before saved growth, without touching old turn replies 381ms
+ ✓ src/engine/__tests__/annualCpuContracts.faReview.test.js (5 tests) 1786ms
+   ✓ CPU budget failure declares qualified domestic FA with formal ranks, market and history after reload 608ms
+   ✓ settles all eleven CPU clubs with three-plus ties and rejects a late-club defect atomically 752ms
+ ✓ src/engine/__tests__/annualCpuContracts.reviewFix.test.js (8 tests) 3110ms
+   ✓ excludes a ledger-committed weak player from release and rookie reservations (legacy=false) 637ms
+   ✓ excludes a ledger-committed weak player from release and rookie reservations (legacy=true) 339ms
+   ✓ does not spend another renewal budget on a replacement for an already contracted player 406ms
+   ✓ leaves the observed replacement available for the other CPU club that actually needs it 1000ms
+ ✓ src/engine/__tests__/annualCpuReinforcement.lifecycle.test.js (5 tests) 538ms
+   ✓ excludes official FA declaration and overseas departure, preserving rank and histories 307ms
+ ✓ src/engine/__tests__/annualCpuContracts.rosterHealth.test.js (3 tests) 314ms
+ ✓ src/engine/__tests__/annualCpuContracts.planningReview.test.js (2 tests) 566ms
+   ✓ uses ledger expiry for native CPU replacement planning despite the projected signed year 521ms
+ ✓ src/engine/__tests__/annualCpuContracts.admissionReview.test.js (3 tests) 413ms
+ ✓ src/engine/__tests__/annualCpuContracts.performance.test.js (2 tests) 343ms
+ ✓ src/engine/__tests__/annualCpuRenewalPriority.test.js (6 tests) 11ms
+ ✓ src/engine/__tests__/annualCpuContracts.minimumReview.test.js (1 test) 99ms
+ ✓ src/engine/__tests__/annualCpuContracts.legacyReview.test.js (1 test) 278ms
+ ✓ tests/cpu-reinforcement.integration.test.js (1 test) 70419ms
+   ✓ evaluates all eleven CPU clubs through real offseason producers and cold save restore without publishing judgments 21193ms
+
+ Test Files  12 passed (12)
+      Tests  50 passed (50)
+   Start at  23:12:40
+   Duration  80.16s (transform 4.05s, setup 0ms, collect 16.02s, tests 79.14s, environment 2ms, prepare 2.00s)

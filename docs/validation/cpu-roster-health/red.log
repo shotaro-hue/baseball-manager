@@ -1,0 +1,77 @@
+
+ RUN  v2.1.9 /workspace/baseball-manager
+
+ ❯ src/engine/__tests__/annualCpuContracts.rosterHealth.test.js (3 tests | 3 failed) 196ms
+   × funds affordable necessary roles before a redundant expensive low-ID renewal 102ms
+     → expected [ 'a-expensive' ] to deeply equal [ 'b-catcher', 'c-catcher', …(2) ]
+   × does not spend operating-roster funding on an earlier development renewal 26ms
+     → expected [ 'a-development', 'b-catcher', …(1) ] to deeply equal [ 'b-catcher', 'c-catcher', …(2) ]
+   × prioritizes a scarce role over extra depth and never invents employment after rejection 67ms
+     → expected [ 'a-extra', 'b-catcher', 'c-catcher' ] to include 'e-short'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/__tests__/annualCpuContracts.rosterHealth.test.js > funds affordable necessary roles before a redundant expensive low-ID renewal
+AssertionError: expected [ 'a-expensive' ] to deeply equal [ 'b-catcher', 'c-catcher', …(2) ]
+
+- Expected
++ Received
+
+  Array [
+-   "b-catcher",
+-   "c-catcher",
+-   "d-catcher",
+-   "e-short",
++   "a-expensive",
+  ]
+
+ ❯ src/engine/__tests__/annualCpuContracts.rosterHealth.test.js:28:20
+     26| it('funds affordable necessary roles before a redundant expensive low-…
+     27|  const w=winter([player('a-expensive','捕手',4000),...cheap()]),before…
+     28|  expect(future(n)).toEqual(['b-catcher','c-catcher','d-catcher','e-sho…
+       |                    ^
+     29|  expect(n.faPool.map(p=>p.id)).toContain('a-expensive');expect(w).toEq…
+     30|  expect(n.contractEconomy.engine.spending.authorizations.map(a=>a.appr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/engine/__tests__/annualCpuContracts.rosterHealth.test.js > does not spend operating-roster funding on an earlier development renewal
+AssertionError: expected [ 'a-development', 'b-catcher', …(1) ] to deeply equal [ 'b-catcher', 'c-catcher', …(2) ]
+
+- Expected
++ Received
+
+  Array [
++   "a-development",
+    "b-catcher",
+    "c-catcher",
+-   "d-catcher",
+-   "e-short",
+  ]
+
+ ❯ src/engine/__tests__/annualCpuContracts.rosterHealth.test.js:36:20
+     34| it('does not spend operating-roster funding on an earlier development …
+     35|  const n=run(winter([player('a-development','捕手',2000,{isIkusei:true…
+     36|  expect(future(n)).toEqual(['b-catcher','c-catcher','d-catcher','e-sho…
+       |                    ^
+     37|  expect(n.faPool.find(p=>p.id==='a-development')).toMatchObject({isIku…
+     38| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/engine/__tests__/annualCpuContracts.rosterHealth.test.js > prioritizes a scarce role over extra depth and never invents employment after rejection
+AssertionError: expected [ 'a-extra', 'b-catcher', 'c-catcher' ] to include 'e-short'
+ ❯ src/engine/__tests__/annualCpuContracts.rosterHealth.test.js:41:20
+     39| it('prioritizes a scarce role over extra depth and never invents emplo…
+     40|  const n=run(winter([...cheap(),player('a-extra','捕手',1000)],{budget…
+     41|  expect(future(n)).toContain('e-short');expect(future(n)).toHaveLength…
+       |                    ^
+     42|  expect(n.contractEconomy.engine.transactions.at(-1).cpuContracts.rows…
+     43| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  23:09:41
+   Duration  1.65s (transform 579ms, setup 0ms, collect 1.01s, tests 196ms, environment 0ms, prepare 101ms)

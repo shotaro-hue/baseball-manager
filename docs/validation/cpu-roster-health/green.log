@@ -1,0 +1,10 @@
+
+ RUN  v2.1.9 /workspace/baseball-manager
+
+ ✓ src/engine/__tests__/annualCpuRenewalPriority.test.js (7 tests) 12ms
+ ✓ src/engine/__tests__/annualCpuContracts.rosterHealth.test.js (6 tests) 562ms
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  23:15:40
+   Duration  1.78s (transform 529ms, setup 0ms, collect 1.06s, tests 574ms, environment 0ms, prepare 217ms)
