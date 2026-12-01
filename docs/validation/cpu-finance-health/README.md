@@ -127,3 +127,11 @@ GitHub必須CIは提出PR本文の同一最新HEADの結果を正本とする。
 HEAD117471feのCI #765では5122成功/1失敗/既存skip2。失敗は既存postingMarketInputs.testの実名球歴assert。ランダム最適化後の一軍先頭支配下を使うfixtureが、球歴未記録の選手も選ぶため、製品が正しくsaved-career=falseを返してもtrue期待で失敗していた。対象製品/fixture/testは着手mainから無変更。seed ['posting-fixture',20] で矢野泰二郎が選ばれ、元assertの同一失敗を固定再現した（REDは -t で該当1件のみ選択した記録であり、skip定義追加ではない）。
 
 fixtureに実在IDの明示選択を追加。一二軍配置の変動に影響されないよう両配列から探し、既存呼出の先頭選択は不変。元テストは中村悠平（過去球歴あり）を指定し、全assertを維持。球歴未記録の矢野の対照も追加し、過去球歴を捏造せず当年行だけであることを検証する。製品ロジック・timeout/retry/CIは変更しない。関連結果は[固定RED](./posting-fixture-red.log)・[fixture利用/市場関連GREEN](./posting-fixture-related.log)。これは失敗原因を修正した新HEADのCI確認であり、理由なし再実行ではない。
+
+## 財務E2Eの操作準備確認
+
+HEAD133f0398のCI #766は単体/統合5124成功・既存skip2、財務E2Eは51/52成功でWebKit1440の価格確定直後hash比較1件が失敗。traceを実取得して、実保存hashはbeforeと同一、画面も自動4100/下書3300で確認パネルが開いたまま（確定callbackの結果なし）と確認した。よって保存済み価格の消失と断定しない。第2回の確認を開いて即座に確定クリックしており、第1回に既存のheading focus完了assertが第2回にはなかった。
+
+新DOMからクリック座標を選ぶ間に確認フォーカス/描画が更新されている。WebKitの操作準備未同期によるクリック不達を疑い、第1回と同じheading.toBeFocused assertionを第2回にも追加した。具体的なroot scroll機序や最終button座標不一致はtraceから立証できず、その断定はしない。[観測とtrace hash](./finance-focus-evidence.json)。保存policy/製品UI/期待hash/再読込/エラーassert/timeout/retry/CI設定は不変。
+
+ローカルはDebian13、Playwright Chromium1194/WebKit2215。WebKit不足依存は署名済みAPTから/tmpに展開し、ユーザー所有のbrowser bundleへ追加。システムは変更せず、同じWebKit pw_run.shを一時configのexecutablePathで指定して実ブラウザを起動した。assertやrunnerの待機時間は緩めていない。修正前1440は1回PASSで、ローカルでの同じ失敗の再現は未達（RED根拠はCI trace）。修正後は360/390/1440×Chromium/WebKitの全6件成功、worker1/retry0、2.0分。[修正前1件](./finance-focus-before.log) / [修正後6件](./finance-focus-green.log)。これは実機Safariの検証ではない。
