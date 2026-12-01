@@ -1,0 +1,212 @@
+{
+  "seed": 20261130,
+  "scope": "Opening getFaProgress v2, all CPU controlled and development players; no simulated service accrual",
+  "cpuPlayers": 981,
+  "zeroDays": 116,
+  "positiveDays": 865,
+  "domesticEligible": 72,
+  "overseasEligible": 45,
+  "marketOutcomes": {
+    "before": [
+      {
+        "seed": 20261129,
+        "marketSize": 103,
+        "outcomes": {
+          "renewed": 816,
+          "continuing": 33,
+          "expiry": 99,
+          "domestic-fa": 4
+        }
+      },
+      {
+        "seed": 20261130,
+        "marketSize": 158,
+        "outcomes": {
+          "renewed": 746,
+          "continuing": 33,
+          "expiry": 156,
+          "domestic-fa": 2
+        }
+      },
+      {
+        "seed": 20261201,
+        "marketSize": 91,
+        "outcomes": {
+          "renewed": 816,
+          "continuing": 32,
+          "expiry": 89,
+          "domestic-fa": 2
+        }
+      },
+      {
+        "seed": 20261202,
+        "marketSize": 157,
+        "outcomes": {
+          "renewed": 747,
+          "continuing": 34,
+          "expiry": 153,
+          "domestic-fa": 4
+        }
+      },
+      {
+        "seed": 20261203,
+        "marketSize": 141,
+        "outcomes": {
+          "renewed": 761,
+          "continuing": 34,
+          "expiry": 137,
+          "domestic-fa": 4
+        }
+      }
+    ],
+    "after": [
+      {
+        "seed": 20261129,
+        "marketSize": 0,
+        "outcomes": {
+          "renewed": 919,
+          "continuing": 33
+        }
+      },
+      {
+        "seed": 20261130,
+        "marketSize": 0,
+        "outcomes": {
+          "renewed": 904,
+          "continuing": 33
+        }
+      },
+      {
+        "seed": 20261201,
+        "marketSize": 0,
+        "outcomes": {
+          "renewed": 907,
+          "continuing": 31
+        }
+      },
+      {
+        "seed": 20261202,
+        "marketSize": 0,
+        "outcomes": {
+          "renewed": 904,
+          "continuing": 34
+        }
+      },
+      {
+        "seed": 20261203,
+        "marketSize": 0,
+        "outcomes": {
+          "renewed": 902,
+          "continuing": 34
+        }
+      }
+    ]
+  },
+  "examples": [
+    {
+      "name": "森原 康平",
+      "realPlayerId": "npb:93195134",
+      "progress": {
+        "ruleVersion": 2,
+        "evidenceVersion": 1,
+        "recorded": true,
+        "estimated": true,
+        "days": 916,
+        "basis": {
+          "kind": "official",
+          "method": "npb-2025-qualified",
+          "sourceIds": [
+            "https://npb.jp/announcement/2025/fa_qualified.html"
+          ],
+          "knownBy": "2026-03-27",
+          "checkedOn": "2026-11-05"
+        },
+        "daysBasis": {
+          "kind": "game-estimate",
+          "method": "opening-registration-model-v2",
+          "sourceIds": []
+        },
+        "domestic": {
+          "remainingDays": 0,
+          "years": 0,
+          "eligible": true
+        },
+        "overseas": {
+          "remainingDays": 389,
+          "years": 3,
+          "eligible": false
+        }
+      }
+    },
+    {
+      "name": "佐野 恵太",
+      "realPlayerId": "npb:91995134",
+      "progress": {
+        "ruleVersion": 2,
+        "evidenceVersion": 1,
+        "recorded": true,
+        "estimated": true,
+        "days": 1057,
+        "basis": {
+          "kind": "official",
+          "method": "npb-2025-qualified",
+          "sourceIds": [
+            "https://npb.jp/announcement/2025/fa_qualified.html"
+          ],
+          "knownBy": "2026-03-27",
+          "checkedOn": "2026-11-05"
+        },
+        "daysBasis": {
+          "kind": "game-estimate",
+          "method": "opening-registration-model-v2",
+          "sourceIds": []
+        },
+        "domestic": {
+          "remainingDays": 0,
+          "years": 0,
+          "eligible": true
+        },
+        "overseas": {
+          "remainingDays": 248,
+          "years": 2,
+          "eligible": false
+        }
+      }
+    },
+    {
+      "name": "戸柱 恭孝",
+      "realPlayerId": "npb:41245132",
+      "progress": {
+        "ruleVersion": 2,
+        "evidenceVersion": 1,
+        "recorded": true,
+        "estimated": true,
+        "days": 801,
+        "basis": {
+          "kind": "official",
+          "method": "npb-2025-qualified",
+          "sourceIds": [
+            "https://npb.jp/announcement/2025/fa_qualified.html"
+          ],
+          "knownBy": "2026-03-27",
+          "checkedOn": "2026-11-05"
+        },
+        "daysBasis": {
+          "kind": "game-estimate",
+          "method": "opening-registration-model-v2",
+          "sourceIds": []
+        },
+        "domestic": {
+          "remainingDays": 0,
+          "years": 0,
+          "eligible": true
+        },
+        "overseas": {
+          "remainingDays": 0,
+          "years": 0,
+          "eligible": true
+        }
+      }
+    }
+  ]
+}
