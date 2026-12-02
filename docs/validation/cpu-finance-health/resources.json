@@ -1,0 +1,3964 @@
+{
+  "scope": "Fixed-roster/profile resource sensitivity across ten schedules. No games, growth, contracts, turnover, debt service, market or payroll payments simulated.",
+  "rows": [
+    {
+      "scenario": "initial",
+      "season": 2026,
+      "teamId": 0,
+      "revenue": 1681368,
+      "operatingCosts": 1136798,
+      "resource": 544570,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": 175720
+    },
+    {
+      "scenario": "initial",
+      "season": 2026,
+      "teamId": 1,
+      "revenue": 2260578,
+      "operatingCosts": 1472810,
+      "resource": 787768,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": 384848
+    },
+    {
+      "scenario": "initial",
+      "season": 2026,
+      "teamId": 2,
+      "revenue": 1408186,
+      "operatingCosts": 1027024,
+      "resource": 381162,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": 77542
+    },
+    {
+      "scenario": "initial",
+      "season": 2026,
+      "teamId": 3,
+      "revenue": 2774629,
+      "operatingCosts": 1941631,
+      "resource": 832998,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": 325558
+    },
+    {
+      "scenario": "initial",
+      "season": 2026,
+      "teamId": 4,
+      "revenue": 2885277,
+      "operatingCosts": 2091785,
+      "resource": 793492,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": 372322
+    },
+    {
+      "scenario": "initial",
+      "season": 2026,
+      "teamId": 5,
+      "revenue": 1899070,
+      "operatingCosts": 1439254,
+      "resource": 459816,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": 188636
+    },
+    {
+      "scenario": "initial",
+      "season": 2026,
+      "teamId": 6,
+      "revenue": 2659352,
+      "operatingCosts": 1946144,
+      "resource": 713208,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -9942
+    },
+    {
+      "scenario": "initial",
+      "season": 2026,
+      "teamId": 7,
+      "revenue": 1431452,
+      "operatingCosts": 961392,
+      "resource": 470060,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": 164255
+    },
+    {
+      "scenario": "initial",
+      "season": 2026,
+      "teamId": 8,
+      "revenue": 1343668,
+      "operatingCosts": 951464,
+      "resource": 392204,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": 44374
+    },
+    {
+      "scenario": "initial",
+      "season": 2026,
+      "teamId": 9,
+      "revenue": 1565758,
+      "operatingCosts": 1056799,
+      "resource": 508959,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": 145529
+    },
+    {
+      "scenario": "initial",
+      "season": 2026,
+      "teamId": 10,
+      "revenue": 2505770,
+      "operatingCosts": 1812162,
+      "resource": 693608,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": 241428
+    },
+    {
+      "scenario": "initial",
+      "season": 2026,
+      "teamId": 11,
+      "revenue": 1679905,
+      "operatingCosts": 1173911,
+      "resource": 505994,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": 163354
+    },
+    {
+      "scenario": "initial",
+      "season": 2027,
+      "teamId": 0,
+      "revenue": 1681368,
+      "operatingCosts": 1136798,
+      "resource": 544570,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": 175720
+    },
+    {
+      "scenario": "initial",
+      "season": 2027,
+      "teamId": 1,
+      "revenue": 2260578,
+      "operatingCosts": 1472810,
+      "resource": 787768,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": 384848
+    },
+    {
+      "scenario": "initial",
+      "season": 2027,
+      "teamId": 2,
+      "revenue": 1408186,
+      "operatingCosts": 1027024,
+      "resource": 381162,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": 77542
+    },
+    {
+      "scenario": "initial",
+      "season": 2027,
+      "teamId": 3,
+      "revenue": 2774629,
+      "operatingCosts": 1941631,
+      "resource": 832998,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": 325558
+    },
+    {
+      "scenario": "initial",
+      "season": 2027,
+      "teamId": 4,
+      "revenue": 2885277,
+      "operatingCosts": 2091785,
+      "resource": 793492,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": 372322
+    },
+    {
+      "scenario": "initial",
+      "season": 2027,
+      "teamId": 5,
+      "revenue": 1899070,
+      "operatingCosts": 1439254,
+      "resource": 459816,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": 188636
+    },
+    {
+      "scenario": "initial",
+      "season": 2027,
+      "teamId": 6,
+      "revenue": 2659352,
+      "operatingCosts": 1946144,
+      "resource": 713208,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -9942
+    },
+    {
+      "scenario": "initial",
+      "season": 2027,
+      "teamId": 7,
+      "revenue": 1431452,
+      "operatingCosts": 961392,
+      "resource": 470060,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": 164255
+    },
+    {
+      "scenario": "initial",
+      "season": 2027,
+      "teamId": 8,
+      "revenue": 1343668,
+      "operatingCosts": 951464,
+      "resource": 392204,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": 44374
+    },
+    {
+      "scenario": "initial",
+      "season": 2027,
+      "teamId": 9,
+      "revenue": 1565758,
+      "operatingCosts": 1056799,
+      "resource": 508959,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": 145529
+    },
+    {
+      "scenario": "initial",
+      "season": 2027,
+      "teamId": 10,
+      "revenue": 2505770,
+      "operatingCosts": 1812162,
+      "resource": 693608,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": 241428
+    },
+    {
+      "scenario": "initial",
+      "season": 2027,
+      "teamId": 11,
+      "revenue": 1679905,
+      "operatingCosts": 1173911,
+      "resource": 505994,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": 163354
+    },
+    {
+      "scenario": "initial",
+      "season": 2028,
+      "teamId": 0,
+      "revenue": 1681368,
+      "operatingCosts": 1136798,
+      "resource": 544570,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": 175720
+    },
+    {
+      "scenario": "initial",
+      "season": 2028,
+      "teamId": 1,
+      "revenue": 2260578,
+      "operatingCosts": 1472810,
+      "resource": 787768,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": 384848
+    },
+    {
+      "scenario": "initial",
+      "season": 2028,
+      "teamId": 2,
+      "revenue": 1408186,
+      "operatingCosts": 1027024,
+      "resource": 381162,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": 77542
+    },
+    {
+      "scenario": "initial",
+      "season": 2028,
+      "teamId": 3,
+      "revenue": 2774629,
+      "operatingCosts": 1941631,
+      "resource": 832998,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": 325558
+    },
+    {
+      "scenario": "initial",
+      "season": 2028,
+      "teamId": 4,
+      "revenue": 2885277,
+      "operatingCosts": 2091785,
+      "resource": 793492,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": 372322
+    },
+    {
+      "scenario": "initial",
+      "season": 2028,
+      "teamId": 5,
+      "revenue": 1899070,
+      "operatingCosts": 1439254,
+      "resource": 459816,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": 188636
+    },
+    {
+      "scenario": "initial",
+      "season": 2028,
+      "teamId": 6,
+      "revenue": 2659352,
+      "operatingCosts": 1946144,
+      "resource": 713208,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -9942
+    },
+    {
+      "scenario": "initial",
+      "season": 2028,
+      "teamId": 7,
+      "revenue": 1431452,
+      "operatingCosts": 961392,
+      "resource": 470060,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": 164255
+    },
+    {
+      "scenario": "initial",
+      "season": 2028,
+      "teamId": 8,
+      "revenue": 1343668,
+      "operatingCosts": 951464,
+      "resource": 392204,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": 44374
+    },
+    {
+      "scenario": "initial",
+      "season": 2028,
+      "teamId": 9,
+      "revenue": 1565758,
+      "operatingCosts": 1056799,
+      "resource": 508959,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": 145529
+    },
+    {
+      "scenario": "initial",
+      "season": 2028,
+      "teamId": 10,
+      "revenue": 2505770,
+      "operatingCosts": 1812162,
+      "resource": 693608,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": 241428
+    },
+    {
+      "scenario": "initial",
+      "season": 2028,
+      "teamId": 11,
+      "revenue": 1679905,
+      "operatingCosts": 1173911,
+      "resource": 505994,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": 163354
+    },
+    {
+      "scenario": "initial",
+      "season": 2029,
+      "teamId": 0,
+      "revenue": 1681368,
+      "operatingCosts": 1136798,
+      "resource": 544570,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": 175720
+    },
+    {
+      "scenario": "initial",
+      "season": 2029,
+      "teamId": 1,
+      "revenue": 2260578,
+      "operatingCosts": 1472810,
+      "resource": 787768,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": 384848
+    },
+    {
+      "scenario": "initial",
+      "season": 2029,
+      "teamId": 2,
+      "revenue": 1408186,
+      "operatingCosts": 1027024,
+      "resource": 381162,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": 77542
+    },
+    {
+      "scenario": "initial",
+      "season": 2029,
+      "teamId": 3,
+      "revenue": 2774629,
+      "operatingCosts": 1941631,
+      "resource": 832998,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": 325558
+    },
+    {
+      "scenario": "initial",
+      "season": 2029,
+      "teamId": 4,
+      "revenue": 2885277,
+      "operatingCosts": 2091785,
+      "resource": 793492,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": 372322
+    },
+    {
+      "scenario": "initial",
+      "season": 2029,
+      "teamId": 5,
+      "revenue": 1899070,
+      "operatingCosts": 1439254,
+      "resource": 459816,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": 188636
+    },
+    {
+      "scenario": "initial",
+      "season": 2029,
+      "teamId": 6,
+      "revenue": 2659352,
+      "operatingCosts": 1946144,
+      "resource": 713208,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -9942
+    },
+    {
+      "scenario": "initial",
+      "season": 2029,
+      "teamId": 7,
+      "revenue": 1431452,
+      "operatingCosts": 961392,
+      "resource": 470060,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": 164255
+    },
+    {
+      "scenario": "initial",
+      "season": 2029,
+      "teamId": 8,
+      "revenue": 1343668,
+      "operatingCosts": 951464,
+      "resource": 392204,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": 44374
+    },
+    {
+      "scenario": "initial",
+      "season": 2029,
+      "teamId": 9,
+      "revenue": 1565758,
+      "operatingCosts": 1056799,
+      "resource": 508959,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": 145529
+    },
+    {
+      "scenario": "initial",
+      "season": 2029,
+      "teamId": 10,
+      "revenue": 2505770,
+      "operatingCosts": 1812162,
+      "resource": 693608,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": 241428
+    },
+    {
+      "scenario": "initial",
+      "season": 2029,
+      "teamId": 11,
+      "revenue": 1679905,
+      "operatingCosts": 1173911,
+      "resource": 505994,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": 163354
+    },
+    {
+      "scenario": "initial",
+      "season": 2030,
+      "teamId": 0,
+      "revenue": 1681368,
+      "operatingCosts": 1136798,
+      "resource": 544570,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": 175720
+    },
+    {
+      "scenario": "initial",
+      "season": 2030,
+      "teamId": 1,
+      "revenue": 2260578,
+      "operatingCosts": 1472810,
+      "resource": 787768,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": 384848
+    },
+    {
+      "scenario": "initial",
+      "season": 2030,
+      "teamId": 2,
+      "revenue": 1408186,
+      "operatingCosts": 1027024,
+      "resource": 381162,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": 77542
+    },
+    {
+      "scenario": "initial",
+      "season": 2030,
+      "teamId": 3,
+      "revenue": 2774629,
+      "operatingCosts": 1941631,
+      "resource": 832998,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": 325558
+    },
+    {
+      "scenario": "initial",
+      "season": 2030,
+      "teamId": 4,
+      "revenue": 2885277,
+      "operatingCosts": 2091785,
+      "resource": 793492,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": 372322
+    },
+    {
+      "scenario": "initial",
+      "season": 2030,
+      "teamId": 5,
+      "revenue": 1899070,
+      "operatingCosts": 1439254,
+      "resource": 459816,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": 188636
+    },
+    {
+      "scenario": "initial",
+      "season": 2030,
+      "teamId": 6,
+      "revenue": 2659352,
+      "operatingCosts": 1946144,
+      "resource": 713208,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -9942
+    },
+    {
+      "scenario": "initial",
+      "season": 2030,
+      "teamId": 7,
+      "revenue": 1431452,
+      "operatingCosts": 961392,
+      "resource": 470060,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": 164255
+    },
+    {
+      "scenario": "initial",
+      "season": 2030,
+      "teamId": 8,
+      "revenue": 1343668,
+      "operatingCosts": 951464,
+      "resource": 392204,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": 44374
+    },
+    {
+      "scenario": "initial",
+      "season": 2030,
+      "teamId": 9,
+      "revenue": 1565758,
+      "operatingCosts": 1056799,
+      "resource": 508959,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": 145529
+    },
+    {
+      "scenario": "initial",
+      "season": 2030,
+      "teamId": 10,
+      "revenue": 2505770,
+      "operatingCosts": 1812162,
+      "resource": 693608,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": 241428
+    },
+    {
+      "scenario": "initial",
+      "season": 2030,
+      "teamId": 11,
+      "revenue": 1679905,
+      "operatingCosts": 1173911,
+      "resource": 505994,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": 163354
+    },
+    {
+      "scenario": "initial",
+      "season": 2031,
+      "teamId": 0,
+      "revenue": 1681368,
+      "operatingCosts": 1136798,
+      "resource": 544570,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": 175720
+    },
+    {
+      "scenario": "initial",
+      "season": 2031,
+      "teamId": 1,
+      "revenue": 2260578,
+      "operatingCosts": 1472810,
+      "resource": 787768,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": 384848
+    },
+    {
+      "scenario": "initial",
+      "season": 2031,
+      "teamId": 2,
+      "revenue": 1408186,
+      "operatingCosts": 1027024,
+      "resource": 381162,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": 77542
+    },
+    {
+      "scenario": "initial",
+      "season": 2031,
+      "teamId": 3,
+      "revenue": 2774629,
+      "operatingCosts": 1941631,
+      "resource": 832998,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": 325558
+    },
+    {
+      "scenario": "initial",
+      "season": 2031,
+      "teamId": 4,
+      "revenue": 2885277,
+      "operatingCosts": 2091785,
+      "resource": 793492,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": 372322
+    },
+    {
+      "scenario": "initial",
+      "season": 2031,
+      "teamId": 5,
+      "revenue": 1899070,
+      "operatingCosts": 1439254,
+      "resource": 459816,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": 188636
+    },
+    {
+      "scenario": "initial",
+      "season": 2031,
+      "teamId": 6,
+      "revenue": 2659352,
+      "operatingCosts": 1946144,
+      "resource": 713208,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -9942
+    },
+    {
+      "scenario": "initial",
+      "season": 2031,
+      "teamId": 7,
+      "revenue": 1431452,
+      "operatingCosts": 961392,
+      "resource": 470060,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": 164255
+    },
+    {
+      "scenario": "initial",
+      "season": 2031,
+      "teamId": 8,
+      "revenue": 1343668,
+      "operatingCosts": 951464,
+      "resource": 392204,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": 44374
+    },
+    {
+      "scenario": "initial",
+      "season": 2031,
+      "teamId": 9,
+      "revenue": 1565758,
+      "operatingCosts": 1056799,
+      "resource": 508959,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": 145529
+    },
+    {
+      "scenario": "initial",
+      "season": 2031,
+      "teamId": 10,
+      "revenue": 2505770,
+      "operatingCosts": 1812162,
+      "resource": 693608,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": 241428
+    },
+    {
+      "scenario": "initial",
+      "season": 2031,
+      "teamId": 11,
+      "revenue": 1679905,
+      "operatingCosts": 1173911,
+      "resource": 505994,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": 163354
+    },
+    {
+      "scenario": "initial",
+      "season": 2032,
+      "teamId": 0,
+      "revenue": 1681368,
+      "operatingCosts": 1136798,
+      "resource": 544570,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": 175720
+    },
+    {
+      "scenario": "initial",
+      "season": 2032,
+      "teamId": 1,
+      "revenue": 2260578,
+      "operatingCosts": 1472810,
+      "resource": 787768,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": 384848
+    },
+    {
+      "scenario": "initial",
+      "season": 2032,
+      "teamId": 2,
+      "revenue": 1408186,
+      "operatingCosts": 1027024,
+      "resource": 381162,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": 77542
+    },
+    {
+      "scenario": "initial",
+      "season": 2032,
+      "teamId": 3,
+      "revenue": 2774629,
+      "operatingCosts": 1941631,
+      "resource": 832998,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": 325558
+    },
+    {
+      "scenario": "initial",
+      "season": 2032,
+      "teamId": 4,
+      "revenue": 2885277,
+      "operatingCosts": 2091785,
+      "resource": 793492,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": 372322
+    },
+    {
+      "scenario": "initial",
+      "season": 2032,
+      "teamId": 5,
+      "revenue": 1899070,
+      "operatingCosts": 1439254,
+      "resource": 459816,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": 188636
+    },
+    {
+      "scenario": "initial",
+      "season": 2032,
+      "teamId": 6,
+      "revenue": 2659352,
+      "operatingCosts": 1946144,
+      "resource": 713208,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -9942
+    },
+    {
+      "scenario": "initial",
+      "season": 2032,
+      "teamId": 7,
+      "revenue": 1431452,
+      "operatingCosts": 961392,
+      "resource": 470060,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": 164255
+    },
+    {
+      "scenario": "initial",
+      "season": 2032,
+      "teamId": 8,
+      "revenue": 1343668,
+      "operatingCosts": 951464,
+      "resource": 392204,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": 44374
+    },
+    {
+      "scenario": "initial",
+      "season": 2032,
+      "teamId": 9,
+      "revenue": 1565758,
+      "operatingCosts": 1056799,
+      "resource": 508959,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": 145529
+    },
+    {
+      "scenario": "initial",
+      "season": 2032,
+      "teamId": 10,
+      "revenue": 2505770,
+      "operatingCosts": 1812162,
+      "resource": 693608,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": 241428
+    },
+    {
+      "scenario": "initial",
+      "season": 2032,
+      "teamId": 11,
+      "revenue": 1679905,
+      "operatingCosts": 1173911,
+      "resource": 505994,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": 163354
+    },
+    {
+      "scenario": "initial",
+      "season": 2033,
+      "teamId": 0,
+      "revenue": 1681368,
+      "operatingCosts": 1136798,
+      "resource": 544570,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": 175720
+    },
+    {
+      "scenario": "initial",
+      "season": 2033,
+      "teamId": 1,
+      "revenue": 2260578,
+      "operatingCosts": 1472810,
+      "resource": 787768,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": 384848
+    },
+    {
+      "scenario": "initial",
+      "season": 2033,
+      "teamId": 2,
+      "revenue": 1408186,
+      "operatingCosts": 1027024,
+      "resource": 381162,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": 77542
+    },
+    {
+      "scenario": "initial",
+      "season": 2033,
+      "teamId": 3,
+      "revenue": 2774629,
+      "operatingCosts": 1941631,
+      "resource": 832998,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": 325558
+    },
+    {
+      "scenario": "initial",
+      "season": 2033,
+      "teamId": 4,
+      "revenue": 2885277,
+      "operatingCosts": 2091785,
+      "resource": 793492,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": 372322
+    },
+    {
+      "scenario": "initial",
+      "season": 2033,
+      "teamId": 5,
+      "revenue": 1899070,
+      "operatingCosts": 1439254,
+      "resource": 459816,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": 188636
+    },
+    {
+      "scenario": "initial",
+      "season": 2033,
+      "teamId": 6,
+      "revenue": 2659352,
+      "operatingCosts": 1946144,
+      "resource": 713208,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -9942
+    },
+    {
+      "scenario": "initial",
+      "season": 2033,
+      "teamId": 7,
+      "revenue": 1431452,
+      "operatingCosts": 961392,
+      "resource": 470060,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": 164255
+    },
+    {
+      "scenario": "initial",
+      "season": 2033,
+      "teamId": 8,
+      "revenue": 1343668,
+      "operatingCosts": 951464,
+      "resource": 392204,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": 44374
+    },
+    {
+      "scenario": "initial",
+      "season": 2033,
+      "teamId": 9,
+      "revenue": 1565758,
+      "operatingCosts": 1056799,
+      "resource": 508959,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": 145529
+    },
+    {
+      "scenario": "initial",
+      "season": 2033,
+      "teamId": 10,
+      "revenue": 2505770,
+      "operatingCosts": 1812162,
+      "resource": 693608,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": 241428
+    },
+    {
+      "scenario": "initial",
+      "season": 2033,
+      "teamId": 11,
+      "revenue": 1679905,
+      "operatingCosts": 1173911,
+      "resource": 505994,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": 163354
+    },
+    {
+      "scenario": "initial",
+      "season": 2034,
+      "teamId": 0,
+      "revenue": 1681368,
+      "operatingCosts": 1136798,
+      "resource": 544570,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": 175720
+    },
+    {
+      "scenario": "initial",
+      "season": 2034,
+      "teamId": 1,
+      "revenue": 2260578,
+      "operatingCosts": 1472810,
+      "resource": 787768,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": 384848
+    },
+    {
+      "scenario": "initial",
+      "season": 2034,
+      "teamId": 2,
+      "revenue": 1408186,
+      "operatingCosts": 1027024,
+      "resource": 381162,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": 77542
+    },
+    {
+      "scenario": "initial",
+      "season": 2034,
+      "teamId": 3,
+      "revenue": 2774629,
+      "operatingCosts": 1941631,
+      "resource": 832998,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": 325558
+    },
+    {
+      "scenario": "initial",
+      "season": 2034,
+      "teamId": 4,
+      "revenue": 2885277,
+      "operatingCosts": 2091785,
+      "resource": 793492,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": 372322
+    },
+    {
+      "scenario": "initial",
+      "season": 2034,
+      "teamId": 5,
+      "revenue": 1899070,
+      "operatingCosts": 1439254,
+      "resource": 459816,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": 188636
+    },
+    {
+      "scenario": "initial",
+      "season": 2034,
+      "teamId": 6,
+      "revenue": 2659352,
+      "operatingCosts": 1946144,
+      "resource": 713208,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -9942
+    },
+    {
+      "scenario": "initial",
+      "season": 2034,
+      "teamId": 7,
+      "revenue": 1431452,
+      "operatingCosts": 961392,
+      "resource": 470060,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": 164255
+    },
+    {
+      "scenario": "initial",
+      "season": 2034,
+      "teamId": 8,
+      "revenue": 1343668,
+      "operatingCosts": 951464,
+      "resource": 392204,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": 44374
+    },
+    {
+      "scenario": "initial",
+      "season": 2034,
+      "teamId": 9,
+      "revenue": 1565758,
+      "operatingCosts": 1056799,
+      "resource": 508959,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": 145529
+    },
+    {
+      "scenario": "initial",
+      "season": 2034,
+      "teamId": 10,
+      "revenue": 2505770,
+      "operatingCosts": 1812162,
+      "resource": 693608,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": 241428
+    },
+    {
+      "scenario": "initial",
+      "season": 2034,
+      "teamId": 11,
+      "revenue": 1679905,
+      "operatingCosts": 1173911,
+      "resource": 505994,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": 163354
+    },
+    {
+      "scenario": "initial",
+      "season": 2035,
+      "teamId": 0,
+      "revenue": 1681368,
+      "operatingCosts": 1136798,
+      "resource": 544570,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": 175720
+    },
+    {
+      "scenario": "initial",
+      "season": 2035,
+      "teamId": 1,
+      "revenue": 2260578,
+      "operatingCosts": 1472810,
+      "resource": 787768,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": 384848
+    },
+    {
+      "scenario": "initial",
+      "season": 2035,
+      "teamId": 2,
+      "revenue": 1408186,
+      "operatingCosts": 1027024,
+      "resource": 381162,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": 77542
+    },
+    {
+      "scenario": "initial",
+      "season": 2035,
+      "teamId": 3,
+      "revenue": 2774629,
+      "operatingCosts": 1941631,
+      "resource": 832998,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": 325558
+    },
+    {
+      "scenario": "initial",
+      "season": 2035,
+      "teamId": 4,
+      "revenue": 2885277,
+      "operatingCosts": 2091785,
+      "resource": 793492,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": 372322
+    },
+    {
+      "scenario": "initial",
+      "season": 2035,
+      "teamId": 5,
+      "revenue": 1899070,
+      "operatingCosts": 1439254,
+      "resource": 459816,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": 188636
+    },
+    {
+      "scenario": "initial",
+      "season": 2035,
+      "teamId": 6,
+      "revenue": 2659352,
+      "operatingCosts": 1946144,
+      "resource": 713208,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -9942
+    },
+    {
+      "scenario": "initial",
+      "season": 2035,
+      "teamId": 7,
+      "revenue": 1431452,
+      "operatingCosts": 961392,
+      "resource": 470060,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": 164255
+    },
+    {
+      "scenario": "initial",
+      "season": 2035,
+      "teamId": 8,
+      "revenue": 1343668,
+      "operatingCosts": 951464,
+      "resource": 392204,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": 44374
+    },
+    {
+      "scenario": "initial",
+      "season": 2035,
+      "teamId": 9,
+      "revenue": 1565758,
+      "operatingCosts": 1056799,
+      "resource": 508959,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": 145529
+    },
+    {
+      "scenario": "initial",
+      "season": 2035,
+      "teamId": 10,
+      "revenue": 2505770,
+      "operatingCosts": 1812162,
+      "resource": 693608,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": 241428
+    },
+    {
+      "scenario": "initial",
+      "season": 2035,
+      "teamId": 11,
+      "revenue": 1679905,
+      "operatingCosts": 1173911,
+      "resource": 505994,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": 163354
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2026,
+      "teamId": 0,
+      "revenue": 1171030,
+      "operatingCosts": 1004042,
+      "resource": 166988,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": -201862
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2026,
+      "teamId": 1,
+      "revenue": 1639276,
+      "operatingCosts": 1311712,
+      "resource": 327564,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": -75356
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2026,
+      "teamId": 2,
+      "revenue": 1006612,
+      "operatingCosts": 922192,
+      "resource": 84420,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": -219200
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2026,
+      "teamId": 3,
+      "revenue": 1848544,
+      "operatingCosts": 1701028,
+      "resource": 147516,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": -359924
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2026,
+      "teamId": 4,
+      "revenue": 2085911,
+      "operatingCosts": 1902215,
+      "resource": 183696,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": -237474
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2026,
+      "teamId": 5,
+      "revenue": 1346335,
+      "operatingCosts": 1295044,
+      "resource": 51291,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": -219889
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2026,
+      "teamId": 6,
+      "revenue": 1920834,
+      "operatingCosts": 1757518,
+      "resource": 163316,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -559834
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2026,
+      "teamId": 7,
+      "revenue": 973120,
+      "operatingCosts": 847802,
+      "resource": 125318,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": -180487
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2026,
+      "teamId": 8,
+      "revenue": 940672,
+      "operatingCosts": 848000,
+      "resource": 92672,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": -255158
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2026,
+      "teamId": 9,
+      "revenue": 1043347,
+      "operatingCosts": 921835,
+      "resource": 121512,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": -241918
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2026,
+      "teamId": 10,
+      "revenue": 1675168,
+      "operatingCosts": 1586737,
+      "resource": 88431,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": -363749
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2026,
+      "teamId": 11,
+      "revenue": 1193500,
+      "operatingCosts": 1049780,
+      "resource": 143720,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": -198920
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2027,
+      "teamId": 0,
+      "revenue": 1171030,
+      "operatingCosts": 1004042,
+      "resource": 166988,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": -201862
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2027,
+      "teamId": 1,
+      "revenue": 1639276,
+      "operatingCosts": 1311712,
+      "resource": 327564,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": -75356
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2027,
+      "teamId": 2,
+      "revenue": 1006612,
+      "operatingCosts": 922192,
+      "resource": 84420,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": -219200
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2027,
+      "teamId": 3,
+      "revenue": 1848544,
+      "operatingCosts": 1701028,
+      "resource": 147516,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": -359924
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2027,
+      "teamId": 4,
+      "revenue": 2085911,
+      "operatingCosts": 1902215,
+      "resource": 183696,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": -237474
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2027,
+      "teamId": 5,
+      "revenue": 1346335,
+      "operatingCosts": 1295044,
+      "resource": 51291,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": -219889
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2027,
+      "teamId": 6,
+      "revenue": 1920834,
+      "operatingCosts": 1757518,
+      "resource": 163316,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -559834
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2027,
+      "teamId": 7,
+      "revenue": 973120,
+      "operatingCosts": 847802,
+      "resource": 125318,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": -180487
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2027,
+      "teamId": 8,
+      "revenue": 940672,
+      "operatingCosts": 848000,
+      "resource": 92672,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": -255158
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2027,
+      "teamId": 9,
+      "revenue": 1043347,
+      "operatingCosts": 921835,
+      "resource": 121512,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": -241918
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2027,
+      "teamId": 10,
+      "revenue": 1675168,
+      "operatingCosts": 1586737,
+      "resource": 88431,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": -363749
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2027,
+      "teamId": 11,
+      "revenue": 1193500,
+      "operatingCosts": 1049780,
+      "resource": 143720,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": -198920
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2028,
+      "teamId": 0,
+      "revenue": 1171030,
+      "operatingCosts": 1004042,
+      "resource": 166988,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": -201862
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2028,
+      "teamId": 1,
+      "revenue": 1639276,
+      "operatingCosts": 1311712,
+      "resource": 327564,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": -75356
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2028,
+      "teamId": 2,
+      "revenue": 1006612,
+      "operatingCosts": 922192,
+      "resource": 84420,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": -219200
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2028,
+      "teamId": 3,
+      "revenue": 1848544,
+      "operatingCosts": 1701028,
+      "resource": 147516,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": -359924
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2028,
+      "teamId": 4,
+      "revenue": 2085911,
+      "operatingCosts": 1902215,
+      "resource": 183696,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": -237474
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2028,
+      "teamId": 5,
+      "revenue": 1346335,
+      "operatingCosts": 1295044,
+      "resource": 51291,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": -219889
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2028,
+      "teamId": 6,
+      "revenue": 1920834,
+      "operatingCosts": 1757518,
+      "resource": 163316,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -559834
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2028,
+      "teamId": 7,
+      "revenue": 973120,
+      "operatingCosts": 847802,
+      "resource": 125318,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": -180487
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2028,
+      "teamId": 8,
+      "revenue": 940672,
+      "operatingCosts": 848000,
+      "resource": 92672,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": -255158
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2028,
+      "teamId": 9,
+      "revenue": 1043347,
+      "operatingCosts": 921835,
+      "resource": 121512,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": -241918
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2028,
+      "teamId": 10,
+      "revenue": 1675168,
+      "operatingCosts": 1586737,
+      "resource": 88431,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": -363749
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2028,
+      "teamId": 11,
+      "revenue": 1193500,
+      "operatingCosts": 1049780,
+      "resource": 143720,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": -198920
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2029,
+      "teamId": 0,
+      "revenue": 1171030,
+      "operatingCosts": 1004042,
+      "resource": 166988,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": -201862
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2029,
+      "teamId": 1,
+      "revenue": 1639276,
+      "operatingCosts": 1311712,
+      "resource": 327564,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": -75356
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2029,
+      "teamId": 2,
+      "revenue": 1006612,
+      "operatingCosts": 922192,
+      "resource": 84420,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": -219200
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2029,
+      "teamId": 3,
+      "revenue": 1848544,
+      "operatingCosts": 1701028,
+      "resource": 147516,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": -359924
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2029,
+      "teamId": 4,
+      "revenue": 2085911,
+      "operatingCosts": 1902215,
+      "resource": 183696,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": -237474
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2029,
+      "teamId": 5,
+      "revenue": 1346335,
+      "operatingCosts": 1295044,
+      "resource": 51291,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": -219889
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2029,
+      "teamId": 6,
+      "revenue": 1920834,
+      "operatingCosts": 1757518,
+      "resource": 163316,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -559834
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2029,
+      "teamId": 7,
+      "revenue": 973120,
+      "operatingCosts": 847802,
+      "resource": 125318,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": -180487
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2029,
+      "teamId": 8,
+      "revenue": 940672,
+      "operatingCosts": 848000,
+      "resource": 92672,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": -255158
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2029,
+      "teamId": 9,
+      "revenue": 1043347,
+      "operatingCosts": 921835,
+      "resource": 121512,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": -241918
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2029,
+      "teamId": 10,
+      "revenue": 1675168,
+      "operatingCosts": 1586737,
+      "resource": 88431,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": -363749
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2029,
+      "teamId": 11,
+      "revenue": 1193500,
+      "operatingCosts": 1049780,
+      "resource": 143720,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": -198920
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2030,
+      "teamId": 0,
+      "revenue": 1171030,
+      "operatingCosts": 1004042,
+      "resource": 166988,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": -201862
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2030,
+      "teamId": 1,
+      "revenue": 1639276,
+      "operatingCosts": 1311712,
+      "resource": 327564,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": -75356
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2030,
+      "teamId": 2,
+      "revenue": 1006612,
+      "operatingCosts": 922192,
+      "resource": 84420,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": -219200
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2030,
+      "teamId": 3,
+      "revenue": 1848544,
+      "operatingCosts": 1701028,
+      "resource": 147516,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": -359924
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2030,
+      "teamId": 4,
+      "revenue": 2085911,
+      "operatingCosts": 1902215,
+      "resource": 183696,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": -237474
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2030,
+      "teamId": 5,
+      "revenue": 1346335,
+      "operatingCosts": 1295044,
+      "resource": 51291,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": -219889
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2030,
+      "teamId": 6,
+      "revenue": 1920834,
+      "operatingCosts": 1757518,
+      "resource": 163316,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -559834
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2030,
+      "teamId": 7,
+      "revenue": 973120,
+      "operatingCosts": 847802,
+      "resource": 125318,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": -180487
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2030,
+      "teamId": 8,
+      "revenue": 940672,
+      "operatingCosts": 848000,
+      "resource": 92672,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": -255158
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2030,
+      "teamId": 9,
+      "revenue": 1043347,
+      "operatingCosts": 921835,
+      "resource": 121512,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": -241918
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2030,
+      "teamId": 10,
+      "revenue": 1675168,
+      "operatingCosts": 1586737,
+      "resource": 88431,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": -363749
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2030,
+      "teamId": 11,
+      "revenue": 1193500,
+      "operatingCosts": 1049780,
+      "resource": 143720,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": -198920
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2031,
+      "teamId": 0,
+      "revenue": 1171030,
+      "operatingCosts": 1004042,
+      "resource": 166988,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": -201862
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2031,
+      "teamId": 1,
+      "revenue": 1639276,
+      "operatingCosts": 1311712,
+      "resource": 327564,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": -75356
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2031,
+      "teamId": 2,
+      "revenue": 1006612,
+      "operatingCosts": 922192,
+      "resource": 84420,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": -219200
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2031,
+      "teamId": 3,
+      "revenue": 1848544,
+      "operatingCosts": 1701028,
+      "resource": 147516,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": -359924
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2031,
+      "teamId": 4,
+      "revenue": 2085911,
+      "operatingCosts": 1902215,
+      "resource": 183696,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": -237474
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2031,
+      "teamId": 5,
+      "revenue": 1346335,
+      "operatingCosts": 1295044,
+      "resource": 51291,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": -219889
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2031,
+      "teamId": 6,
+      "revenue": 1920834,
+      "operatingCosts": 1757518,
+      "resource": 163316,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -559834
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2031,
+      "teamId": 7,
+      "revenue": 973120,
+      "operatingCosts": 847802,
+      "resource": 125318,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": -180487
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2031,
+      "teamId": 8,
+      "revenue": 940672,
+      "operatingCosts": 848000,
+      "resource": 92672,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": -255158
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2031,
+      "teamId": 9,
+      "revenue": 1043347,
+      "operatingCosts": 921835,
+      "resource": 121512,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": -241918
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2031,
+      "teamId": 10,
+      "revenue": 1675168,
+      "operatingCosts": 1586737,
+      "resource": 88431,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": -363749
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2031,
+      "teamId": 11,
+      "revenue": 1193500,
+      "operatingCosts": 1049780,
+      "resource": 143720,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": -198920
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2032,
+      "teamId": 0,
+      "revenue": 1171030,
+      "operatingCosts": 1004042,
+      "resource": 166988,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": -201862
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2032,
+      "teamId": 1,
+      "revenue": 1639276,
+      "operatingCosts": 1311712,
+      "resource": 327564,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": -75356
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2032,
+      "teamId": 2,
+      "revenue": 1006612,
+      "operatingCosts": 922192,
+      "resource": 84420,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": -219200
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2032,
+      "teamId": 3,
+      "revenue": 1848544,
+      "operatingCosts": 1701028,
+      "resource": 147516,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": -359924
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2032,
+      "teamId": 4,
+      "revenue": 2085911,
+      "operatingCosts": 1902215,
+      "resource": 183696,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": -237474
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2032,
+      "teamId": 5,
+      "revenue": 1346335,
+      "operatingCosts": 1295044,
+      "resource": 51291,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": -219889
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2032,
+      "teamId": 6,
+      "revenue": 1920834,
+      "operatingCosts": 1757518,
+      "resource": 163316,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -559834
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2032,
+      "teamId": 7,
+      "revenue": 973120,
+      "operatingCosts": 847802,
+      "resource": 125318,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": -180487
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2032,
+      "teamId": 8,
+      "revenue": 940672,
+      "operatingCosts": 848000,
+      "resource": 92672,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": -255158
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2032,
+      "teamId": 9,
+      "revenue": 1043347,
+      "operatingCosts": 921835,
+      "resource": 121512,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": -241918
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2032,
+      "teamId": 10,
+      "revenue": 1675168,
+      "operatingCosts": 1586737,
+      "resource": 88431,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": -363749
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2032,
+      "teamId": 11,
+      "revenue": 1193500,
+      "operatingCosts": 1049780,
+      "resource": 143720,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": -198920
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2033,
+      "teamId": 0,
+      "revenue": 1171030,
+      "operatingCosts": 1004042,
+      "resource": 166988,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": -201862
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2033,
+      "teamId": 1,
+      "revenue": 1639276,
+      "operatingCosts": 1311712,
+      "resource": 327564,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": -75356
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2033,
+      "teamId": 2,
+      "revenue": 1006612,
+      "operatingCosts": 922192,
+      "resource": 84420,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": -219200
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2033,
+      "teamId": 3,
+      "revenue": 1848544,
+      "operatingCosts": 1701028,
+      "resource": 147516,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": -359924
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2033,
+      "teamId": 4,
+      "revenue": 2085911,
+      "operatingCosts": 1902215,
+      "resource": 183696,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": -237474
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2033,
+      "teamId": 5,
+      "revenue": 1346335,
+      "operatingCosts": 1295044,
+      "resource": 51291,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": -219889
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2033,
+      "teamId": 6,
+      "revenue": 1920834,
+      "operatingCosts": 1757518,
+      "resource": 163316,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -559834
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2033,
+      "teamId": 7,
+      "revenue": 973120,
+      "operatingCosts": 847802,
+      "resource": 125318,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": -180487
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2033,
+      "teamId": 8,
+      "revenue": 940672,
+      "operatingCosts": 848000,
+      "resource": 92672,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": -255158
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2033,
+      "teamId": 9,
+      "revenue": 1043347,
+      "operatingCosts": 921835,
+      "resource": 121512,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": -241918
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2033,
+      "teamId": 10,
+      "revenue": 1675168,
+      "operatingCosts": 1586737,
+      "resource": 88431,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": -363749
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2033,
+      "teamId": 11,
+      "revenue": 1193500,
+      "operatingCosts": 1049780,
+      "resource": 143720,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": -198920
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2034,
+      "teamId": 0,
+      "revenue": 1171030,
+      "operatingCosts": 1004042,
+      "resource": 166988,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": -201862
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2034,
+      "teamId": 1,
+      "revenue": 1639276,
+      "operatingCosts": 1311712,
+      "resource": 327564,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": -75356
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2034,
+      "teamId": 2,
+      "revenue": 1006612,
+      "operatingCosts": 922192,
+      "resource": 84420,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": -219200
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2034,
+      "teamId": 3,
+      "revenue": 1848544,
+      "operatingCosts": 1701028,
+      "resource": 147516,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": -359924
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2034,
+      "teamId": 4,
+      "revenue": 2085911,
+      "operatingCosts": 1902215,
+      "resource": 183696,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": -237474
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2034,
+      "teamId": 5,
+      "revenue": 1346335,
+      "operatingCosts": 1295044,
+      "resource": 51291,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": -219889
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2034,
+      "teamId": 6,
+      "revenue": 1920834,
+      "operatingCosts": 1757518,
+      "resource": 163316,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -559834
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2034,
+      "teamId": 7,
+      "revenue": 973120,
+      "operatingCosts": 847802,
+      "resource": 125318,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": -180487
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2034,
+      "teamId": 8,
+      "revenue": 940672,
+      "operatingCosts": 848000,
+      "resource": 92672,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": -255158
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2034,
+      "teamId": 9,
+      "revenue": 1043347,
+      "operatingCosts": 921835,
+      "resource": 121512,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": -241918
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2034,
+      "teamId": 10,
+      "revenue": 1675168,
+      "operatingCosts": 1586737,
+      "resource": 88431,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": -363749
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2034,
+      "teamId": 11,
+      "revenue": 1193500,
+      "operatingCosts": 1049780,
+      "resource": 143720,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": -198920
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2035,
+      "teamId": 0,
+      "revenue": 1171030,
+      "operatingCosts": 1004042,
+      "resource": 166988,
+      "initialSalaryHeldConstant": 368850,
+      "afterSalaryReference": -201862
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2035,
+      "teamId": 1,
+      "revenue": 1639276,
+      "operatingCosts": 1311712,
+      "resource": 327564,
+      "initialSalaryHeldConstant": 402920,
+      "afterSalaryReference": -75356
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2035,
+      "teamId": 2,
+      "revenue": 1006612,
+      "operatingCosts": 922192,
+      "resource": 84420,
+      "initialSalaryHeldConstant": 303620,
+      "afterSalaryReference": -219200
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2035,
+      "teamId": 3,
+      "revenue": 1848544,
+      "operatingCosts": 1701028,
+      "resource": 147516,
+      "initialSalaryHeldConstant": 507440,
+      "afterSalaryReference": -359924
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2035,
+      "teamId": 4,
+      "revenue": 2085911,
+      "operatingCosts": 1902215,
+      "resource": 183696,
+      "initialSalaryHeldConstant": 421170,
+      "afterSalaryReference": -237474
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2035,
+      "teamId": 5,
+      "revenue": 1346335,
+      "operatingCosts": 1295044,
+      "resource": 51291,
+      "initialSalaryHeldConstant": 271180,
+      "afterSalaryReference": -219889
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2035,
+      "teamId": 6,
+      "revenue": 1920834,
+      "operatingCosts": 1757518,
+      "resource": 163316,
+      "initialSalaryHeldConstant": 723150,
+      "afterSalaryReference": -559834
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2035,
+      "teamId": 7,
+      "revenue": 973120,
+      "operatingCosts": 847802,
+      "resource": 125318,
+      "initialSalaryHeldConstant": 305805,
+      "afterSalaryReference": -180487
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2035,
+      "teamId": 8,
+      "revenue": 940672,
+      "operatingCosts": 848000,
+      "resource": 92672,
+      "initialSalaryHeldConstant": 347830,
+      "afterSalaryReference": -255158
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2035,
+      "teamId": 9,
+      "revenue": 1043347,
+      "operatingCosts": 921835,
+      "resource": 121512,
+      "initialSalaryHeldConstant": 363430,
+      "afterSalaryReference": -241918
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2035,
+      "teamId": 10,
+      "revenue": 1675168,
+      "operatingCosts": 1586737,
+      "resource": 88431,
+      "initialSalaryHeldConstant": 452180,
+      "afterSalaryReference": -363749
+    },
+    {
+      "scenario": "low-demand",
+      "season": 2035,
+      "teamId": 11,
+      "revenue": 1193500,
+      "operatingCosts": 1049780,
+      "resource": 143720,
+      "initialSalaryHeldConstant": 342640,
+      "afterSalaryReference": -198920
+    }
+  ],
+  "contracts": [
+    {
+      "teamId": 0,
+      "name": "山田 哲人",
+      "salary": 50000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 50000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.sponichi.co.jp/baseball/news/2025/11/28/articles/20251128s00001173145000c.html"
+          ],
+          "contract": [
+            "https://www.sponichi.co.jp/baseball/news/2025/11/28/articles/20251128s00001173145000c.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "observed-2025-game-proficiency",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 0,
+      "name": "Ｄ．サンタナ",
+      "salary": 47700,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 47700,
+        "salaryStatus": "game-assumption",
+        "salaryBasis": "preserved-unverified-legacy",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "contract": [
+            "https://www.daily.co.jp/baseball/2024/06/21/0017794925.shtml"
+          ],
+          "foreignQuota": [
+            "https://www.yakult-swallows.co.jp/news/detail/30595",
+            "https://npb.jp/announcement/2025/fa_qualified.html",
+            "https://jpbpa.net/wp-content/uploads/jpbpa-pdf/ag2025.pdf"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "game-assumption",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "dated-foreign-player-evidence-and-2025-fa-list-inference",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "preserved-unverified-legacy",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 0,
+      "name": "Ｊ．オスナ",
+      "salary": 43700,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 43700,
+        "salaryStatus": "game-assumption",
+        "salaryBasis": "preserved-unverified-legacy",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "contract": [
+            "https://www.daily.co.jp/baseball/2024/06/21/0017794925.shtml",
+            "https://www.sponichi.co.jp/baseball/news/2024/06/21/kiji/20240621s00001173193000c.html?page=1"
+          ],
+          "foreignQuota": [
+            "https://www.yakult-swallows.co.jp/news/detail/30595",
+            "https://npb.jp/announcement/2025/fa_qualified.html",
+            "https://jpbpa.net/wp-content/uploads/jpbpa-pdf/ag2025.pdf"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "game-assumption",
+          "contract": "reported",
+          "age": "official",
+          "position": "observed-2025-game-proficiency",
+          "foreignQuota": "dated-foreign-player-evidence-and-2025-fa-list-inference",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "preserved-unverified-legacy",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 0,
+      "name": "中村 悠平",
+      "salary": 15000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 15000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.sponichi.co.jp/baseball/news/2025/12/08/kiji/20251208s00001173145000c.html"
+          ],
+          "contract": [
+            "https://www.sponichi.co.jp/baseball/news/2025/12/08/kiji/20251208s00001173145000c.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "observed-2025-game-proficiency",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 1,
+      "name": "佐野 恵太",
+      "salary": 17000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 17000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512020000238.html?mode=all",
+            "https://www.sponichi.co.jp/baseball/news/2024/12/16/articles/20241216s00001173107000c.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202512020000238.html?mode=all",
+            "https://www.sponichi.co.jp/baseball/news/2024/12/16/articles/20241216s00001173107000c.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "observed-2025-game-proficiency",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 1,
+      "name": "宮﨑 敏郎",
+      "salary": 20000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 20000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202511170000894.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202511170000894.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "observed-2025-game-proficiency",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 1,
+      "name": "山﨑 康晃",
+      "salary": 30000,
+      "years": 3,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 30000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2028,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512180000707.html?mode=all",
+            "https://www.sponichi.co.jp/baseball/news/2025/12/18/kiji/20251218s00001173151000c.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202512180000707.html?mode=all",
+            "https://www.sponichi.co.jp/baseball/news/2025/12/18/kiji/20251218s00001173151000c.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2028,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 3,
+      "name": "大山 悠輔",
+      "salary": 34000,
+      "years": 4,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 34000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2029,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.daily.co.jp/tigers/2025/11/18/0019719056.shtml",
+            "https://www.sponichi.co.jp/baseball/news/2024/11/30/kiji/20241129s00001173402000c.html"
+          ],
+          "contract": [
+            "https://www.daily.co.jp/tigers/2025/11/18/0019719056.shtml",
+            "https://www.sponichi.co.jp/baseball/news/2024/11/30/kiji/20241129s00001173402000c.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2029,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "observed-2025-game-proficiency",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 3,
+      "name": "坂本 誠志郎",
+      "salary": 10000,
+      "years": 3,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 10000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2028,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512150000243.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202512150000243.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2028,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "observed-2025-game-proficiency",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 3,
+      "name": "近本 光司",
+      "salary": 50000,
+      "years": 5,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 50000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2030,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512030000749.html",
+            "https://www.sponichi.co.jp/baseball/news/2025/11/12/kiji/20251111s00001173345000c.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202512030000749.html",
+            "https://www.sponichi.co.jp/baseball/news/2025/11/12/kiji/20251111s00001173345000c.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2030,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 4,
+      "name": "Ｒ．マルティネス",
+      "salary": 5000,
+      "years": 3,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 5000,
+        "salaryStatus": "game-assumption",
+        "salaryBasis": "preserved-unverified-legacy",
+        "contractEndYear": 2028,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202412160000578.html?mode=all",
+            "https://origin.daily.co.jp/baseball/2024/12/17/0018453343.shtml"
+          ],
+          "foreignQuota": [
+            "https://sports.yahoo.co.jp/official/detail/2024122000066-spnaviow",
+            "https://npb.jp/announcement/2025/fa_qualified.html",
+            "https://jpbpa.net/wp-content/uploads/jpbpa-pdf/ag2025.pdf"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2028,
+        "dataQuality": {
+          "salary": "game-assumption",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "dated-foreign-player-evidence-and-2025-fa-list-inference",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "preserved-unverified-legacy",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 4,
+      "name": "則本 昂大",
+      "salary": 44000,
+      "years": 3,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 44000,
+        "salaryStatus": "game-assumption",
+        "salaryBasis": "preserved-unverified-legacy",
+        "contractEndYear": 2028,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202601160000320.html?mode=all"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2028,
+        "dataQuality": {
+          "salary": "game-assumption",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "preserved-unverified-legacy",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 4,
+      "name": "吉川 尚輝",
+      "salary": 20000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 20000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512030000335.html?mode=all"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202512030000335.html?mode=all"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "observed-2025-game-proficiency",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 4,
+      "name": "丸 佳浩",
+      "salary": 20000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 20000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "game-assumption",
+        "contractBasis": "preserved-unverified-legacy",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512290000554.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "game-assumption",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "preserved-unverified-legacy"
+      }
+    },
+    {
+      "teamId": 4,
+      "name": "甲斐 拓也",
+      "salary": 30000,
+      "years": 4,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 30000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2029,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.sponichi.co.jp/baseball/news/2025/11/27/kiji/20251127s00001173184000c.html"
+          ],
+          "contract": [
+            "https://www.sponichi.co.jp/baseball/news/2025/11/27/kiji/20251127s00001173184000c.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2029,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "observed-2025-game-proficiency",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 5,
+      "name": "藤嶋 健人",
+      "salary": 12000,
+      "years": 3,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 12000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2028,
+        "contractStatus": "game-assumption",
+        "contractBasis": "preserved-unverified-legacy",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512290000555.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2028,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "game-assumption",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "preserved-unverified-legacy"
+      }
+    },
+    {
+      "teamId": 5,
+      "name": "柳 裕也",
+      "salary": 20000,
+      "years": 3,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 20000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2028,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.sponichi.co.jp/baseball/news/2025/12/03/kiji/20251203s00001173132000c.html"
+          ],
+          "contract": [
+            "https://www.sponichi.co.jp/baseball/news/2025/12/03/kiji/20251203s00001173132000c.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2028,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 5,
+      "name": "松葉 貴大",
+      "salary": 10000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 10000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "game-assumption",
+        "contractBasis": "reported-multiyear-term-unknown-game-end-year",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512030000302.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202512030000302.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "game-assumption",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-multiyear-term-unknown-game-end-year"
+      }
+    },
+    {
+      "teamId": 6,
+      "name": "近藤 健介",
+      "salary": 55000,
+      "years": 4,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 55000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2029,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://kumanichi.com/articles/1930253"
+          ],
+          "contract": [
+            "https://kumanichi.com/articles/1930253"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2029,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 6,
+      "name": "周東 佑京",
+      "salary": 40000,
+      "years": 5,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 40000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2030,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202601230000199.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202601230000199.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2030,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 6,
+      "name": "Ｌ．モイネロ",
+      "salary": 100000,
+      "years": 3,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 100000,
+        "salaryStatus": "game-assumption",
+        "salaryBasis": "game-annual-equivalent-of-reported-contract-total",
+        "contractEndYear": 2028,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://pacificleague.com/news/2024/3/10028617",
+            "https://www.nikkansports.com/baseball/news/202403280000385.html"
+          ],
+          "contract": [
+            "https://pacificleague.com/news/2024/3/10028617",
+            "https://www.nikkansports.com/baseball/news/202403280000385.html"
+          ],
+          "foreignQuota": [
+            "https://npb.jp/announcement/2025/fa_qualified.html",
+            "https://jpbpa.net/wp-content/uploads/jpbpa-pdf/ag2025.pdf"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2028,
+        "dataQuality": {
+          "salary": "game-assumption",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "2025-official-domestic-FA-qualified",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "game-annual-equivalent-of-reported-contract-total",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 6,
+      "name": "上沢 直之",
+      "salary": 25000,
+      "years": 3,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 25000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2028,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512240000251.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202512240000251.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2028,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 6,
+      "name": "山川 穂高",
+      "salary": 45000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 45000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://pacificleague.com/news/2025/12/10045336"
+          ],
+          "contract": [
+            "https://pacificleague.com/news/2025/12/10045336"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "observed-2025-game-proficiency",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 6,
+      "name": "徐 若熙",
+      "salary": 5000,
+      "years": 3,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 5000,
+        "salaryStatus": "game-assumption",
+        "salaryBasis": "preserved-unverified-legacy",
+        "contractEndYear": 2028,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202512220000363.html",
+            "https://pacificleague.com/news/2025/11/10045221"
+          ],
+          "foreignQuota": [
+            "https://www.sponichi.co.jp/baseball/news/2025/12/22/kiji/20251222s00001173153000c.html",
+            "https://www.softbankhawks.co.jp/news/detail/202500911256.html",
+            "https://npb.jp/announcement/2025/fa_qualified.html",
+            "https://jpbpa.net/wp-content/uploads/jpbpa-pdf/ag2025.pdf"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2028,
+        "dataQuality": {
+          "salary": "game-assumption",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "dated-foreign-player-evidence-and-2025-fa-list-inference",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "preserved-unverified-legacy",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 6,
+      "name": "Ｒ．オスナ",
+      "salary": 100000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 100000,
+        "salaryStatus": "game-assumption",
+        "salaryBasis": "game-annual-equivalent-of-reported-contract-total",
+        "contractEndYear": 2027,
+        "contractStatus": "official",
+        "contractBasis": "official-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.softbankhawks.co.jp/news/detail/202400462981.html",
+            "https://www.nikkansports.com/baseball/news/202401080001267.html?mode=all"
+          ],
+          "contract": [
+            "https://www.softbankhawks.co.jp/news/detail/202400462981.html",
+            "https://www.nikkansports.com/baseball/news/202401080001267.html?mode=all"
+          ],
+          "foreignQuota": [
+            "https://taka.full-count.jp/2023/12/03/post1244373/",
+            "https://npb.jp/announcement/2025/fa_qualified.html",
+            "https://jpbpa.net/wp-content/uploads/jpbpa-pdf/ag2025.pdf"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "game-assumption",
+          "contract": "official",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "dated-foreign-player-evidence-and-2025-fa-list-inference",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "game-annual-equivalent-of-reported-contract-total",
+        "contractBasis": "official-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 7,
+      "name": "前田 健太",
+      "salary": 20000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 20000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512160001252.html",
+            "https://www.rakuteneagles.jp/news/detail/202500956582.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202512160001252.html",
+            "https://www.rakuteneagles.jp/news/detail/202500956582.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 8,
+      "name": "石井 一成",
+      "salary": 4000,
+      "years": 3,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 4000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2028,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512290000705.html"
+          ],
+          "contract": [
+            "https://www.sponichi.co.jp/baseball/news/2025/12/05/articles/20251205s00001173016000c.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2028,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "observed-2025-game-proficiency",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 8,
+      "name": "源田 壮亮",
+      "salary": 30000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 30000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.sponichi.co.jp/baseball/news/2025/12/04/kiji/20251204s00001173101000c.html"
+          ],
+          "contract": [
+            "https://www.sponichi.co.jp/baseball/news/2025/12/04/kiji/20251204s00001173101000c.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "observed-2025-game-proficiency",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 8,
+      "name": "Ｔ．ネビン",
+      "salary": 30000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 30000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "official",
+        "contractBasis": "official-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.seibulions.jp/news/detail/202500583712.html",
+            "https://www.nikkansports.com/baseball/news/202506230001002.html"
+          ],
+          "contract": [
+            "https://www.seibulions.jp/news/detail/202500583712.html",
+            "https://www.nikkansports.com/baseball/news/202506230001002.html"
+          ],
+          "foreignQuota": [
+            "https://sports.yahoo.co.jp/official/detail/2025012900058-spnaviow",
+            "https://npb.jp/announcement/2025/fa_qualified.html",
+            "https://jpbpa.net/wp-content/uploads/jpbpa-pdf/ag2025.pdf"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "official",
+          "age": "official",
+          "position": "observed-2025-game-proficiency",
+          "foreignQuota": "dated-foreign-player-evidence-and-2025-fa-list-inference",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "official-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 8,
+      "name": "桑原 将志",
+      "salary": 20000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 20000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "game-assumption",
+        "contractBasis": "reported-multiyear-term-unknown-game-end-year",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512220000821.html",
+            "https://www.nikkansports.com/baseball/news/202512220000806.html?mode=all"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202512220000821.html",
+            "https://www.nikkansports.com/baseball/news/202512220000806.html?mode=all"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "game-assumption",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-multiyear-term-unknown-game-end-year"
+      }
+    },
+    {
+      "teamId": 8,
+      "name": "林 安可",
+      "salary": 15000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 15000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "contractOption": {
+          "status": "reported",
+          "holder": "club",
+          "year": 2028,
+          "includedInEndYear": false
+        },
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202511220001213.html",
+            "https://full-count.jp/2025/11/17/post1865682/",
+            "https://www.sponichi.co.jp/baseball/news/2025/11/22/kiji/20251122s00001173116000c.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202511220001213.html",
+            "https://full-count.jp/2025/11/17/post1865682/",
+            "https://www.sponichi.co.jp/baseball/news/2025/11/22/kiji/20251122s00001173116000c.html"
+          ],
+          "foreignQuota": [
+            "https://www.seibulions.jp/news/detail/202600636188.html",
+            "https://npb.jp/announcement/2025/fa_qualified.html",
+            "https://jpbpa.net/wp-content/uploads/jpbpa-pdf/ag2025.pdf"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "dated-foreign-player-evidence-and-2025-fa-list-inference",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 9,
+      "name": "藤岡 裕大",
+      "salary": 11000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 11000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "game-assumption",
+        "contractBasis": "reported-multiyear-term-unknown-game-end-year",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512160001220.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202512160001220.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "game-assumption",
+          "age": "official",
+          "position": "observed-2025-game-proficiency",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-multiyear-term-unknown-game-end-year"
+      }
+    },
+    {
+      "teamId": 9,
+      "name": "石川 柊太",
+      "salary": 16000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 16000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512170000837.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202512170000837.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 9,
+      "name": "西野 勇士",
+      "salary": 15000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 15000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512290000706.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202411120000531.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 10,
+      "name": "有原 航平",
+      "salary": 50000,
+      "years": 4,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 50000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2029,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202601130000508.html",
+            "https://kumanichi.com/articles/1945827",
+            "https://origin.daily.co.jp/baseball/2026/01/13/0019907673.shtml",
+            "https://pacificleague.com/news/2026/1/10046073",
+            "https://www.nikkansports.com/baseball/news/202512290000702.html",
+            "https://pacificleague.com/news/2025/12/10045811",
+            "https://www.nikkansports.com/baseball/news/202512150000546.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202601130000508.html",
+            "https://kumanichi.com/articles/1945827",
+            "https://origin.daily.co.jp/baseball/2026/01/13/0019907673.shtml",
+            "https://pacificleague.com/news/2026/1/10046073",
+            "https://www.nikkansports.com/baseball/news/202512290000702.html",
+            "https://pacificleague.com/news/2025/12/10045811",
+            "https://www.nikkansports.com/baseball/news/202512150000546.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2029,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 10,
+      "name": "加藤 貴之",
+      "salary": 30000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 30000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://pacificleague.com/news/2025/12/10045376"
+          ],
+          "contract": [
+            "https://pacificleague.com/news/2025/12/10045376"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 10,
+      "name": "Ａ．マルティネス",
+      "salary": 25000,
+      "years": 3,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 25000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2028,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202511100000945.html?mode=all",
+            "https://pacificleague.com/news/2024/12/10036271",
+            "https://www.fighters.co.jp/news/detail/202500797116.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202511100000945.html?mode=all",
+            "https://pacificleague.com/news/2024/12/10036271",
+            "https://www.fighters.co.jp/news/detail/202500797116.html"
+          ],
+          "foreignQuota": [
+            "https://www.nikkansports.com/baseball/news/202603140000723.html",
+            "https://npb.jp/announcement/2025/fa_qualified.html",
+            "https://jpbpa.net/wp-content/uploads/jpbpa-pdf/ag2025.pdf"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2028,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "observed-2025-game-proficiency",
+          "foreignQuota": "dated-foreign-player-evidence-and-2025-fa-list-inference",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 10,
+      "name": "山﨑 福也",
+      "salary": 25000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 25000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202511280000568.html"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202511280000568.html"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    },
+    {
+      "teamId": 11,
+      "name": "西川 龍馬",
+      "salary": 40000,
+      "years": 2,
+      "openingEvidence": {
+        "asOf": "2026-03-27",
+        "annualSalaryManYen": 40000,
+        "salaryStatus": "reported",
+        "salaryBasis": "reported-annual-season-2026",
+        "contractEndYear": 2027,
+        "contractStatus": "reported",
+        "contractBasis": "reported-explicit-inclusive-term",
+        "evidence": {
+          "salary": [
+            "https://www.nikkansports.com/baseball/news/202512040000635.html",
+            "https://www.nikkansports.com/m/baseball/news/amp/202312010000496.html",
+            "https://www.daily.co.jp/baseball/2025/12/04/0019777622.shtml"
+          ],
+          "contract": [
+            "https://www.nikkansports.com/baseball/news/202512040000635.html",
+            "https://www.nikkansports.com/m/baseball/news/amp/202312010000496.html",
+            "https://www.daily.co.jp/baseball/2025/12/04/0019777622.shtml"
+          ]
+        }
+      },
+      "masterFact": {
+        "contractEndYear": 2027,
+        "dataQuality": {
+          "salary": "reported",
+          "contract": "reported",
+          "age": "official",
+          "position": "game-assumption",
+          "foreignQuota": "documented-domestic-draft",
+          "history": "sourced",
+          "identity": "stable-source-id",
+          "membership": "verified-opening"
+        },
+        "salaryBasis": "reported-annual-season-2026",
+        "contractBasis": "reported-explicit-inclusive-term"
+      }
+    }
+  ]
+}

@@ -227,6 +227,8 @@ for (const width of [360,390,1440]) {
     await page.getByRole('button',{name:/^通知（未読/}).click();
     await page.getByRole('button',{name:'元の画面へ戻る',exact:true}).click();await expect(input).toHaveValue('3300');
     await page.getByRole('button',{name:'価格変更を確認',exact:true}).click();
+    // Wait for the confirmation autofocus before WebKit chooses click coordinates.
+    await expect(page.getByRole('heading',{name:'価格変更の確認',exact:true})).toBeFocused();
     await page.getByRole('button',{name:'この価格で確定',exact:true}).click();
     expect(await saveSnapshot(page)).toBe(expected);
     await expect(page.locator('.finance-action').first()).toContainText('3,300円/枚');

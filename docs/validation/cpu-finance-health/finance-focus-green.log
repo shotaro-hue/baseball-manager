@@ -1,0 +1,26 @@
+[2m[WebServer] [22m(node:5313) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:5332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › e2e/finance.spec.js:405:3 › finance price draft 360px cancels without mutation and persists only explicit confirmation (15.5s)
+  ✓  2 [chromium] › e2e/finance.spec.js:405:3 › finance price draft 390px cancels without mutation and persists only explicit confirmation (14.6s)
+  ✓  3 [chromium] › e2e/finance.spec.js:405:3 › finance price draft 1440px cancels without mutation and persists only explicit confirmation (14.4s)
+(node:5616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [mobile-webkit] › e2e/finance.spec.js:405:3 › finance price draft 360px cancels without mutation and persists only explicit confirmation (26.7s)
+  ✓  5 [mobile-webkit] › e2e/finance.spec.js:405:3 › finance price draft 390px cancels without mutation and persists only explicit confirmation (19.6s)
+  ✓  6 [mobile-webkit] › e2e/finance.spec.js:405:3 › finance price draft 1440px cancels without mutation and persists only explicit confirmation (25.0s)
+
+  6 passed (2.0m)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

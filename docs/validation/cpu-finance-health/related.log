@@ -1,0 +1,31 @@
+
+ RUN  v2.1.9 /workspace/baseball-manager
+
+ ✓ src/engine/__tests__/contractEconomy.test.js (79 tests) 1062ms
+   ✓ native initial conditions and civil economy clock > rejects the current legacy bootstrap below native salary minimums instead of silently raising or reclassifying it 498ms
+ ✓ src/engine/__tests__/annualBudgetPolicy.test.js (37 tests) 194ms
+ ✓ src/engine/__tests__/annualBudgetForecast.test.js (36 tests) 9532ms
+   ✓ generates all 12 clubs and eight needed years from actual bootstrap rosters and game receipts 1305ms
+   ✓ keeps posting money out of normal forecasts and the prior base, granting only its next-year supplement 2910ms
+   ✓ keeps income evidence deterministic even when distinct receipt IDs collate equally 3847ms
+ ✓ src/engine/__tests__/annualCpuContracts.test.js (13 tests) 857ms
+ ✓ src/engine/__tests__/annualCpuReinforcement.budgetReview.test.js (8 tests) 727ms
+ ✓ src/engine/__tests__/annualOperatingBudget.test.js (11 tests) 10027ms
+   ✓ generates revenue-backed initial approvals instead of the million fixture and carries the same rule to next year 3180ms
+   ✓ keeps the real SB guarantee and initial funding deficit visible under the candidate 1085ms
+   ✓ refuses missing-policy initial observations without repairing the source 774ms
+   ✓ refuses incomplete initial observations without repairing the source 701ms
+   ✓ refuses bad-year initial observations without repairing the source 736ms
+   ✓ refuses unsupported-smoothing initial observations without repairing the source 966ms
+   ✓ refuses invalid-percent initial observations without repairing the source 1044ms
+   ✓ refuses duplicate initial observations without repairing the source 854ms
+   ✓ refuses missing-support initial observations without repairing the source 623ms
+ ✓ src/engine/__tests__/annualCpuContracts.rosterHealth.test.js (6 tests) 935ms
+   ✓ keeps a funded near-limit roster and its existing history at age 22 466ms
+ ✓ src/engine/__tests__/contractLedgerSnapshot.review.test.js (2 tests) 19ms
+
+ Test Files  8 passed (8)
+      Tests  192 passed (192)
+   Start at  15:13:32
+   Duration  31.95s (transform 2.18s, setup 0ms, collect 5.75s, tests 23.35s, environment 1ms, prepare 679ms)
+

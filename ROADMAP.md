@@ -1,5 +1,8 @@
 # ROADMAP — NPB Franchise Manager
 
+2026-12-01 CPU財務健全性の初期改善: 初年度も給与前運営差額から正式承認を作るproducerと、明示nullによる予算増減制限解除を追加。運営原資100%/支援0候補で同じ5seedの最少7→57、育成/主力残留を改善。旧保存/fixtureは無変更、公開OFF/schema1/DB5。**本番policy校正・初年度SB不足・先発不足・市場供給0・実試合3/5/10年の統合検証は未完了。次はこの条件を明示した年度統合の検証設計。CPU市場競争/正式提示・年度完走への本番接続可とは判定しない。** [実データ比較・残工程](./docs/validation/cpu-finance-health/README.md)。最終HEADの必須CIはPR本文を正本とする。
+
+
 2026-11-30 CPU編成健全性: #567後のID順更改を来季確定役割/受諾費用による優先審査へ変更。5seed×11CPUで人数悪化0、西武21→42/SB41→58を確認。一方、別seedのSB7人×2/19人が残り、既存保証と正式予算policyの不足を正常扱いしない。**次は初年度production policy・継続負担/最低編成費の設計校正。CPU市場競争/年度完走の本番接続はその後**。schema1/DB5/公開OFF維持。[監査・残存課題](./docs/validation/cpu-roster-health/README.md) / [設計](./docs/superpowers/specs/2026-11-30-cpu-roster-health-design.md)。最終HEADのCIはPR本文を正本とする。
 
 2026-11-29 GM-01 CPU市場接続の補強評価工程: 来季確定戦力と未確定選手を分離し、既存planner比較・共通quoteによる候補/契約案/球団内仮想計画を追加。read-only APIまで完了し、正式CPU提示/競争/受諾/補償精算・翌春/通常annual Workerは未接続。公開OFF/schema1/DB5を維持。次はCPU提示・競争。実データと検証は[記録](./docs/validation/cpu-reinforcement/README.md)、最終HEAD CI/独立レビューはPR本文を正本とする。

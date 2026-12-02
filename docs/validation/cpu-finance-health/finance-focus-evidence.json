@@ -1,0 +1,143 @@
+{
+  "run": 46681907566,
+  "job": 142765275249,
+  "artifact": 15506472002,
+  "head": "133f03987d1c2469b93f29f7772d9fff7821b8a4",
+  "case": "mobile-webkit finance price draft 1440px",
+  "expectedHash": "0ff90e7c5c972eeba5f7c3370fef33cf66c9a8518e9ffa626319353ebf2db077",
+  "beforeAndActualHash": "cc6bb695059b505a6d5eab3afa97d98f5fe9605ab5fe30de08be6849502578ab",
+  "observations": [
+    "Confirmation panel remains open; UI current price 4100, draft 3300, automatic pricing",
+    "saved hash equals pre-confirmation hash",
+    "Second confirmation lacks the first confirmation's heading-focus synchronization",
+    "New DOM click coordinates overlap final button; do not infer a final-coordinate miss or root-scroll movement from downsampled filmstrip"
+  ],
+  "scope": "Existing E2E synchronization; not evidence of annual-policy persistence loss. Local original 1440 case passed once; no local RED claimed.",
+  "traceSha256": "97b88d9d57d83c9db240b7fa545d45d7db8dea96e23100414dd8e224847fc52b",
+  "clickEvidence": [
+    {
+      "type": "before",
+      "callId": "call@1843",
+      "startTime": 449992.169,
+      "class": "Frame",
+      "method": "click",
+      "params": {
+        "selector": "internal:role=button[name=\"この価格で確定\"s]",
+        "strict": true,
+        "timeout": 0
+      },
+      "stepId": "pw:api@84",
+      "pageId": "page@4db27a33b4a77d1c0b5405b6ee1d1967",
+      "beforeSnapshot": "before@call@1843"
+    },
+    {
+      "type": "log",
+      "callId": "call@1843",
+      "time": 449995.136,
+      "message": "waiting for getByRole('button', { name: 'この価格で確定', exact: true })"
+    },
+    {
+      "type": "log",
+      "callId": "call@1843",
+      "time": 450001.198,
+      "message": "  locator resolved to <button type=\"button\" data-ds=\"button\" data-variant=\"primary\">この価格で確定</button>"
+    },
+    {
+      "type": "log",
+      "callId": "call@1843",
+      "time": 450003.331,
+      "message": "attempting click action"
+    },
+    {
+      "type": "log",
+      "callId": "call@1843",
+      "time": 450003.367,
+      "message": "  waiting for element to be visible, enabled and stable"
+    },
+    {
+      "type": "screencast-frame",
+      "pageId": "page@4db27a33b4a77d1c0b5405b6ee1d1967",
+      "sha1": "page@4db27a33b4a77d1c0b5405b6ee1d1967-1796140150906.jpeg",
+      "width": 4320,
+      "height": 2700,
+      "timestamp": 450129.214
+    },
+    {
+      "type": "log",
+      "callId": "call@1843",
+      "time": 450188.795,
+      "message": "  element is visible, enabled and stable"
+    },
+    {
+      "type": "log",
+      "callId": "call@1843",
+      "time": 450188.811,
+      "message": "  scrolling into view if needed"
+    },
+    {
+      "type": "log",
+      "callId": "call@1843",
+      "time": 450189.273,
+      "message": "  done scrolling"
+    },
+    {
+      "type": "input",
+      "callId": "call@1843",
+      "point": {
+        "x": 375,
+        "y": 539.39
+      },
+      "inputSnapshot": "input@call@1843"
+    },
+    {
+      "type": "log",
+      "callId": "call@1843",
+      "time": 450197.076,
+      "message": "  performing click action"
+    },
+    {
+      "type": "screencast-frame",
+      "pageId": "page@4db27a33b4a77d1c0b5405b6ee1d1967",
+      "sha1": "page@4db27a33b4a77d1c0b5405b6ee1d1967-1796140151044.jpeg",
+      "width": 4320,
+      "height": 2700,
+      "timestamp": 450267.376
+    },
+    {
+      "type": "log",
+      "callId": "call@1843",
+      "time": 450337.033,
+      "message": "  click action done"
+    },
+    {
+      "type": "log",
+      "callId": "call@1843",
+      "time": 450337.05,
+      "message": "  waiting for scheduled navigations to finish"
+    },
+    {
+      "type": "log",
+      "callId": "call@1843",
+      "time": 450337.143,
+      "message": "  navigations have finished"
+    },
+    {
+      "type": "after",
+      "callId": "call@1843",
+      "endTime": 450337.213,
+      "point": {
+        "x": 375,
+        "y": 539.39
+      },
+      "afterSnapshot": "after@call@1843"
+    },
+    {
+      "type": "screencast-frame",
+      "pageId": "page@4db27a33b4a77d1c0b5405b6ee1d1967",
+      "sha1": "page@4db27a33b4a77d1c0b5405b6ee1d1967-1796140151269.jpeg",
+      "width": 4320,
+      "height": 2700,
+      "timestamp": 450492.397
+    }
+  ]
+}

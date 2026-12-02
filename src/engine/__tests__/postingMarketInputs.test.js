@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { createFarmRng } from '../farmSchedule';
 import { postingMarketInputs } from '../postingMarketInputs';
 import { qualifiedPostingWorld, marketResult } from './fixtures/postingMarketResults';
 import { postingWinter } from './fixtures/postingDepartures';
@@ -51,7 +52,11 @@ it('rejects a resolved request or a qualification belonging to another applicati
   expect(() => postingMarketInputs(s, 'request')).toThrow();
 });
 it('extracts real master identity and measured career inputs without changing the roster', () => {
-  let w = postingUiWorld({ realRoster: true }); const before = structuredClone(w.teams), p = w.teams[0].players.find(p => p.id === w.contractEconomy.engine.postingApplications[0].playerId);
+  // Seed 20 makes the old first-player fixture select a player with no saved career.
+  // Pin Nakamura's real identity while preserving the saved-career assertion.
+  const old=Math.random;let initial;Math.random=createFarmRng(['posting-fixture',20]);
+  try { initial=postingUiWorld({ realRoster: true, realPlayerId: 'npb:51255118' }); } finally { Math.random=old; }
+  let w = initial; const before = structuredClone(w.teams), p = [...w.teams[0].players,...w.teams[0].farm].find(p => p.id === w.contractEconomy.engine.postingApplications[0].playerId);
   for (const c of [
     { id: 'decision', type: 'decide-posting', requestId: 'request', decision: 'approve' },
     { id: 'qualification', type: 'record-posting-qualification', requestId: 'request', facts: createPostingQualificationProducer()(p, 2026) },
@@ -60,6 +65,21 @@ it('extracts real master identity and measured career inputs without changing th
   expect(f.sourcePlayerId).toBe(p.realPlayerId); expect(f.sourcePlayerId).toMatch(/^npb:/);
   expect(f.personality.overseas.recorded).toBe(false); expect(f.performance.some(r => r.source === 'saved-career')).toBe(true);
   expect(w.teams).toEqual(before);
+});
+it('keeps an unrecorded real career missing regardless of active or farm placement', () => {
+  const old=Math.random;let w;Math.random=createFarmRng(['posting-fixture',20]);
+  try { w=postingUiWorld({realRoster:true,realPlayerId:'npb:43145150'}); } finally { Math.random=old; }
+  const before=structuredClone(w.teams),p=[...w.teams[0].players,...w.teams[0].farm]
+    .find(p=>p.id===w.contractEconomy.engine.postingApplications[0].playerId);
+  expect(p.realPlayerId).toBe('npb:43145150');
+  expect(p.careerLog).toEqual([]);expect(p.recentCareerLog).toEqual([]);
+  for(const c of [
+    {id:'decision',type:'decide-posting',requestId:'request',decision:'approve'},
+    {id:'qualification',type:'record-posting-qualification',requestId:'request',facts:createPostingQualificationProducer()(p,2026)},
+  ]){const r=reduceEconomyCommand(w,envelope(w,c));expect(r.ok,r.error).toBe(true);w=r.world;}
+  const f=postingMarketInputs(toAnnualState(w),'request');
+  expect(f.sourcePlayerId).toBe(p.realPlayerId);expect(f.performance).toHaveLength(1);
+  expect(f.performance[0].source).toBe('current-season');expect(w.teams).toEqual(before);
 });
 it('keeps a migrated guarantee unknown while retaining its observed future obligations', () => {
   const teams = [playableClub(), playableClub(1), ...Array.from({ length: 10 }, (_, i) => ({ id: i + 2, players: [], farm: [] }))];
