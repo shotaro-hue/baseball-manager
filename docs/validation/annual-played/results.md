@@ -29,6 +29,6 @@
 |20261202|0（0/0）|858/858/18|60|256|11/11|158.3|2087|111.6|48.1|
 |20261203|0（0/0）|858/858/23|58|256|11/11|163.4|2032|112.6|48.3|
 
-All-Starは各seedで2試合（合計10）を別途実行。PS合計101試合。集計対象は2026年を5つの初期seedから独立実行したもの。代表seedは別途通し実行とregular-12からの再開を比較して19保存境界のhash/球歴一致。試行段階のAll-Star接続前1seedは正式集計へ含めない。
+All-Starは各seedで2試合（合計10）を別途実行。PS合計101試合。集計対象は2026年を5つの初期seedから独立実行したもの。代表seedは別途通し実行とregular-12からの再開を比較して19保存境界のsignature一致・各境界の球歴cold照合・最終球歴hash一致。試行段階のAll-Star接続前1seedは正式集計へ含めない。
 
-時間は初期化後の検証/保存を含む実行時間。複数run/ビルドとの資源競合があり速度比較実験ではない。RSSは最終prettyレポート直列化前までのプロセスpeak（ブラウザ/実機の測定ではない）。IDBは全storeのJSON直列化byte数で物理ディスク占有ではなく、rootはskipCompression=true。rootReferenceBytesは約110bytesの参照で、本文容量ではない。rootPayloadBytesは各境界に別記。巨大rawレポート自体は約200MiB/seed、checkpointは約110MiB/seedで、Gitへ入れない。
+時間はVite/モジュール読込後の初期データ生成・検証/保存を含む実行時間。複数run/ビルドとの資源競合があり速度比較実験ではない。RSSは最終prettyレポート直列化前までのプロセスpeak（ブラウザ/実機の測定ではない）。IDBは全storeのJSON直列化byte数で物理ディスク占有ではなく、rootはskipCompression=true。rootReferenceBytesは約110bytesの参照で、本文容量ではない。rootPayloadBytesは各境界に別記。巨大rawレポート自体は約200MiB/seed、checkpointは約110MiB/seedで、Gitへ入れない。
