@@ -36,7 +36,7 @@ node scripts/validate-annual-played.mjs --seed 20261129 --out /tmp/annual-signat
 node scripts/validate-annual-played.mjs --seed 20261129 --out /tmp/annual-signature/resumed --resume /tmp/annual-signature/resumed/20261129.checkpoint.json
 ```
 
-最終実測・対応境界・球歴/replay・独立レビュー・最新HEAD CIは完了後の記録を参照。通常annual Worker/春/市場競争/G・GS/表彰producer/財務balance等の残工程は元報告どおりで、今回の修正へ拡大しない。
+最終実測・対応境界・球歴/replayは下記証跡、独立レビューは親のindependent-review.md、最新HEAD CIはPR本文を正本とする。通常annual Worker/春/市場競争/G・GS/表彰producer/財務balance等の残工程は元報告どおりで、今回の修正へ拡大しない。
 
 ## 新比較での実測結果
 
@@ -55,3 +55,5 @@ python3 scripts/annual-played/compare-runs.py \
 ```
 
 回帰は比較module26件＋既存実round保存/継続への追加assert＋checkpointで計28件成功。保持される選手成績/負傷/資格/summary、history/faPoolへの誤った切詰、archived boxscore、未知の永続fieldも確認した。新規skip・timeout/retry変更・CI変更なし。製品sourceへの追加差分なし。
+
+比較計算の計測: 通しの対応19境界について、保存前期待＋load後actualのfingerprint計算合計18.50秒、中央値0.937秒/組、最大1.600秒/組。554〜566componentを一度ずつ処理し、通し全体146.15秒（Vite/module読込後）だった。replay時の比較はこの小計とは別。直列化前RSSは約1,956MiB、旧記録約1,965MiBと同程度だったが、実行時の資源競合が異なるため速度改善や厳密な性能比較とは主張しない。再開後の実行時間132.73秒は停止前プロセスを含まない。全体JSONの無条件deep cloneやload後fingerprintの重複計算は追加していない。

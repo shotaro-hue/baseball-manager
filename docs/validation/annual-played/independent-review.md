@@ -16,3 +16,7 @@
 実装者の関連7ファイル18テスト成功、最終4ファイル11テスト成功（既定timeout、maxWorkers=2/minWorkers=2）。build成功。製品コード2ファイルの変更はannualの財布・legacy取引遮断のみ。通常annual Worker/春/正式市場競争未接続、表彰未生成、レポート出力前までのpeakRSS計測を報告する。
 
 最終追加確認: 対象 `b26140397e9c095417803d9fd801b2c698c184bf` の製品2ファイルは検証済み差分と同一、diff --check成功。別担当が全5seedのraw SHA-256と途中/通し原本のSHAを独立再計算して一致し、球団別財務・名簿・市場/試合数・G/GS未計上の区別を確認。確定P0〜P2の残りなし。19境界signature一致/各境界の球歴cold照合/最終球歴hash一致を分ける文書訂正も反映した。その後のcommitは文書のみで、製品・CLI・集計コードは同じ。最新HEADの必須CIはPR本文で確認し、独立担当のfocusedテストとCI全件を混同しない。
+
+## P2比較網羅性の追加レビュー
+
+元c25dd2dbの選択的signatureを拡張する追加差分を、別コンテキストが再調査した。対象: `1894ab758e4295e9cfbf3e063e2e3d98244d57fd`。保存前後の正常差分調査、24の実初期world変異probe（すべて検出）、追加差分の3ファイル28件成功、diff --checkと製品/CI/依存無変更を独立確認。新しい[分類・代表seed証跡](comparison-review/README.md)を旧5seed/旧signatureの記録と区別する。最終追加照合: 3原本のSHA-256を別計算し一致、compare-runs.pyを別出力で再実行して提出証跡とバイト一致。両最終checkpointからfingerprint/完全球歴hashを独立再算出して一致し、strict差分は既知記事時刻を含むworld.newsだけだった。正規化範囲/性能計測を含め、確定P0〜P2の未解決事項なし。その後の追加commitは記録文書のみで、検証コードは同一。
