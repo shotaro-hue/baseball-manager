@@ -3,6 +3,7 @@ import { IDBFactory } from 'fake-indexeddb';
 import { initialWorld, playChunk } from './path';
 import { saveGame, loadGame } from '../../src/engine/saveload';
 import { economyClockFor } from '../../src/engine/economyCalendar';
+import { fingerprintWorld, assertSameWorld } from './worldComparison';
 import { toAnnualState } from '../../src/engine/contractEconomy';
 
 it('real played rounds resume deterministically after cold save and reject replaying a recorded round', async () => {
@@ -21,13 +22,16 @@ it('real played rounds resume deterministically after cold save and reject repla
     expect(first.contractEconomy.engine.spending.ledger).toEqual(w.contractEconomy.engine.spending.ledger);
     expect(first.contractEconomy.clock).toEqual(economyClockFor({ season: 2026, phase: 'season', schedule: w.schedule, gameDay: 2 }));
     expect(first.teams.flatMap(t => t.players).some(p => p.stats.PA > 0)).toBe(true);
+    const expected = fingerprintWorld(first);
     expect((await saveGame(first, { skipCompression: true })).ok).toBe(true);
     storage(); const loaded = await loadGame(); toAnnualState(loaded);
+    expect(() => assertSameWorld(expected, fingerprintWorld(loaded), 'actual-round-1')).not.toThrow();
     const direct = playChunk(first, 20261129, 1), resumed = playChunk(loaded, 20261129, 1);
     const view = w => ({ finance: w.teams.map(t => t.clubFinance),
       people: w.teams.map(t => [...t.players,...t.farm].map(p => [p.id,p.stats,p.condition,p.eligibility])),
       farm: w.farmCompetition, economy: w.contractEconomy, results: w.allTeamResultsMap });
     expect(view(resumed)).toEqual(view(direct));
+    expect(fingerprintWorld(resumed).continuationHash).toBe(fingerprintWorld(direct).continuationHash);
     const corrupt = structuredClone(first); corrupt.gameResultsMap[2] = corrupt.gameResultsMap[1];
     expect(() => playChunk(corrupt, 20261129, 1)).toThrow(/日程/);
     expect(first.contractEconomy.cycle.stage).toBe('playing');

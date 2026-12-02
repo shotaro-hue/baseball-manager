@@ -1,5 +1,7 @@
 # GM-01 実試合による年度統合検証（2026-12-02）
 
+**P2追加検証:** 保存比較の検出漏れを修正し、comparison version2で代表seedだけ再検証する。[分類・回帰・新証跡](comparison-review/README.md)。下記の5seed集計と旧resume-evidenceはc25dd2db時点のversion1記録であり、全5seedを新比較で再実行した記録ではない。
+
 起点: 最新main `562de8902d63ab5a55ec6f0c1d34a4ed4fce6b55`（#569 merged）、着手時open PRなし。AGENTS/CONTRIBUTING、SPEC/ROADMAP、#567〜#569本文、各実装/設計/検証原本、現行回帰を照合した。
 
 ## 成果と到達点

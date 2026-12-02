@@ -27,7 +27,7 @@ try {
   const { openBaseballManagerDb } = await vite.ssrLoadModule('/src/engine/baseballManagerDb.js');
   const { readRootBody } = await vite.ssrLoadModule('/src/engine/saveRootBodies.js');
   const { readCareerGeneration } = await vite.ssrLoadModule('/src/engine/saveGenerations.js');
-  const { matchHistoryForSave } = await vite.ssrLoadModule('/src/engine/matchHistory.js');
+  const { fingerprintWorld, assertSameWorld, COMPARISON_VERSION } = await vite.ssrLoadModule('/scripts/annual-played/worldComparison.js');
   const { toAnnualState } = await vite.ssrLoadModule('/src/engine/contractEconomy.js');
   globalThis.indexedDB = new IDBFactory();
   const rows = new Map();
@@ -38,38 +38,42 @@ try {
     value: { locks: { request: (_key, op) => Promise.resolve().then(op) } } });
   const start = performance.now();
   const result = arg('--resume') ? JSON.parse(readFileSync(arg('--resume'), 'utf8')) : {
-    format: 1, seed, humanPolicy: path.HUMAN_POLICY, chunkSize: 11, stages: [], saves: [], metrics: [] };
+    format: 1, comparisonVersion: COMPARISON_VERSION, seed, humanPolicy: path.HUMAN_POLICY, chunkSize: 11, stages: [], saves: [], metrics: [] };
   check(result.format === 1 && result.seed === seed && result.chunkSize === 11, 'checkpoint policy mismatch');
+  check(result.comparisonVersion === COMPARISON_VERSION, 'checkpoint comparison version mismatch');
   let w = result.world ?? path.initialWorld(seed); delete result.world;
   if (result.careers) check(result.careerHash === careersImportHash(result.careers), 'checkpoint career hash mismatch');
   let importCareers = result.careers; delete result.careers;
   let stage = result.stage ?? 'initial', savedWorld = null;
   function careersImportHash(careers) { return hash([...careers].sort((a,b) => a.playerId.localeCompare(b.playerId))); }
   const careersHash = careersImportHash;
-  const signature = w => hash({ economy: w.contractEconomy, teams: w.teams.map(t => ({ id: t.id, budget: t.budget,
-    record: [t.wins,t.losses,t.draws], finance: t.clubFinance, players: [...t.players,...t.farm].map(({ careerLog, ...p }) => p) })),
-    market: w.faPool, farm: w.farmCompetition, year: w.year, gameDay: w.gameDay, postseason: w.offseasonPlan,
-    results: w.allTeamResultsMap, myResults: matchHistoryForSave(w).gameResultsMap });
   async function persist(label) {
     trace = { label: `save:${label}`, year: w.year, gameDay: w.gameDay };
-    const expected = signature(w), t = performance.now();
+    const t = performance.now(), expected = fingerprintWorld(w);
+    const fingerprintStartedMs = performance.now() - t;
     const careerOptions = { ...(importCareers || result.careers ? { initialCareerLogs: importCareers ?? result.careers } : {}),
       careerEntries: retirementCareerEntries(w, savedWorld) };
     const expectedCareers = (await prepareCareerData(w, null, careerOptions)).players.map(([playerId, careerEntries]) => ({ playerId, careerEntries }));
+    const expectedCareerHash = careersHash(expectedCareers);
     const saved = await saveGame(w, { skipCompression: true, ...(importCareers ? { initialCareerLogs: importCareers } : {}) });
     check(saved.ok, `save:${label}:${JSON.stringify(saved)}`);
     freshStorage(); // invalidate save module's weak per-storage cache
     const loaded = await loadGame();
-    if (loaded && signature(loaded) !== expected) { writeFileSync(resolve(out, `${seed}.save-before.json`), JSON.stringify(w)); writeFileSync(resolve(out, `${seed}.save-after.json`), JSON.stringify(loaded)); }
-    check(loaded && signature(loaded) === expected, `cold-load mismatch:${label}`);
+    check(loaded, `cold-load missing:${label}`);
+    const compareStart = performance.now(), actual = fingerprintWorld(loaded);
+    assertSameWorld(expected, actual, label);
+    const comparisonMs = fingerprintStartedMs + performance.now() - compareStart;
     toAnnualState(loaded); w = loaded; importCareers = undefined;
-    result.saves.push({ label, hash: expected, coldRoundTrip: true,
+    result.saves.push({ label, hash: expected.hash, continuationHash: expected.continuationHash, comparisonVersion: COMPARISON_VERSION,
+      componentCount: Object.keys(expected.components).length, comparisonMs, coldRoundTrip: true,
       rootReferenceBytes: Buffer.byteLength(rows.get('baseball_manager_v1') ?? ''),
       rootPayloadBytes: Buffer.byteLength(await readRootBody(rows.get('baseball_manager_v1'))), ms: performance.now() - t });
     result.stage = stage;
     const careers = (await readCareerGeneration(w)).players.map(([playerId, careerEntries]) => ({ playerId, careerEntries }));
-    check(careersHash(careers) === careersHash(expectedCareers), `career mismatch:${label}`);
-    result.careerHash = careersHash(careers);
+    const actualCareerHash = careersHash(careers);
+    check(actualCareerHash === expectedCareerHash, `career mismatch:${label}`);
+    result.careerHash = actualCareerHash;
+    result.saves.at(-1).careerHash = actualCareerHash;
     result.saves.at(-1).careerPreserved = true;
     savedWorld = w;
     result.careers = careers;
@@ -103,8 +107,10 @@ try {
       const { reduce, command } = path.nextOffseason(w, nextStage);
       w = measure(nextStage, () => { const r = reduce(w, command); check(r.ok, `${nextStage}:${r.error}`); return r.world; });
       stage = nextStage; await persist(stage);
+      const replayBase = fingerprintWorld(w);
       const replay = reduce(w, command);
-      check(replay.ok && replay.replayed && signature(replay.world) === signature(w), `replay:${stage}:${replay.error}`);
+      check(replay.ok && replay.replayed, `replay:${stage}:${replay.error}`);
+      assertSameWorld(replayBase, fingerprintWorld(replay.world), `replay:${stage}`);
       result.saves.at(-1).replayUnchanged = true;
       result.stages.push(report.capture(stage, w));
       // Persist command receipt and stage observations together for CLI resumption.

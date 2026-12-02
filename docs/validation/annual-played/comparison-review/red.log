@@ -1,0 +1,18 @@
+Base: c25dd2db2abacdac329de724954fdb698a7dc09d signature extracted unchanged into worldComparison.js for characterization.
+Command: npx vitest run scripts/annual-played/worldComparison.test.js
+ FAIL  scripts/annual-played/worldComparison.test.js > detects popularity changes
+ FAIL  scripts/annual-played/worldComparison.test.js > detects championship changes
+ FAIL  scripts/annual-played/worldComparison.test.js > detects awards changes
+ FAIL  scripts/annual-played/worldComparison.test.js > detects active/farm boundary changes
+ FAIL  scripts/annual-played/worldComparison.test.js > detects schedule changes
+ FAIL  scripts/annual-played/worldComparison.test.js > detects all-star done changes
+ FAIL  scripts/annual-played/worldComparison.test.js > detects all-star result changes
+ FAIL  scripts/annual-played/worldComparison.test.js > detects detailed box score changes
+ FAIL  scripts/annual-played/worldComparison.test.js > detects coaches changes
+ FAIL  scripts/annual-played/worldComparison.test.js > detects rotation changes
+ FAIL  scripts/annual-played/worldComparison.test.js > detects pending decision changes
+ FAIL  scripts/annual-played/worldComparison.test.js > detects news changes
+ Test Files  1 failed (1)
+      Tests  12 failed | 3 passed (15)
+   Start at  13:11:37
+   Duration  467ms (transform 57ms, setup 0ms, collect 65ms, tests 21ms, environment 0ms, prepare 110ms)

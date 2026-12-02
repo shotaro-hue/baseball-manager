@@ -31,3 +31,9 @@ schemaVersion1 / DB5 / 公開OFF、既存テスト維持、mainへのpush/マー
 提出ゲート: 最新HEADの必須CI結果はPR本文に記録し、確認後はマージせず停止する。
 
 進捗/実装判断は検証READMEへ記録。ユーザーの自律実行指示とAGENTSに従い追加承認待ちは設けない。
+
+### PR #570 review: comparison coverage
+- [x] 保存契約・入力依存・正規化を照合し、旧signatureの12検出漏れを回帰で再現。
+- [x] 検証専用worldComparison、root/team全永続情報、bucket分離、既存正規化とcomponent診断を実装。
+- [x] 正規化正常例・実save/load回帰、代表20261129通し/regular-12別プロセス再開と球歴/replayを再検証。
+- [ ] 独立レビュー、記録/既存PR更新、修正HEADの必須CI全14を確認して停止。

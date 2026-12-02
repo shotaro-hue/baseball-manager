@@ -1,0 +1,278 @@
+{
+  "comparisonVersion": 2,
+  "seed": 20261129,
+  "resumeFrom": "regular-12",
+  "matchingContinuationBoundaries": 19,
+  "matchingCareerBoundaries": 19,
+  "allColdRoundTripsPassed": true,
+  "modelOutputsUnchangedFromC25": true,
+  "strictColdTimestamps": true,
+  "crossRunNormalization": "Only batch game/interview/allstar news display timestamps; order and all domain dates retained",
+  "fiveSeedRerun": false,
+  "direct": {
+    "rawSha256": "84f4589dac85d4c3a2e114f825d058e2e53b1552c7e5372bc1e2ceb8eabbafc5",
+    "comparisonVersion": 2,
+    "seed": 20261129,
+    "modelOutputHash": "472b09a3234cb8f53858d5007ba092f0cd14771a6d6ef705188f7533f097dde0",
+    "reached": "cpu-contracts-and-market",
+    "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a",
+    "coldBoundaries": 19,
+    "commandReplays": 5,
+    "games": {
+      "regular": 858,
+      "farmPlayed": 858,
+      "postseason": 20
+    },
+    "marketSize": 27,
+    "elapsedMs": 146146.960836,
+    "peakRssBeforeReportBytes": 2051358720,
+    "boundaries": {
+      "initial": {
+        "hash": "0f4b1c8cd637d2e85a32f0b6f86dad688b779238f71ac3e33fd8b034e71770fe",
+        "continuationHash": "0f4b1c8cd637d2e85a32f0b6f86dad688b779238f71ac3e33fd8b034e71770fe",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-12": {
+        "hash": "c9177d0774b684deb71706cf775521927854bee524e68b939406e12a8f539c09",
+        "continuationHash": "a3084858e05807676d3e042c2f996a2539d87cc7f152bdd3fe4b6063deca1625",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-23": {
+        "hash": "5147c4a9b14591e14cb49c9e295f9cd6bb294effc50d8d60844c7374b411dbe3",
+        "continuationHash": "79dcfe7e3e9ea478b731b80e55c852f07f970b1483fc5a3773e83d85e3426ab1",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-34": {
+        "hash": "c9b2d1f6e0b81931a8512a52908e5aa65d56f283e209b3474b61fd14fbcfa937",
+        "continuationHash": "57053e97ed81251185ef293ec03388efd0c6bd9d11be5c7811995fc7f4fc7f8d",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-45": {
+        "hash": "0d97f9226ada96bd581aff4fdae0aa547c2b9430875b23c1c56d71bbc58d9057",
+        "continuationHash": "632e8d7988d7020fcf7c802b57276f4dc4ed6b69b0342f7a13ffffdc21dfd207",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-56": {
+        "hash": "f38b07e48491808f760b7b2ffa7dcef24d8480a3932a83fe941b3b00a7afe577",
+        "continuationHash": "362bef14dc95efa74925fe612a0a7de3a07e387e5d5ce38f20decbaa2f123d0d",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-67": {
+        "hash": "a213376b187d3d4100c329135fda25ec19aa5683a0b814fb98218f4cb64f3ed8",
+        "continuationHash": "619a4ccfc491f8879a5a356c06acd707720f10a67c55093e080d61604d6c42dd",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-78": {
+        "hash": "24f6e35311bb1e36b5b0ff742ac7e1d6bfb25b531c65b01dea3a6230dc1787cd",
+        "continuationHash": "02d2f87642fb797134d2f6ecb3d0503b50ec6a3a71a20a637f7e0e40109fdbb1",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-89": {
+        "hash": "06b431b37435c20a9635c4b1a4ca84dc5750a397a24661bf570f47ef349dc0df",
+        "continuationHash": "4ebf3996c99fc5285f1635e4eca572b8bedeaa6501e2dc9dc3983933ddfedb69",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-100": {
+        "hash": "6927077cb6e5734d57d5eed1979ac5e0c16039475d956862048a33dfa4dc5c5a",
+        "continuationHash": "1b3169789e16c89750995f6a6619fb0811b36a8678a038aa7525d1bc8b25bd21",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-111": {
+        "hash": "9bb1ace7c14d9b97679da4cae7c738ef1d77c1095da8054db861dffcf672476c",
+        "continuationHash": "60ce0f5cc7c44aaea8db85e539083ba0927bbd25819366a80977bb14489406de",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-122": {
+        "hash": "d5b0e31a546276001ff76a97ab4322a06aea71144696ee5385f64e326744d2fa",
+        "continuationHash": "c74271b4f921db372fc0e8c7c6f65d2edb301cc42a7c10f797cd2dd316c995e5",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-133": {
+        "hash": "6b338daaf7ce32d5020657fc0fecf3f811c2a7b246c32fb2681405a32484fc1e",
+        "continuationHash": "24e849f5fe743fd1262fea31f40117d85c015d6ec7456f169a171b2917a8288f",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "closed-season": {
+        "hash": "31c4017af375425e997faa250af956744933a9e5575b01dfad6407329e58ed27",
+        "continuationHash": "04e3427e68026c0036567f360a1e8c65e8b6c1b2e687b1384ac9cb44a2613898",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "open-budget": {
+        "hash": "4842d171eb519403f7226ce1d080290f1b43474c76cedd19c8b2caf4a8502090",
+        "continuationHash": "b9dd0848e5d3bfda8ee28659e2c2244812914cbfb48f96c7efb2b768b541d719",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "retired": {
+        "hash": "dc30c6d132a043646d49230ced78b23c2bb956d70b1627c6d5e88b969f17c15d",
+        "continuationHash": "2a4ddb262b1efaf3fb275158755e3daa34de1fe9eb259d48fab15c758fa9ec64",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "demands": {
+        "hash": "760180ad0636b65ff6fa204c9dca02db62f85c87fc378b571aad20ae4c6c1795",
+        "continuationHash": "611604bc5c24ec7ed8005089491baaefb37a650ccd738443093084824398293d",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "posted": {
+        "hash": "31fea2f88af6a2ae08c9376766c541cbbe105c90dae2a3ad9f36bbbc82a7765d",
+        "continuationHash": "11420d097e1f1ed4972e33a97c19ec48a0dfddb4522659514b4862f3ef2217d7",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "cpu-contracts-and-market": {
+        "hash": "c3661929e5e8f644d568b6710928e6effb5658c1b92e119d92b5e8b4de04c9fc",
+        "continuationHash": "f829bf3f8280071781b7866afaa9b9a70627e1db299761095fc9c31b476b10f6",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      }
+    },
+    "comparisonMs": {
+      "total": 18495.383285000004,
+      "median": 937.2894100000049,
+      "maximum": 1599.7984369999904
+    },
+    "componentCounts": [
+      554,
+      566
+    ]
+  },
+  "resumed": {
+    "rawSha256": "e5a0f026c2155e7623b4e8fcfd1663f8dcdf43b08ccf15843cf291db5b48d3cf",
+    "comparisonVersion": 2,
+    "seed": 20261129,
+    "modelOutputHash": "472b09a3234cb8f53858d5007ba092f0cd14771a6d6ef705188f7533f097dde0",
+    "reached": "cpu-contracts-and-market",
+    "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a",
+    "coldBoundaries": 20,
+    "commandReplays": 5,
+    "games": {
+      "regular": 858,
+      "farmPlayed": 858,
+      "postseason": 20
+    },
+    "marketSize": 27,
+    "elapsedMs": 132726.528746,
+    "peakRssBeforeReportBytes": 2099920896,
+    "boundaries": {
+      "initial": {
+        "hash": "0f4b1c8cd637d2e85a32f0b6f86dad688b779238f71ac3e33fd8b034e71770fe",
+        "continuationHash": "0f4b1c8cd637d2e85a32f0b6f86dad688b779238f71ac3e33fd8b034e71770fe",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-12": {
+        "hash": "56f5added2f9ff0b644f45aca626208234924baaad98edae95a8564cb05de899",
+        "continuationHash": "a3084858e05807676d3e042c2f996a2539d87cc7f152bdd3fe4b6063deca1625",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-23": {
+        "hash": "8e5be3fbe65cbfa6db3b9cb8851a9b94d477a5bee32af651b6f4940c3638ab1a",
+        "continuationHash": "79dcfe7e3e9ea478b731b80e55c852f07f970b1483fc5a3773e83d85e3426ab1",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-34": {
+        "hash": "78154771e7cdd20e6ed43aaa94ae87cff847e1a0fb79729ac183b3cd4b2a50e4",
+        "continuationHash": "57053e97ed81251185ef293ec03388efd0c6bd9d11be5c7811995fc7f4fc7f8d",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-45": {
+        "hash": "357c07089ddd86e6a9821c7636eef19c74a6261325944803cee3637b29a63fb0",
+        "continuationHash": "632e8d7988d7020fcf7c802b57276f4dc4ed6b69b0342f7a13ffffdc21dfd207",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-56": {
+        "hash": "50067f4f205927f0f434f52e1d5b2a1dcf90bad65b1398da35f6a2631f0a93da",
+        "continuationHash": "362bef14dc95efa74925fe612a0a7de3a07e387e5d5ce38f20decbaa2f123d0d",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-67": {
+        "hash": "fe65ffff664a46b6ebebd28524e1b746a6b4ebd791451ae0d4c6aa1d507d1762",
+        "continuationHash": "619a4ccfc491f8879a5a356c06acd707720f10a67c55093e080d61604d6c42dd",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-78": {
+        "hash": "bd3382503562d9b83e57f8913dd9b7362170fdda3d5f744fa806e8e0f95c2afe",
+        "continuationHash": "02d2f87642fb797134d2f6ecb3d0503b50ec6a3a71a20a637f7e0e40109fdbb1",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-89": {
+        "hash": "a38648643641004b670d740ab2f313a379382d87262094140d5c0ffd4857299e",
+        "continuationHash": "4ebf3996c99fc5285f1635e4eca572b8bedeaa6501e2dc9dc3983933ddfedb69",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-100": {
+        "hash": "41031379613dc9c1b1172b243edb0a5253f8abf0ce3694a750b7fe05793c5ba7",
+        "continuationHash": "1b3169789e16c89750995f6a6619fb0811b36a8678a038aa7525d1bc8b25bd21",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-111": {
+        "hash": "80d6114cf0e3a8d9127810fd5a64ef880367518b938cda726b799e84be0dfd3e",
+        "continuationHash": "60ce0f5cc7c44aaea8db85e539083ba0927bbd25819366a80977bb14489406de",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-122": {
+        "hash": "515a0cb8eede135f3e61c0441a39255a79aad98a10bbcd4bae911530aa521f90",
+        "continuationHash": "c74271b4f921db372fc0e8c7c6f65d2edb301cc42a7c10f797cd2dd316c995e5",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-133": {
+        "hash": "c884c37a27f895c3390e5bdb8fc662ce81e646add4c9cd91c28b6b18c91c0f80",
+        "continuationHash": "24e849f5fe743fd1262fea31f40117d85c015d6ec7456f169a171b2917a8288f",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "closed-season": {
+        "hash": "cad1ecd10e4e031ae8b81731aa02b5f00764d5ef91b16f32e9df8099192ebb8e",
+        "continuationHash": "04e3427e68026c0036567f360a1e8c65e8b6c1b2e687b1384ac9cb44a2613898",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "open-budget": {
+        "hash": "8ab58069cfd6b5c9ffc6d43a65ed04b21a05f4db3e92f88ff5be1ffa7bfd2697",
+        "continuationHash": "b9dd0848e5d3bfda8ee28659e2c2244812914cbfb48f96c7efb2b768b541d719",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "retired": {
+        "hash": "315cc4f2c8146a964a080a6ee1e581f4d25a0d308626efc78c1056078ee387f9",
+        "continuationHash": "2a4ddb262b1efaf3fb275158755e3daa34de1fe9eb259d48fab15c758fa9ec64",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "demands": {
+        "hash": "f569fd0d3d994e5aff6c101b4dfc4270f5080ee0625ca95c34a04b1a005fb315",
+        "continuationHash": "611604bc5c24ec7ed8005089491baaefb37a650ccd738443093084824398293d",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "posted": {
+        "hash": "3986bb3d20f68609a54ba449a4ea44ffdc26971258b254b691a2955cb2baed0b",
+        "continuationHash": "11420d097e1f1ed4972e33a97c19ec48a0dfddb4522659514b4862f3ef2217d7",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "cpu-contracts-and-market": {
+        "hash": "ed816fbb79ad6bbeeaff4680511b85359714761fab9aafefab9bd0b11a0e14e1",
+        "continuationHash": "f829bf3f8280071781b7866afaa9b9a70627e1db299761095fc9c31b476b10f6",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      }
+    },
+    "comparisonMs": {
+      "total": 17624.452999999954,
+      "median": 993.6042059999963,
+      "maximum": 1385.2598690000013
+    },
+    "componentCounts": [
+      554,
+      566
+    ]
+  },
+  "originalC25": {
+    "rawSha256": "17589a2650092e473060360c18bd4c9466dcdad6a21257ade3458d9c4664b114",
+    "comparisonVersion": 1,
+    "seed": 20261129,
+    "modelOutputHash": "472b09a3234cb8f53858d5007ba092f0cd14771a6d6ef705188f7533f097dde0",
+    "reached": "cpu-contracts-and-market",
+    "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a",
+    "coldBoundaries": 19,
+    "commandReplays": 5,
+    "games": {
+      "regular": 858,
+      "farmPlayed": 858,
+      "postseason": 20
+    },
+    "marketSize": 27,
+    "elapsedMs": 160711.844854,
+    "peakRssBeforeReportBytes": 2060345344
+  }
+}
