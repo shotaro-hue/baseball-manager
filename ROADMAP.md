@@ -1,5 +1,8 @@
 # ROADMAP — NPB Franchise Manager
 
+2026-12-02 GM-01実試合統合検証: 正式一軍/二軍・日付付きpostseasonから翌年度予算/引退/成長/posting/CPU契約整理へ進む明示CLIを追加。annual batchの旧財布加算/旧CPU取引迂回を防止。通常annual Worker・正式CPU市場競争・新人/補償/翌春/次年度試合は未接続。**次優先は正式CPU提示・競争・回答と、手動判断/新人を含む春builder・保存境界。3/5/10年運営はそれらの接続後**。schema1/DB5/公開OFF維持。[球団別結果・残工程](./docs/validation/annual-played/README.md)。最新HEAD必須CIはPR本文を正本とする。
+
+
 2026-12-01 CPU財務健全性の初期改善: 初年度も給与前運営差額から正式承認を作るproducerと、明示nullによる予算増減制限解除を追加。運営原資100%/支援0候補で同じ5seedの最少7→57、育成/主力残留を改善。旧保存/fixtureは無変更、公開OFF/schema1/DB5。**本番policy校正・初年度SB不足・先発不足・市場供給0・実試合3/5/10年の統合検証は未完了。次はこの条件を明示した年度統合の検証設計。CPU市場競争/正式提示・年度完走への本番接続可とは判定しない。** [実データ比較・残工程](./docs/validation/cpu-finance-health/README.md)。最終HEADの必須CIはPR本文を正本とする。
 
 

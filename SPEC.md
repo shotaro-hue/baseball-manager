@@ -675,6 +675,10 @@ UI-04Bでは経営概要と財務をDES-01へ移行。価格は下書き→同�
 - `revenueThisSeason` は売上の合計。売上から自動運営費を引いた差額のみを既存の `budget` に加える。選手給与はここで重複控除しない。
 - 年度・ラウンドごとに一度だけ計上し、年度不一致・破損した新レジャーを黙って0へ補正しない。通常・戦術・CPU・Workerは共通の試合後更新を使う。
 
+#### annual実試合の任意統合検証（2026-12-02）
+
+`node scripts/validate-annual-played.mjs --out /tmp/annual-played --seed 20261129` は実在12球団から正式一軍/二軍143round・日付付きplayoff・既存open/引退/成長/ポスティング/CPU整理へ接続する。#569の予算候補100%/支援0を明示し、通常設定へ自動適用しない。annual batchは旧CPU FA/トレードを呼ばず、収入をclubFinanceへ記録して正式余力の投影は維持する。自球団FULL編成/引退acceptは検証専用の明示方針。各到達境界の保存/cold復元/replayを確認する。正式市場競争・春builder・翌年度試合/通常annual Workerは未接続で、複数年度完走ではない。[正本・接続表・実測・未完了条件](docs/validation/annual-played/README.md)。schema1/DB5/公開OFFを維持する。
+
 #### annual初年度予算の明示生成（2026-12-01）
 
 `forecastInitialAnnualBudget(teams, season, settings)`は完全12球団と明示policy/支援を要求し、当年〜7年先のprofile予測から既存`annualBudgetPolicy`と同じ承認式・65人最低費用基準を生成する。constructorへの明示受渡しだけで利用し、旧セーブ/fixture/通常ゲームへ自動適用しない。初期profileは当年日程・中立成績、翌年度forecastは当年実績/残り見込みを使う。

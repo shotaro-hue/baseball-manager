@@ -1,5 +1,12 @@
 # 変更履歴
 
+## 2026-12-02 実試合によるannual統合検証
+
+- 正式一軍/二軍・ポストシーズン→翌年度予算/引退/成長/ポスティング/CPU契約整理のseed付きCLI、球団別財務/編成/市場集計、保存/cold復元/replay・途中再開を追加。
+- annual batchで旧CPU FA/トレードを使わず、試合収入を正式補強余力へ再加算しない。clubFinance未記録の既存annualにも対応し、legacy正常経路を維持。
+- #569候補は明示適用のみ。通常annual Worker/正式市場競争/新人/翌春・複数年度完走は未接続、schema1/DB5/公開OFF。[検証・限界](docs/validation/annual-played/README.md)。
+
+
 ## 2026-12-01 CPU財務・初年度予算候補
 
 - 新規annualゲームの初年度8年予算を既存収支profileと正式承認式で生成する明示producerを追加。非給与費控除後原資100%・支援0の候補を比較し、旧fixture/セーブへ自動適用しない。
