@@ -41,6 +41,17 @@ try {
     format: 1, comparisonVersion: COMPARISON_VERSION, seed, humanPolicy: path.HUMAN_POLICY, chunkSize: 11, stages: [], saves: [], metrics: [] };
   check(result.format === 1 && result.seed === seed && result.chunkSize === 11, 'checkpoint policy mismatch');
   check(result.comparisonVersion === COMPARISON_VERSION, 'checkpoint comparison version mismatch');
+  check(!result.marketSaveTurns || stable(result.marketSaveTurns) === stable(path.MARKET_SAVE_TURNS), 'checkpoint market save policy mismatch');
+  result.marketSaveTurns = [...path.MARKET_SAVE_TURNS];
+  const priorElapsedMs = result.checkpointElapsedMs ?? 0;
+  result.elapsedScope = arg('--resume') && (!result.checkpointElapsedMs || result.elapsedScope === 'resume-suffix-only')
+    ? 'resume-suffix-only' : 'complete-run';
+  result.marketTurnChecks ??= result.stages.filter(s => path.marketStageTurn(s.stage) !== null).map(s => {
+    const saved = result.saves.find(row => row.label === s.stage);
+    return { stage: s.stage, turn: path.marketStageTurn(s.stage),
+      staleRequestRejected: saved?.staleRequestRejected === true, replayUnchanged: saved?.replayUnchanged === true,
+      continuationHash: saved?.continuationHash };
+  });
   let w = result.world ?? path.initialWorld(seed); delete result.world;
   if (result.careers) check(result.careerHash === careersImportHash(result.careers), 'checkpoint career hash mismatch');
   let importCareers = result.careers; delete result.careers;
@@ -79,6 +90,8 @@ try {
     result.careers = careers;
   }
   function checkpoint() {
+    check(savedWorld === w && result.stage === stage, 'checkpoint world has not passed a cold save');
+    result.checkpointElapsedMs = priorElapsedMs + performance.now() - start;
     result.checkpointBytes = writeCheckpoint(resolve(out, `${seed}.checkpoint.json`), result, w);
   }
   const measure = (label, operation) => {
@@ -113,21 +126,25 @@ try {
       const { reduce, command } = path.nextOffseason(w, nextStage);
       let marketReport;
       w = measure(nextStage, () => { const r = reduce(w, command); check(r.ok, `${nextStage}:${r.error}`); marketReport = r.marketReport; return r.world; });
-      stage = nextStage; await persist(stage);
+      stage = nextStage;
+      const persisted = path.shouldPersistStage(stage, arg('--stop-after'));
+      if (persisted) await persist(stage);
       const replayBase = fingerprintWorld(w);
       const replay = reduce(w, command);
       if (path.marketStageTurn(stage) !== null) {
         check(!replay.ok && replay.world === w, `stale-turn:${stage}`);
-        result.saves.at(-1).staleRequestRejected = true;
+        result.marketTurnChecks.push({ stage, turn: path.marketStageTurn(stage), staleRequestRejected: true,
+          replayUnchanged: true, continuationHash: replayBase.continuationHash });
+        if (persisted) result.saves.at(-1).staleRequestRejected = true;
       } else check(replay.ok && replay.replayed, `replay:${stage}:${replay.error}`);
       assertSameWorld(replayBase, fingerprintWorld(replay.world), `replay:${stage}`);
-      result.saves.at(-1).replayUnchanged = true;
+      if (persisted) result.saves.at(-1).replayUnchanged = true;
       const captureStarted = performance.now();
       result.stages.push(report.capture(stage, w, { marketReport }));
       result.metrics.push({ label: `capture:${stage}`, ms: performance.now() - captureStarted,
         rssBytes: process.memoryUsage().rss, heapUsedBytes: process.memoryUsage().heapUsed });
       // Persist command receipt and stage observations together for CLI resumption.
-      checkpoint();
+      if (persisted) checkpoint();
       if (arg('--stop-after') === stage) break;
     }
   }
@@ -139,7 +156,7 @@ try {
     tx.oncomplete = () => { db.close(); resolve(bytes); }; tx.onerror = () => reject(tx.error);
   });
   delete result.careers;
-  result.stage = stage; result.elapsedMs = performance.now() - start;
+  result.stage = stage; result.elapsedMs = priorElapsedMs + performance.now() - start;
   result.peakRssBytes = process.resourceUsage().maxRSS * 1024;
   result.reportedAt = new Date().toISOString();
   writeFileSync(resolve(out, `${seed}.json`), JSON.stringify(result, null, 2) + '\n');

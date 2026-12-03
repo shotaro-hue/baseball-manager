@@ -20,3 +20,9 @@ accept-faが既存正式台帳/将来給与/市場除外/翌春加入待ち/FA�
 ## 制約・次工程
 
 正式市場の内部接続であり、通常annual Worker/一般公開・人的補償CPU判断・保護名簿・正式新人統合・翌春builder・次年度試合・3/5/10年運営は未完成。人間の更改/補強を代行しない。供給を強制増加せず、予算不足を補填しない。次は人間判断/補償/新人を維持した正式春加入と年度境界、その後通常annual Workerと複数年検証を優先する。
+
+## ブラウザーの代表シナリオ
+
+既存annual内部hook harnessへ、正式reducer/saveGameで両球団の提示を持つ合成fixtureを保存し、実契約画面のターン操作→受諾/敗北→cold reload→既存市場画面の履歴を確認。一般公開ゲートは変更していない。追加`annual journey internal CPU market competition`はChromium成功（14.7秒）、WebKit成功（30.5秒、後片付け含む）、timeout/retry変更なし。WebKitは/tmpへ展開したnative librariesを使い、lddで欠損0を確認したうえでsystem-cacheだけを見るhost事前検査を環境変数で省略。実browserテスト自体は実行した。実iPhone検証とは扱わない。
+
+WebKit画面: [360](browser/mobile-webkit-lost-360.png) / [390](browser/mobile-webkit-lost-390.png) / [1440](browser/mobile-webkit-lost-1440.png)。横溢れ・console/page errorなし。変更は敗北理由の既存表示のみ、layout/CSS変更なし。

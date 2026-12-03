@@ -98,3 +98,11 @@ it('passes over a legacy zero salary listing instead of blocking every CPU marke
  expect(r.world.contractEconomy.decisions).toHaveLength(0);
  expect(r.report.teams[0].candidates[0].reasons).toContain('market-salary-missing');
 });
+it('reuses only unchanged no-bid evaluations across cold turns and invalidates on market changes',()=>{
+ let w=winter();w.faPool[0].name='pass-cache';w.faPool[0].salary=0;
+ const first=offerCpuMarket(w);expect(first.ok,first.error).toBe(true);expect(first.report).toBeTruthy();
+ w=JSON.parse(JSON.stringify(first.world));w.contractEconomy.clock.offseasonTurn=1;w.contractEconomy.revision++;
+ const second=offerCpuMarket(w);expect(second.ok,second.error).toBe(true);expect(second.report).toBeUndefined();
+ w.faPool[0].salary=1000;
+ const changed=offerCpuMarket(w);expect(changed.ok,changed.error).toBe(true);expect(changed.world.contractEconomy.decisions).toHaveLength(1);
+});

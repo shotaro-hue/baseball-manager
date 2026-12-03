@@ -1,6 +1,86 @@
 import { test, expect } from '@playwright/test';
-import { loadFixture, startNewGame, runSingle, saveHub, reloadAndLoad } from './helpers/progression';
+import { loadFixture, startNewGame, runSingle, saveHub, reloadAndLoad, readSave, waitSaveIdle } from './helpers/progression';
 import { annualSnapshot, progressAnnualBatch, finishAnnualOffseason, prepareAnnualOpeningRoster } from './helpers/annual-journey';
+
+test('annual journey internal CPU market competition keeps the losing human offer after UI turns and cold reload', async ({ page }, testInfo) => {
+  // This synthetic internal fixture uses the existing real views/hooks/storage.
+  // Annual App resume remains gated off; real generated annual CLI runs are a
+  // separate acceptance check and do not use this two-club fixture.
+  await page.route('https://fonts.googleapis.com/**', route => route.fulfill({
+    status: 200, contentType: 'text/css', body: '/* offline progression test */',
+  }));
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  const mount = async (view, seed = false) => page.evaluate(async ({ view, seed }) => {
+    const { saveGame, loadGame } = await import('/baseball-manager/src/engine/saveload.js');
+    if (seed) {
+      const { acquisitionFixture } = await import('/baseball-manager/src/engine/__tests__/fixtures/acquisitionWorld.js');
+      const { acquisitionRequest, reduceAcquisitionRequest, reduceCpuAcquisitionOffer } = await import('/baseball-manager/src/engine/acquisitionDecisions.js');
+      const world = acquisitionFixture({ phase: 'offseason', date: '2026-12-01' });
+      const offered = reduceCpuAcquisitionOffer(world, acquisitionRequest(world,
+        { type: 'offer', teamId: 1, playerId: 'free', salary: 10000, years: 3 }));
+      if (!offered.ok) throw Error(offered.error);
+      const human = reduceAcquisitionRequest(offered.world, acquisitionRequest(offered.world,
+        { type: 'offer', playerId: 'free', salary: 10000, years: 1 }));
+      if (!human.ok) throw Error(human.error);
+      if (!(await saveGame(human.world)).ok) throw Error('CPU competition fixture save failed');
+    }
+    const world = await loadGame();
+    if (view === 'market') {
+      const { mountAcquisitionView } = await import('/baseball-manager/tests/helpers/acquisition-hook-harness.jsx');
+      window.competitionHarness = mountAcquisitionView(world, { offseason: true });
+    } else {
+      const { mountRenewalView } = await import('/baseball-manager/tests/helpers/renewal-hook-harness.jsx');
+      window.competitionHarness = mountRenewalView(world);
+    }
+  }, { view, seed });
+  await page.goto('/');
+  await mount('contracts', true);
+  await waitSaveIdle(page);
+  const pending = (await readSave(page)).contractEconomy.decisions;
+  expect(pending.map(d => [d.kind, d.teamId, d.status, d.request.action.salary, d.request.action.years])).toEqual([
+    ['cpu-acquisition', 1, 'pending', 10000, 3], ['human-acquisition', 0, 'pending', 10000, 1],
+  ]);
+  expect(pending.every(d => d.willAccept)).toBe(true);
+  expect(pending[0].score).toBeGreaterThan(pending[1].score);
+  const dueTurn = Math.max(...pending.map(d => d.dueTurn));
+
+  const turnPanel = page.getByRole('region', { name: 'オフシーズンのターン進行', exact: true });
+  for (let turn = 1; turn <= dueTurn; turn++) {
+    await turnPanel.getByRole('button', { name: 'オフシーズンを1ターン進める', exact: true }).click();
+    await expect(turnPanel.locator('strong')).toHaveText(`オフ第${turn}ターン`);
+    await waitSaveIdle(page);
+  }
+  const resolved = await readSave(page), economy = resolved.contractEconomy;
+  expect(economy.decisions.map(d => [d.kind, d.teamId, d.status])).toEqual([
+    ['cpu-acquisition', 1, 'accepted'], ['human-acquisition', 0, 'lost'],
+  ]);
+  expect(economy.decisions.map(d => d.dueTurn)).toEqual(pending.map(d => d.dueTurn));
+  expect(economy.decisions[1].winnerProposalId).toBe(economy.decisions[0].proposalId);
+  expect(economy.engine.spending.reservations).toHaveLength(0);
+  expect(economy.engine.acquisitions.map(a => [a.proposalId, a.player.id])).toEqual([[pending[0].proposalId, 'free']]);
+  expect(resolved.faPool.some(player => player.id === 'free')).toBe(false);
+  expect(resolved.mailbox.find(mail => mail.economyProposalId === pending[1].proposalId)?.body).toContain('他球団');
+
+  await page.reload();
+  await mount('market');
+  expect((await readSave(page)).contractEconomy).toEqual(economy);
+  await page.getByRole('button', { name: '市場選手の交渉を確認', exact: true }).click();
+  const detail = page.getByRole('region', { name: '選んだ候補の提示条件', exact: true });
+  await expect(detail).toContainText('獲得競争で敗北');
+  await expect(detail).toContainText('選手は他球団の提示を選択しました。');
+  await expect(detail).toContainText('この選手は現在の市場にいません。保存済みの交渉履歴を表示しています。');
+  await expect(detail.getByRole('spinbutton', { name: '提示年俸（万円）', exact: true })).toHaveCount(0);
+  await expect(detail.getByRole('button', { name: '提示条件を確認する', exact: true })).toHaveCount(0);
+  for (const [width, height] of [[360, 800], [390, 844], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await expect(detail).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await testInfo.attach(`cpu-market-lost-${width}`, { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
+  }
+  expect(errors).toEqual([]);
+});
 
 test('annual journey opening roster is confirmed through UI when saved orders have vacancies', async ({ page }, testInfo) => {
   test.setTimeout(60_000);

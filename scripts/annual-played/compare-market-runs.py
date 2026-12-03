@@ -12,7 +12,10 @@ p.add_argument('--output', required=True)
 a = p.parse_args()
 
 def digest(value):
-    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()).hexdigest()
+    h = hashlib.sha256()
+    for chunk in json.JSONEncoder(sort_keys=True, separators=(',', ':'), ensure_ascii=True).iterencode(value):
+        h.update(chunk.encode())
+    return h.hexdigest()
 
 def stable_observations(stages):
     # Producer diagnostics are transient input evaluations, not the published
@@ -24,19 +27,32 @@ def stable_observations(stages):
              for k, v in stage.items() if k != 'marketEvaluation'} for stage in stages]
 
 def inspect(path):
-    raw = Path(path).read_bytes()
-    r = json.loads(raw)
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b''):
+            h.update(chunk)
+    with open(path) as f:
+        r = json.load(f)
     assert r['stage'] == 'market-turn-37' and r['comparisonVersion'] == 2
-    rows = [s for s in r['saves'] if s['label'] != 'resume-import']
-    assert len(rows) == len({s['label'] for s in rows}) == 56
+    assert r['marketSaveTurns'] == [1, 2, 3, 4, 37]
+    all_rows = [s for s in r['saves'] if s['label'] != 'resume-import']
+    rows = [s for s in all_rows if not s['label'].startswith('market-turn-')
+            or int(s['label'].removeprefix('market-turn-')) in r['marketSaveTurns']]
+    assert len(rows) == len({s['label'] for s in rows}) == 24
     assert all(s['coldRoundTrip'] and s['careerPreserved'] and s['comparisonVersion'] == 2 for s in r['saves'])
-    assert all(s.get('replayUnchanged') and s.get('staleRequestRejected') for s in rows if s['label'].startswith('market-turn-'))
+    checks = r['marketTurnChecks']
+    assert len(checks) == 37 and [s['turn'] for s in checks] == list(range(1, 38))
+    assert all(s['replayUnchanged'] and s['staleRequestRejected'] for s in checks)
+    assert all(s.get('replayUnchanged') and s.get('staleRequestRejected') for s in all_rows if s['label'].startswith('market-turn-'))
     imports = [s for s in r['saves'] if s['label'] == 'resume-import']
-    previous = next(s for s in rows if s['label'] == a.resume_from)
+    previous = next(s for s in all_rows if s['label'] == a.resume_from)
     assert all(all(s[k] == previous[k] for k in ['hash', 'continuationHash', 'careerHash']) for s in imports)
-    return dict(rawSha256=hashlib.sha256(raw).hexdigest(), seed=r['seed'], reached=r['stage'],
+    return dict(rawSha256=h.hexdigest(), seed=r['seed'], reached=r['stage'],
                 modelOutputHash=digest(dict(stages=stable_observations(r['stages']), final=r['final'])),
                 careerHash=r['careerHash'], resumeImports=len(imports),
+                elapsedMs=r['elapsedMs'], elapsedScope=r.get('elapsedScope', 'unknown'),
+                additionalStopBoundaries=[s['label'] for s in all_rows if s not in rows],
+                marketTurnChecks={s['stage']: s['continuationHash'] for s in checks},
                 boundaries={s['label']: {k: s[k] for k in ['continuationHash', 'careerHash']} for s in rows})
 
 direct, resumed = inspect(a.direct), inspect(a.resumed)
@@ -45,9 +61,11 @@ assert direct['resumeImports'] == 0 and resumed['resumeImports'] == 1
 assert direct['modelOutputHash'] == resumed['modelOutputHash']
 assert direct['careerHash'] == resumed['careerHash']
 assert direct['boundaries'] == resumed['boundaries']
+assert direct['marketTurnChecks'] == resumed['marketTurnChecks']
 result = dict(comparisonVersion=2, seed=direct['seed'], resumeFrom=a.resume_from,
               matchingContinuationBoundaries=len(direct['boundaries']), matchingCareerBoundaries=len(direct['boundaries']),
               allColdRoundTripsPassed=True, modelOutputsIdentical=True,
+              matchingMarketTurns=37, marketSaveTurns=[1, 2, 3, 4, 37],
               strictColdTimestamps=True,
               diagnosticExclusions=['stage.marketEvaluation', 'stage.teams[].needs', 'stage.teams[].reinforcement'],
               diagnosticExclusionReason='Transient evaluation reports added during initial smoke; all official stage fields and complete finalReport retained.',

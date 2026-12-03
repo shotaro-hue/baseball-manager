@@ -14,3 +14,9 @@
 - 後発の強い人間提示の期日を待つ状態から、取消後CPU受諾、差替後CPU受諾/旧提示replaced/新提示lost、留保解放と保存履歴拡張を独立確認。
 - 共通競争/lost証跡/固定回答/旧kind互換に他の確定P0–P2なし。
 - 全suite・実5seed・ブラウザー・通常規模追加性能は実装側の検証を別記し、レビューだけで成功扱いしない。
+
+## 追加性能差分の独立確認
+
+実データで供給27人に対し提示0のラウンドがあり、同一見送りを全ターンで全11球団に再計算していた。`offerCpuMarket`へ全plan空の時だけ内容一致で再利用するbounded memoを追加。keyは全年度spending/roster/draft/加入待ち/faPool/乱数root/編成方針を含む検証済state、myId、decisions。評価に使わないturn/revisionだけを除く。toAnnualStateはhit前も毎回実行し、実提示・受諾はcacheしない。
+
+新しい性能差分を同じ別コンテキストへ限定再依頼し、cold hit / mutable invalidation / salary0を含む11/11成功、確定P0–P2なし。速度/メモリの通常規模測定は実データCLI側に記録する。

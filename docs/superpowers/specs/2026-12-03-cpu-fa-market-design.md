@@ -15,3 +15,9 @@ CPU契約整理済みのannualオフで、ターン進行時の回答前に既�
 
 ## 検証
 既存保存互換/正式予算/全年度/枠/補償回帰を維持し、CPU提示・複数球団・人CPU・順序不変・lost留保解放・期限・保存再開/失敗を追加。annual-playedを37ターンまで延長し5seed実測、途中checkpoint別プロセス再開とversion2 world比較/独立career照合を行う。checkpoint読込時hash照合も追加。実測供給0は正常。独立レビュー/最新HEAD全必須CI後PR、マージしない。
+
+## 実測後の限定改善
+
+市場形成後のcold保存・復元が約47秒だったため、CLIは全37ターンの正式進行/旧要求拒否/continuation hash観測を維持し、市場のcold保存は第1/2/3/4/37ターンに限定する。従来19保存境界とv2比較/独立career照合は保持。明示途中停止も保存する。製品保存方針やCIは変更しない。
+
+供給27・plan0の実測を受け、同じ全CPU見送りの反復だけ内容memoで省く。検証済state全体・myId/decisionsをkeyとしturn/revisionだけ除外、実提示/受諾の正式審査はcacheしない。cold入力やmutable変更で不正な古い判定を使わない回帰と独立レビューを追加。

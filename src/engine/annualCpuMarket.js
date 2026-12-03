@@ -2,6 +2,10 @@ import { toAnnualState } from './contractEconomy';
 import { evaluateCpuReinforcements } from './annualCpuReinforcement';
 import { acquisitionRequest, reduceCpuAcquisitionOffer } from './acquisitionDecisions';
 
+// Bounded derived memo for an entirely unchanged no-bid round. The key is
+// content, never mutable object identity, and no successful bid is cached.
+let lastPassKey;
+
 // A bounded round of formal bids. The club-only plan never signs a player;
 // every submission uses the latest world/revision and common official review.
 export function offerCpuMarket(world) {
@@ -19,8 +23,13 @@ export function offerCpuMarket(world) {
     // Empty filtered markets need neither snapshot nor 11 repeated previews.
     const eligibleIds = teamIds.filter(id => world.faPool.some(p => !excludedPlayerIdsByTeam[id].includes(p.id)));
     if (!eligibleIds.length) return { ok: true, world, replayed: true };
-    const report = evaluateCpuReinforcements(toAnnualState(world), { humanTeamId: world.myId, teamIds: eligibleIds, excludedPlayerIdsByTeam });
+    const state = toAnnualState(world);
+    const { economyIdentity, offseasonTurn, ...snapshot } = state;
+    const passKey = JSON.stringify([snapshot, { ...economyIdentity, baseRevision: undefined }, world.myId, e.decisions]);
+    if (passKey === lastPassKey) return { ok: true, world, replayed: true };
+    const report = evaluateCpuReinforcements(state, { humanTeamId: world.myId, teamIds: eligibleIds, excludedPlayerIdsByTeam });
     if (!report.ok) throw Error(report.error);
+    if (report.teams.every(t => !t.plan.proposals.length)) lastPassKey = passKey;
     let next = world;
     for (const team of report.teams) for (const p of team.plan.proposals) {
       const result = reduceCpuAcquisitionOffer(next, acquisitionRequest(next, { type: 'offer', teamId: team.teamId,

@@ -18,9 +18,13 @@ for seed in a.seeds:
     r = json.loads(raw)
     assert r['stage'] == r['final']['reached'] == 'market-turn-37'
     assert r['comparisonVersion'] == 2
+    assert r['marketSaveTurns'] == [1, 2, 3, 4, 37]
     stages = {s['stage']: s for s in r['stages']}
     turns = [stages[f'market-turn-{turn}'] for turn in range(1, 38)]
     assert [s['offseasonTurn'] for s in turns] == list(range(1, 38))
+    assert len(r['marketTurnChecks']) == 37
+    assert [s['turn'] for s in r['marketTurnChecks']] == list(range(1, 38))
+    assert all(s['staleRequestRejected'] and s['replayUnchanged'] for s in r['marketTurnChecks'])
     assert all(s['coldRoundTrip'] and s['careerPreserved'] for s in r['saves'])
     assert all(s.get('staleRequestRejected') and s.get('replayUnchanged')
                for s in r['saves'] if s['label'].startswith('market-turn-'))
@@ -58,6 +62,8 @@ for seed in a.seeds:
                                     outcomes=s['marketActivity']['outcomes'],
                                     competedPlayerIds=s['marketActivity']['competedPlayerIds']) for s in turns],
                         performance={k: r[k] for k in ['elapsedMs', 'peakRssBytes', 'checkpointBytes', 'indexedDbSerializedBytes']},
+                        elapsedScope=r.get('elapsedScope', 'unknown'), marketSaveTurns=r['marketSaveTurns'],
+                        marketTurnChecks=r['marketTurnChecks'],
                         saves=r['saves'], metrics=r['metrics'], unmodeled=r['final']['unmodeled']))
 Path(a.output).write_text(json.dumps(results, ensure_ascii=False, indent=2) + '\n')
 print(json.dumps([dict(seed=r['seed'], offers=r['market']['formalOffers'], outcomes=r['market']['outcomes'],

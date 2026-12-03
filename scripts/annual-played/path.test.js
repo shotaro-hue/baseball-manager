@@ -1,6 +1,6 @@
 import { it, expect, vi } from 'vitest';
 import { IDBFactory } from 'fake-indexeddb';
-import { initialWorld, playChunk, nextOffseason, OFFSEASON_STAGES, marketStageTurn } from './path';
+import { initialWorld, playChunk, nextOffseason, OFFSEASON_STAGES, marketStageTurn, MARKET_SAVE_TURNS, shouldPersistStage } from './path';
 import { acquisitionFixture } from '../../src/engine/__tests__/fixtures/acquisitionWorld';
 import { offseasonTurnRequest } from '../../src/engine/economyDecisions';
 import { saveGame, loadGame } from '../../src/engine/saveload';
@@ -56,4 +56,13 @@ it('routes each numbered market stage through the official one-turn command and 
     expect(marketStageTurn(stage)).toBeNull();
     expect(() => nextOffseason(w, stage)).toThrow(/unknown stage/);
   }
+});
+
+it('cold-saves fixed market boundaries and an explicitly requested stop, keeping all other turns in memory', () => {
+  expect(MARKET_SAVE_TURNS).toEqual([1, 2, 3, 4, 37]);
+  expect(OFFSEASON_STAGES.filter(stage => shouldPersistStage(stage)).slice(5))
+    .toEqual(['market-turn-1', 'market-turn-2', 'market-turn-3', 'market-turn-4', 'market-turn-37']);
+  expect(shouldPersistStage('market-turn-10')).toBe(false);
+  expect(shouldPersistStage('market-turn-10', 'market-turn-10')).toBe(true);
+  expect(shouldPersistStage('cpu-contracts-and-market')).toBe(true);
 });
