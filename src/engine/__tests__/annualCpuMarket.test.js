@@ -92,3 +92,9 @@ it('a losing CPU releases its hold and can evaluate another listing without repe
  w=good(offerCpuMarket(w));
  expect(w.contractEconomy.decisions.filter(d=>d.kind==='cpu-acquisition').map(d=>d.playerId)).toEqual(['free','alternative']);
 });
+it('passes over a legacy zero salary listing instead of blocking every CPU market turn',()=>{
+ const w=winter();w.faPool[0].salary=0;validateEconomySave(w);
+ const r=offerCpuMarket(w);expect(r.ok,r.error).toBe(true);
+ expect(r.world.contractEconomy.decisions).toHaveLength(0);
+ expect(r.report.teams[0].candidates[0].reasons).toContain('market-salary-missing');
+});

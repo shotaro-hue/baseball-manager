@@ -95,7 +95,7 @@ function candidateFor(state,team,p,needs,preview,{priorProposals=[],reserveRows,
   const value=additionValue(team,p,needs),attempts=[];
   const result={playerId:p.id,teamId:team.id,name:p.name??String(p.id),...value,attempts,status:'skip'};
   if(state.spending.reservations.some(h=>h.kind==='offer'&&h.proposal.teamId===team.id&&h.proposal.contract.playerId===p.id))return {...result,reasons:['pending-offer']};
-  if(!Number.isSafeInteger(p.salary)||p.salary<0)return {...result,status:'constrained',reasons:['market-salary-missing']};
+  if(!Number.isSafeInteger(p.salary)||p.salary<=0)return {...result,status:'constrained',reasons:['market-salary-missing']};
   try {validateMarketPlayer(p);}catch(e){return {...result,status:'constrained',reasons:[e.message]};}
   const years=!isIkuseiPlayer(p)&&p.age<=28&&(value.currentGain>=10||value.futureGain>=10)?[2,1]:[1];
   for(const term of years) {
