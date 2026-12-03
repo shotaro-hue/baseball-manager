@@ -59,3 +59,12 @@ describe('FIX-M2: finance uses pre-game conditions for actual receipts', () => {
     expect(after.revenueThisSeason).toBeGreaterThan(0);
   });
 });
+
+it('annual saves without a club ledger also keep the formally projected spending room', () => {
+  const team = beforeGame(0, { budget: -9942 }); delete team.clubFinance;
+  const { team: next } = applyRegularSeasonTeamUpdate(team, result,
+    { isFirstTeam: true, isHomeTeam: true, gameDay: 1, year: 2026, economyMode: 'annual' }, rules);
+  expect(next.budget).toBe(-9942);
+  expect(next.revenueThisSeason).toBeGreaterThan(0);
+  expect(next.wins).toBe(team.wins + 1);
+});

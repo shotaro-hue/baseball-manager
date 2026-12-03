@@ -25,7 +25,7 @@ function applyDefenseCoachRecovery(players, coaches) {
 // defending inning. Neither decides which club receives lifecycle updates.
 // playerRules is supplied by the caller to preserve lazy loading in React.
 // This regular-season operation must not be used for playoffs or All-Star games.
-export function applyRegularSeasonTeamUpdate(team, result, { isFirstTeam, isHomeTeam, gameDay, year }, playerRules) {
+export function applyRegularSeasonTeamUpdate(team, result, { isFirstTeam, isHomeTeam, gameDay, year, economyMode = 'legacy' }, playerRules) {
   const scoreFor = isFirstTeam ? result.score.my : result.score.opp;
   const scoreAgainst = isFirstTeam ? result.score.opp : result.score.my;
   const won = scoreFor > scoreAgainst, drew = scoreFor === scoreAgainst;
@@ -56,13 +56,14 @@ export function applyRegularSeasonTeamUpdate(team, result, { isFirstTeam, isHome
     draws: (team.draws ?? 0) + (drew ? 1 : 0), rf: (team.rf ?? 0) + scoreFor, ra: (team.ra ?? 0) + scoreAgainst,
     rotIdx: (team.rotIdx ?? 0) + 1, ...applyPopularityDelta(team, won, drew) };
   if (accounted) {
-    return { team: { ...updated, budget: accounted.budget,
+    return { team: { ...updated, // Annual revenue informs the next approval; it is not another wallet.
+      budget: economyMode === 'annual' ? team.budget : accounted.budget,
       revenueThisSeason: accounted.revenueThisSeason, clubFinance: accounted.clubFinance }, injuries };
   }
   // A pre-model save completes its current year using its original receipts.
   const revenue = calcRevenue(updated);
   const total = revenue.ticket + revenue.sponsor + revenue.merch;
-  updated.budget = (team.budget ?? 0) + total;
+  updated.budget = economyMode === 'annual' ? team.budget : (team.budget ?? 0) + total;
   updated.revenueThisSeason = (team.revenueThisSeason ?? 0) + total;
   return { team: updated, injuries };
 }

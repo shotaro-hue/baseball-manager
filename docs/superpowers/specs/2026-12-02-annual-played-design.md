@@ -1,0 +1,15 @@
+# GM-01 実試合による年度統合検証
+
+目的は実在12球団から公式戦・二軍・日付付きポストシーズンを実行し、正式予算・引退・成長・posting・CPU整理へ到達して財務/編成/市場の問題を観測すること。通常プレイ年度完走の完成とは区別する。
+
+選択肢: 通常annual Worker全面接続は翌春/市場競争を含み独立工程が大きい。旧fixtureの成績注入は実試合要件を満たさない。既存batch/playoff/annual reducersとsaveGame/loadGameを使う明示CLIを採用する（指示書の最小接続優先に基づく実装判断）。必要な製品変更はbatchのlegacy取引迂回防止とannual予算投影維持だけ。
+
+制約: schema1/DB5/公開OFF。保証/履歴/予算審査不変。通常自球団の意思決定は追加しない。検証時のみFULL編成と期末引退acceptを明示する。FA市場人数や赤字を結果に合わせて補正しない。正式春/市場競争が未接続ならそこで停止し、3/5/10年を完走扱いにしない。
+
+検証はseedと処理段階で独立乱数を用い、正式保存境界ごとにcold復元とreplayを照合する。重い5seed検証は任意CLI、軽い回帰だけ通常CI。巨大worldはgit外、集計JSON/再現コマンド/異常例のみ提出する。
+
+## PR #570 P2: 保存比較の網羅性
+
+c25dd2dbの選択的signatureは人気/球団設定/seasonHistory/日程/All-Star/詳細boxscores/通知と一二軍境界の変更を見逃す。保存破損の証拠とは区別する。検証専用worldComparisonでroot全永続keyを保守的に含め、team全fieldとactive/farmを別々に比較する。除外は保存輸送metadataのみ。matchHistoryForSaveと既存career helpers/保持上限による正規化を再利用し、完全career generationは別検査を維持する。component digestを一度ずつ計算して境界/項目を診断する。保存照合のtimestampは完全比較、独立実行間は既存batchのgame/interview/allstar記事の表示時刻のみ正規化する。ゲーム日時・mailbox・意思決定・履歴は除外しない。
+
+製品/保存schema/DB/公開フラグ/ゲームbalanceは変更しない。新比較version2で代表20261129の通しとregular-12別プロセス再開を検証し、旧比較version1の5seed記録と区別する。旧検証checkpointは混在防止のため明示拒否し、ゲームセーブの読込互換性へ影響させない。

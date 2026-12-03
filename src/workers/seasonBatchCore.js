@@ -1,3 +1,4 @@
+import { contractEconomyMode } from '../engine/contractEconomy';
 import { rankLeague, standingsContext } from '../engine/standings';
 import { mergeTeamResultMaps } from '../engine/matchHistory';
 import {prepareFarmProgress,finishFarmProgress} from '../engine/farmProgression';
@@ -503,6 +504,7 @@ export function simulateSeasonBatch({
   archiveRunId,
   isCancelled,
 }) {
+  const economyMode = contractEconomyMode(snapshot);
   const request = regularSeasonRequest(snapshot, count);
   if (!request.count) throw new Error(request.reason);
   const state = normalizeSnapshot(snapshot);
@@ -635,11 +637,15 @@ export function simulateSeasonBatch({
         });
       }
 
-      Object.assign(homeTeam, applyRegularSeasonTeamUpdate(homeTeam, sim, { isFirstTeam: true, isHomeTeam: true, gameDay: newDay, year: state.year }, playerRules).team);
-      Object.assign(awayTeam, applyRegularSeasonTeamUpdate(awayTeam, sim, { isFirstTeam: false, isHomeTeam: false, gameDay: newDay, year: state.year }, playerRules).team);
+      Object.assign(homeTeam, applyRegularSeasonTeamUpdate(homeTeam, sim, { isFirstTeam: true, isHomeTeam: true, gameDay: newDay, year: state.year, economyMode }, playerRules).team);
+      Object.assign(awayTeam, applyRegularSeasonTeamUpdate(awayTeam, sim, { isFirstTeam: false, isHomeTeam: false, gameDay: newDay, year: state.year, economyMode }, playerRules).team);
     }
 
-    const foreignFaResult = tryCpuForeignFaInBatch(newTeams, newDay, newFaPool, state);
+    // Native acquisitions/trades must use the annual ledger and approval path.
+    // Those producers are not connected to this batch yet.
+    const foreignFaResult = economyMode === 'annual'
+      ? { updatedTeams: newTeams, remainingFaPool: newFaPool }
+      : tryCpuForeignFaInBatch(newTeams, newDay, newFaPool, state);
     newTeams = foreignFaResult.updatedTeams;
     newFaPool = foreignFaResult.remainingFaPool;
     teamMap = buildTeamMap(newTeams);
@@ -682,14 +688,14 @@ export function simulateSeasonBatch({
       }
 
       const won = sim.score.my > sim.score.opp;
-      const myUpdate = applyRegularSeasonTeamUpdate(myTeam, sim, { isFirstTeam: true, isHomeTeam: scheduleMatchup.isHome, gameDay: newDay, year: state.year }, playerRules);
+      const myUpdate = applyRegularSeasonTeamUpdate(myTeam, sim, { isFirstTeam: true, isHomeTeam: scheduleMatchup.isHome, gameDay: newDay, year: state.year, economyMode }, playerRules);
       myUpdate.injuries.forEach(injury => {
         const player = myUpdate.team.players.find(p => p.id === injury.id);
         if (player) batchInjuries.push({ name: player.name, pos: player.pos, type: injury.type, days: injury.days, part: injury.part });
       });
       Object.assign(myTeam, applyEmergencyRosterMaintenance(myUpdate.team));
       const oppTeam = teamMap.get(opp.id);
-      if (oppTeam) Object.assign(oppTeam, applyRegularSeasonTeamUpdate(oppTeam, sim, { isFirstTeam: false, isHomeTeam: !scheduleMatchup.isHome, gameDay: newDay, year: state.year }, playerRules).team);
+      if (oppTeam) Object.assign(oppTeam, applyRegularSeasonTeamUpdate(oppTeam, sim, { isFirstTeam: false, isHomeTeam: !scheduleMatchup.isHome, gameDay: newDay, year: state.year, economyMode }, playerRules).team);
 
       results.push(buildBatchGameResult(sim, won, opp, newDay, scheduleMatchup.isHome));
 
@@ -731,9 +737,9 @@ export function simulateSeasonBatch({
     // Finish every scheduled game before changing CPU ownership. Otherwise an
     // opponent can lose a starter between morning roster checks and its game,
     // or a transferred player can appear for two teams on the same day.
-    const cpuCpuTradeNews = tryCpuCpuDeadlineTrade(newTeams, newDay, state.schedule, state.myId);
+    const cpuCpuTradeNews = economyMode === 'annual' ? null : tryCpuCpuDeadlineTrade(newTeams, newDay, state.schedule, state.myId);
     if (cpuCpuTradeNews) results.push({ type: 'trade_news', ...cpuCpuTradeNews, day: newDay });
-    const tradeMail = tryGenerateCpuOfferInBatch(newTeams, newDay, pendingTradeCountBase + batchTradeMails.length, state);
+    const tradeMail = economyMode === 'annual' ? null : tryGenerateCpuOfferInBatch(newTeams, newDay, pendingTradeCountBase + batchTradeMails.length, state);
     if (tradeMail) batchTradeMails.push(tradeMail);
 
     if (!allStarDoneLocal && newDay === state.allStarTriggerDay) {
