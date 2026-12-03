@@ -5,7 +5,7 @@ import { IDBFactory } from 'fake-indexeddb';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
-import { writeCheckpoint } from './annual-played/checkpoint.js';
+import { writeCheckpoint, assertResumeFingerprint } from './annual-played/checkpoint.js';
 import { performance } from 'node:perf_hooks';
 const arg = name => { const i = process.argv.indexOf(name); return i < 0 ? undefined : process.argv[i + 1]; };
 const seed = Number(arg('--seed') ?? 20261129), out = resolve(arg('--out') ?? '/tmp/annual-played');
@@ -89,7 +89,13 @@ try {
     console.log(JSON.stringify({ seed, label, ms: Math.round(performance.now() - t), day: next.gameDay }));
     return next;
   };
-  if (arg('--resume')) await persist('resume-import');
+  if (arg('--resume')) {
+    // The imported world must match the recorded boundary before saveGame can
+    // overwrite its evidence with a fresh, internally consistent fingerprint.
+    assertResumeFingerprint(result, fingerprintWorld(w));
+    check(Array.isArray(importCareers) && typeof result.careerHash === 'string', 'checkpoint career evidence missing');
+    await persist('resume-import');
+  }
   else { result.stages.push(report.capture(stage, w)); await persist(stage); checkpoint(); }
   while (arg('--stop-after') !== stage && w.gameDay <= 143) {
     const day = w.gameDay;
@@ -102,23 +108,30 @@ try {
   }
   if (w.gameDay === 144 && !result.stages.some(s => s.stage === 'closed-season')) { result.stages.push(report.capture('closed-season', w)); checkpoint(); }
   if (w.gameDay === 144 && arg('--stop-after') !== stage) {
-    for (const nextStage of ['open-budget','retired','demands','posted','cpu-contracts-and-market']) {
+    for (const nextStage of path.OFFSEASON_STAGES) {
       if (result.stages.some(s => s.stage === nextStage)) continue;
       const { reduce, command } = path.nextOffseason(w, nextStage);
-      w = measure(nextStage, () => { const r = reduce(w, command); check(r.ok, `${nextStage}:${r.error}`); return r.world; });
+      let marketReport;
+      w = measure(nextStage, () => { const r = reduce(w, command); check(r.ok, `${nextStage}:${r.error}`); marketReport = r.marketReport; return r.world; });
       stage = nextStage; await persist(stage);
       const replayBase = fingerprintWorld(w);
       const replay = reduce(w, command);
-      check(replay.ok && replay.replayed, `replay:${stage}:${replay.error}`);
+      if (path.marketStageTurn(stage) !== null) {
+        check(!replay.ok && replay.world === w, `stale-turn:${stage}`);
+        result.saves.at(-1).staleRequestRejected = true;
+      } else check(replay.ok && replay.replayed, `replay:${stage}:${replay.error}`);
       assertSameWorld(replayBase, fingerprintWorld(replay.world), `replay:${stage}`);
       result.saves.at(-1).replayUnchanged = true;
-      result.stages.push(report.capture(stage, w));
+      const captureStarted = performance.now();
+      result.stages.push(report.capture(stage, w, { marketReport }));
+      result.metrics.push({ label: `capture:${stage}`, ms: performance.now() - captureStarted,
+        rssBytes: process.memoryUsage().rss, heapUsedBytes: process.memoryUsage().heapUsed });
       // Persist command receipt and stage observations together for CLI resumption.
       checkpoint();
       if (arg('--stop-after') === stage) break;
     }
   }
-  if (stage === 'cpu-contracts-and-market') result.final = report.finalReport(w);
+  if (stage === 'cpu-contracts-and-market' || path.marketStageTurn(stage) !== null) result.final = report.finalReport(w);
   const db = await openBaseballManagerDb();
   result.indexedDbSerializedBytes = await new Promise((resolve, reject) => {
     const names = [...db.objectStoreNames], tx = db.transaction(names, 'readonly'); let bytes = 0;

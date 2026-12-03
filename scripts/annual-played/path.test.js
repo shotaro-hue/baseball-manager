@@ -1,6 +1,8 @@
 import { it, expect, vi } from 'vitest';
 import { IDBFactory } from 'fake-indexeddb';
-import { initialWorld, playChunk } from './path';
+import { initialWorld, playChunk, nextOffseason, OFFSEASON_STAGES, marketStageTurn } from './path';
+import { acquisitionFixture } from '../../src/engine/__tests__/fixtures/acquisitionWorld';
+import { offseasonTurnRequest } from '../../src/engine/economyDecisions';
 import { saveGame, loadGame } from '../../src/engine/saveload';
 import { economyClockFor } from '../../src/engine/economyCalendar';
 import { fingerprintWorld, assertSameWorld } from './worldComparison';
@@ -36,4 +38,22 @@ it('real played rounds resume deterministically after cold save and reject repla
     expect(() => playChunk(corrupt, 20261129, 1)).toThrow(/日程/);
     expect(first.contractEconomy.cycle.stage).toBe('playing');
   } finally { vi.unstubAllGlobals(); }
+});
+
+it('routes each numbered market stage through the official one-turn command and rejects mislabelled boundaries', () => {
+  expect(OFFSEASON_STAGES.slice(0, 5)).toEqual(['open-budget', 'retired', 'demands', 'posted', 'cpu-contracts-and-market']);
+  expect(OFFSEASON_STAGES.slice(5)).toEqual(Array.from({ length: 37 }, (_, i) => `market-turn-${i + 1}`));
+  let w = acquisitionFixture({ phase: 'offseason', date: '2026-12-01' });
+  for (let turn = 1; turn <= 37; turn++) {
+    const stage = `market-turn-${turn}`, { reduce, command } = nextOffseason(w, stage);
+    expect(command).toEqual(offseasonTurnRequest(w));
+    const r = reduce(w, command); expect(r.ok, r.error).toBe(true); w = r.world;
+    expect(w.contractEconomy.clock.offseasonTurn).toBe(turn);
+    expect(reduce(w, command)).toMatchObject({ ok: false, world: w });
+  }
+  expect(() => nextOffseason(w, 'market-turn-37')).toThrow(/next turn/);
+  for (const stage of ['market-turn-0', 'market-turn-38', 'market-turn-01', 'market-turn-1x']) {
+    expect(marketStageTurn(stage)).toBeNull();
+    expect(() => nextOffseason(w, stage)).toThrow(/unknown stage/);
+  }
 });

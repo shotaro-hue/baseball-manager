@@ -2,7 +2,8 @@ import { it, expect } from 'vitest';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { writeCheckpoint } from './checkpoint';
+import { writeCheckpoint, assertResumeFingerprint } from './checkpoint';
+import { fingerprintWorld } from './worldComparison';
 it('publishes stage observation with its world and retains the last boundary on incomplete retirement capture', () => {
   const dir = mkdtempSync(join(tmpdir(), 'annual-checkpoint-')), file = join(dir, 'checkpoint.json');
   try {
@@ -13,4 +14,30 @@ it('publishes stage observation with its world and retains the last boundary on 
     writeCheckpoint(file, { stage: 'retired', stages: [{ stage: 'retired' }] }, { revision: 5 });
     expect(JSON.parse(readFileSync(file)).world.revision).toBe(5);
   } finally { rmSync(dir, { recursive: true }); }
+});
+
+it('checks both recorded digests before accepting an imported checkpoint world', () => {
+  const world = { year: 2026, teams: [], news: [{ type: 'game', dateLabel: '2026年 1日目', timestamp: 1 }] };
+  const fingerprint = fingerprintWorld(world);
+  const result = { comparisonVersion: fingerprint.version, stage: 'market-turn-12',
+    saves: [{ label: 'market-turn-12', hash: fingerprint.hash, continuationHash: fingerprint.continuationHash,
+      comparisonVersion: fingerprint.version }] };
+  expect(() => assertResumeFingerprint(result, fingerprint)).not.toThrow();
+  const changed = structuredClone(world); changed.news[0].timestamp++;
+  expect(fingerprintWorld(changed).continuationHash).toBe(fingerprint.continuationHash);
+  expect(() => assertResumeFingerprint(result, fingerprintWorld(changed))).toThrow(/checkpoint world hash/);
+  expect(() => assertResumeFingerprint({ ...result, saves: [{ ...result.saves[0], continuationHash: 'corrupt' }] }, fingerprint))
+    .toThrow(/checkpoint continuation hash/);
+});
+
+it.each([
+  ['missing save', r => { r.saves = []; }],
+  ['wrong boundary', r => { r.saves[0].label = 'market-turn-11'; }],
+  ['old comparison', r => { r.saves[0].comparisonVersion = 1; }],
+])('refuses a checkpoint with %s evidence', (_name, edit) => {
+  const fingerprint = fingerprintWorld({ year: 2026, teams: [] });
+  const result = { comparisonVersion: fingerprint.version, stage: 'market-turn-12',
+    saves: [{ label: 'market-turn-12', ...fingerprint, comparisonVersion: fingerprint.version }] };
+  edit(result);
+  expect(() => assertResumeFingerprint(result, fingerprint)).toThrow(/checkpoint/);
 });

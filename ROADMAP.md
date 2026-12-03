@@ -1,5 +1,7 @@
 # ROADMAP — NPB Franchise Manager
 
+2026-12-03 GM-01正式CPU市場: CPU契約整理後の既存オフターンから補強評価→正式offer-fa→共通競争/回答→accept-fa/競合留保解放へ接続。人間の固定評価/提示/取消/差替を維持し、競争敗北を既存画面へ表示。補償債務/翌春加入待ちを維持。通常annual Worker・人的補償CPU判断・新人/春builder/次年度試合は未完成。schema1/DB5/公開OFF。[設計](./docs/superpowers/specs/2026-12-03-cpu-fa-market-design.md) / [実測・回帰・限界](./docs/validation/cpu-fa-market/README.md)。
+
 2026-12-02 GM-01実試合統合検証: 正式一軍/二軍・日付付きpostseasonから翌年度予算/引退/成長/posting/CPU契約整理へ進む明示CLIを追加。annual batchの旧財布加算/旧CPU取引迂回を防止。通常annual Worker・正式CPU市場競争・新人/補償/翌春/次年度試合は未接続。**次優先は正式CPU提示・競争・回答と、手動判断/新人を含む春builder・保存境界。3/5/10年運営はそれらの接続後**。schema1/DB5/公開OFF維持。[球団別結果・残工程](./docs/validation/annual-played/README.md)。最新HEAD必須CIはPR本文を正本とする。
 
 
