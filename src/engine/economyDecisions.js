@@ -1,3 +1,4 @@
+import { offerCpuMarket } from './annualCpuMarket';
 import { acquisitionRequest, reduceAcquisitionRequest, validateAcquisitionDecisions, dueAcquisitionDecisions } from './acquisitionDecisions';
 import { renewalRequest, reduceRenewalRequest, validateRenewalDecisions, dueRenewalDecisions } from './renewalDecisions';
 import { validateEconomyClock } from './economyCalendar';
@@ -70,11 +71,19 @@ export function advanceOffseasonTurn(world, request) {
     };
     // Honour already-due replies at their current clock (also old dueDate
     // promises). Then resolve the newly due batch before publishing anything.
-    let next = resolve(world);
+    let next = world, marketReport = null;
+    // Old annual saves retain their existing promises until CPU contract
+    // preparation is explicitly completed; never infer/migrate it on load.
+    if (e.engine.transactions.some(t => t.cpuContracts?.season === world.year)) {
+      const bids = offerCpuMarket(next);
+      if (!bids.ok) throw new Error(bids.error);
+      next = bids.world; marketReport = bids.report ?? null;
+    }
+    next = resolve(next);
     next = resolve({ ...next, contractEconomy: { ...next.contractEconomy,
       clock: { ...e.clock, offseasonTurn: e.clock.offseasonTurn + 1 } } });
-    next = { ...next, contractEconomy: { ...next.contractEconomy, revision: e.revision + 1 } };
+    next = { ...next, contractEconomy: { ...next.contractEconomy, revision: Math.max(e.revision + 1, next.contractEconomy.revision) } };
     validateEconomyClock(next, world); validateRenewalDecisions(next); validateAcquisitionDecisions(next);
-    return { ok: true, world: next, replayed: false };
+    return { ok: true, world: next, replayed: false, marketReport };
   } catch (error) { return { ok: false, world, replayed: false, error: error.message }; }
 }

@@ -68,3 +68,14 @@ it('routes both annual market entry points away from the legacy signing wallet',
   expect(view.root.findAllByType(AnnualMarketTab)).toHaveLength(1);
   expect(button('補強を終了して契約更改へ')).toBeUndefined();
 });
+
+it('shows competition loss in existing market history and prevents reoffering an acquired player',async()=>{
+ const { reduceCpuAcquisitionOffer }=await import('../../engine/acquisitionDecisions');
+ let w=acquisitionFixture({phase:'offseason',date:'2026-12-01'});
+ w=reduceAcquisitionRequest(w,acquisitionRequest(w,{type:'offer',playerId:'free',salary:10000,years:1})).world;
+ w=reduceCpuAcquisitionOffer(w,acquisitionRequest(w,{type:'offer',teamId:1,playerId:'free',salary:10000,years:3})).world;
+ w=acquisitionClock(w,'2026-12-01',4);
+ const r=reduceAcquisitionRequest(w,acquisitionRequest(w,{type:'resolve-due'}));expect(r.ok,r.error).toBe(true);
+ setup(state(r.world));select();expect(text(view.root)).toContain('獲得競争で敗北');
+ expect(text(view.root)).toContain('他球団');expect(button('提示条件を確認する')).toBeUndefined();
+});

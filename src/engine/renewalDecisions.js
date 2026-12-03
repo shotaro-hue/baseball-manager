@@ -85,7 +85,7 @@ export function validateRenewalDecisions(world) {
   if (e?.mode !== 'annual') return true;
   const seen = new Set();
   for (const d of e.decisions) {
-    if (d?.kind === 'human-acquisition') continue;
+    if (['human-acquisition', 'cpu-acquisition'].includes(d?.kind)) continue;
     if (d?.kind !== kind) fail('未対応の契約回答予定です。');
     inspectRequest(d.request);
     const request = d.request, a = request.action;

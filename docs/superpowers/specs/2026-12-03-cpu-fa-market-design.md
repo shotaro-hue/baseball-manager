@@ -1,0 +1,17 @@
+# GM-01 正式CPU FA市場
+
+起点main 03697252 (#570)、open PRなし。目的はannual内部契約画面の既存ターン操作からCPUが正式市場へ参加し、人間を含め競争・回答・加入待ち・補償債務を一候補で保存できること。公開OFF/schema1/DB5/legacy維持。翌春builder・人的補償CPU判断・年俸/FA意思校正は対象外。
+
+## 正本と経路
+実選手はplayerMaster→annual-played/path、正式市場はfaPool/marketEntry、留保/契約/補償はspending、固定評価/回答予定はdecisions、操作履歴はtransactions。既存advanceOffseasonTurn→commitEconomyCandidateの保存barrierへ接続する。実在供給を増やさない。
+
+## 比較と採用判断
+新しい選手単位時計は既存の提示/差替/取消の約束を変える。単純な期日順受諾は早い提示を無条件に優遇する。既存期日を保持し、期日の来た提示がある選手について共通市場の全pending受諾可能提示を比較する方式を採用する。最良提示がまだ期日前ならその予定まで待つ（新規提示は30まで、最終34までに到来、37で全回答）。評価は既存evaluateRenewalOfferのscore、同点は市場entry/球団IDをscopeとするeconomyRandomContext。保存済み評価は再抽選しない。最高給与を強制しない。
+
+既存commitContractReservationが競合をlostにし留保を解放するため再実装しない。回答validatorはCPU種別とlostを検査し、lostは勝者accept取引を参照する。CPUメールを作らず、人の競争敗北は既存メール/画面に表示する。
+
+## CPU提示
+CPU契約整理済みのannualオフで、ターン進行時の回答前に既存read-only評価のplanを正式offer-faへ提出する。人間IDは対象外。提示は最新revisionで正式審査、成立はaccept-fa。pendingのある球団は新規評価を待つ。既に回答した同じ市場entryへ繰返し提示しない。評価へ対象球団/既交渉選手filterを渡し無駄な全候補反復を減らす。15%予備費/単年fallbackは既存planで維持。各計画提出中の状態変化を正式審査する。
+
+## 検証
+既存保存互換/正式予算/全年度/枠/補償回帰を維持し、CPU提示・複数球団・人CPU・順序不変・lost留保解放・期限・保存再開/失敗を追加。annual-playedを37ターンまで延長し5seed実測、途中checkpoint別プロセス再開とversion2 world比較/独立career照合を行う。checkpoint読込時hash照合も追加。実測供給0は正常。独立レビュー/最新HEAD全必須CI後PR、マージしない。

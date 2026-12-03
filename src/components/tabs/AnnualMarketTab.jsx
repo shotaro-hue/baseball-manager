@@ -9,7 +9,7 @@ import { Button, DataTableFrame, MetricBand } from '../design-system/primitives'
 import { DecisionConfirmation, money, moneyMetric, PlayerFacts, PlayerActions, useDecisionReturn } from '../management/DecisionParts';
 import { PlayerList, useMobileDetail } from '../management/PlayerList';
 
-const labels = { pending: '回答待ち', accepted: '契約済み', rejected: '辞退', cancelled: '取消済み', replaced: '差替済み', expired: '期限切れ', invalidated: '失効' };
+const labels = { pending: '回答待ち', accepted: '契約済み', rejected: '辞退', cancelled: '取消済み', replaced: '差替済み', expired: '期限切れ', invalidated: '失効', lost: '獲得競争で敗北' };
 function marketView(gs) {
   try {
     validateEconomySave(gs);

@@ -173,14 +173,14 @@ function planFor(state,team,candidates,rows,preview) {
 
 /** Read-only derived handoff for GM-01's later CPU offer stage. No persistence,
  * random draws, formal offers, acceptance, roster changes or settlements. */
-export function evaluateCpuReinforcements(input,{humanTeamId}={}) {
+export function evaluateCpuReinforcements(input,{humanTeamId,teamIds,excludedPlayerIdsByTeam={}}={}) {
   try {
     if(input.phase!=='offseason'||!input.teams.some(t=>t.id===humanTeamId))throw Error('オフシーズンと人間操作球団を確認してください。');
     const checked=projectAnnualState(input);
     const state={...checked,spending:snapshotAnnualSpendingProposals(checked.spending)};
     const teams=nextAnnualRosters(state),rows=quoteAnnualSpendingPlan(state.spending),preview=createAnnualAcquisitionPreview(state);
-    const reports=teams.filter(t=>t.id!==humanTeamId).sort((a,b)=>order(a.id,b.id)).map(team=>{
-      const needs=needsFor(team),candidates=ranked([...state.faPool].sort((a,b)=>order(a.id,b.id)).map(p=>candidateFor(state,team,p,needs,preview)));
+    const reports=teams.filter(t=>t.id!==humanTeamId&&(!teamIds||teamIds.includes(t.id))).sort((a,b)=>order(a.id,b.id)).map(team=>{
+      const needs=needsFor(team),candidates=ranked(state.faPool.filter(p=>!(excludedPlayerIdsByTeam[team.id]??[]).includes(p.id)).sort((a,b)=>order(a.id,b.id)).map(p=>candidateFor(state,team,p,needs,preview)));
       const plan=planFor(state,team,candidates,rows,preview);
       return {teamId:team.id,roster:team.nextRoster,mode:getFrontOfficePlanPublic(team).mode,needs,candidates,plan,
         decision:plan.playerIds.length?'reinforce':'pass',reason:!candidates.length?'empty-market':plan.playerIds.length?'marginal-upgrades':candidates.some(c=>c.status==='constrained')?'constraints-or-no-upgrade':'no-marginal-upgrade'};

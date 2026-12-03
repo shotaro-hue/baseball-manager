@@ -113,3 +113,21 @@ it.each(['handleResolveEconomyDecisions', 'handleResolveRenewals'])('publishes m
   expect(gs.myTeam.players[0].salary).toBe(10000);
 });
 
+
+it('atomically saves human competition loss and CPU contract after a failed write and cold retry',async()=>{
+ const { reduceCpuAcquisitionOffer }=await import('../engine/acquisitionDecisions');
+ let w=acquisitionFixture({phase:'offseason',date:'2026-12-01'});
+ w=reduceAcquisitionRequest(w,acquisitionRequest(w,{type:'offer',playerId:'free',salary:10000,years:1})).world;
+ const cpu=reduceCpuAcquisitionOffer(w,acquisitionRequest(w,{type:'offer',teamId:1,playerId:'free',salary:10000,years:3}));expect(cpu.ok,cpu.error).toBe(true);w=cpu.world;
+ w.contractEconomy.clock.offseasonTurn=Math.max(...w.contractEconomy.decisions.map(d=>d.dueTurn))-1;
+ await setup(w);const before=structuredClone(gs.contractEconomy),root=storage.get(primary),write=localStorage.setItem;
+ localStorage.setItem=(k,v)=>{if(k===primary)throw Error('full');write(k,v);};
+ expect(await run(()=>os.handleAdvanceOffseasonTurn())).toMatchObject({ok:false});
+ expect(gs.contractEconomy).toEqual(before);expect(storage.get(primary)).toBe(root);
+ localStorage.setItem=write;
+ const loaded=await loadGame();act(()=>expect(gs.hydrateSavedWorld(loaded,{progressToken:gs.getProgressToken(),sessionToken:gs.getProgressSessionToken()})).toBe(true));
+ expect(await run(()=>os.handleAdvanceOffseasonTurn())).toMatchObject({ok:true});
+ expect(gs.contractEconomy.decisions.map(d=>d.status)).toEqual(['lost','accepted']);
+ const final=await loadGame();expect(final.contractEconomy).toEqual(gs.contractEconomy);
+ expect(final.contractEconomy.engine.acquisitions).toHaveLength(1);expect(final.contractEconomy.engine.spending.reservations).toHaveLength(0);
+});
