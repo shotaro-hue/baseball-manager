@@ -34,7 +34,7 @@ CPU55球団年の支配下最少58・平均62.40、支配下/育成人数・prim
 
 実5seedで24境界×5=120回のcold保存/復元・worldComparison v2・独立career generation照合を確認。全37ターン×5でstale要求を拒否した。seed29は市場第1ターン（0提示）のcheckpointから別プロセス再開し、通し実行と全24正式world/球歴境界・全37市場ターン・最終契約/予算/市場結果が一致。[証跡](resume-evidence.json)。seed30も資源不足中断後のturn2 checkpointと、新しい通し実行を比較し同じ24/37境界一致を確認した。[追加証跡](resume-evidence30.json)。外部checkpointは検証再開用で、ゲームのsave schemaを変更しない。
 
-実データ0提示を補う独立した**合成**780契約/12球団fixtureでは、65人/球団・明示予算100000万円・必要支配下65の通常審査で、候補1名へ11CPUが正式提示。全て年俸2000万円×2年・score59、第3ターンに自然受諾1/lost10、第37ターンでpending/留保0・契約781となった。FA候補を含む781人×4年のcareer3124件を保存前後で独立hash照合。主root書込1回失敗時の旧pending/球歴保持→同一候補の明示再保存、配列逆順の同一勝者、人間非代行も確認。[合成原本・限界](synthetic-scale.json) / [任意CLI](../../../scripts/annual-played/synthetic-market.mjs)。11提示pendingの3,456,307B checkpointから別Node processで再開し、提示・固定評価・回答予定を作り直さず進行した。最終continuation/契約/予算/decisions/FApool/加入待ち/careerの7hashが通し実行と一致した。[非空競争の別process比較](synthetic-scale-comparison.json) / [再開原本](synthetic-scale-resumed.json)。実データの市場人数や獲得件数へ加算しない。
+実データ0提示を補う独立した**合成**780契約/12球団fixtureでは、65人/球団・明示予算100000万円・必要支配下65の通常審査で、候補1名へ11CPUが正式提示。全て年俸2000万円×2年・score59、第3ターンに自然受諾1/lost10、第37ターンでpending/留保0・契約781となった。FA候補を含む781人×4年のcareer3124件を保存前後で独立hash照合。主root書込1回失敗時の旧pending/球歴保持→同一候補の明示再保存、配列逆順の同一勝者、人間非代行も確認。[合成原本・限界](synthetic-scale.json) / [任意CLI](../../../scripts/annual-played/synthetic-market.mjs)。11提示pendingの3,456,392B checkpointから別Node processで再開し、提示・固定評価・回答予定を作り直さず進行した。最終continuation/契約/予算/decisions/FApool/加入待ち/careerの7hashが通し実行と一致した。[非空競争の別process比較](synthetic-scale-comparison.json) / [再開原本](synthetic-scale-resumed.json)。実データの市場人数や獲得件数へ加算しない。
 
 ## 処理時間・メモリ・保存容量
 
@@ -48,7 +48,7 @@ CPU55球団年の支配下最少58・平均62.40、支配下/育成人数・prim
 
 skipCompression=true・fake-indexeddbのNode CLI計測。RSSはNode本体で、Vite子processを含む環境全体のメモリではない。IDB値はserialized JSONの論理量で、ブラウザーの物理ディスク使用量ではない。seed29/01は前日の重い全suiteと並行した実行を含み、seed30/02/03とは負荷条件が違う。#570とは保存境界も異なるため、同等条件の速度改善比較は主張しない。最終採用の5seedは全てcomplete-runで、中断後のsuffixだけを通し時間として扱っていない。
 
-最初の市場cold保存が約47秒だったため、既存19境界を維持し、市場はturn1/2/3/4/37でcold保存、全37ターンの正式進行/結果hash/旧要求拒否を観測する。見送りmemoは正式worldを毎回検査し、内容が同じ全plan空の再評価だけを省く。合成780契約の明示fixtureは通し21.149秒（別process再開13.695秒）、11正式提示3.754秒、37ターン計5.428秒、最大RSS約1072MiB、pending保存/読込544/165ms・受諾後1560/150msだった。実試合履歴を持つ実データCLIと同等の性能とは扱わない。
+最初の市場cold保存が約47秒だったため、既存19境界を維持し、市場はturn1/2/3/4/37でcold保存、全37ターンの正式進行/結果hash/旧要求拒否を観測する。見送りmemoは正式worldを毎回検査し、内容が同じ全plan空の再評価だけを省く。合成780契約の明示fixtureは通し22.296秒（別process再開17.476秒）、11正式提示3.898秒、37ターン計6.511秒、最大RSS約895MiB、pending保存/読込507/168ms・受諾後848/229msだった。実試合履歴を持つ実データCLIと同等の性能とは扱わない。
 
 検証中にCLI3本と全suite等を重ねた際のexit137を1回観測した。以前のatomic checkpointを保持して再開し、正式world/球歴一致を確認、最終seed30は別の通し実行に置き換えた。製品の予算・ゲーム状態の失敗とは分け、CI timeout/retryは変更していない。
 
@@ -59,3 +59,5 @@ primary roleの支配下先発をoperatingMinimum6と比較するとseed30の中
 国内FA市場が長期に成立しにくい可能性は高く、初期推定資格の精度、独立した国内移籍意思、要求額/選手価値と補強閾値を分離して継続観測する。固定確率・強制宣言・架空選手による実測水増し・強制獲得・予算補填は行っていない。今回、それらのモデルを再校正していない。
 
 次優先は、人間判断/正式新人契約/補償未精算ガードを維持した春加入builderと年度境界、その後通常annual Workerの一候補保存・3/5/10年観測。CPU人的補償選定/保護名簿、ドラフト年度統合、加齢/成績reset、次年度試合、実iPhone、長期市場・統計的な勝率の公平性は未検証/未接続。合成では非空競争のJSON checkpointを別processへimportして検証したが、実データの非空競争は未観測。ブラウザーの物理IndexedDB媒体を強制終了した場合の復旧や実機性能は、この合成CLIの検証とは別である。一般公開OFF/schema1/DB5/legacyを維持。正式市場内部接続と契約制度全体の完成を区別する。
+
+最終統合回帰で複数提示のrevision増分とGSの採用条件の不一致を発見し、各正式審査は最新candidateのまま、保存request/IDをbatch rootへ固定して単一revisionへ修正した。実hookの保存失敗/再試行/cold採用と独立46件が成功。上記合成証跡は修正後e275be7dで再生成し、11CPU提示のGS採用・全37ターンのrevision差1も確認した。実5seedは全て0提示であり、この分岐修正による正式world/予算/球歴の変化はない。

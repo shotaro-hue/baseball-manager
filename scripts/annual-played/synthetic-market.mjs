@@ -41,6 +41,7 @@ try {
   const { advanceOffseasonTurn, offseasonTurnRequest } = await vite.ssrLoadModule('/src/engine/economyDecisions.js');
   const { initializePlayerEligibility } = await vite.ssrLoadModule('/src/engine/playerEligibility.js');
   const { validateEconomySave } = await vite.ssrLoadModule('/src/engine/economyPersistence.js');
+  const { gameStateReducer, G } = await vite.ssrLoadModule('/src/hooks/gameStateReducer.js');
   const { saveGame, loadGame } = await vite.ssrLoadModule('/src/engine/saveload.js');
   const { readCareerGeneration } = await vite.ssrLoadModule('/src/engine/saveGenerations.js');
   const { readRootBody } = await vite.ssrLoadModule('/src/engine/saveRootBodies.js');
@@ -82,6 +83,8 @@ try {
     w = checkpoint.world; validateEconomySave(w);
     check(w.contractEconomy.clock.offseasonTurn === 0 && humanHash(w) === checkpoint.humanBefore && canonicalHash(w.mailbox) === checkpoint.mailboxBefore, 'checkpoint pending/baseline mismatch');
     humanBefore = checkpoint.humanBefore; mailboxBefore = checkpoint.mailboxBefore;
+    check(checkpoint.publication?.offerBatchRevisionDelta === 1 && checkpoint.publication.offerBatchGsAdopted === true, 'checkpoint publication evidence mismatch');
+    result.publication = { ...checkpoint.publication, offerBatchEvidenceImported: true };
     result.resume = { imported: true, checkpointWorldVerifiedBeforeImport: true, checkpointCareerVerifiedBeforeImport: true,
       offersRecreated: false, recordedHash: checkpoint.fingerprint.hash, recordedCareerHash: checkpoint.careerHash };
   } else {
@@ -99,7 +102,12 @@ try {
     w = fromAnnualState(w, toAnnualState(w));
     humanBefore = humanHash(w); mailboxBefore = canonicalHash(w.mailbox);
     w = measure('prepare-cpu-contracts', () => good(reduceEconomyCommand(w, cpuContractsRequest(w))));
+    const beforeOffers = w;
     w = measure('offer-cpu-market', () => { offered = offerCpuMarket(w); return good(offered); });
+    check(w.contractEconomy.revision === beforeOffers.contractEconomy.revision + 1, 'CPU offer batch must publish one revision');
+    const adopted = gameStateReducer(beforeOffers, { type: G.APPLY_ECONOMY_WORLD, world: w, expected: offseasonTurnRequest(beforeOffers) });
+    check(adopted.contractEconomy === w.contractEconomy && adopted.contractEconomy.decisions.length === 11, 'GS refused eleven-CPU offer batch');
+    result.publication = { offerBatchRevisionDelta: 1, offerBatchGsAdopted: true, offerBatchEvidenceImported: false };
   }
   const prepared = w.contractEconomy.engine.transactions.find(t => t.cpuContracts)?.cpuContracts.rows;
   check(prepared.length === 715 && prepared.every(r => r.outcome === 'continuing'), 'expected 715 continuing CPU contracts');
@@ -107,6 +115,7 @@ try {
   const pending = w.contractEconomy.decisions;
   check(pending.length === 11 && pending.every(d => d.kind === 'cpu-acquisition' && d.teamId !== 0 && d.status === 'pending' && d.willAccept), 'expected eleven natural pending CPU offers');
   check(w.contractEconomy.engine.spending.reservations.length === 11, 'expected eleven holds');
+  check(pending.every(d => d.request.baseRevision === w.contractEconomy.revision - 1), 'CPU offers must share the published batch root');
   check(w.contractEconomy.engine.transactions.filter(t => JSON.parse(t.signature).type === 'offer-fa').length === 11, 'expected eleven official offer-fa transactions');
   const scoreSet = [...new Set(pending.map(d => d.score))], termsSet = [...new Set(pending.map(d => JSON.stringify(d.request.action, ['salary', 'years'])))];
   check(scoreSet.length === 1 && termsSet.length === 1 && new Set(pending.map(d => d.dueTurn)).size === 1, 'tied clubs received unequal scores/terms/reply timing');
@@ -154,7 +163,7 @@ try {
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file + '.tmp', JSON.stringify({ format: 1, kind: 'synthetic-market-pending', sourceHead: result.sourceHead,
       comparisonVersion: COMPARISON_VERSION, fixtureHash: canonicalHash(result.fixture), world: w, fingerprint: fingerprintWorld(w),
-      careers, careerHash: expectedCareerHash, humanBefore, mailboxBefore, market: result.market }));
+      careers, careerHash: expectedCareerHash, humanBefore, mailboxBefore, market: result.market, publication: result.publication }));
     renameSync(file + '.tmp', file);
     result.checkpoint = { boundary: 'eleven-pending-offers-turn0', bytes: statSync(file).size, atomicRename: true };
   }
@@ -163,6 +172,12 @@ try {
   for (let turn = 1; turn <= 37; turn++) {
     stage = `turn-${turn}`; const before = w, request = offseasonTurnRequest(w), t = performance.now();
     w = good(advanceOffseasonTurn(w, request)); turnMs.push(performance.now() - t);
+    check(w.contractEconomy.revision === before.contractEconomy.revision + 1, 'offseason turn must publish one revision');
+    if (turn === 1) {
+      const adopted = gameStateReducer(before, { type: G.APPLY_ECONOMY_WORLD, world: w, expected: request });
+      check(adopted.contractEconomy === w.contractEconomy && adopted.contractEconomy.decisions.length === 11, 'GS refused eleven-CPU pending turn');
+      result.publication.firstTurnElevenCpuGsAdopted = true;
+    }
     const decisions = w.contractEconomy.decisions;
     check(decisions.filter(d => d.status === 'accepted').length <= 1, 'multiple acceptances');
     check(w.contractEconomy.engine.acquisitions.length <= 1, 'multiple acquisitions');
@@ -199,6 +214,7 @@ try {
   check(!advanceOffseasonTurn(w, offseasonTurnRequest(w)).ok, 'turn38 accepted');
   result.market = { ...result.market, finalTurn: 37, accepted: 1, lost: 10, pending: 0, reservations: 0,
     acquisitions: 1, finalLedgerContracts: 781, humanUntouched: true, staleTurnsRejected: 37, turn38Rejected: true };
+  result.publication.offseasonTurnsWithSingleRevision = 37;
   result.metrics.push({ label: '37-offseason-turns', count: 37, totalMs: turnMs.reduce((a, b) => a + b, 0),
     minMs: Math.min(...turnMs), maxMs: Math.max(...turnMs), rssBytes: process.memoryUsage().rss });
   await assertCareers(w);

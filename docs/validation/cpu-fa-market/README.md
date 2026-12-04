@@ -35,3 +35,5 @@ WebKit画面: [360](browser/mobile-webkit-lost-360.png) / [390](browser/mobile-w
 
 
 [実5seedの結果](results.md)では全seed提示0であり、供給を増やして成功扱いにしていない。[780契約の合成競争](synthetic-scale.json)では11正式提示→受諾1/lost10を確認し、[別Node process再開](synthetic-scale-comparison.json)でも全7最終hashが一致した。合成fixtureと実在seedの実績は分けて記録している。
+
+最終統合P2として、複数提示のrevisionと画面採用の不一致を修正。最新candidateでの審査を維持し、1ターンを単一revisionへ集約した。11CPUのGS採用・実hookの書込失敗からcold再採用までの回帰が成功し、非空合成の別process比較も修正後sourceで再生成した。

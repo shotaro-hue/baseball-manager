@@ -23,3 +23,5 @@
 |不要な全CPU見送り再評価|annualCpuMarket.test.js（cold hit、mutable変更で再評価）。独立レビュー済み|
 
 合成fixtureは実データの供給/獲得件数へ加算しない。ブラウザー追加ケースは公開OFFの内部実ビュー/hookを使う。通常annual Worker/年度完走/実iPhoneの検証とは区別する。
+
+追加統合回帰: 複数CPUの自動提示が1revisionでGSへ採用され、保存失敗/再試行/cold hydrate後も同じ提示・回答・人間名簿を保持することを`useOffseason.economyAcquisition.test.js`で確認。`annualCpuMarket.test.js`は11CPUのGS採用、batch root固定/一意ID、最新request検査、旧連番CPU記録の維持を検証。合成規模CLIも公開revision差とGS採用をassertする。

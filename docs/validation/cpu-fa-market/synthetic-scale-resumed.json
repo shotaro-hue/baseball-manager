@@ -1,7 +1,7 @@
 {
   "format": 1,
   "synthetic": true,
-  "sourceHead": "9df4dccba4a27516e5b8d66f41100f488d55e20c",
+  "sourceHead": "e275be7d4c45536c3d5eff01eff871b12af603cc",
   "environment": {
     "node": "v24.22.3",
     "platform": "linux",
@@ -51,30 +51,30 @@
   "metrics": [
     {
       "label": "reverse-order-answer",
-      "ms": 2376.027962,
-      "rssBytes": 1096368128
+      "ms": 2638.357430000001,
+      "rssBytes": 885649408
     },
     {
       "label": "37-offseason-turns",
       "count": 37,
-      "totalMs": 5861.208379999997,
-      "minMs": 68.90568600000006,
-      "maxMs": 2709.0388470000003,
-      "rssBytes": 1346199552
+      "totalMs": 6979.70296100001,
+      "minMs": 70.08361799999875,
+      "maxMs": 2404.342342,
+      "rssBytes": 943026176
     }
   ],
   "saves": [
     {
       "label": "resume-import-pending",
-      "saveMs": 348.36703400000033,
-      "coldLoadMs": 161.78532300000006,
-      "totalMs": 734.880858,
-      "rssBytes": 790319104,
+      "saveMs": 475.82348600000023,
+      "coldLoadMs": 144.37317399999938,
+      "totalMs": 901.4639350000002,
+      "rssBytes": 739192832,
       "rootReferenceBytes": 108,
-      "rootPayloadBytes": 3003429,
+      "rootPayloadBytes": 3003408,
       "comparisonVersion": 2,
-      "hash": "3724b26b72f39a3662d3b03f1be7b52fa34999db0a99fc12cc9a685ca15ca7b3",
-      "continuationHash": "3724b26b72f39a3662d3b03f1be7b52fa34999db0a99fc12cc9a685ca15ca7b3",
+      "hash": "c044a4705c3773c7f04c126b0e9bb069ab4e783c390ba461bec8862388536a68",
+      "continuationHash": "c044a4705c3773c7f04c126b0e9bb069ab4e783c390ba461bec8862388536a68",
       "coldRoundTrip": true,
       "careerHash": "63605fb85c296d86f46d2d2f3cdc815ddc085693777f02282c815a71c764d3cb",
       "careerPlayers": 781,
@@ -84,15 +84,15 @@
     },
     {
       "label": "answered-after-explicit-retry",
-      "saveMs": 713.3769900000007,
-      "coldLoadMs": 128.79011700000046,
-      "totalMs": 1059.221461000001,
-      "rssBytes": 1232220160,
-      "rootReferenceBytes": 109,
-      "rootPayloadBytes": 3016019,
+      "saveMs": 839.5522309999997,
+      "coldLoadMs": 289.2884439999998,
+      "totalMs": 1529.502822999999,
+      "rssBytes": 931762176,
+      "rootReferenceBytes": 108,
+      "rootPayloadBytes": 3015996,
       "comparisonVersion": 2,
-      "hash": "3d549c5506cd87e373502abf2f9ddd1069f13da8f352a3e19bfd0c7574e1135a",
-      "continuationHash": "3d549c5506cd87e373502abf2f9ddd1069f13da8f352a3e19bfd0c7574e1135a",
+      "hash": "f775c6e8604ade09d468bfaae302ada575002519a16ebe3af9748d9e4ffd7337",
+      "continuationHash": "f775c6e8604ade09d468bfaae302ada575002519a16ebe3af9748d9e4ffd7337",
       "coldRoundTrip": true,
       "careerHash": "63605fb85c296d86f46d2d2f3cdc815ddc085693777f02282c815a71c764d3cb",
       "careerPlayers": 781,
@@ -101,12 +101,19 @@
       "warnings": []
     }
   ],
+  "publication": {
+    "offerBatchRevisionDelta": 1,
+    "offerBatchGsAdopted": true,
+    "offerBatchEvidenceImported": true,
+    "firstTurnElevenCpuGsAdopted": true,
+    "offseasonTurnsWithSingleRevision": 37
+  },
   "resume": {
     "imported": true,
     "checkpointWorldVerifiedBeforeImport": true,
     "checkpointCareerVerifiedBeforeImport": true,
     "offersRecreated": false,
-    "recordedHash": "3724b26b72f39a3662d3b03f1be7b52fa34999db0a99fc12cc9a685ca15ca7b3",
+    "recordedHash": "c044a4705c3773c7f04c126b0e9bb069ab4e783c390ba461bec8862388536a68",
     "recordedCareerHash": "63605fb85c296d86f46d2d2f3cdc815ddc085693777f02282c815a71c764d3cb"
   },
   "market": {
@@ -140,23 +147,23 @@
   "saveRetry": {
     "injectedFailure": "storage_write_failed",
     "step": "commit_root",
-    "failedSaveAndRecoveryMs": 828.1545989999995,
+    "failedSaveAndRecoveryMs": 958.5207059999993,
     "previousPendingWorldPreserved": true,
     "previousCareerPreserved": true,
     "attemptsAfterFailure": 1,
     "retrySucceeded": true
   },
   "finalHashes": {
-    "continuationHash": "4e06e2f94ed3c57a41bc0dfde92968859e2359d41fb9082fb8e46c7197ac761e",
-    "contracts": "dee0388a2a912000ce37cafacfc273c7cf689b49b861bb77a4dd1e538dc0b38a",
-    "budgets": "53e39f393ad5b5119d4eec1ccfa205bc9741eb7b6ad144fc34035e2eb5853c88",
-    "decisions": "4aab1705669f983986f108b4968f61fd8865717a6fe14955003b3cc903cf83e8",
+    "continuationHash": "f1cd482960002034b4e33dcfb3cf124218c88921800f71ac1f93a3b791109196",
+    "contracts": "95f16a34a13b2e9f479f4484ef7c3e1a3afac8b09f663dd71e52d11544e139b4",
+    "budgets": "fe596492dd21559bfaaaec53a2eae846fcaa7fbbd7e0ab7a84c3acad50f1c286",
+    "decisions": "9a09fd4303455d70ce6c83642e99ee91811ab9d0611f8c323eaa548fc432d4f0",
     "faPool": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "acquisitions": "4eb87d424e3fb78dc66bf6a52f659b3503fd215c5cfeb4300a4a863a2c7a725a",
+    "acquisitions": "8f74d46ac50846ec6fbedb1c7d83e121b5a00e42184942c3288b0dcf6347b074",
     "careerHash": "63605fb85c296d86f46d2d2f3cdc815ddc085693777f02282c815a71c764d3cb"
   },
   "ok": true,
-  "elapsedMs": 13695.002456,
-  "peakRssBytes": 1351835648,
-  "reportedAt": "2026-12-04T10:04:37.567Z"
+  "elapsedMs": 17475.979785,
+  "peakRssBytes": 948137984,
+  "reportedAt": "2026-12-04T10:28:47.751Z"
 }
