@@ -165,7 +165,11 @@ function reduceRequest(world, request, cpu) {
         team: world.teams.find(t => t.id === entry.originTeamId),
         awards: world.seasonHistory?.awards?.find(x => x.year === world.year),
         championship: world.seasonHistory?.championships?.find(x => x.year === world.year) });
-      const evaluation = evaluateRenewalOffer(assessed, { salary: a.salary, years: a.years }, team, [...world.teams].sort((a,b) => stable(a.id).localeCompare(stable(b.id))), demand);
+      // evalOffer uses a stable wins sort. Put this bidder first among ties
+      // so every club receives the shared rank (1 + clubs with more wins),
+      // rather than rewarding its ID/input position. Saved scores stay fixed.
+      const preferenceTeams = [team, ...world.teams.filter(t => t.id !== team.id)];
+      const evaluation = evaluateRenewalOffer(assessed, { salary: a.salary, years: a.years }, team, preferenceTeams, demand);
       const score = evaluation.score;
       if (!Number.isFinite(player.salary) || player.salary <= 0 || !evaluation.valid || !Number.isInteger(score) || score < 0 || score > 100
         || !(demand.demandSalary > 0) || !Number.isFinite(demand.demandSalary)

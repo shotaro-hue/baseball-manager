@@ -1,0 +1,25 @@
+# 回帰観点と根拠
+
+新規ケースだけで制度全体を再実装せず、既存正式処理の回帰と組み合わせる。必須全suite/ブラウザーCIの最終SHAと結果はPRを正本とする。
+
+|要件|主な回帰|
+|---|---|
+|CPU単独・複数CPU・多数球団|annualCpuMarket.test.js（実prepare-cpu-contracts→11CPU提示→37ターン、受諾1/lost10）|
+|人間とCPU・異期日・同条件・配列順|cpuAcquisitionCompetition.test.js（固定回答、後発待ち、順序・cold JSON不変）|
+|敗北解放・別候補再評価|annualCpuMarket.test.js / cpuAcquisitionCompetition.test.js|
+|現年・将来年度不足・単年fallback|annualCpuMarket.test.js / annualCpuReinforcement.budgetReview.test.js / annualCpuReinforcement.test.js|
+|支配下枠・累積案・確定新人・留保|annualCpuReinforcement.test.js / annualAcquisitionPreview.test.js / annualAcquisitionSpending.test.js / annualDelayedFaTransactions.test.js|
+|A/B補償・翌春加入禁止|cpuAcquisitionCompetition.test.js / annualFaCompensation.test.js / annualFaPersonnel.test.js / annualOffseasonAcquisitions.test.js|
+|育成・外国人|annualCpuMarket.test.js / annualCpuReinforcement.test.js / acquisitionDecisions.test.js|
+|全球団見送り・空市場|annualCpuMarket.test.js / 実データ5seed（結果別記）|
+|30/31/37・旧期限後|annualCpuMarket.test.js / acquisitionDecisions.test.js / useOffseason.turns.test.js|
+|競争保存・cold再開・保存失敗/再試行|useOffseason.economyAcquisition.test.js / annual-journey.spec.js追加内部市場ケース / 実データCLI|
+|旧annual・legacy|既存economy-save-migration / economyMigration / useOffseason.turns / legacy CPU回帰を維持。CPU記録のない保存へ推定生成しない|
+|人間無断代行なし|annualCpuMarket.test.js / cpuAcquisitionCompetition.test.js。human requestはteamIdを受け付けず、CPU入口はmyIdを拒否|
+|旧revision・別save/epoch・再実行|cpuAcquisitionCompetition.test.js / acquisitionDecisions.test.js / 既存turn/save barrier回帰|
+|CPU固定記録/lost履歴の改竄|cpuAcquisitionCompetition.test.js（score/回答消失/勝者不一致拒否）、economyOverwriteIssue検査|
+|checkpoint改竄拒否|checkpoint.test.js / cli.test.js（別プロセスでhash不一致を保存前に拒否）|
+|年俸0の旧市場|annualCpuMarket.test.js。保存を破棄せず候補適格で見送る（独立P2のRED→GREEN）|
+|不要な全CPU見送り再評価|annualCpuMarket.test.js（cold hit、mutable変更で再評価）。独立レビュー済み|
+
+合成fixtureは実データの供給/獲得件数へ加算しない。ブラウザー追加ケースは公開OFFの内部実ビュー/hookを使う。通常annual Worker/年度完走/実iPhoneの検証とは区別する。

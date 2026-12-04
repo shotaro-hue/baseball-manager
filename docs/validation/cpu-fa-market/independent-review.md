@@ -20,3 +20,9 @@
 実データで供給27人に対し提示0のラウンドがあり、同一見送りを全ターンで全11球団に再計算していた。`offerCpuMarket`へ全plan空の時だけ内容一致で再利用するbounded memoを追加。keyは全年度spending/roster/draft/加入待ち/faPool/乱数root/編成方針を含む検証済state、myId、decisions。評価に使わないturn/revisionだけを除く。toAnnualStateはhit前も毎回実行し、実提示・受諾はcacheしない。
 
 新しい性能差分を同じ別コンテキストへ限定再依頼し、cold hit / mutable invalidation / salary0を含む11/11成功、確定P0–P2なし。速度/メモリの通常規模測定は実データCLI側に記録する。
+
+## 同勝数の順位評価（2026-12-04 再開後確認）
+
+実装側で同条件の2球団を再検証し、既存winsのstable sortへID順のteamsを渡すとwinning志向100でscore87/72の差が出る問題をREDで確認。新規市場提示だけ、提示球団を先頭にしたteamsを既存評価へ渡し、「1＋同leagueで勝数が多い球団数」という共有順位にした。contract.js/更改/要求額規則は変更せず、保存済みscore/期日を再計算しない。関連3ファイル44件GREEN。
+
+新しい別コンテキストのレビュアーが重点差分を独立確認し、competition9/9と独立probe2/2成功、確定P0–P2なし。probeは非首位の同勝数について提示順/配列順/ID集合を入れ替える全4組で共有2位・score72/72を確認。旧順位の87/72を持つ保存をJSON復元後に正式回答し、評価/期日維持・accepted/lost・economyOverwriteIssue=nullも確認した。製品コードはレビュアーが編集していない。全suite/実5seed/ブラウザー/最終CIは実装側の別検証とする。

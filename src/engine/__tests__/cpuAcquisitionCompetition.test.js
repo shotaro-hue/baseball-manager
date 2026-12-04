@@ -68,3 +68,9 @@ it('A rank CPU acceptance retains compensation debt and spring join guard',()=>{
  expect(r.contractEconomy.engine.spending.faCompensations).toEqual([{proposalId:w.contractEconomy.decisions[0].proposalId,resolution:'pending'}]);
  expect(r.contractEconomy.engine.acquisitions).toHaveLength(1);
 });
+it('assigns the same standing preference to clubs tied on wins, without an ID rank advantage',()=>{
+ let w=winter();
+ w.faPool[0].personality={money:0,winning:100,playing:0,hometown:0,loyalty:0,stability:0,future:0};
+ w=offer(offer(w,0,10000,1),1,10000,1);
+ expect(w.contractEconomy.decisions[0].score).toBe(w.contractEconomy.decisions[1].score);
+});
