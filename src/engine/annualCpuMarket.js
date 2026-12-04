@@ -1,6 +1,6 @@
 import { toAnnualState } from './contractEconomy';
 import { evaluateCpuReinforcements } from './annualCpuReinforcement';
-import { acquisitionRequest, reduceCpuAcquisitionOffer } from './acquisitionDecisions';
+import { acquisitionRequest, reduceCpuAcquisitionOffer, validateAcquisitionDecisions } from './acquisitionDecisions';
 
 // Bounded derived memo for an entirely unchanged no-bid round. The key is
 // content, never mutable object identity, and no successful bid is cached.
@@ -33,11 +33,15 @@ export function offerCpuMarket(world) {
     let next = world;
     for (const team of report.teams) for (const p of team.plan.proposals) {
       const result = reduceCpuAcquisitionOffer(next, acquisitionRequest(next, { type: 'offer', teamId: team.teamId,
-        playerId: p.contract.playerId, salary: p.contract.annualSalaryManYen, years: p.contract.termYears }));
+        playerId: p.contract.playerId, salary: p.contract.annualSalaryManYen, years: p.contract.termYears }), e.revision);
       // A stale preview is never admission. A refused official offer leaves no
       // reservation; the next round may evaluate other attainable candidates.
       if (result.ok) next = result.world;
       else throw Error(result.error);
+    }
+    if (next !== world) {
+      next = { ...next, contractEconomy: { ...next.contractEconomy, revision: e.revision + 1 } };
+      validateAcquisitionDecisions(next); toAnnualState(next);
     }
     return { ok: true, world: next, replayed: next === world, report };
   } catch (error) { return { ok: false, world, replayed: false, error: error.message }; }

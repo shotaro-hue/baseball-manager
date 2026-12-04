@@ -82,7 +82,7 @@ export function advanceOffseasonTurn(world, request) {
     next = resolve(next);
     next = resolve({ ...next, contractEconomy: { ...next.contractEconomy,
       clock: { ...e.clock, offseasonTurn: e.clock.offseasonTurn + 1 } } });
-    next = { ...next, contractEconomy: { ...next.contractEconomy, revision: Math.max(e.revision + 1, next.contractEconomy.revision) } };
+    next = { ...next, contractEconomy: { ...next.contractEconomy, revision: e.revision + 1 } };
     validateEconomyClock(next, world); validateRenewalDecisions(next); validateAcquisitionDecisions(next);
     return { ok: true, world: next, replayed: false, marketReport };
   } catch (error) { return { ok: false, world, replayed: false, error: error.message }; }

@@ -26,3 +26,12 @@
 実装側で同条件の2球団を再検証し、既存winsのstable sortへID順のteamsを渡すとwinning志向100でscore87/72の差が出る問題をREDで確認。新規市場提示だけ、提示球団を先頭にしたteamsを既存評価へ渡し、「1＋同leagueで勝数が多い球団数」という共有順位にした。contract.js/更改/要求額規則は変更せず、保存済みscore/期日を再計算しない。関連3ファイル44件GREEN。
 
 新しい別コンテキストのレビュアーが重点差分を独立確認し、competition9/9と独立probe2/2成功、確定P0–P2なし。probeは非首位の同勝数について提示順/配列順/ID集合を入れ替える全4組で共有2位・score72/72を確認。旧順位の87/72を持つ保存をJSON復元後に正式回答し、評価/期日維持・accepted/lost・economyOverwriteIssue=nullも確認した。製品コードはレビュアーが編集していない。全suite/実5seed/ブラウザー/最終CIは実装側の別検証とする。
+
+
+## 複数提示のUI採用（最終統合P2）
+
+最終GS接続確認で、複数CPU提示がrevisionをN増やす初期案はgameStateReducerの「1操作はroot+1」という採用条件に合わないことを実装側が再現。11CPUの純粋world/DB検証だけでは見逃した。新しい実hook回帰でも、保存書込失敗の後に正常保存を再試行してもok=falseとなるREDを確認した。
+
+CPUバッチでは入力requestのsaveId/epoch/最新revisionを厳密確認し、各native offer-fa審査は最新candidateのまま実行する。保存request/proposal IDだけbatch開始revisionを使い、market/turnはroot+1で公開する。全体のGS採用・save barrier・validatorを緩和せず、旧連番CPU requestや固定評価・期日は維持した。engine回帰37件+turn等31件成功。実hook回帰を含む20件もGREEN（旧root保持、再試行、単一revision、cold hydrate、受諾1/lost1、人間不変）。
+
+別コンテキストのレビュアーがこの追加3製品ファイルをGS/保存拡張と照合し、46/46成功、確定P0–P2なし。11CPUのGS採用、一意ID、旧[0,1]記録、stale/変更条件拒否、通常exact replayを確認した。実5seedは全て0提示なので、その正式world/予算/球歴の結果はこのバッチ変更で変化しない。非空合成のdirect/resume証跡は修正後sourceで更新する。

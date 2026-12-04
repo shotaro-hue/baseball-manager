@@ -124,23 +124,29 @@ export function preservesAcquisitionDecisions(before, after) {
 }
 
 export const reduceAcquisitionRequest = (world, request) => reduceRequest(world, request, false);
-export const reduceCpuAcquisitionOffer = (world, request) => reduceRequest(world, request, true);
+// CPU market batches keep their published request identity at the batch root.
+// The actual request and every native transaction still use the latest candidate.
+export const reduceCpuAcquisitionOffer = (world, request, publicationRevision) => reduceRequest(world, request, true, publicationRevision);
 
-function reduceRequest(world, request, cpu) {
+function reduceRequest(world, request, cpu, publicationRevision) {
   try {
     if (contractEconomyMode(world) !== 'annual') fail('新契約制度の市場交渉が必要です。');
     inspectRequest(request, cpu); validateAcquisitionDecisions(world); toAnnualState(world);
     const e = world.contractEconomy, a = request.action;
     if (request.saveId !== world.saveId || request.epoch !== e.epoch || request.baseRevision > e.revision)
       fail('市場交渉のセーブ・世代が変更されています。');
+    if (publicationRevision !== undefined && (!cpu || !Number.isSafeInteger(publicationRevision)
+      || publicationRevision < 0 || publicationRevision > e.revision || request.baseRevision !== e.revision))
+      fail('市場交渉のrevisionが古くなっています。再確認してください。');
+    const savedRequest = publicationRevision === undefined ? request : { ...request, baseRevision: publicationRevision };
     const teamId = cpu ? a.teamId : world.myId, decisionKind = cpu ? cpuKind : kind;
     if (cpu && (teamId === world.myId || e.clock.phase !== 'offseason' || !world.teams.some(t => t.id === teamId))) fail('自球団の判断をCPUへ委任できません。');
     const own = e.decisions.filter(d => d.kind === decisionKind && d.teamId === teamId);
     const opKey = (...parts) => JSON.stringify([decisionKind, ...parts]);
     if (a.type === 'offer') {
-      const replay = own.find(d => d.proposalId === decisionId(request));
+      const replay = own.find(d => d.proposalId === decisionId(savedRequest));
       if (replay) {
-        if (stable(replay.request) !== stable(request)) fail('同じ市場提示IDの条件が変わっています。');
+        if (stable(replay.request) !== stable(savedRequest)) fail('同じ市場提示IDの条件が変わっています。');
         return { ok: true, world, replayed: true };
       }
     } else if (a.type === 'cancel') {
@@ -174,7 +180,7 @@ function reduceRequest(world, request, cpu) {
       if (!Number.isFinite(player.salary) || player.salary <= 0 || !evaluation.valid || !Number.isInteger(score) || score < 0 || score > 100
         || !(demand.demandSalary > 0) || !Number.isFinite(demand.demandSalary)
         || !(demand.minAcceptSalary > 0) || !Number.isFinite(demand.minAcceptSalary)) fail('選手の年俸評価に必要な情報を確認してください。');
-      const proposalId = decisionId(request);
+      const proposalId = decisionId(savedRequest);
       const proposal = { id: proposalId, type: 'sign', teamId, offeredDate: clock.date, marketEntry: entry,
         effectiveDate: clock.phase === 'offseason' ? `${world.year + 1}-02-01` : clock.date,
         contract: createSeasonContract({ contractId: opKey('contract', proposalId), playerId: player.id,
@@ -187,7 +193,7 @@ function reduceRequest(world, request, cpu) {
       }
       next = withDecision(resultWorld(native(next, { id: opKey('offer', proposalId), type: 'offer-fa', proposal })),
         { version: 1, kind: decisionKind, proposalId, playerId: player.id, playerName: player.name ?? '選手', teamId,
-          season: world.year, request: structuredClone(request), demand, evaluation, score, willAccept: evaluation.accepted,
+          season: world.year, request: structuredClone(savedRequest), demand, evaluation, score, willAccept: evaluation.accepted,
           offeredClock: { ...clock }, ...replyTiming(clock, score), status: 'pending' });
     } else if (a.type === 'cancel') {
       const d = own.find(d => d.proposalId === a.proposalId && d.status === 'pending');

@@ -35,6 +35,6 @@ schemaVersion 1 / DB5 / annual公開OFF。legacy維持。既存テスト/CI/time
 - 最終HEADのCI/PR提出状態は [PR #571](https://github.com/shotaro-hue/baseball-manager/pull/571) の本文/全checksを正本とし、提出後マージ判断で停止する。
 
 ## 実装判断の記録
-- CPU提示の各requestは最新revisionを根拠とする。ターンcandidateは内部提示のrevisionを保持するため、複数提示時はrevisionが1より多く増える。保存/publicationは依然1回で、既存のstrict stale turn拒否・save barrierを維持する。flattenすると保存済CPU requestのbaseRevisionが将来値になりvalidatorと矛盾するため採用した。
+- 初期の複数revision公開案は、GSが単一revisionを採用条件とするため統合回帰で撤回。実requestと各native審査は最新candidateを使い、保存request/IDだけbatch rootに固定して、ターンはroot+1の単一revisionで保存・画面採用する。GS/保存barrier/validatorの制限は緩めない。
 - 共通回答で強い後発提示の期日を待つ場合も、元のdueTurn/scoreを変更しない。要求額受諾規則の校正を混ぜない。
 - 内部annual経路と検証専用の人間方針に限定し、一般公開や通常annual Worker完成とは扱わない。

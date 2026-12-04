@@ -2,9 +2,11 @@ import { it, expect } from 'vitest';
 import { offerCpuMarket } from '../annualCpuMarket';
 import { acquisitionFixture, acquisitionClock as at } from './fixtures/acquisitionWorld';
 import { fromAnnualState, toAnnualState } from '../contractEconomy';
-import { validateEconomySave } from '../economyPersistence';
+import { validateEconomySave, economyOverwriteIssue } from '../economyPersistence';
 import { advanceOffseasonTurn, offseasonTurnRequest } from '../economyDecisions';
+import { acquisitionRequest, reduceCpuAcquisitionOffer } from '../acquisitionDecisions';
 import { player } from './fixtures/cpuReinforcement';
+import { gameStateReducer, G } from '../../hooks/gameStateReducer';
 const winter=()=>{
  let w=acquisitionFixture({phase:'offseason',date:'2026-12-01'});
  Object.assign(w.faPool[0], player('free','先発',85,{salary:1000,isFA:true}));
@@ -13,6 +15,7 @@ const winter=()=>{
 const good=r=>{expect(r.ok,r.error).toBe(true);validateEconomySave(r.world);return r.world;};
 it('connects CPU evaluation plan to official offers, keeps human untouched, bounds repeated offers',()=>{
  const w=winter(), h=good(offerCpuMarket(w));
+ expect(h.contractEconomy.revision).toBe(w.contractEconomy.revision+1);
  expect(h.contractEconomy.decisions).toHaveLength(1);expect(h.contractEconomy.decisions[0].teamId).toBe(1);
  expect(h.contractEconomy.engine.spending.reservations).toHaveLength(1);
  expect(h.teams[0]).toEqual(w.teams[0]);expect(h.mailbox).toEqual(w.mailbox);
@@ -46,7 +49,13 @@ it('eleven CPUs bid on a shared player through actual contract preparation and t
  w.contractEconomy.clock={season:2026,phase:'offseason',date:'2026-12-01',offseasonTurn:0};w.contractEconomy.engine.spending.budgetSeason=2027;
  w=fromAnnualState(w,toAnnualState(w));w=good(reduceEconomyCommand(w,cpuContractsRequest(w)));
  const old=w;w=good(advanceOffseasonTurn(w,offseasonTurnRequest(w)));
+ expect.soft(w.contractEconomy.revision).toBe(old.contractEconomy.revision+1);
+ const adopted=gameStateReducer(old,{type:G.APPLY_ECONOMY_WORLD,world:w,expected:offseasonTurnRequest(old)});
+ expect(adopted.contractEconomy===w.contractEconomy).toBe(true);
  expect(w.contractEconomy.decisions).toHaveLength(11);expect(w.contractEconomy.engine.spending.reservations).toHaveLength(11);
+ expect(w.contractEconomy.decisions.every(d=>d.request.baseRevision===old.contractEconomy.revision)).toBe(true);
+ expect(new Set(w.contractEconomy.decisions.map(d=>d.proposalId)).size).toBe(11);
+ expect(economyOverwriteIssue(old,w)).toBeNull();
  expect(w.mailbox).toEqual(old.mailbox);
  w=JSON.parse(JSON.stringify(w));
  while(w.contractEconomy.clock.offseasonTurn<37)w=good(advanceOffseasonTurn(w,offseasonTurnRequest(w)));
@@ -55,6 +64,37 @@ it('eleven CPUs bid on a shared player through actual contract preparation and t
  expect(w.contractEconomy.engine.acquisitions).toHaveLength(1);expect(w.contractEconomy.engine.spending.reservations).toHaveLength(0);
  expect(w.contractEconomy.decisions.some(d=>d.teamId===0)).toBe(false);
  expect(advanceOffseasonTurn(w,offseasonTurnRequest(w))).toMatchObject({ok:false,world:w});
+});
+it('keeps batch identities at the root only after validating the latest CPU request',()=>{
+ const w=winter(),root=w.contractEconomy.revision;
+ w.faPool.push({...w.faPool[0],id:'second',marketEntry:{...w.faPool[0].marketEntry,id:'second-entry'}});
+ const action=playerId=>({type:'offer',teamId:1,playerId,salary:10000,years:1});
+ const first=acquisitionRequest(w,action('free'));
+ let h=good(reduceCpuAcquisitionOffer(w,first,root));
+ const second=acquisitionRequest(h,action('second'));
+ h=good(reduceCpuAcquisitionOffer(h,second,root));
+ expect(h.contractEconomy.decisions.map(d=>d.request.baseRevision)).toEqual([root,root]);
+ expect(new Set(h.contractEconomy.decisions.map(d=>d.proposalId)).size).toBe(2);
+ const latest=acquisitionRequest(h,action('free'));
+ for(const request of [first,second])expect(reduceCpuAcquisitionOffer(h,request,root)).toMatchObject({ok:false,world:h});
+ expect(reduceCpuAcquisitionOffer(h,{...latest,action:{...latest.action,salary:11000}},root)).toMatchObject({ok:false,world:h});
+ for(const revision of [-1,0.5,h.contractEconomy.revision+1])expect(reduceCpuAcquisitionOffer(h,latest,revision)).toMatchObject({ok:false,world:h});
+ expect(reduceCpuAcquisitionOffer(h,latest,root)).toMatchObject({ok:true,world:h,replayed:true});
+ expect(reduceCpuAcquisitionOffer(h,first)).toMatchObject({ok:true,world:h,replayed:true});
+ expect(reduceCpuAcquisitionOffer(h,{...first,action:{...first.action,salary:11000}})).toMatchObject({ok:false,world:h});
+ expect(reduceCpuAcquisitionOffer(h,second)).toMatchObject({ok:false,world:h});
+ const published={...h,contractEconomy:{...h.contractEconomy,revision:root+1}};
+ validateEconomySave(JSON.parse(JSON.stringify(published)));
+});
+it('retains old sequential CPU request revisions, saved evaluations and due clocks after cold turns',()=>{
+ let w=winter();
+ w.faPool.push({...w.faPool[0],id:'second',marketEntry:{...w.faPool[0].marketEntry,id:'second-entry'}});
+ for(const playerId of ['free','second'])w=good(reduceCpuAcquisitionOffer(w,acquisitionRequest(w,{type:'offer',teamId:1,playerId,salary:10000,years:1})));
+ expect(w.contractEconomy.decisions.map(d=>d.request.baseRevision)).toEqual([0,1]);
+ const cold=JSON.parse(JSON.stringify(w)),next=good(advanceOffseasonTurn(cold,offseasonTurnRequest(cold)));
+ expect(next.contractEconomy.revision).toBe(cold.contractEconomy.revision+1);
+ expect(next.contractEconomy.decisions).toEqual(cold.contractEconomy.decisions);
+ expect(economyOverwriteIssue(cold,next)).toBeNull();
 });
 it('falls back to one year when only the second year is unaffordable',()=>{
  const w=winter();
