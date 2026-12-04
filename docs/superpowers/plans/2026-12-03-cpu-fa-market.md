@@ -26,12 +26,13 @@ schemaVersion 1 / DB5 / annual公開OFF。legacy維持。既存テスト/CI/time
 - [x] economyDecisionsの回答前接続。30/31/37、空市場、再評価、自球団非代行、予算/枠回帰。
 
 ### Task 3: 保存/UI/実測
-- [ ] 既存barrier経由の保存失敗/再試行/冷再開と人lost表示を検証。
-- [ ] CLI市場ターン/report/checkpoint hashを回帰追加。5seedと途中別プロセス再開を実行、供給原因・#570比較を記録。
+- [x] 既存barrier経由の保存失敗/再試行/冷再開と人lost表示を検証。
+- [x] CLI市場ターン/report/checkpoint hashを回帰追加。5seedと途中別プロセス再開を実行、供給原因・#570比較を記録。
 
 ### Task 4: 独立レビューと提出
-- [ ] SPEC/ROADMAP/CHANGELOG/検証資料を更新。
-- [ ] 独立レビューの確定P0-P2を回帰で修正。build/関連テスト、最新HEAD必須CIを確認してPR提出。停止。
+- [x] SPEC/ROADMAP/CHANGELOG/検証資料を更新。
+- [x] 独立レビューの確定P0-P2を回帰で修正し、関連回帰・実5seed・非空競争の別process再開まで検証。
+- 最終HEADのCI/PR提出状態は [PR #571](https://github.com/shotaro-hue/baseball-manager/pull/571) の本文/全checksを正本とし、提出後マージ判断で停止する。
 
 ## 実装判断の記録
 - CPU提示の各requestは最新revisionを根拠とする。ターンcandidateは内部提示のrevisionを保持するため、複数提示時はrevisionが1より多く増える。保存/publicationは依然1回で、既存のstrict stale turn拒否・save barrierを維持する。flattenすると保存済CPU requestのbaseRevisionが将来値になりvalidatorと矛盾するため採用した。

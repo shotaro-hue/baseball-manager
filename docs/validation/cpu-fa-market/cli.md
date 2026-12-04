@@ -63,3 +63,23 @@ is actual played-seed evidence. Real seed outputs/checkpoints stay outside Git;
 completed run results are reported separately. Continuous year transitions
 remain zero; human decisions, compensation settlement, rookies, spring joining,
 and next-season games are outside this CLI extension.
+
+
+## 供給原因と合成規模検証
+
+```sh
+python3 scripts/annual-played/supply-causes.py --input /tmp/gm01-real --output /tmp/supply-causes.json
+SYNTHETIC_SOURCE_HEAD=$(git rev-parse HEAD) node scripts/annual-played/synthetic-market.mjs --out /tmp/synthetic-market.json
+```
+
+`supply-causes.py`はCPU整理直前のposted名簿と全CPU receiptを1対1で照合し、資格記録/推定の有無、継続保証、更改成立、本人辞退、正式許可不成立、release/expiry/宣言を分ける。試行回数と人数を混同しない。合成CLIは65人×12球団・明示policy・独立生成選手のみを使い、実seedに候補/資金を追加しない。結果とfixture条件は[合成実測](synthetic-scale.json)を参照。速度の閾値や改善率は判定しない。
+
+
+非空競争の別process再開（同一の製品source SHAを明示）：
+
+```sh
+SYNTHETIC_SOURCE_HEAD=$(git rev-parse HEAD) node scripts/annual-played/synthetic-market.mjs --checkpoint-out /tmp/synthetic.pending.json --out /tmp/synthetic-direct.json
+SYNTHETIC_SOURCE_HEAD=$(git rev-parse HEAD) node scripts/annual-played/synthetic-market.mjs --resume /tmp/synthetic.pending.json --out /tmp/synthetic-resumed.json
+```
+
+resumeは記録済world/career hashとfixture/source識別を保存前に照合し、CPU評価・提示を再生成しない。通し/再開の`finalHashes`を比較する。実行済みの7hash一致と制限は[比較証跡](synthetic-scale-comparison.json)を参照。

@@ -1,0 +1,174 @@
+{
+  "format": 1,
+  "synthetic": true,
+  "sourceHead": "9df4dccba4a27516e5b8d66f41100f488d55e20c",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "processes": 1,
+    "indexedDb": "fake-indexeddb",
+    "coldLoad": "fresh localStorage object in the same Node process",
+    "saveCompression": false
+  },
+  "fixture": {
+    "teams": 12,
+    "humanTeamId": 0,
+    "controlledPerTeam": 65,
+    "activePerTeam": 28,
+    "initialContracts": 780,
+    "ownedAbility": 65,
+    "ownedAge": 27,
+    "ownedSalaryManYen": 1000,
+    "ownedGuaranteedYears": 3,
+    "initialMarketCandidates": 1,
+    "candidate": {
+      "id": "synthetic-star",
+      "role": "先発",
+      "ability": 95,
+      "age": 27,
+      "salaryManYen": 2000
+    },
+    "annualAuthorizationManYen": 100000,
+    "requiredControlledCount": 65,
+    "policySeasons": [
+      2026,
+      2034
+    ],
+    "policyVersion": "explicit-synthetic-scale-policy",
+    "careerYears": [
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "scope": "Synthetic fixture only; no claim about real supply, real-game performance or performance thresholds.",
+  "limitations": [
+    "JSON checkpoint import exercises a separate Node process, not browser/disk IndexedDB persistence.",
+    "Old annual fixture entry; no played season, native opening/growth, spring joining or compensation.",
+    "Fairness checks cover equal scores/terms and reversed ordering, not statistical win rates."
+  ],
+  "metrics": [
+    {
+      "label": "create-synthetic-world",
+      "ms": 271.2273640000003,
+      "rssBytes": 719151104
+    },
+    {
+      "label": "prepare-cpu-contracts",
+      "ms": 333.285621,
+      "rssBytes": 733327360
+    },
+    {
+      "label": "offer-cpu-market",
+      "ms": 3754.0274170000002,
+      "rssBytes": 827461632
+    },
+    {
+      "label": "reverse-order-answer",
+      "ms": 2058.738403000001,
+      "rssBytes": 933728256
+    },
+    {
+      "label": "37-offseason-turns",
+      "count": 37,
+      "totalMs": 5427.843369000007,
+      "minMs": 69.2343600000022,
+      "maxMs": 2055.087103,
+      "rssBytes": 1118916608
+    }
+  ],
+  "saves": [
+    {
+      "label": "pending",
+      "saveMs": 543.9791970000006,
+      "coldLoadMs": 165.41940200000136,
+      "totalMs": 968.0184879999997,
+      "rssBytes": 893202432,
+      "rootReferenceBytes": 109,
+      "rootPayloadBytes": 3003429,
+      "comparisonVersion": 2,
+      "hash": "3724b26b72f39a3662d3b03f1be7b52fa34999db0a99fc12cc9a685ca15ca7b3",
+      "continuationHash": "3724b26b72f39a3662d3b03f1be7b52fa34999db0a99fc12cc9a685ca15ca7b3",
+      "coldRoundTrip": true,
+      "careerHash": "63605fb85c296d86f46d2d2f3cdc815ddc085693777f02282c815a71c764d3cb",
+      "careerPlayers": 781,
+      "careerEntries": 3124,
+      "careerPreserved": true,
+      "warnings": []
+    },
+    {
+      "label": "answered-after-explicit-retry",
+      "saveMs": 1560.2274400000006,
+      "coldLoadMs": 149.83816999999908,
+      "totalMs": 2095.259247000002,
+      "rssBytes": 1079222272,
+      "rootReferenceBytes": 109,
+      "rootPayloadBytes": 3016019,
+      "comparisonVersion": 2,
+      "hash": "3d549c5506cd87e373502abf2f9ddd1069f13da8f352a3e19bfd0c7574e1135a",
+      "continuationHash": "3d549c5506cd87e373502abf2f9ddd1069f13da8f352a3e19bfd0c7574e1135a",
+      "coldRoundTrip": true,
+      "careerHash": "63605fb85c296d86f46d2d2f3cdc815ddc085693777f02282c815a71c764d3cb",
+      "careerPlayers": 781,
+      "careerEntries": 3124,
+      "careerPreserved": true,
+      "warnings": []
+    }
+  ],
+  "market": {
+    "candidateCount": 1,
+    "candidateClubEvaluations": 11,
+    "plannedOffers": 11,
+    "officialOffers": 11,
+    "continuingContracts": 715,
+    "score": 59,
+    "salaryManYen": 2000,
+    "termYears": 2,
+    "dueTurn": 3,
+    "answerTurn": 3,
+    "finalTurn": 37,
+    "accepted": 1,
+    "lost": 10,
+    "pending": 0,
+    "reservations": 0,
+    "acquisitions": 1,
+    "finalLedgerContracts": 781,
+    "humanUntouched": true,
+    "staleTurnsRejected": 37,
+    "turn38Rejected": true
+  },
+  "checkpoint": {
+    "boundary": "eleven-pending-offers-turn0",
+    "bytes": 3456307,
+    "atomicRename": true
+  },
+  "fairness": {
+    "tiedClubScoresEqual": true,
+    "termsAndReplyTimingEqual": true,
+    "reversedTeamsAndDecisionsSameWinner": true,
+    "winnerTeamId": 2
+  },
+  "saveRetry": {
+    "injectedFailure": "storage_write_failed",
+    "step": "commit_root",
+    "failedSaveAndRecoveryMs": 1298.9329309999994,
+    "previousPendingWorldPreserved": true,
+    "previousCareerPreserved": true,
+    "attemptsAfterFailure": 1,
+    "retrySucceeded": true
+  },
+  "finalHashes": {
+    "continuationHash": "4e06e2f94ed3c57a41bc0dfde92968859e2359d41fb9082fb8e46c7197ac761e",
+    "contracts": "dee0388a2a912000ce37cafacfc273c7cf689b49b861bb77a4dd1e538dc0b38a",
+    "budgets": "53e39f393ad5b5119d4eec1ccfa205bc9741eb7b6ad144fc34035e2eb5853c88",
+    "decisions": "4aab1705669f983986f108b4968f61fd8865717a6fe14955003b3cc903cf83e8",
+    "faPool": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "acquisitions": "4eb87d424e3fb78dc66bf6a52f659b3503fd215c5cfeb4300a4a863a2c7a725a",
+    "careerHash": "63605fb85c296d86f46d2d2f3cdc815ddc085693777f02282c815a71c764d3cb"
+  },
+  "ok": true,
+  "elapsedMs": 21148.623592,
+  "peakRssBytes": 1124065280,
+  "reportedAt": "2026-12-04T10:04:17.536Z"
+}

@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "synthetic": true,
+  "sourceHead": "9df4dccba4a27516e5b8d66f41100f488d55e20c",
+  "comparisonVersion": 2,
+  "execution": {
+    "nodeInvocations": 2,
+    "sequential": true,
+    "directResult": "synthetic-scale.json",
+    "resumeResult": "synthetic-scale-resumed.json",
+    "checkpointBytes": 3456307,
+    "checkpointSha256": "cba0adea701dcbb25cb7293aea2709f1ace761fc486662491546e14b5cacc53f",
+    "directArgs": "--checkpoint-out /tmp/gm01-synthetic-market.pending.json",
+    "resumeArgs": "--resume /tmp/gm01-synthetic-market.pending.json"
+  },
+  "checks": {
+    "recordedPendingWorldHashEqualBeforeImport": true,
+    "recordedFullCareerHashEqualBeforeImport": true,
+    "resumedWithoutRecreatingOffers": true,
+    "pendingAndAnsweredColdSaveHashesEqual": true,
+    "finalHashesEqual": true,
+    "sameNaturalWinnerAndOneAcceptedTenLost": true,
+    "zeroFinalReservations": true,
+    "bothRootFailureRecoveryAndRetryPassed": true
+  },
+  "pendingHash": "3724b26b72f39a3662d3b03f1be7b52fa34999db0a99fc12cc9a685ca15ca7b3",
+  "answeredHash": "3d549c5506cd87e373502abf2f9ddd1069f13da8f352a3e19bfd0c7574e1135a",
+  "finalHashes": {
+    "continuationHash": "4e06e2f94ed3c57a41bc0dfde92968859e2359d41fb9082fb8e46c7197ac761e",
+    "contracts": "dee0388a2a912000ce37cafacfc273c7cf689b49b861bb77a4dd1e538dc0b38a",
+    "budgets": "53e39f393ad5b5119d4eec1ccfa205bc9741eb7b6ad144fc34035e2eb5853c88",
+    "decisions": "4aab1705669f983986f108b4968f61fd8865717a6fe14955003b3cc903cf83e8",
+    "faPool": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "acquisitions": "4eb87d424e3fb78dc66bf6a52f659b3503fd215c5cfeb4300a4a863a2c7a725a",
+    "careerHash": "63605fb85c296d86f46d2d2f3cdc815ddc085693777f02282c815a71c764d3cb"
+  },
+  "careerPlayers": 781,
+  "careerEntries": 3124,
+  "winnerTeamId": 2,
+  "directElapsedMs": 21148.623592,
+  "resumeElapsedMs": 13695.002456,
+  "ok": true
+}

@@ -1,6 +1,6 @@
 # GM-01 正式CPU FA市場・獲得競争
 
-起点main 03697252 (#570)、未マージPRなし。schemaVersion1 / DB5 / annual公開OFF / legacy維持。一般公開のannual年度運営の完成とは区別する。
+起点main 03697252 (#570)、着手時に未マージPRなし。schemaVersion1 / DB5 / annual公開OFF / legacy維持。一般公開のannual年度運営の完成とは区別する。
 
 ## 接続
 
@@ -14,7 +14,7 @@ accept-faが既存正式台帳/将来給与/市場除外/翌春加入待ち/FA�
 
 - 製品経路: advanceOffseasonTurn → commitOffseasonTurnRequest → 既存commitEconomyCandidate/save barrier。
 - 合成回帰: cpuAcquisitionCompetition / annualCpuMarket、既存acquisitionDecisions/annualSpending/FA補償/互換性、hook保存失敗・cold再試行、既存市場画面表示。
-- 実データ: [CLIと集計方法](cli.md)。5seedの観測値は実行完了後resultsへ記録する。合成11CPUの成立1/敗北10は実データ実績と混同しない。
+- 実データ: [CLIと集計方法](cli.md)。同一5seedの全37ターンを完走し、[実測・#570比較・残課題](results.md)、[60球団年](clubs.csv)、[全年度予算](annual-budgets.csv)へ記録した。合成11CPUの成立1/敗北10は実データ実績と混同しない。
 - [独立レビュー・P2修正](independent-review.md)。最新HEADのCIは提出PRのチェックを正本とする。
 
 ## 制約・次工程
@@ -26,3 +26,12 @@ accept-faが既存正式台帳/将来給与/市場除外/翌春加入待ち/FA�
 既存annual内部hook harnessへ、正式reducer/saveGameで両球団の提示を持つ合成fixtureを保存し、実契約画面のターン操作→受諾/敗北→cold reload→既存市場画面の履歴を確認。一般公開ゲートは変更していない。追加`annual journey internal CPU market competition`はChromium成功（14.7秒）、WebKit成功（30.5秒、後片付け含む）、timeout/retry変更なし。WebKitは/tmpへ展開したnative librariesを使い、lddで欠損0を確認したうえでsystem-cacheだけを見るhost事前検査を環境変数で省略。実browserテスト自体は実行した。実iPhone検証とは扱わない。
 
 WebKit画面: [360](browser/mobile-webkit-lost-360.png) / [390](browser/mobile-webkit-lost-390.png) / [1440](browser/mobile-webkit-lost-1440.png)。横溢れ・console/page errorなし。変更は敗北理由の既存表示のみ、layout/CSS変更なし。
+
+## 回帰・レビューの検証記録
+
+[回帰観点の対応表](regressions.md)。別コンテキストの独立レビューで年俸0の進行阻害P2を修正し、追加memoと同勝数の共有順位も独立確認した。確定P0〜P2の残件なし。現製品コードの関連44件と、前回ローカル全体実行で失敗した7ファイル61件の分離再実行は成功。
+
+前日のローカル全体実行は395ファイル/5172件成功、7ファイル/12件失敗、既存skip2、Errors3で、成功扱いしない。localhost/子processのEPERM、高並行実行下の待機/timeout、実装途中sourceが混在した実行が含まれていた。設定・assert・timeout/retryは変えず、正規の権限と確定sourceで失敗した全7ファイルを再実行して61/61を確認した。HEAD6796ef77の必須CIは14ジョブ全成功。最終HEADの必須CI/全suiteはPRのchecksと本文に記録し、過去HEADの成功だけで最終成功とは扱わない。
+
+
+[実5seedの結果](results.md)では全seed提示0であり、供給を増やして成功扱いにしていない。[780契約の合成競争](synthetic-scale.json)では11正式提示→受諾1/lost10を確認し、[別Node process再開](synthetic-scale-comparison.json)でも全7最終hashが一致した。合成fixtureと実在seedの実績は分けて記録している。

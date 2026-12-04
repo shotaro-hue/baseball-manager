@@ -1,0 +1,320 @@
+{
+  "comparisonVersion": 2,
+  "seed": 20261129,
+  "resumeFrom": "market-turn-1",
+  "matchingContinuationBoundaries": 24,
+  "matchingCareerBoundaries": 24,
+  "allColdRoundTripsPassed": true,
+  "modelOutputsIdentical": true,
+  "matchingMarketTurns": 37,
+  "marketSaveTurns": [
+    1,
+    2,
+    3,
+    4,
+    37
+  ],
+  "strictColdTimestamps": true,
+  "diagnosticExclusions": [
+    "stage.marketEvaluation",
+    "stage.teams[].needs",
+    "stage.teams[].reinforcement"
+  ],
+  "diagnosticExclusionReason": "Transient evaluation reports added during initial smoke; all official stage fields and complete finalReport retained.",
+  "direct": {
+    "rawSha256": "bd3c97e85889d3c64c512b7811e49454b94aa3c568368e4184c7aac391caf0b9",
+    "seed": 20261129,
+    "reached": "market-turn-37",
+    "modelOutputHash": "2ce984f472727d504e649a82f15af774a0f6d6099367bea2e121b8a16c9072f4",
+    "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a",
+    "resumeImports": 0,
+    "elapsedMs": 960646.389047,
+    "elapsedScope": "complete-run",
+    "additionalStopBoundaries": [],
+    "marketTurnChecks": {
+      "market-turn-1": "6a5eebfa0f14cb4e59520f6f9d23f17a52adcc1a0343c67b2f32db368ca96c4a",
+      "market-turn-2": "ed269a17f45d519678130baf4e98b6e07db537705290c732a6b2245ffa1a0996",
+      "market-turn-3": "6a1b4cacb5f780b8443b74311a8cf9896e6a66779e9899d793ca9dd431f21ec1",
+      "market-turn-4": "8e7d5087f85c5622b607dc8116101b557f1518eeab55998fd722da7286925d49",
+      "market-turn-5": "a1f4701751d03e47926ab23442f219df53c4c964323903ab793f5f17d80b1239",
+      "market-turn-6": "9f372924bd1fac1e154df24c7b6e4792b2c5f7fee7ff507fe74cc542b6d67c56",
+      "market-turn-7": "9ba6af2dfc3e212a44b1fadb5d228896246241204f048fb53b8232112f72d4da",
+      "market-turn-8": "e36d3eb5aa72acbb4cd18f57f90c23930c5def296003201664e0dc77f0d9444e",
+      "market-turn-9": "d84997e9cbdd7b8863f2fef14a76ff7a386247b5a294e01cf14193f6518a0e6c",
+      "market-turn-10": "67936f5c7438737b2510d3c3b9b5a42513b1b0795ff678c90aac95f2413845a4",
+      "market-turn-11": "776b33bb58f24c3d83d490d1eced2014d9cea544541c5faa8236b146396f443d",
+      "market-turn-12": "fa4ce8a4adac1bef19201188bd5904b721e3b731ab36f10a9f245224c9f7390d",
+      "market-turn-13": "8f621ec22b08bcb5415cd2bf3c4b493211ce9b3a3d67bf246965b48ceeeea374",
+      "market-turn-14": "df59259f67276b7707c4724742bb72ceb117c20743ef84be0db3467e78f7ec60",
+      "market-turn-15": "875a9cd6a4784b81993385c91b44ec5a07d6b08672275e83d3e1b9cb4744bd2c",
+      "market-turn-16": "0314f310a6ca91a1744ba1b99ee698497fdc997225626721ccf2b70282023132",
+      "market-turn-17": "7ce170c451b91cda840e377c232cad26ca9aca85c12d6af025109cc1b57ddfaa",
+      "market-turn-18": "327ac65d6bb490ac2046420a971e93f8d5ba34a169f0ed2a12b8d562962fbe31",
+      "market-turn-19": "447e20237dd7e1611bc31148d6c1bf98da679e5436e8911ab0e16099f9bb9e72",
+      "market-turn-20": "615eba804711f205e25bf3099062400cf6b6fa6319546845eab8ad0f531ca087",
+      "market-turn-21": "010ff66889ee396b6d985e1c57adab65477d3c2588cf64b85aea0028efbe876e",
+      "market-turn-22": "aec69a8407a4170a31824fc95c1df81e1f54b176269cf40b352d4f89599a3267",
+      "market-turn-23": "589b60341e6b7568a2ec15b1bf5e85ccec11b27179601c28bf7b08263ed65f64",
+      "market-turn-24": "d9d32accc0ac629494ed9a8b4e3b78247b11281f3b3d33dee83fa3d0a287031c",
+      "market-turn-25": "d791c0e006f3b34b36ca12b4f3bd81dd2b8cc79b19f1121e370afbdd9d1de8da",
+      "market-turn-26": "ae83c74f4c8f25470ecdf60c2d80d5627c6616204a31ebbe86bb3e5101caae0a",
+      "market-turn-27": "f1b428f8ee0e57ff632dc863ec1687789998b4af8ce4c31e5521950de78c9f25",
+      "market-turn-28": "0ae2d6db90fce170c2c7a089cba536a3251e53ea394a1ba7a3ab12f196b1def6",
+      "market-turn-29": "04f87ef5b6bcdbced895f3c6a8fef3d7af942f812a3e9ca6d87491b2ac85697d",
+      "market-turn-30": "b2ef9dc9a46246fe057ea8873a2877fccfb280d251b2a7533ce584d2996cec52",
+      "market-turn-31": "2bf6d1956eebd5b6257798618eac38ad223d0af1ae727f5e81776e2d7cff6ec8",
+      "market-turn-32": "3bc87e7994572d4a0dac1469d04b49bb742823f1ec8a9907b929581dce83f3b2",
+      "market-turn-33": "3daec9dee40b07cb35d9f1ad03b02b7ccd59868cc552e6fa2432333aac71885e",
+      "market-turn-34": "8268daafa85525202d1eb10ece2566d6628be65a1a70ae23a16ba87c949f66f9",
+      "market-turn-35": "2c9c5dfeb2d5e75ea7794d0673676fc3042b78a0d3c1fc73c50a191b1f7740a4",
+      "market-turn-36": "37fb9863134b3e354b5271ea30e14d90caea4274e2f7e760e6c183a2b3eafc21",
+      "market-turn-37": "7a245ffc8330f0b70a5527fafee272fbbaf2e595069c3556373998bc13f812b5"
+    },
+    "boundaries": {
+      "initial": {
+        "continuationHash": "0f4b1c8cd637d2e85a32f0b6f86dad688b779238f71ac3e33fd8b034e71770fe",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-12": {
+        "continuationHash": "a3084858e05807676d3e042c2f996a2539d87cc7f152bdd3fe4b6063deca1625",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-23": {
+        "continuationHash": "79dcfe7e3e9ea478b731b80e55c852f07f970b1483fc5a3773e83d85e3426ab1",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-34": {
+        "continuationHash": "57053e97ed81251185ef293ec03388efd0c6bd9d11be5c7811995fc7f4fc7f8d",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-45": {
+        "continuationHash": "632e8d7988d7020fcf7c802b57276f4dc4ed6b69b0342f7a13ffffdc21dfd207",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-56": {
+        "continuationHash": "362bef14dc95efa74925fe612a0a7de3a07e387e5d5ce38f20decbaa2f123d0d",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-67": {
+        "continuationHash": "619a4ccfc491f8879a5a356c06acd707720f10a67c55093e080d61604d6c42dd",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-78": {
+        "continuationHash": "02d2f87642fb797134d2f6ecb3d0503b50ec6a3a71a20a637f7e0e40109fdbb1",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-89": {
+        "continuationHash": "4ebf3996c99fc5285f1635e4eca572b8bedeaa6501e2dc9dc3983933ddfedb69",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-100": {
+        "continuationHash": "1b3169789e16c89750995f6a6619fb0811b36a8678a038aa7525d1bc8b25bd21",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-111": {
+        "continuationHash": "60ce0f5cc7c44aaea8db85e539083ba0927bbd25819366a80977bb14489406de",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-122": {
+        "continuationHash": "c74271b4f921db372fc0e8c7c6f65d2edb301cc42a7c10f797cd2dd316c995e5",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-133": {
+        "continuationHash": "24e849f5fe743fd1262fea31f40117d85c015d6ec7456f169a171b2917a8288f",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "closed-season": {
+        "continuationHash": "04e3427e68026c0036567f360a1e8c65e8b6c1b2e687b1384ac9cb44a2613898",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "open-budget": {
+        "continuationHash": "b9dd0848e5d3bfda8ee28659e2c2244812914cbfb48f96c7efb2b768b541d719",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "retired": {
+        "continuationHash": "2a4ddb262b1efaf3fb275158755e3daa34de1fe9eb259d48fab15c758fa9ec64",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "demands": {
+        "continuationHash": "611604bc5c24ec7ed8005089491baaefb37a650ccd738443093084824398293d",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "posted": {
+        "continuationHash": "11420d097e1f1ed4972e33a97c19ec48a0dfddb4522659514b4862f3ef2217d7",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "cpu-contracts-and-market": {
+        "continuationHash": "f829bf3f8280071781b7866afaa9b9a70627e1db299761095fc9c31b476b10f6",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "market-turn-1": {
+        "continuationHash": "6a5eebfa0f14cb4e59520f6f9d23f17a52adcc1a0343c67b2f32db368ca96c4a",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "market-turn-2": {
+        "continuationHash": "ed269a17f45d519678130baf4e98b6e07db537705290c732a6b2245ffa1a0996",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "market-turn-3": {
+        "continuationHash": "6a1b4cacb5f780b8443b74311a8cf9896e6a66779e9899d793ca9dd431f21ec1",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "market-turn-4": {
+        "continuationHash": "8e7d5087f85c5622b607dc8116101b557f1518eeab55998fd722da7286925d49",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "market-turn-37": {
+        "continuationHash": "7a245ffc8330f0b70a5527fafee272fbbaf2e595069c3556373998bc13f812b5",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      }
+    }
+  },
+  "resumed": {
+    "rawSha256": "a216a74e0d9cd80d3cbfad052abd104906ccc3a8f062188e29aac92556ffcbcb",
+    "seed": 20261129,
+    "reached": "market-turn-37",
+    "modelOutputHash": "2ce984f472727d504e649a82f15af774a0f6d6099367bea2e121b8a16c9072f4",
+    "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a",
+    "resumeImports": 1,
+    "elapsedMs": 480738.291132,
+    "elapsedScope": "resume-suffix-only",
+    "additionalStopBoundaries": [],
+    "marketTurnChecks": {
+      "market-turn-1": "6a5eebfa0f14cb4e59520f6f9d23f17a52adcc1a0343c67b2f32db368ca96c4a",
+      "market-turn-2": "ed269a17f45d519678130baf4e98b6e07db537705290c732a6b2245ffa1a0996",
+      "market-turn-3": "6a1b4cacb5f780b8443b74311a8cf9896e6a66779e9899d793ca9dd431f21ec1",
+      "market-turn-4": "8e7d5087f85c5622b607dc8116101b557f1518eeab55998fd722da7286925d49",
+      "market-turn-5": "a1f4701751d03e47926ab23442f219df53c4c964323903ab793f5f17d80b1239",
+      "market-turn-6": "9f372924bd1fac1e154df24c7b6e4792b2c5f7fee7ff507fe74cc542b6d67c56",
+      "market-turn-7": "9ba6af2dfc3e212a44b1fadb5d228896246241204f048fb53b8232112f72d4da",
+      "market-turn-8": "e36d3eb5aa72acbb4cd18f57f90c23930c5def296003201664e0dc77f0d9444e",
+      "market-turn-9": "d84997e9cbdd7b8863f2fef14a76ff7a386247b5a294e01cf14193f6518a0e6c",
+      "market-turn-10": "67936f5c7438737b2510d3c3b9b5a42513b1b0795ff678c90aac95f2413845a4",
+      "market-turn-11": "776b33bb58f24c3d83d490d1eced2014d9cea544541c5faa8236b146396f443d",
+      "market-turn-12": "fa4ce8a4adac1bef19201188bd5904b721e3b731ab36f10a9f245224c9f7390d",
+      "market-turn-13": "8f621ec22b08bcb5415cd2bf3c4b493211ce9b3a3d67bf246965b48ceeeea374",
+      "market-turn-14": "df59259f67276b7707c4724742bb72ceb117c20743ef84be0db3467e78f7ec60",
+      "market-turn-15": "875a9cd6a4784b81993385c91b44ec5a07d6b08672275e83d3e1b9cb4744bd2c",
+      "market-turn-16": "0314f310a6ca91a1744ba1b99ee698497fdc997225626721ccf2b70282023132",
+      "market-turn-17": "7ce170c451b91cda840e377c232cad26ca9aca85c12d6af025109cc1b57ddfaa",
+      "market-turn-18": "327ac65d6bb490ac2046420a971e93f8d5ba34a169f0ed2a12b8d562962fbe31",
+      "market-turn-19": "447e20237dd7e1611bc31148d6c1bf98da679e5436e8911ab0e16099f9bb9e72",
+      "market-turn-20": "615eba804711f205e25bf3099062400cf6b6fa6319546845eab8ad0f531ca087",
+      "market-turn-21": "010ff66889ee396b6d985e1c57adab65477d3c2588cf64b85aea0028efbe876e",
+      "market-turn-22": "aec69a8407a4170a31824fc95c1df81e1f54b176269cf40b352d4f89599a3267",
+      "market-turn-23": "589b60341e6b7568a2ec15b1bf5e85ccec11b27179601c28bf7b08263ed65f64",
+      "market-turn-24": "d9d32accc0ac629494ed9a8b4e3b78247b11281f3b3d33dee83fa3d0a287031c",
+      "market-turn-25": "d791c0e006f3b34b36ca12b4f3bd81dd2b8cc79b19f1121e370afbdd9d1de8da",
+      "market-turn-26": "ae83c74f4c8f25470ecdf60c2d80d5627c6616204a31ebbe86bb3e5101caae0a",
+      "market-turn-27": "f1b428f8ee0e57ff632dc863ec1687789998b4af8ce4c31e5521950de78c9f25",
+      "market-turn-28": "0ae2d6db90fce170c2c7a089cba536a3251e53ea394a1ba7a3ab12f196b1def6",
+      "market-turn-29": "04f87ef5b6bcdbced895f3c6a8fef3d7af942f812a3e9ca6d87491b2ac85697d",
+      "market-turn-30": "b2ef9dc9a46246fe057ea8873a2877fccfb280d251b2a7533ce584d2996cec52",
+      "market-turn-31": "2bf6d1956eebd5b6257798618eac38ad223d0af1ae727f5e81776e2d7cff6ec8",
+      "market-turn-32": "3bc87e7994572d4a0dac1469d04b49bb742823f1ec8a9907b929581dce83f3b2",
+      "market-turn-33": "3daec9dee40b07cb35d9f1ad03b02b7ccd59868cc552e6fa2432333aac71885e",
+      "market-turn-34": "8268daafa85525202d1eb10ece2566d6628be65a1a70ae23a16ba87c949f66f9",
+      "market-turn-35": "2c9c5dfeb2d5e75ea7794d0673676fc3042b78a0d3c1fc73c50a191b1f7740a4",
+      "market-turn-36": "37fb9863134b3e354b5271ea30e14d90caea4274e2f7e760e6c183a2b3eafc21",
+      "market-turn-37": "7a245ffc8330f0b70a5527fafee272fbbaf2e595069c3556373998bc13f812b5"
+    },
+    "boundaries": {
+      "initial": {
+        "continuationHash": "0f4b1c8cd637d2e85a32f0b6f86dad688b779238f71ac3e33fd8b034e71770fe",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-12": {
+        "continuationHash": "a3084858e05807676d3e042c2f996a2539d87cc7f152bdd3fe4b6063deca1625",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-23": {
+        "continuationHash": "79dcfe7e3e9ea478b731b80e55c852f07f970b1483fc5a3773e83d85e3426ab1",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-34": {
+        "continuationHash": "57053e97ed81251185ef293ec03388efd0c6bd9d11be5c7811995fc7f4fc7f8d",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-45": {
+        "continuationHash": "632e8d7988d7020fcf7c802b57276f4dc4ed6b69b0342f7a13ffffdc21dfd207",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-56": {
+        "continuationHash": "362bef14dc95efa74925fe612a0a7de3a07e387e5d5ce38f20decbaa2f123d0d",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-67": {
+        "continuationHash": "619a4ccfc491f8879a5a356c06acd707720f10a67c55093e080d61604d6c42dd",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-78": {
+        "continuationHash": "02d2f87642fb797134d2f6ecb3d0503b50ec6a3a71a20a637f7e0e40109fdbb1",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-89": {
+        "continuationHash": "4ebf3996c99fc5285f1635e4eca572b8bedeaa6501e2dc9dc3983933ddfedb69",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-100": {
+        "continuationHash": "1b3169789e16c89750995f6a6619fb0811b36a8678a038aa7525d1bc8b25bd21",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-111": {
+        "continuationHash": "60ce0f5cc7c44aaea8db85e539083ba0927bbd25819366a80977bb14489406de",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-122": {
+        "continuationHash": "c74271b4f921db372fc0e8c7c6f65d2edb301cc42a7c10f797cd2dd316c995e5",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "regular-133": {
+        "continuationHash": "24e849f5fe743fd1262fea31f40117d85c015d6ec7456f169a171b2917a8288f",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "closed-season": {
+        "continuationHash": "04e3427e68026c0036567f360a1e8c65e8b6c1b2e687b1384ac9cb44a2613898",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "open-budget": {
+        "continuationHash": "b9dd0848e5d3bfda8ee28659e2c2244812914cbfb48f96c7efb2b768b541d719",
+        "careerHash": "c1bd2143decdfe64294e20e713202ad14e6ebf6e4ead8243ece3d07a6a0a99f2"
+      },
+      "retired": {
+        "continuationHash": "2a4ddb262b1efaf3fb275158755e3daa34de1fe9eb259d48fab15c758fa9ec64",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "demands": {
+        "continuationHash": "611604bc5c24ec7ed8005089491baaefb37a650ccd738443093084824398293d",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "posted": {
+        "continuationHash": "11420d097e1f1ed4972e33a97c19ec48a0dfddb4522659514b4862f3ef2217d7",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "cpu-contracts-and-market": {
+        "continuationHash": "f829bf3f8280071781b7866afaa9b9a70627e1db299761095fc9c31b476b10f6",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "market-turn-1": {
+        "continuationHash": "6a5eebfa0f14cb4e59520f6f9d23f17a52adcc1a0343c67b2f32db368ca96c4a",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "market-turn-2": {
+        "continuationHash": "ed269a17f45d519678130baf4e98b6e07db537705290c732a6b2245ffa1a0996",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "market-turn-3": {
+        "continuationHash": "6a1b4cacb5f780b8443b74311a8cf9896e6a66779e9899d793ca9dd431f21ec1",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "market-turn-4": {
+        "continuationHash": "8e7d5087f85c5622b607dc8116101b557f1518eeab55998fd722da7286925d49",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      },
+      "market-turn-37": {
+        "continuationHash": "7a245ffc8330f0b70a5527fafee272fbbaf2e595069c3556373998bc13f812b5",
+        "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a"
+      }
+    }
+  }
+}
