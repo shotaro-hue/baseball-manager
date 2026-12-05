@@ -95,3 +95,13 @@ it('human conflict loser cold-restores and nominates a remaining player without 
  w=run(w,{type:'personnel',teamId:1,selections:[{proposalId:'bid0',teamId:2,playerId:next.player.id}]});
  expect(w.contractEconomy.engine.faPersonnelMoves).toHaveLength(2);expect(validateEconomySave(json(w))).toBe('annual');
 });
+
+it('distinguishes missing legacy abilities from recorded zero in protection displays',async()=>{
+ const {recordedOwnedDraftCurrent,ownedDraftCurrent}=await import('../draftReports');
+ const {economyFixture}=await import('./fixtures/economyWorld');
+ const w=economyFixture(),p=w.teams[0].players[0];expect(()=>toAnnualState(w)).not.toThrow();
+ expect(ownedDraftCurrent(p)).toBe(50);expect(recordedOwnedDraftCurrent(p)).toBe(null);
+ const keys=['contact','power','eye','speed','defense','arm'];
+ const zero={...p,batting:Object.fromEntries(keys.map(k=>[k,0]))};expect(recordedOwnedDraftCurrent(zero)).toBe(0);
+ delete zero.batting.arm;expect(recordedOwnedDraftCurrent(zero)).toBe(null);
+});

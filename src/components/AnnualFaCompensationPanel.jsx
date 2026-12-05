@@ -1,5 +1,5 @@
 import './fa-compensation.css';
-import { ownedDraftCurrent } from '../engine/draftReports';
+import { recordedOwnedDraftCurrent } from '../engine/draftReports';
 import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { toAnnualState } from '../engine/contractEconomy';
 import { faCompensationProgress, faPersonnelCandidates, suggestFaProtection } from '../engine/annualFaCompensation';
@@ -20,9 +20,10 @@ function ProtectionEditor({ state, claim, blocked, confirm }) {
     <Button variant="secondary" disabled={blocked} onClick={() => setIds(suggestFaProtection(state, claim.proposalId))}>自動選定案を入力する</Button>
     <DataTableFrame label="保護選手一覧"><table className="fa-protection-table"><thead><tr><th>保護</th><th>選手・資格</th><th>年齢</th><th>現在能力</th><th>将来性</th><th>現年俸</th></tr></thead><tbody>
       {players.filter(p => (p.name ?? '').includes(filter) && (role === 'all' || p.pos === role)).map(p => {
+        const current = recordedOwnedDraftCurrent(p);
         const eligible = claim.protection.eligiblePlayerIds.includes(p.id), checked = ids.includes(p.id);
         return <tr key={p.id}><td><label className="fa-protection-check"><input type="checkbox" aria-label={`${p.name}を保護`} checked={checked} disabled={blocked || !eligible || !checked && ids.length >= 28}
-          onChange={() => setIds(checked ? ids.filter(id => id !== p.id) : [...ids, p.id])} /></label></td><td>{p.name} · {p.pos}<br />{eligible ? '保護対象' : '対象外（育成・外国人・新人等）'}</td><td>{p.age ?? '未記録'}</td><td>{Math.round(ownedDraftCurrent(p))}</td><td>{p.potential ?? '未記録'}</td><td>{money(p.salary)}</td></tr>;
+          onChange={() => setIds(checked ? ids.filter(id => id !== p.id) : [...ids, p.id])} /></label></td><td>{p.name} · {p.pos}<br />{eligible ? '保護対象' : '対象外（育成・外国人・新人等）'}</td><td>{p.age ?? '未記録'}</td><td>{current === null ? '未記録' : Math.round(current)}</td><td>{p.potential ?? '未記録'}</td><td>{money(p.salary)}</td></tr>;
       })}</tbody></table></DataTableFrame>
     <Button disabled={blocked} onClick={() => confirm({ type: 'protection', proposalId: claim.proposalId, protectedPlayerIds: ids },
       `保護する${ids.length}人：${players.filter(p => ids.includes(p.id)).map(p => p.name).join('、') || 'なし'}。この案件の名簿を変更できなくなります。`)}>保護名簿を確認する</Button>

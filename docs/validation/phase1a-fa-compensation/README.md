@@ -16,7 +16,7 @@
 
 ## 検証
 
-新統合14件＋Hook3件、独立レビューでも17/17成功。
+新統合15件＋Hook3件、独立レビューでも18/18成功。
 
 ```sh
 npx vitest run src/engine/__tests__/annualFaCompensationIntegration.test.js src/hooks/useOffseason.compensation.test.js
@@ -69,6 +69,6 @@ raw checkpoint/reportは`/tmp/phase1a-real/`（約118/210MiB）、保持は当Cl
 
 ## 独立レビュー・限界・次工程
 
-別コンテキストのread-onlyレビューで5件（P1 2/P2 3）を具体的再現/実行経路で確認後修正。正本参照、複数人的の合算、比較2人上限、旧順位行順互換、Hookの保留理由伝達を回帰へ追加し、再レビューで未解消の確定P0〜P2なし。詳細は[レビュー記録](review.md)。最新HEADの必須CIはPRに記録する。
+別コンテキストのread-onlyレビューで6件（P1 2/P2 4）を具体的再現/実行経路で確認後修正。正本参照、複数人的の合算、比較2人上限、旧順位行順互換、Hookの保留理由伝達、欠測能力表示を回帰へ追加し、再レビューで未解消の確定P0〜P2なし。詳細は[レビュー記録](review.md)。最新HEADの必須CIはPRに記録する。
 
 未検証/対象外：実iPhone Safari、複数年連続運営、実データの非空補償（今回自然発生0）、通常annual Worker、正式ドラフト年度統合、春builder/実年度切替。公開OFFを維持する。次は1-Bの正式ドラフト→新人/育成契約・受諾/辞退・加入待ちの年度統合を推奨し、その後1-Cで既存joinを一回だけ呼ぶ。PR提出後は開発者のマージ判断を待つ。
