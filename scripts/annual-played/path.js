@@ -17,6 +17,20 @@ import { yearEndRetirementCandidates, yearEndRetirementsId } from '../../src/eng
 import { yearEndGrowthId, growthPlayerIds } from '../../src/engine/annualYearEndGrowth';
 import { offseasonPostingRequest, reduceOffseasonPostingRequest } from '../../src/engine/humanPosting';
 import { cpuContractsRequest } from '../../src/engine/annualCpuContracts';
+import { advanceOffseasonTurn, offseasonTurnRequest } from '../../src/engine/economyDecisions';
+
+export const MARKET_TURN_LIMIT = 37;
+export const MARKET_SAVE_TURNS = [1, 2, 3, 4, 37];
+export const OFFSEASON_STAGES = ['open-budget', 'retired', 'demands', 'posted', 'cpu-contracts-and-market',
+  ...Array.from({ length: MARKET_TURN_LIMIT }, (_, i) => `market-turn-${i + 1}`)];
+export function marketStageTurn(stage) {
+  const match = /^market-turn-([1-9]\d*)$/.exec(stage);
+  return match && Number(match[1]) <= MARKET_TURN_LIMIT ? Number(match[1]) : null;
+}
+export function shouldPersistStage(stage, stopAfter) {
+  const turn = marketStageTurn(stage);
+  return turn === null || MARKET_SAVE_TURNS.includes(turn) || stage === stopAfter;
+}
 
 export const HUMAN_POLICY = { roster: 'FULL (validation only)', retirement: 'accept all candidates',
   posting: 'leave pending human decisions untouched', renewal: 'manual, not automated' };
@@ -91,5 +105,10 @@ export function nextOffseason(w, stage) {
     id: yearEndGrowthId(w.year), type: 'prepare-year-end-growth', playerIds: growthPlayerIds(toAnnualState(w)) }) };
   if (stage === 'posted') return { reduce: reduceOffseasonPostingRequest, command: offseasonPostingRequest(w) };
   if (stage === 'cpu-contracts-and-market') return { reduce: reduceEconomyCommand, command: cpuContractsRequest(w) };
+  const turn = marketStageTurn(stage);
+  if (turn !== null) {
+    if (w.contractEconomy.clock.offseasonTurn + 1 !== turn) throw Error(`market stage must be the next turn:${stage}`);
+    return { reduce: advanceOffseasonTurn, command: offseasonTurnRequest(w) };
+  }
   throw Error(`unknown stage ${stage}`);
 }

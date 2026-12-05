@@ -5,7 +5,7 @@ import { AnnualMarketTab } from './AnnualMarketTab';
 import HubContentRouter from '../hub/HubContentRouter';
 import OffseasonFaPhaseScreen from '../OffseasonFaPhaseScreen';
 import { acquisitionFixture, acquisitionClock } from '../../engine/__tests__/fixtures/acquisitionWorld';
-import { acquisitionRequest, reduceAcquisitionRequest } from '../../engine/acquisitionDecisions';
+import { acquisitionRequest, reduceAcquisitionRequest, reduceCpuAcquisitionOffer } from '../../engine/acquisitionDecisions';
 
 const text = n => typeof n === 'string' ? n : (n.children || []).map(text).join('');
 let view;
@@ -67,4 +67,63 @@ it('routes both annual market entry points away from the legacy signing wallet',
   act(() => view.update(React.createElement(OffseasonFaPhaseScreen, { gs, os: {}, myTeam: gs.myTeam, myId: 0, year: 2026 })));
   expect(view.root.findAllByType(AnnualMarketTab)).toHaveLength(1);
   expect(button('補強を終了して契約更改へ')).toBeUndefined();
+});
+
+it('shows competition loss in existing market history and prevents reoffering an acquired player',async()=>{
+ const { reduceCpuAcquisitionOffer }=await import('../../engine/acquisitionDecisions');
+ let w=acquisitionFixture({phase:'offseason',date:'2026-12-01'});
+ w=reduceAcquisitionRequest(w,acquisitionRequest(w,{type:'offer',playerId:'free',salary:10000,years:1})).world;
+ w=reduceCpuAcquisitionOffer(w,acquisitionRequest(w,{type:'offer',teamId:1,playerId:'free',salary:10000,years:3})).world;
+ w=acquisitionClock(w,'2026-12-01',4);
+ const r=reduceAcquisitionRequest(w,acquisitionRequest(w,{type:'resolve-due'}));expect(r.ok,r.error).toBe(true);
+ setup(state(r.world));select();expect(text(view.root)).toContain('獲得競争で敗北');
+ expect(text(view.root)).toContain('他球団');expect(button('提示条件を確認する')).toBeUndefined();
+});
+
+const competing = () => {
+  let w = acquisitionFixture({ phase: 'offseason', date: '2026-12-01' });
+  w = reduceAcquisitionRequest(w, acquisitionRequest(w, { type: 'offer', playerId: 'free', salary: 10000, years: 1 })).world;
+  w = acquisitionClock(w, '2026-12-01', 2);
+  const r = reduceCpuAcquisitionOffer(w, acquisitionRequest(w, { type: 'offer', teamId: 1, playerId: 'free', salary: 12000, years: 3 }));
+  expect(r.ok, r.error).toBe(true);
+  return r.world;
+};
+
+it('distinguishes competition-held answers, hides ineffective confirmation and preserves the saved promise', () => {
+  const w = competing(), [human, cpu] = w.contractEconomy.decisions;
+  expect(cpu.score).toBeGreaterThan(human.score); expect(cpu.dueTurn).toBeGreaterThan(human.dueTurn);
+  setup(state(w)); select();
+  expect(text(view.root)).toContain('回答待ち');
+  expect(text(view.root)).not.toContain('他球団の提示を含めて検討中');
+  act(() => view.unmount());
+  const held = JSON.parse(JSON.stringify(acquisitionClock(w, '2026-12-01', human.dueTurn))), before = structuredClone(held);
+  setup(state(held)); select();
+  expect(text(view.root)).toContain('他球団の提示を含めて検討中');
+  expect(text(view.root)).toContain(`当初の回答予定：オフ第${human.dueTurn}ターン`);
+  expect(text(view.root)).toContain('オフのターンを進める');
+  expect(button('届いた回答を確認する')).toBeUndefined();
+  expect(view.root.findByType('fieldset').props.disabled).toBe(true);
+  expect(text(view.root)).not.toContain('届いた回答を保存しました');
+  expect(text(view.root)).not.toContain('12,000');
+  expect(held).toEqual(before);
+  act(() => view.update(React.createElement(AnnualMarketTab, { gs: state(acquisitionClock(held, '2026-12-01', cpu.dueTurn)), os: {} })));
+  expect(button('届いた回答を確認する')).toBeTruthy();
+  expect(text(view.root)).not.toContain('他球団の提示を含めて検討中');
+});
+
+it('still confirms other due answers alongside a held reply and reports a no-op honestly', async () => {
+  let w = competing();
+  w.faPool.push({ ...w.faPool[0], id: 'other', name: '別選手', marketEntry: { ...w.faPool[0].marketEntry, id: 'other-entry' } });
+  w = acquisitionClock(w, '2026-12-01', 0);
+  const r = reduceAcquisitionRequest(w, acquisitionRequest(w, { type: 'offer', playerId: 'other', salary: 10000, years: 1 }));
+  expect(r.ok, r.error).toBe(true);
+  w = acquisitionClock(r.world, '2026-12-01', r.world.contractEconomy.decisions[0].dueTurn);
+  const resolve = vi.fn(async () => ({ ok: true, replayed: true }));
+  setup(state(w), { handleResolveEconomyDecisions: resolve }); select();
+  expect(text(view.root)).toContain('他球団の提示を含めて検討中');
+  expect(button('届いた回答を確認する')).toBeTruthy();
+  await act(async () => { await button('届いた回答を確認する').props.onClick(); });
+  expect(resolve).toHaveBeenCalledTimes(1);
+  expect(text(view.root)).toContain('現在、確定できる回答はありません');
+  expect(text(view.root)).not.toContain('届いた回答を保存しました');
 });

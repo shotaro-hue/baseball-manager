@@ -111,3 +111,17 @@ it('keeps autosave feedback when the header cannot yet confirm the save, and on 
   mount({ initialTab: 'dashboard', notif: { type: 'ok', msg: '💾 オートセーブ' }, saveResult: { ok: true } });
   expect(text(view.root)).toContain('💾 オートセーブ');
 });
+
+it.each(['💾 セーブしました', '💾 オートセーブ'])('keeps confirmed finance save feedback in the header without a transient row moving its controls: %s', msg => {
+  mount({ initialTab: 'finance', notif: { type: 'ok', msg }, saveResult: { ok: true } });
+  expect(view.root.findAll(n => typeof n.type === 'string' && n.props.className === 'notif nok')).toHaveLength(0);
+  expect(text(view.root.findByProps({ 'data-ds': 'home-header' }))).toContain('保存済み');
+});
+it.each([
+  [{ type: 'ok', msg: '💾 セーブしました' }, null],
+  [{ type: 'warn', msg: '保存失敗' }, { ok: false }],
+  [{ type: 'ok', msg: '平均チケット価格を3,300円に設定' }, { ok: true }],
+])('retains unconfirmed saves, warnings and price-change results on finance: %s', (notif, saveResult) => {
+  mount({ initialTab: 'finance', notif, saveResult });
+  expect(view.root.find(n => typeof n.type === 'string' && n.props.className?.startsWith('notif ')).children).toContain(notif.msg);
+});

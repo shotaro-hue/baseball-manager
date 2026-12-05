@@ -52,8 +52,9 @@ export default function HubShell({ state, flows, app }) {
   const { currentPrimarySection } = navigation;
   // The header already announces this save. A second, late inline row shifts
   // the restored row or a pressed control without automatic scroll anchoring.
-  const redundantAutoSave = ['contract', 'trade', 'scout', 'fa', 'mailbox', 'news', 'alumni'].includes(tab)
-    && notif?.type === 'ok' && notif.msg === '💾 オートセーブ' && gs.saveResult?.ok === true;
+  const redundantAutoSave = notif?.type === 'ok' && gs.saveResult?.ok === true
+    && ((['contract', 'trade', 'scout', 'fa', 'mailbox', 'news', 'alumni'].includes(tab) && notif.msg === '💾 オートセーブ')
+      || (tab === 'finance' && ['💾 オートセーブ', '💾 セーブしました'].includes(notif.msg)));
   const mailbox = postingMailbox(gs, gs.getMailboxBySelector?.() ?? gs.mailbox);
   const notifications = notificationSummary({ mailbox,
     news: gs.getNewsBySelector?.() ?? gs.news, gameDay, unreadCount: gs.getUnreadMailboxCount?.(gameDay) });

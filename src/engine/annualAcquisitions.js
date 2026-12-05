@@ -1,6 +1,6 @@
 import { employmentContractId } from './seasonContract';
 import { MAX_SHIHAKA_TOTAL } from '../constants';
-import { getFaProgress } from './contract';
+import { getFaProgress, calcPlayerDemand, evaluateRenewalOffer } from './contract';
 import { contractSeasonsRemaining } from './seasonContract';
 import { contractEmploymentAt } from './contractLedger';
 import { commitContractReservation, cancelContractReservation, settleFaCashCompensation } from './annualSpending';
@@ -36,6 +36,36 @@ export function validateMarketPlayer(player) {
       fail('FA宣言市場と資格・補償区分が一致しません。');
   }
   return entry;
+}
+
+// New saved-reply offers have stricter source requirements than historical
+// market entries. Keep old listings/load validation permissive, but share this
+// admission check between the CPU planner and human/CPU decision submission.
+export function acquisitionDecisionPlayerIssue(player) {
+  if (['A', 'B'].includes(player.marketEntry?.compensationRank) && !player.marketEntry.compensationBasis)
+    return { reason: 'compensation-basis-missing', error: 'FA補償の根拠が未記録のため提示できません。' };
+  if (!Number.isFinite(player.salary) || player.salary <= 0)
+    return { reason: 'market-salary-missing', error: '選手の年俸評価に必要な情報を確認してください。' };
+  return null;
+}
+
+// Pure new-offer evaluation, shared by the CPU preflight and final submission.
+// The planner checks recordability only; the definitive consent/score is still
+// evaluated against the latest world, then stored once with the saved promise.
+export function evaluateAcquisitionOffer(player, offer, team, context) {
+  const assessed = { ...player, ...(player.marketLastStats ? { stats: player.marketLastStats } : {}) };
+  const demand = calcPlayerDemand(assessed, { ...context,
+    team: context.teams.find(t => t.id === player.marketEntry.originTeamId) });
+  // Shared rank for tied wins. Preserve the existing acquisition preference
+  // calculation, including its input requirements; do not infer missing ages.
+  const preferenceTeams = [team, ...context.teams.filter(t => t.id !== team.id)];
+  const evaluation = evaluateRenewalOffer(assessed, offer, team, preferenceTeams, demand);
+  const score = evaluation.score;
+  if (!evaluation.valid || !Number.isInteger(score) || score < 0 || score > 100
+    || !(demand.demandSalary > 0) || !Number.isFinite(demand.demandSalary)
+    || !(demand.minAcceptSalary > 0) || !Number.isFinite(demand.minAcceptSalary))
+    fail('選手の年俸評価に必要な情報を確認してください。');
+  return { demand, evaluation, score };
 }
 
 // Return only unjoined snapshots. Joined records remain historical after trades,

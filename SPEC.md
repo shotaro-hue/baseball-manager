@@ -1,5 +1,7 @@
 # Baseball Manager 2025 — 仕様書
 
+2026-12-03 GM-01正式CPU市場: CPU契約整理後の既存オフターンから補強評価→正式offer-fa→共通競争/回答→accept-fa/競合留保解放へ接続。人間の固定評価/提示/取消/差替を維持し、競争敗北を既存画面へ表示。補償債務/翌春加入待ちを維持。通常annual Worker・人的補償CPU判断・新人/春builder/次年度試合は未完成。schema1/DB5/公開OFF。[設計](./docs/superpowers/specs/2026-12-03-cpu-fa-market-design.md) / [実測・回帰・限界](./docs/validation/cpu-fa-market/README.md)。 実5seedの供給27/26/0/0/0・正式提示0を保持。非空競争は合成780契約で11提示/1受諾/10敗北と別process再開を検証。
+
 > 2026-11-29 GM-01 CPU補強評価: 正式来季雇用・確定新人/加入、既存編成比較、共通全年度見積で候補と球団内仮想計画をread-only生成。正式提示/競争/受諾/補償/Workerへは未接続、公開OFF/schema1/DB5。[設計](./docs/superpowers/specs/2026-11-29-cpu-reinforcement.md) / [実11球団・検証](./docs/validation/cpu-reinforcement/README.md)。
 
 > 2026-11-29 FA補償ランク: 新規annual宣言は版付き順位根拠で同額境界を確定。旧ランク/履歴を再計算しない。人的補償制度の2026改定全体は別検討。[仕様・一次情報](./docs/superpowers/specs/2026-11-29-fa-rank-normalization.md)。
