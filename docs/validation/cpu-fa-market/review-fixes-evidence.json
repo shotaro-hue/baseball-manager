@@ -6,7 +6,8 @@
     "src/engine/annualCpuReinforcement.js": "11b780370cc7f7aea3ec57f760c705a2ed7777c34a32340831ff5789df18905e",
     "src/engine/acquisitionDecisions.js": "53a5f6525f2a028a3cc93ee4da861063076ce4c3afad48cc13530f737c78bdef",
     "src/components/tabs/AnnualMarketTab.jsx": "a915251a63d7da636d9f2803892e84b2483eecf2bf1e64c506b3cac24ff5d4e2",
-    "src/components/tabs/AnnualContractTab.jsx": "e5d2bfc09ee408eb0b9a8d3c2a4edabf4f1a77e30cd936c552590b362e2ac6a9"
+    "src/components/tabs/AnnualContractTab.jsx": "e5d2bfc09ee408eb0b9a8d3c2a4edabf4f1a77e30cd936c552590b362e2ac6a9",
+    "src/components/hub/HubShell.jsx": "61a92d8d18ce61231f79720b58831a6af7955286b8128d4d4a3901839eb06fc4"
   },
   "realFiveSeedComparison": {
     "scope": "Re-evaluation of existing turn37 checkpoints only; no full played-season rerun. Each baseline and fixed run used a separate Node process.",
@@ -148,5 +149,25 @@
     "beforeHeldAssertionFailed": true,
     "savedDecisionFieldsUnchanged": true,
     "physicalIphoneSafari": false
+  },
+  "ciDependencyFix": {
+    "firstRun": 47452451711,
+    "firstHead": "8c647c2c1d241d212804f2b477687b139ba37282",
+    "firstRunNotClaimedSuccessful": true,
+    "failingSpec": "finance price draft 1440px / mobile-webkit",
+    "observedBeforeSnapshot": "input@call@1855",
+    "observedAfterSnapshot": "after@call@1855",
+    "rootCause": "A successful inline save notification disappeared between mouse down/up, moving finance controls about 60 CSS px. The confirmation remained open and the saved clubs hash equalled the before hash.",
+    "change": "Suppress duplicate successful save rows on finance only when the existing header acknowledges saving.",
+    "unitTests": 55,
+    "independentTests": 38,
+    "financeE2EAssertionsChanged": false,
+    "notificationTimerChanged": false,
+    "ciConfigurationChanged": false,
+    "browserCasesPassed": 12,
+    "browserProjects": [
+      "chromium",
+      "mobile-webkit"
+    ]
   }
 }
