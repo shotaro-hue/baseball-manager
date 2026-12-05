@@ -1,5 +1,8 @@
 # GM-01 A1 Integration Implementation Plan
 
+> **2026-12-05 再計画:** 優先順位・スコープ・V1.0受入条件の正本は [新ROADMAP](../../../ROADMAP.md)。本書のTask番号/詳細要件・過去の記録は保全し、旧PR順・最低PR数を現行の実施順とみなさない。#571マージ時点で正式CPU市場まで内部接続済み（annual公開OFF）。Phase 1ではFA補償・新人・春builder/年度切替・通常Worker・既存経営機能の統合を依存順に完結し、次年度初戦と保存再開を確認する。旧Task 6/7/8/9/10の未達を現行コードで照合し、Task 1〜5の既存基盤や修正を再実装しない。Task 11/12の校正・長期・旧移行・有効化は新Phase 2〜3の必須ゲートと整合させる。初期生成、不戦結果、スタッフ、保存/移行等の未完要件は削除しない。実装詳細・依存順は着手時に確定し、V1.0までに完全バックアップ/復元・実iPhone・複数seed10年を追加の受入条件とする。保存安全性と既存必須CI、開発者のみのマージ承認は維持。
+
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement an explicitly authorized stage task-by-task, with test-driven-development for behavior changes and an independent review before PR submission. 本書は後続の計画。A1-0の依頼は後続実装の開始許可ではない。完了済みA1-0のPRを提示して止める。
 
 **Goal:** 既存の新契約/全年度予算を、保存を保護して人/CPU/Worker/年度更新へ揃えて接続する。
