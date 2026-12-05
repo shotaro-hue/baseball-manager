@@ -121,6 +121,24 @@ it('reconsiders a group rejected when losing a beneficial nomination removes the
  const r=reduceCompensationRequest(w,compensationRequest(w));expect(r.ok,r.error).toBe(true);
  expect(r.reconsiderations.some(d=>d.reason==='group-admission')).toBe(true);expect(faCompensationProgress(toAnnualState(r.world)).complete).toBe(true);
 });
+it('returns an unaffordable actual human winner set without withdrawing a CPU nomination with valid priority',()=>{
+ let w=competingCompensationWorld({humanTeamId:2,origins:[2,3,2],standings:'valid'});
+ for(const [i,salary] of [[28,420],[29,650]])w.contractEconomy.engine.spending.ledger.records.find(r=>r.contract.playerId===`1-${i}`).contract.annualSalaryManYen=salary;
+ for(const rows of [w.contractEconomy.engine.spending.authorizations,w.contractEconomy.budgetPolicies])rows.find(r=>r.teamId===2&&r.season===2027).approvedManYen=40100;
+ w=protectExplicit(fromAnnualState(w,toAnnualState(w)));
+ const selections=[{proposalId:'bid0',teamId:2,playerId:'1-28'},{proposalId:'bid2',teamId:2,playerId:'1-29'}],before=JSON.stringify(w);
+ const preview=createFaPersonnelPreview(toAnnualState(w));
+ expect(preview.quoteSelections(selections).ok).toBe(true);expect(preview.quoteSelections([selections[1]]).ok).toBe(false);
+ const r=reduceCompensationRequest(w,compensationRequest(w,{type:'personnel',teamId:1,selections}));
+ expect(r.ok).toBe(false);expect(r.error).toContain('競合裁定後の自球団の指名');
+ expect(r.world).toBe(w);expect(JSON.stringify(w)).toBe(before);expect(faCompensationProgress(toAnnualState(r.world)).pending).toHaveLength(3);
+ // Removing the unaffordable choice is an explicit human cash decision. The
+ // normally prioritised CPU nomination then wins without an automatic gift.
+ const cash=reduceCompensationRequest(w,compensationRequest(w,{type:'cash',proposalId:'bid2'}));expect(cash.ok,cash.error).toBe(true);
+ const retry=reduceCompensationRequest(cash.world,compensationRequest(cash.world,{type:'personnel',teamId:1,selections:[selections[0]]}));expect(retry.ok,retry.error).toBe(true);
+ expect(retry.world.contractEconomy.engine.faPersonnelMoves).toEqual(expect.arrayContaining([expect.objectContaining({proposalId:'bid1',teamId:3,player:expect.objectContaining({id:'1-28'})})]));
+ expect(w.contractEconomy.engine.faPersonnelMoves).toHaveLength(0);
+});
 it('includes an already accepted FA arrival in the human combined 70-player quote',async()=>{
  const {createSeasonContract}=await import('../seasonContract');
  let w=competingCompensationWorld({humanTeamId:2,recipientCount:68,sameRecipient:true});

@@ -189,6 +189,16 @@ export function reduceCompensationRequest(world, request) {
             if (personnel && activeHuman) humanApplied=true;
             break;
           }
+          if (arbitration.ok && activeHuman) {
+            // Normal competition may remove income that funded the human's
+            // draft. Return that actual winning set to its GM, rather than
+            // changing a valid CPU priority nomination to subsidise it.
+            const winners = selections.filter(s => s.teamId === world.myId && arbitration.winnerProposalIds?.includes(s.proposalId));
+            if (winners.length) {
+              const quote = createFaPersonnelPreview(candidate).quoteSelections(winners);
+              if (!quote.ok) fail(`競合裁定後の自球団の指名を精算できません。指名変更または金銭補償を選んでください。${quote.error}`);
+            }
+          }
           const duplicateIds = new Set(selections.filter((s,i) => selections.some((other,j) => i!==j && other.playerId===s.playerId)).map(s=>s.playerId));
           const withdrawals = selections.filter(s => s.teamId !== world.myId && !excluded.has(s.playerId)
             && (arbitration.ok || duplicateIds.has(s.playerId)));

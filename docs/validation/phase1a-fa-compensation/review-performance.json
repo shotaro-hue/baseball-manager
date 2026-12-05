@@ -283,5 +283,194 @@
     "Three observations do not establish a statistical speed improvement; save-time ranges overlap.",
     "The recovery fixture has 12 clubs/716 current players and two pending FAs. Its stopped baseline is not successful completion performance.",
     "Node/Vite RSS and logical fake-IDB bytes are not iPhone hardware measurements."
-  ]
+  ],
+  "finalSourceConfirmation": {
+    "reason": "After the human actual-winners guard; prior 3-sample results remain tied to their recorded source hash. This is a separate single-pair confirmation, not pooled into those medians.",
+    "execution": "separate sequential processes; local independent review tests completed before this pair started",
+    "excludedRuns": "final-before/after/recovery-before/after were not adopted because independent tests overlapped; raw retained in temporary directory",
+    "normal": {
+      "before": {
+        "synthetic": true,
+        "node": "v24.22.3",
+        "clubs": 12,
+        "playersPerClub": 65,
+        "compression": false,
+        "metrics": [
+          {
+            "label": "fixture-and-official-market",
+            "ms": 3307.9230400000006,
+            "rssBytes": 300122112
+          },
+          {
+            "label": "cpu-protection-and-pending-human",
+            "ms": 375.7620139999999,
+            "rssBytes": 306212864
+          },
+          {
+            "label": "protection-generation",
+            "ms": 38.10114800000065,
+            "rssBytes": 306606080
+          },
+          {
+            "label": "personnel-candidate-evaluation",
+            "ms": 1125.961139,
+            "rssBytes": 347729920
+          },
+          {
+            "label": "personnel-official-settlement",
+            "ms": 422.26138900000024,
+            "rssBytes": 349302784
+          },
+          {
+            "label": "world-validation",
+            "ms": 44.80040699999972,
+            "rssBytes": 349564928
+          },
+          {
+            "label": "multiple-club-official-settlement",
+            "ms": 1409.996208999999,
+            "rssBytes": 379580416
+          },
+          {
+            "label": "save-fake-idb",
+            "ms": 248.07385299999987
+          },
+          {
+            "label": "load-and-validate",
+            "ms": 111.30528100000083
+          }
+        ],
+        "fixtureSha256": "f9cc0d21e0f830d40274429dd30e998296bc2df43ece338010bdef4e7e0015ad",
+        "sourceSha256": "14eed50b022b23ebca120c8482f89b42e6c068838ab25684d73f3570d59425f5",
+        "candidates": 37,
+        "rootBeforeBytes": 847353,
+        "rootAfterBytes": 855236,
+        "growthBytes": 7883,
+        "localStorageLogicalBytes": 532,
+        "indexedDbLogicalBytes": 1771880,
+        "maximumRssBytes": 767242240,
+        "complete": true
+      },
+      "after": {
+        "synthetic": true,
+        "node": "v24.22.3",
+        "clubs": 12,
+        "playersPerClub": 65,
+        "compression": false,
+        "metrics": [
+          {
+            "label": "fixture-and-official-market",
+            "ms": 2997.340179,
+            "rssBytes": 305594368
+          },
+          {
+            "label": "cpu-protection-and-pending-human",
+            "ms": 407.4684060000004,
+            "rssBytes": 313651200
+          },
+          {
+            "label": "protection-generation",
+            "ms": 38.37012499999946,
+            "rssBytes": 314175488
+          },
+          {
+            "label": "personnel-candidate-evaluation",
+            "ms": 1088.6690639999997,
+            "rssBytes": 349691904
+          },
+          {
+            "label": "personnel-official-settlement",
+            "ms": 399.1520270000001,
+            "rssBytes": 351133696
+          },
+          {
+            "label": "world-validation",
+            "ms": 41.48766399999931,
+            "rssBytes": 351657984
+          },
+          {
+            "label": "multiple-club-official-settlement",
+            "ms": 1514.9072369999994,
+            "rssBytes": 390717440
+          },
+          {
+            "label": "save-fake-idb",
+            "ms": 327.2733669999998
+          },
+          {
+            "label": "load-and-validate",
+            "ms": 132.38956999999937
+          }
+        ],
+        "fixtureSha256": "f9cc0d21e0f830d40274429dd30e998296bc2df43ece338010bdef4e7e0015ad",
+        "sourceSha256": "249c14a12de779e1c63e49d022346f3a9c75be6e2c0203eb6593153d5cf518d7",
+        "candidates": 37,
+        "rootBeforeBytes": 847353,
+        "rootAfterBytes": 855236,
+        "growthBytes": 7883,
+        "localStorageLogicalBytes": 533,
+        "indexedDbLogicalBytes": 1771880,
+        "maximumRssBytes": 767414272,
+        "complete": true
+      }
+    },
+    "recovery": {
+      "before": {
+        "synthetic": true,
+        "node": "v24.22.3",
+        "fixtureSha256": "17e785eae8e25d5d8888242e91707cb76b84fae099e4621caf9bff877d72f483",
+        "clubs": 12,
+        "currentPlayers": 716,
+        "sourcePlayers": 65,
+        "obligations": 2,
+        "sourceSha256": "14eed50b022b23ebca120c8482f89b42e6c068838ab25684d73f3570d59425f5",
+        "elapsedMs": 2752.241249,
+        "pending": 2,
+        "blockers": 1,
+        "reconsideredPlans": 0,
+        "settled": [
+          {
+            "proposalId": "bid0",
+            "resolution": "pending"
+          },
+          {
+            "proposalId": "bid1",
+            "resolution": "pending"
+          }
+        ],
+        "coldReplay": true,
+        "repeatChangedTransactions": false,
+        "rootGrowthBytes": 5021,
+        "maximumRssBytes": 432463872
+      },
+      "after": {
+        "synthetic": true,
+        "node": "v24.22.3",
+        "fixtureSha256": "17e785eae8e25d5d8888242e91707cb76b84fae099e4621caf9bff877d72f483",
+        "clubs": 12,
+        "currentPlayers": 716,
+        "sourcePlayers": 65,
+        "obligations": 2,
+        "sourceSha256": "249c14a12de779e1c63e49d022346f3a9c75be6e2c0203eb6593153d5cf518d7",
+        "elapsedMs": 3241.7970889999997,
+        "pending": 0,
+        "blockers": 0,
+        "reconsideredPlans": 37,
+        "settled": [
+          {
+            "proposalId": "bid0",
+            "resolution": "cash-only"
+          },
+          {
+            "proposalId": "bid1",
+            "resolution": "cash-only"
+          }
+        ],
+        "coldReplay": true,
+        "repeatChangedTransactions": false,
+        "rootGrowthBytes": 6528,
+        "maximumRssBytes": 377221120
+      }
+    }
+  }
 }
