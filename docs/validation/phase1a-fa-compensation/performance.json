@@ -1,0 +1,60 @@
+{
+  "synthetic": true,
+  "node": "v24.22.3",
+  "clubs": 12,
+  "playersPerClub": 65,
+  "compression": false,
+  "metrics": [
+    {
+      "label": "fixture-and-official-market",
+      "ms": 3319.491766,
+      "rssBytes": 322400256
+    },
+    {
+      "label": "cpu-protection-and-pending-human",
+      "ms": 399.24970400000075,
+      "rssBytes": 333680640
+    },
+    {
+      "label": "protection-generation",
+      "ms": 45.881303000000116,
+      "rssBytes": 334991360
+    },
+    {
+      "label": "personnel-candidate-evaluation",
+      "ms": 1220.8730259999993,
+      "rssBytes": 389591040
+    },
+    {
+      "label": "personnel-official-settlement",
+      "ms": 415.40915399999994,
+      "rssBytes": 394964992
+    },
+    {
+      "label": "world-validation",
+      "ms": 32.24496900000031,
+      "rssBytes": 395751424
+    },
+    {
+      "label": "multiple-club-official-settlement",
+      "ms": 1354.2982580000007,
+      "rssBytes": 420392960
+    },
+    {
+      "label": "save-fake-idb",
+      "ms": 336.63303799999994
+    },
+    {
+      "label": "load-and-validate",
+      "ms": 213.54313100000036
+    }
+  ],
+  "candidates": 37,
+  "rootBeforeBytes": 847353,
+  "rootAfterBytes": 855236,
+  "growthBytes": 7883,
+  "localStorageLogicalBytes": 533,
+  "indexedDbLogicalBytes": 1771880,
+  "maximumRssBytes": 803225600,
+  "complete": true
+}

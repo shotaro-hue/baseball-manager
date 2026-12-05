@@ -752,3 +752,23 @@ export function applyAnnualTransaction(state, command) {
   try { return { ok: true, ...candidate(state, command) }; }
   catch (error) { return { ok: false, state, error: error.message }; }
 }
+
+// A single hypothetical nomination uses the same transfer, floors and admission
+// as the official group. This is read-only; formal groups must still be complete.
+export function createFaPersonnelPreview(input) {
+  const isolated = structuredClone(input);
+  const before = withFloors({ ...isolated, spending: snapshotAnnualSpendingProposals(isolated.spending) });
+  return { quote(selection, priorSelections = []) {
+    try {
+      const c = commandFor({ id: JSON.stringify(['personnel-preview', priorSelections, selection]), type: 'settle-fa-personnel', selections: [...priorSelections, selection] });
+      const after = withFloors(createFaPersonnelSettlement(before, c, stable(c), { preview: true }).state);
+      const assessment = assessTransactionSpending(before, after, 'spend', true);
+      if (!assessment.ok) fail(assessment.error);
+      return { ok: true, rows: structuredClone(assessment.rows) };
+    } catch (error) { return { ok: false, error: error.message }; }
+  } };
+}
+export function quoteFaPersonnelCandidate(input, selection) {
+  try { return createFaPersonnelPreview(input).quote(selection); }
+  catch (error) { return { ok: false, error: error.message }; }
+}

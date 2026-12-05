@@ -369,3 +369,23 @@ A1-1aで発見した初期条件の課題: `createInitialTeams()`の支配下240
 - 実iPhone/CI/長期検証の必須項目が未実行または失敗。確認待ちは失敗を隠す理由にせず、ゲートOFFの設計/基盤PRまでで止める。
 
 各PRのコード量よりも、独立して説明/検証できることを優先する。上の変更候補に触れる必要が出たからといって、全体を一つのPRへまとめない。
+
+
+## 2026-12-05 Phase 1-A — 補償の年度統合
+
+基準main `975ef8e2`、開始時open PRなし。新ROADMAPに従い既存Task横断の独立工程として選定。Phase 1全体の完了ではない。
+
+| 依存 | 現行正本と実装 | 今回の判断 |
+|---|---|---|
+| 新人の保護対象外 | faProtection.currentEligibleIds → draftContext / accepted rookie履歴 / ledger | pool未生成なら対象新人なし。1-Bを先行する必要なし |
+| 来季契約 | faPersonnelの効力日と将来境界で確定雇用を移管 | 満了・未回答は移管拒否。資格から一律除外せず候補へ理由表示 |
+| 加入待ち・70枠 | acquisitions/faPersonnelMovesとdraftContext、共通審査 | 人/CPU/見積で再利用。人的選手は名簿へ先行加入しない |
+| ドラフト結果 | offseasonPlanからdraftCapacityContextを投影 | 1-Bは正式指名→新人契約→加入待ちを次に統合 |
+| 年度末順位 | 正式閉幕worldのteams成績（143試合・postseason境界照合済み） | open-offseasonで生成・receipt結合。旧不足は補完しない |
+| 春加入 | join-fa / join-fa-personnel、未精算/未加入の進行拒否 | 今回は完了照会と精算済み加入待ちまで。builderは1-C |
+
+責務: annualFaCompensationは照会/CPU/操作候補、annualTransactionsは共通取引と共有見積審査、useOffseasonはrequest生成、useGameStateは既存commit/save/adopt、AnnualFaCompensationPanelは未保存入力と確認表示。保護は案件別。人的指名は獲得球団ごとの未処理案件を一括裁定する既存仕様のため、自球団に複数案件がある場合は金銭のみを先に個別精算し、残る人的案をまとめて確定する。指名案は確定前には保存しない旨を表示する。
+
+CPU: 保護は編成需要/現在/将来/年齢/確定契約/給与から選定。補償は既存additionValueと金銭差・給与・期間を比較し、同一受取球団の先行指名も共通見積へ入れる。各成功裁定で最低1件が精算される上限ループ。競合敗者は再評価、人は再指名待ち。裁定不能は保留理由を返し、同じ状態を再抽選・無断金銭化しない。
+
+検証、性能、独立レビュー、実/合成の区分、限界は[検証記録](../../validation/phase1a-fa-compensation/README.md)。既存Taskの大きなチェック項目・年間完走条件は本工程だけで完了扱いにしない。

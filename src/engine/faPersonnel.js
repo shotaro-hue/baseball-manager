@@ -82,7 +82,7 @@ function groupFor(state, selections) {
   return p;
 }
 
-export function createFaPersonnelSettlement(state, command, signature) {
+export function createFaPersonnelSettlement(state, command, signature, { preview = false } = {}) {
   const selections = normalizeFaPersonnelSelections(command.selections), p = groupFor(state, selections);
   if (!((state.phase === 'offseason' && state.season === p.contract.signedSeason)
     || (state.phase === 'preseason' && state.season === p.contract.startSeason))) fail();
@@ -90,7 +90,8 @@ export function createFaPersonnelSettlement(state, command, signature) {
     const other = proposalFor(state, r.proposalId).proposal;
     return other.teamId === p.teamId && other.contract.startSeason === p.contract.startSeason;
   });
-  if (unresolved.length !== selections.length || unresolved.some(r => !selections.some(c => c.proposalId === r.proposalId))) fail();
+  if (selections.some(c => !unresolved.some(r => r.proposalId === c.proposalId))
+    || !preview && (unresolved.length !== selections.length || unresolved.some(r => !selections.some(c => c.proposalId === r.proposalId)))) fail();
   for (const c of selections) {
     const view = faProtectionView(state, { proposalId: c.proposalId });
     if (!view.submitted || !view.candidatePlayerIds.includes(c.playerId)) fail();

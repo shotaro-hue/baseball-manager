@@ -262,3 +262,74 @@ test('annual journey actual 143 games, all clubs, offseason, next year and persi
     await testInfo.attach('annual-checkpoints', { body: JSON.stringify({ checkpoints, errors }), contentType: 'application/json' });
   }
 });
+
+test('annual journey FA compensation human protection confirms only after review at all viewports', async ({ page }, testInfo) => {
+  await page.route('https://fonts.googleapis.com/**', route => route.fulfill({status:200,contentType:'text/css',body:''}));
+  await page.goto('/');
+  await page.evaluate(async()=>{
+    const {compensationWorld,offerAndAnswer}=await import('/baseball-manager/src/engine/__tests__/fixtures/faCompensationWorld.js');
+    const {saveGame,loadGame}=await import('/baseball-manager/src/engine/saveload.js');
+    const {mountRenewalView}=await import('/baseball-manager/tests/helpers/renewal-hook-harness.jsx');
+    if(!(await saveGame(offerAndAnswer(compensationWorld()))).ok)throw Error('fixture save failed');
+    window.compensationHarness=mountRenewalView(await loadGame());
+  });
+  const panel=page.getByRole('region',{name:'FA補償',exact:true});
+  await expect(panel).toContainText('保護名簿提出待ち');
+  await panel.getByRole('button',{name:'補償工程を進める（CPU判断・精算）',exact:true}).click();
+  await waitSaveIdle(page);
+  expect((await readSave(page)).contractEconomy.engine.faProtectionLists).toHaveLength(0);
+  await panel.getByRole('button',{name:'自動選定案を入力する',exact:true}).click();
+  await expect(panel).toContainText('選択 28 / 28人');
+  for(const [width,height] of [[360,800],[390,844],[1440,900]]){
+    await page.setViewportSize({width,height});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await testInfo.attach(`fa-protection-${width}`,{body:await panel.screenshot({path:testInfo.outputPath(`fa-protection-${width}.png`)}),contentType:'image/png'});
+  }
+  expect((await readSave(page)).contractEconomy.engine.faProtectionLists).toHaveLength(0);
+  await panel.getByRole('button',{name:'保護名簿を確認する',exact:true}).click();
+  await expect(panel.getByRole('region',{name:'FA補償の最終確認'})).toContainText('保護する28人');
+  await panel.getByRole('button',{name:'この内容で確定・保存する',exact:true}).click();
+  await expect(panel).toContainText('補償精算済み・翌春加入待ち');
+  const saved=await readSave(page);expect(saved.contractEconomy.engine.faProtectionLists).toHaveLength(1);
+  await page.reload();await page.evaluate(async()=>{
+    const {loadGame}=await import('/baseball-manager/src/engine/saveload.js');
+    const {mountRenewalView}=await import('/baseball-manager/tests/helpers/renewal-hook-harness.jsx');
+    window.compensationHarness=mountRenewalView(await loadGame());
+  });
+  await expect(panel).toContainText('補償精算済み・翌春加入待ち');
+  expect((await readSave(page)).contractEconomy.engine.spending.faCompensations).toEqual(saved.contractEconomy.engine.spending.faCompensations);
+});
+
+test('annual journey FA compensation human personnel compares contracts and saves a pending spring move',async({page},testInfo)=>{
+  await page.route('https://fonts.googleapis.com/**',route=>route.fulfill({status:200,contentType:'text/css',body:''}));
+  await page.goto('/');
+  await page.evaluate(async()=>{
+    const {compensationWorld,offerAndAnswer}=await import('/baseball-manager/src/engine/__tests__/fixtures/faCompensationWorld.js');
+    const {saveGame,loadGame}=await import('/baseball-manager/src/engine/saveload.js');
+    const {mountRenewalView}=await import('/baseball-manager/tests/helpers/renewal-hook-harness.jsx');
+    if(!(await saveGame(offerAndAnswer(compensationWorld({humanTeamId:1})))).ok)throw Error('fixture save failed');
+    window.compensationHarness=mountRenewalView(await loadGame());
+  });
+  const panel=page.getByRole('region',{name:'FA補償',exact:true});
+  await panel.getByRole('button',{name:'補償工程を進める（CPU判断・精算）',exact:true}).click();
+  await expect(panel).toContainText('保護名簿提出済み');await waitSaveIdle(page);
+  const candidates=panel.getByRole('region',{name:'freeの人的補償候補'});
+  await candidates.locator('details').nth(0).locator('summary').click();
+  await candidates.locator('details').nth(1).locator('summary').click();
+  await candidates.getByRole('button',{name:'比較に追加',exact:true}).nth(0).click();
+  await candidates.getByRole('button',{name:'比較に追加',exact:true}).nth(0).click();
+  await panel.getByRole('button',{name:'2人を比較',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'選手比較',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'選手比較を閉じる',exact:true}).click();
+  for(const [width,height] of [[360,800],[390,844],[1440,900]]){
+    await page.setViewportSize({width,height});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await testInfo.attach(`fa-personnel-${width}`,{body:await panel.screenshot({path:testInfo.outputPath(`fa-personnel-${width}.png`)}),contentType:'image/png'});
+  }
+  await candidates.getByRole('button',{name:/を指名案に選ぶ/}).first().click();
+  await panel.getByRole('button',{name:'人的補償の指名を確認する',exact:true}).click();
+  await panel.getByRole('button',{name:'この内容で確定・保存する',exact:true}).click();
+  await expect(panel).toContainText('補償精算済み・翌春加入待ち');
+  const saved=await readSave(page), move=saved.contractEconomy.engine.faPersonnelMoves[0];
+  expect(move.joinedDate).toBeUndefined();expect(saved.teams.flatMap(t=>[...t.players,...t.farm]).some(p=>p.id===move.player.id)).toBe(false);
+});

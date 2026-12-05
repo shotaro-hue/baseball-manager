@@ -1,3 +1,4 @@
+import { AnnualFaCompensationPanel } from '../AnnualFaCompensationPanel';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toAnnualState } from '../../engine/contractEconomy';
 import { quoteAnnualSpendingPlan } from '../../engine/annualSpending';
@@ -126,5 +127,6 @@ export function AnnualMarketTab({ gs, os, comparison }) {
     <details><summary>年度別の予算と契約負担</summary><DataTableFrame label="年度別の予算と契約負担"><table><thead><tr><th>年度</th><th>契約年俸</th><th>提示中の確保額</th><th>追加余力</th></tr></thead><tbody>
       {model.rows.map(r => <tr key={r.season}><th>{r.season}</th><td>{money(r.salaryManYen)}</td><td>{money(r.reservedManYen)}</td><td>{money(r.remainingManYen)}</td></tr>)}
     </tbody></table></DataTableFrame></details>
+  <AnnualFaCompensationPanel gs={gs} os={os} />
   </main>;
 }

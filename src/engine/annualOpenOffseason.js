@@ -7,6 +7,7 @@ import { rankLeague, standingsContext } from './standings';
 import { SEASON_GAMES } from '../constants';
 
 const kind = 'open-offseason';
+const canonicalStandings = s => JSON.stringify({ season: s.season, teams: s.teams.map(t => ({ teamId: t.teamId, league: t.league, wins: t.wins, losses: t.losses })).sort((a,b) => JSON.stringify(a.teamId).localeCompare(JSON.stringify(b.teamId))) });
 const counter = n => Number.isSafeInteger(n) && n >= 0;
 const year = n => Number.isInteger(n) && n >= 1 && n < 9999;
 const fail = () => { throw Error('オフ開始の保存元・閉幕日・予算承認・年度証跡を確認してください。'); };
@@ -40,6 +41,15 @@ export function inspectOpenOffseason(world) {
   for (const r of e.cycle.transitionReceipts) {
     if (!isBoundaryReceipt(r)) continue;
     const fields = ['id', 'kind', 'version', 'season', 'closingDate', 'baseRevision', 'revision', 'budgetSeason', 'endSeason'];
+    if (r.compensationStandings !== undefined) {
+      fields.push('compensationStandings');
+      const recorded = e.engine.faCompensationStandings.filter(s => s.season === r.season);
+      if (recorded.length !== 1 || JSON.stringify(recorded[0]) !== JSON.stringify(r.compensationStandings)) fail();
+      if (r.season === world.year) {
+        const rows = world.teams.map(t => ({ teamId: t.id, league: t.league, wins: t.wins, losses: t.losses })).sort((a,b) => JSON.stringify(a.teamId).localeCompare(JSON.stringify(b.teamId)));
+        if (canonicalStandings({season:r.season,teams:rows}) !== canonicalStandings(recorded[0])) fail();
+      }
+    }
     if (r.growthCoaches !== undefined) { fields.push('growthCoaches'); inspectGrowthCoaches(r.growthCoaches); }
     if (Object.keys(r).length !== fields.length || Object.keys(r).some(k => !fields.includes(k))
       || r.kind !== kind || r.version !== 1 || !year(r.season) || r.season > world.year
@@ -89,12 +99,18 @@ export function reduceOpenOffseasonRequest(world, r) {
     // historical ledgers remain estimates under the recorded current policy.
     const forecast = forecastNextAnnualBudget(world), q = forecast.quote;
     const keepPast = rows => rows.filter(p => p.season <= world.year);
+    const standings = { season: world.year, teams: world.teams.map(t => ({ teamId: t.id, league: t.league, wins: t.wins, losses: t.losses })).sort((a,b) => JSON.stringify(a.teamId).localeCompare(JSON.stringify(b.teamId))) };
+    if (standings.teams.some(t => !['セ', 'パ'].includes(t.league))) fail();
+    const retained = e.engine.faCompensationStandings;
+    const existing = retained.find(r => r.season === world.year);
+    if (existing && canonicalStandings(existing) !== canonicalStandings(standings)) fail();
     const next = { ...world, offseasonPlan: { ...world.offseasonPlan, resumeScreen: 'retire_phase' }, contractEconomy: { ...e,
       revision: e.revision + 1, clock: economyClockFor({ season: world.year, phase: 'offseason', offseasonTurn: 0 }),
       cycle: { ...e.cycle, stage: 'offseason-open', transitionReceipts: [...e.cycle.transitionReceipts, {
         id, kind, version: 1, season: world.year, closingDate: r.closingDate, baseRevision: e.revision, revision: e.revision + 1,
-        budgetSeason: forecast.budgetSeason, endSeason: forecast.endSeason, growthCoaches: growthCoachObservation(world.teams, world.year) }] },
+        budgetSeason: forecast.budgetSeason, endSeason: forecast.endSeason, compensationStandings: existing ?? standings, growthCoaches: growthCoachObservation(world.teams, world.year) }] },
       budgetPolicies: [...keepPast(e.budgetPolicies), ...q.budgetPolicies], engine: { ...e.engine,
+        faCompensationStandings: existing ? retained : [...retained, standings],
         spending: { ...e.engine.spending, budgetSeason: forecast.budgetSeason,
           authorizations: [...keepPast(e.engine.spending.authorizations), ...q.authorizations] },
         rosterRequirements: [...keepPast(e.engine.rosterRequirements), ...q.rosterRequirements] } } };
