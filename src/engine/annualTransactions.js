@@ -758,15 +758,23 @@ export function applyAnnualTransaction(state, command) {
 export function createFaPersonnelPreview(input) {
   const isolated = structuredClone(input);
   const before = withFloors({ ...isolated, spending: snapshotAnnualSpendingProposals(isolated.spending) });
-  return { quote(selection, priorSelections = []) {
+  const cache = new Map();
+  const quoteSelections = selections => {
     try {
-      const c = commandFor({ id: JSON.stringify(['personnel-preview', priorSelections, selection]), type: 'settle-fa-personnel', selections: [...priorSelections, selection] });
-      const after = withFloors(createFaPersonnelSettlement(before, c, stable(c), { preview: true }).state);
-      const assessment = assessTransactionSpending(before, after, 'spend', true);
-      if (!assessment.ok) fail(assessment.error);
-      return { ok: true, rows: structuredClone(assessment.rows) };
+      const c = commandFor({ id: JSON.stringify(['personnel-preview', selections]), type: 'settle-fa-personnel', selections });
+      const signature = stable(c);
+      if (!cache.has(signature)) {
+        const after = withFloors(createFaPersonnelSettlement(before, c, signature, { preview: true }).state);
+        const assessment = assessTransactionSpending(before, after, 'spend', true);
+        if (!assessment.ok) fail(assessment.error);
+        // A long editing session must not retain every possible combination.
+        if (cache.size >= 64) cache.delete(cache.keys().next().value);
+        cache.set(signature, { ok: true, rows: assessment.rows });
+      }
+      return structuredClone(cache.get(signature));
     } catch (error) { return { ok: false, error: error.message }; }
-  } };
+  };
+  return { quoteSelections, quote: (selection, priorSelections = []) => quoteSelections([...priorSelections, selection]) };
 }
 export function quoteFaPersonnelCandidate(input, selection) {
   try { return createFaPersonnelPreview(input).quote(selection); }

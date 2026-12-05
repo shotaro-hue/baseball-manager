@@ -722,7 +722,7 @@ export function useGameState() {
         || saveDirtyTrackerRef.current.snapshot().mutationVersion !== snapshot.mutationVersion)
         return { ok: false, reason: 'economy_session_conflict' };
       if (!reduced.ok) return { ok: false, reason: 'economy_command_invalid', error: reduced.error };
-      if (reduced.replayed) return { ok: true, replayed: true, ...(reduced.blockers ? { blockers: reduced.blockers } : {}) };
+      if (reduced.replayed) return { ok: true, replayed: true, ...(reduced.blockers ? { blockers: reduced.blockers } : {}), ...(reduced.reconsiderations ? { reconsiderations: reduced.reconsiderations } : {}) };
       const world = reduced.world;
       context.world = world; context.status = 'saving';
       // Reading another offer during the autosave cooldown advances the live
@@ -743,6 +743,7 @@ export function useGameState() {
       if (result.ok) {
         result = await finalizeEconomyCommit(context, result);
         if (result.ok && reduced.blockers) result = { ...result, blockers: reduced.blockers };
+        if (result.ok && reduced.reconsiderations) result = { ...result, reconsiderations: reduced.reconsiderations };
       }
       else if (result.reason === 'economy_adoption_required') context.status = 'recovery';
     } catch {

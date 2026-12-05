@@ -77,12 +77,23 @@ it('CPU multiple admissions include prior nominations at the 70-player boundary'
  expect(r.world.contractEconomy.engine.spending.faCompensations.map(c=>c.resolution).sort()).toEqual(['cash-only','player-and-cash']);
  expect(faCompensationProgress(toAnnualState(r.world)).complete).toBe(true);
 });
-it.each(['missing','tie'])('CPU conflict with %s standings terminates with a reason and no forced cash',async standings=>{
+it.each(['missing','tie'])('formal %s priority remains rejected, while CPU reconsideration safely completes',async standings=>{
  const {competingCompensationWorld}=await import('./fixtures/faCompensationWorld');
  let w=competingCompensationWorld({standings});
- const r=reduceCompensationRequest(w,compensationRequest(w));expect(r.ok,r.error).toBe(true);expect(r.blockers).toHaveLength(1);
- w=r.world;expect(faCompensationProgress(toAnnualState(w)).pending).toHaveLength(2);
- const again=reduceCompensationRequest(w,compensationRequest(w));expect(again).toMatchObject({ok:true,replayed:true,blockers:r.blockers});expect(again.world).toBe(w);
+ // Preserve the old safety condition at the formal boundary: no winner
+ // may be manufactured from the very same colliding selections.
+ const {reduceEconomyCommand}=await import('../contractEconomy');
+ for (const proposalId of ['bid0','bid1']) {
+   const r=reduceEconomyCommand(w,{saveId:w.saveId,epoch:w.contractEconomy.epoch,baseRevision:w.contractEconomy.revision,
+     transaction:{id:`explicit-protect-${proposalId}`,type:'submit-fa-protection',proposalId,teamId:1,protectedPlayerIds:[]}});
+   expect(r.ok,r.error).toBe(true);w=r.world;
+ }
+ const original=JSON.stringify(w), common=reduceEconomyCommand(w,{saveId:w.saveId,epoch:w.contractEconomy.epoch,baseRevision:w.contractEconomy.revision,
+   transaction:{id:'unresolvable',type:'settle-fa-personnel',selections:[{proposalId:'bid0',teamId:2,playerId:'1-0'},{proposalId:'bid1',teamId:3,playerId:'1-0'}]}});
+ expect(common.ok).toBe(false);expect(common.world).toBe(w);expect(JSON.stringify(w)).toBe(original);
+ const r=reduceCompensationRequest(w,compensationRequest(w));expect(r.ok,r.error).toBe(true);expect(r.blockers).toEqual([]);
+ expect(faCompensationProgress(toAnnualState(r.world)).complete).toBe(true);
+ const reloaded=json(r.world), again=reduceCompensationRequest(reloaded,compensationRequest(reloaded));expect(again).toMatchObject({ok:true,replayed:true});expect(again.world).toBe(reloaded);
 });
 it('human conflict loser cold-restores and nominates a remaining player without rerunning the winner',async()=>{
  const {competingCompensationWorld}=await import('./fixtures/faCompensationWorld');

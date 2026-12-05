@@ -2,9 +2,12 @@
 import { createServer } from 'vite';
 import { IDBFactory } from 'fake-indexeddb';
 import { performance } from 'node:perf_hooks';
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
 const out=process.argv[2]??'/tmp/phase1a-benchmark.json';
-const vite=await createServer({server:{middlewareMode:true,hmr:false,ws:false}});
+const root=resolve(process.env.FA_COMPENSATION_BENCH_ROOT??process.cwd());
+const vite=await createServer({root,server:{middlewareMode:true,hmr:false,ws:false}});
 const result={synthetic:true,node:process.version,clubs:12,playersPerClub:65,compression:false,metrics:[]};
 const measure=(label,op)=>{const t=performance.now(),r=op();result.metrics.push({label,ms:performance.now()-t,rssBytes:process.memoryUsage().rss});return r;};
 try{
@@ -13,6 +16,8 @@ try{
  const {reduceCompensationRequest,compensationRequest,faCompensationProgress,faPersonnelCandidates,suggestFaProtection}=await vite.ssrLoadModule('/src/engine/annualFaCompensation.js');
  const {validateEconomySave}=await vite.ssrLoadModule('/src/engine/economyPersistence.js');
  let w=measure('fixture-and-official-market',()=>offerAndAnswer(compensationWorld({clubs:12,count:65,humanTeamId:1})));
+ result.fixtureSha256=createHash('sha256').update(JSON.stringify(w)).digest('hex');
+ result.sourceSha256=createHash('sha256').update(['annualFaCompensation.js','annualTransactions.js','faPersonnel.js'].map(p=>readFileSync(resolve(root,'src/engine',p),'utf8')).join('\n')).digest('hex');
  const beforeBytes=Buffer.byteLength(JSON.stringify(w));
  const r=measure('cpu-protection-and-pending-human',()=>reduceCompensationRequest(w,compensationRequest(w)));
  if(!r.ok)throw Error(r.error);w=r.world;let s=toAnnualState(w),c=faCompensationProgress(s).pending[0];

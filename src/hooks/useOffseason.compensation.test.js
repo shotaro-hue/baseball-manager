@@ -51,9 +51,29 @@ it('does not publish a human protection list on failure; cold pending claim rema
  expect(await run(()=>os.handleFaCompensation({type:'protection',proposalId:c.proposalId,protectedPlayerIds:[]}))).toMatchObject({ok:true});
  const saved=await cold();expect(saved.contractEconomy.engine.faProtectionLists).toHaveLength(1);
 });
-it('surfaces an unresolved CPU conflict on both saved and unchanged Hook operations',async()=>{
+it('persists reconsidered CPU conflict decisions once and cold-replays without double settlement',async()=>{
  const {competingCompensationWorld}=await import('../engine/__tests__/fixtures/faCompensationWorld');
  await setup(competingCompensationWorld());
- const first=await run(()=>os.handleFaCompensation({type:'process-cpu'}));expect(first.ok).toBe(true);expect(first.blockers).toHaveLength(1);
- await cold();const second=await run(()=>os.handleFaCompensation({type:'process-cpu'}));expect(second).toMatchObject({ok:true,replayed:true,blockers:first.blockers});
+ const first=await run(()=>os.handleFaCompensation({type:'process-cpu'}));expect(first.ok).toBe(true);expect(first.blockers).toEqual([]);expect(faCompensationProgress(toAnnualState(gs)).complete).toBe(true);
+ const saved=await cold(), transactions=JSON.stringify(saved.contractEconomy.engine.transactions);const second=await run(()=>os.handleFaCompensation({type:'process-cpu'}));expect(second).toMatchObject({ok:true,replayed:true,blockers:first.blockers});expect(JSON.stringify(gs.contractEconomy.engine.transactions)).toBe(transactions);
+});
+it('keeps two human nominations atomic through failed save, retry and cold restart',async()=>{
+ const {preparedHumanCompensationWorld}=await import('../engine/__tests__/fixtures/faCompensationWorld');
+ await setup(preparedHumanCompensationWorld());
+ const action={type:'personnel',teamId:1,selections:[{proposalId:'bid0',teamId:2,playerId:'1-28'},{proposalId:'bid1',teamId:2,playerId:'1-29'}]},
+   before=JSON.stringify(gs.contractEconomy),root=storage.get(primary),write=localStorage.setItem;
+ localStorage.setItem=(k,v)=>{if(k===primary)throw Error('quota');write(k,v);};
+ expect(await run(()=>os.handleFaCompensation(action))).toMatchObject({ok:false});expect(storage.get(primary)).toBe(root);expect(JSON.stringify(gs.contractEconomy)).toBe(before);
+ localStorage.setItem=write;expect(await run(()=>os.handleFaCompensation(action))).toMatchObject({ok:true});
+ const saved=await cold();expect(saved.contractEconomy.engine.faPersonnelMoves).toHaveLength(2);
+ expect(await run(()=>os.handleFaCompensation({type:'process-cpu'}))).toMatchObject({ok:true,replayed:true});
+});
+it('cold-loads and resaves old compensation and standings without projecting display filters into history',async()=>{
+ const {historicalCompensationWorld}=await import('../engine/__tests__/fixtures/faCompensationWorld');
+ const w=historicalCompensationWorld();await setup(w);const saved=await cold();
+ expect(saved.contractEconomy.engine.spending).toEqual(w.contractEconomy.engine.spending);
+ expect(saved.contractEconomy.engine.transactions).toEqual(w.contractEconomy.engine.transactions);
+ expect(saved.contractEconomy.engine.faCompensationStandings).toEqual(w.contractEconomy.engine.faCompensationStandings);
+ expect(await run(()=>os.handleFaCompensation({type:'process-cpu'}))).toMatchObject({ok:true,replayed:true});
+ expect((await cold()).contractEconomy.engine.transactions).toEqual(w.contractEconomy.engine.transactions);
 });

@@ -33,6 +33,8 @@ export function normalizeFaPersonnelSelections(input) {
   if (!Array.isArray(input) || input.length === 0 || input.some(c => !keys(c, ['proposalId', 'teamId', 'playerId'])
     || ![c.proposalId, c.teamId, c.playerId].every(validId))
     || new Set(input.map(c => String(c.proposalId))).size !== input.length) fail();
+  if (input.some((c,i) => input.slice(0,i).some(p => p.teamId === c.teamId && p.playerId === c.playerId)))
+    throw Error('同一受取球団の複数案件で同じ選手を重複指名できません。');
   return ordered(input.map(c => ({ proposalId: c.proposalId, teamId: c.teamId, playerId: c.playerId })));
 }
 
@@ -80,6 +82,17 @@ function groupFor(state, selections) {
       || c.teamId !== other.marketEntry.originTeamId || !state.teams.some(t => t.id === c.teamId)) fail();
   }
   return p;
+}
+
+// Read-only diagnosis after a rejected group; it shares the formal priority
+// functions and never invents standings or chooses a winner for a tie.
+export function quoteFaPersonnelArbitration(state, input) {
+  try {
+    const selections = normalizeFaPersonnelSelections(input), p = groupFor(state, selections);
+    const collision = new Set(selections.map(c => c.playerId)).size !== selections.length;
+    const priority = collision ? priorityFor(state, p.contract.signedSeason, [p.teamId, ...selections.map(c => c.teamId)]) : null;
+    return { ok: true, priority, ...decide(selections, p.teamId, priority) };
+  } catch (error) { return { ok: false, error: error.message }; }
 }
 
 export function createFaPersonnelSettlement(state, command, signature, { preview = false } = {}) {

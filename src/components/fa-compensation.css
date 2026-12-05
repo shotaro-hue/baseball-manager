@@ -2,3 +2,5 @@
 .fa-protection-table th, .fa-protection-table td { white-space: nowrap; }
 .fa-protection-table td:nth-child(2) { white-space: normal; min-width: 150px; }
 .fa-protection-check { display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; cursor: pointer; }
+
+.fa-compensation-error { overflow-wrap: anywhere; }

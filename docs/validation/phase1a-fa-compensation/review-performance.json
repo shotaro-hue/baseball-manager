@@ -1,0 +1,287 @@
+{
+  "baselineHead": "473d87c2753aafffde18769947d69ebc640f4a81",
+  "node": "v24.22.3",
+  "synthetic": true,
+  "fixtureSha256": "f9cc0d21e0f830d40274429dd30e998296bc2df43ece338010bdef4e7e0015ad",
+  "sameFixture": true,
+  "samplesPerVersion": 3,
+  "execution": "separate Node processes, alternating before/after sequentially on one Cloud machine; fake-IDB, no compression",
+  "sourceSha256": {
+    "before": "14eed50b022b23ebca120c8482f89b42e6c068838ab25684d73f3570d59425f5",
+    "after": "d43d97ba90a6ca6162df7023865e66eb979070de4592c190f2cee09ba65b17a6"
+  },
+  "timings": [
+    {
+      "label": "fixture-and-official-market",
+      "beforeMs": [
+        3195.931831000001,
+        3142.183849,
+        3215.060563
+      ],
+      "afterMs": [
+        3274.522135,
+        3140.387953,
+        3097.440012
+      ],
+      "beforeMedianMs": 3195.931831000001,
+      "afterMedianMs": 3140.387953
+    },
+    {
+      "label": "cpu-protection-and-pending-human",
+      "beforeMs": [
+        394.0873849999998,
+        373.64835600000015,
+        435.1768440000001
+      ],
+      "afterMs": [
+        391.1549020000002,
+        431.39250100000027,
+        419.68256399999973
+      ],
+      "beforeMedianMs": 394.0873849999998,
+      "afterMedianMs": 419.68256399999973
+    },
+    {
+      "label": "protection-generation",
+      "beforeMs": [
+        38.90819199999987,
+        76.17354599999999,
+        41.46243499999946
+      ],
+      "afterMs": [
+        37.56644899999992,
+        39.08700399999998,
+        41.59573900000032
+      ],
+      "beforeMedianMs": 41.46243499999946,
+      "afterMedianMs": 39.08700399999998
+    },
+    {
+      "label": "personnel-candidate-evaluation",
+      "beforeMs": [
+        1226.6878119999992,
+        1062.4895909999996,
+        1148.2426240000004
+      ],
+      "afterMs": [
+        996.4219130000001,
+        1066.5290210000003,
+        1118.4869550000003
+      ],
+      "beforeMedianMs": 1148.2426240000004,
+      "afterMedianMs": 1066.5290210000003
+    },
+    {
+      "label": "personnel-official-settlement",
+      "beforeMs": [
+        426.39052400000037,
+        404.12756999999965,
+        441.8918619999995
+      ],
+      "afterMs": [
+        411.0511340000003,
+        422.5404669999998,
+        429.23671599999943
+      ],
+      "beforeMedianMs": 426.39052400000037,
+      "afterMedianMs": 422.5404669999998
+    },
+    {
+      "label": "world-validation",
+      "beforeMs": [
+        35.83768599999985,
+        34.49081099999967,
+        43.08969200000047
+      ],
+      "afterMs": [
+        33.11317599999984,
+        49.75562499999978,
+        32.754415000000336
+      ],
+      "beforeMedianMs": 35.83768599999985,
+      "afterMedianMs": 33.11317599999984
+    },
+    {
+      "label": "multiple-club-official-settlement",
+      "beforeMs": [
+        1401.5430390000001,
+        1329.685617,
+        1681.9913980000001
+      ],
+      "afterMs": [
+        1423.5404339999986,
+        1421.4211239999995,
+        1460.4555979999996
+      ],
+      "beforeMedianMs": 1401.5430390000001,
+      "afterMedianMs": 1423.5404339999986
+    },
+    {
+      "label": "save-fake-idb",
+      "beforeMs": [
+        372.2830699999995,
+        277.3785429999989,
+        235.06194499999947
+      ],
+      "afterMs": [
+        222.51990000000114,
+        442.88633899999877,
+        337.2831750000005
+      ],
+      "beforeMedianMs": 277.3785429999989,
+      "afterMedianMs": 337.2831750000005
+    },
+    {
+      "label": "load-and-validate",
+      "beforeMs": [
+        179.63957899999878,
+        142.78783400000066,
+        136.7823610000014
+      ],
+      "afterMs": [
+        125.77258599999914,
+        191.37874499999998,
+        132.1533240000008
+      ],
+      "beforeMedianMs": 142.78783400000066,
+      "afterMedianMs": 132.1533240000008
+    }
+  ],
+  "payload": {
+    "rootBeforeBytes": {
+      "before": [
+        847353,
+        847353,
+        847353
+      ],
+      "after": [
+        847353,
+        847353,
+        847353
+      ]
+    },
+    "rootAfterBytes": {
+      "before": [
+        855236,
+        855236,
+        855236
+      ],
+      "after": [
+        855236,
+        855236,
+        855236
+      ]
+    },
+    "growthBytes": {
+      "before": [
+        7883,
+        7883,
+        7883
+      ],
+      "after": [
+        7883,
+        7883,
+        7883
+      ]
+    },
+    "indexedDbLogicalBytes": {
+      "before": [
+        1771880,
+        1771880,
+        1771880
+      ],
+      "after": [
+        1771880,
+        1771880,
+        1771880
+      ]
+    },
+    "localStorageLogicalBytes": {
+      "before": [
+        535,
+        532,
+        534
+      ],
+      "after": [
+        536,
+        534,
+        534
+      ]
+    },
+    "maximumRssBytes": {
+      "before": [
+        742055936,
+        780500992,
+        779378688
+      ],
+      "after": [
+        789860352,
+        778493952,
+        768299008
+      ]
+    }
+  },
+  "recovery": {
+    "before": {
+      "synthetic": true,
+      "node": "v24.22.3",
+      "fixtureSha256": "17e785eae8e25d5d8888242e91707cb76b84fae099e4621caf9bff877d72f483",
+      "clubs": 12,
+      "currentPlayers": 716,
+      "sourcePlayers": 65,
+      "obligations": 2,
+      "sourceSha256": "14eed50b022b23ebca120c8482f89b42e6c068838ab25684d73f3570d59425f5",
+      "elapsedMs": 3155.726884,
+      "pending": 2,
+      "blockers": 1,
+      "reconsideredPlans": 0,
+      "settled": [
+        {
+          "proposalId": "bid0",
+          "resolution": "pending"
+        },
+        {
+          "proposalId": "bid1",
+          "resolution": "pending"
+        }
+      ],
+      "coldReplay": true,
+      "repeatChangedTransactions": false,
+      "rootGrowthBytes": 5021,
+      "maximumRssBytes": 449073152
+    },
+    "after": {
+      "synthetic": true,
+      "node": "v24.22.3",
+      "fixtureSha256": "17e785eae8e25d5d8888242e91707cb76b84fae099e4621caf9bff877d72f483",
+      "clubs": 12,
+      "currentPlayers": 716,
+      "sourcePlayers": 65,
+      "obligations": 2,
+      "sourceSha256": "d43d97ba90a6ca6162df7023865e66eb979070de4592c190f2cee09ba65b17a6",
+      "elapsedMs": 3289.2470909999997,
+      "pending": 0,
+      "blockers": 0,
+      "reconsideredPlans": 37,
+      "settled": [
+        {
+          "proposalId": "bid0",
+          "resolution": "cash-only"
+        },
+        {
+          "proposalId": "bid1",
+          "resolution": "cash-only"
+        }
+      ],
+      "coldReplay": true,
+      "repeatChangedTransactions": false,
+      "rootGrowthBytes": 6528,
+      "maximumRssBytes": 369254400
+    }
+  },
+  "limitations": [
+    "Three observations do not establish a statistical speed improvement; save-time ranges overlap.",
+    "The recovery fixture has 12 clubs/716 current players and two pending FAs. Its stopped baseline is not successful completion performance.",
+    "Node/Vite RSS and logical fake-IDB bytes are not iPhone hardware measurements."
+  ]
+}
