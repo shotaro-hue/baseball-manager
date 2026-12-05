@@ -1,0 +1,20 @@
+{
+  "realPlayed": true,
+  "seed": 20261129,
+  "checkpointStage": "market-turn-37",
+  "inputSha256": "a7542293bd9652aba52b49824d4fe400a9f1e44b7d34661436a0eb810c4e9548",
+  "node": "v24.22.3",
+  "marketPlayers": 27,
+  "formalOffers": 0,
+  "formalAccepted": 0,
+  "compensationCases": 0,
+  "pending": 0,
+  "complete": true,
+  "replayed": true,
+  "unchanged": true,
+  "compensationMs": 1852.3842939999995,
+  "standingsRows": 12,
+  "standingsBoundToOpening": true,
+  "seasonTransitions": 0,
+  "limitation": "No nonempty real compensation is claimed. Nonempty contract/compensation paths use explicitly synthetic fixtures."
+}
