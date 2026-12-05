@@ -1,0 +1,152 @@
+{
+  "format": 1,
+  "reviewBaseHead": "6439b43671eeef6a66be4eda7527b447b157c9d6",
+  "sourceFilesSha256": {
+    "src/engine/annualAcquisitions.js": "8f155c05b0be09348549a5108aa75d084b29e2bc38650cf08a64562280eee43c",
+    "src/engine/annualCpuReinforcement.js": "11b780370cc7f7aea3ec57f760c705a2ed7777c34a32340831ff5789df18905e",
+    "src/engine/acquisitionDecisions.js": "53a5f6525f2a028a3cc93ee4da861063076ce4c3afad48cc13530f737c78bdef",
+    "src/components/tabs/AnnualMarketTab.jsx": "a915251a63d7da636d9f2803892e84b2483eecf2bf1e64c506b3cac24ff5d4e2",
+    "src/components/tabs/AnnualContractTab.jsx": "e5d2bfc09ee408eb0b9a8d3c2a4edabf4f1a77e30cd936c552590b362e2ac6a9"
+  },
+  "realFiveSeedComparison": {
+    "scope": "Re-evaluation of existing turn37 checkpoints only; no full played-season rerun. Each baseline and fixed run used a separate Node process.",
+    "allReportsIdentical": true,
+    "rows": [
+      {
+        "seed": 20261129,
+        "market": 27,
+        "turn": 37,
+        "reportSha256": "22163ab6e34ccd0b4cb7750cc587917a4834a78ab7863a0301ebb99d1eedf7fa",
+        "formalPlans": 0,
+        "missingBasisAB": 0,
+        "missingCpuActiveAges": 0
+      },
+      {
+        "seed": 20261130,
+        "market": 26,
+        "turn": 37,
+        "reportSha256": "953a620bd16e487146d0efc0f7dfbd4e571b9c625190a181698e45b6bfef3b70",
+        "formalPlans": 0,
+        "missingBasisAB": 0,
+        "missingCpuActiveAges": 0
+      },
+      {
+        "seed": 20261201,
+        "market": 0,
+        "turn": 37,
+        "reportSha256": "a7353b1e615840ad8e13306c0872f8f3b3e6ea3d4b54352a93b8ef348bf18777",
+        "formalPlans": 0,
+        "missingBasisAB": 0,
+        "missingCpuActiveAges": 0
+      },
+      {
+        "seed": 20261202,
+        "market": 0,
+        "turn": 37,
+        "reportSha256": "0da6f8b823a54c6e2ffc79c239eff3a50823a131ed9ff7c7bb92db8471187c35",
+        "formalPlans": 0,
+        "missingBasisAB": 0,
+        "missingCpuActiveAges": 0
+      },
+      {
+        "seed": 20261203,
+        "market": 0,
+        "turn": 37,
+        "reportSha256": "32235ee380ede496af71d916815ef7438adcc3c02811239e54bf461df9214e6b",
+        "formalPlans": 0,
+        "missingBasisAB": 0,
+        "missingCpuActiveAges": 0
+      }
+    ]
+  },
+  "synthetic": {
+    "scope": "The existing separate 780-contract fixture; excluded from real-data counts.",
+    "directAndResumeSeparateProcesses": true,
+    "allSevenFinalHashesEqual": true,
+    "allSevenUnchangedFromOriginalPR": true,
+    "finalHashes": {
+      "continuationHash": "f1cd482960002034b4e33dcfb3cf124218c88921800f71ac1f93a3b791109196",
+      "contracts": "95f16a34a13b2e9f479f4484ef7c3e1a3afac8b09f663dd71e52d11544e139b4",
+      "budgets": "fe596492dd21559bfaaaec53a2eae846fcaa7fbbd7e0ab7a84c3acad50f1c286",
+      "decisions": "9a09fd4303455d70ce6c83642e99ee91811ab9d0611f8c323eaa548fc432d4f0",
+      "faPool": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "acquisitions": "8f74d46ac50846ec6fbedb1c7d83e121b5a00e42184942c3288b0dcf6347b074",
+      "careerHash": "63605fb85c296d86f46d2d2f3cdc815ddc085693777f02282c815a71c764d3cb"
+    },
+    "publication": {
+      "offerBatchRevisionDelta": 1,
+      "offerBatchGsAdopted": true,
+      "offerBatchEvidenceImported": false,
+      "firstTurnElevenCpuGsAdopted": true,
+      "offseasonTurnsWithSingleRevision": 37
+    },
+    "market": {
+      "candidateCount": 1,
+      "candidateClubEvaluations": 11,
+      "plannedOffers": 11,
+      "officialOffers": 11,
+      "continuingContracts": 715,
+      "score": 59,
+      "salaryManYen": 2000,
+      "termYears": 2,
+      "dueTurn": 3,
+      "answerTurn": 3,
+      "finalTurn": 37,
+      "accepted": 1,
+      "lost": 10,
+      "pending": 0,
+      "reservations": 0,
+      "acquisitions": 1,
+      "finalLedgerContracts": 781,
+      "humanUntouched": true,
+      "staleTurnsRejected": 37,
+      "turn38Rejected": true
+    },
+    "resume": {
+      "imported": true,
+      "checkpointWorldVerifiedBeforeImport": true,
+      "checkpointCareerVerifiedBeforeImport": true,
+      "offersRecreated": false,
+      "recordedHash": "c044a4705c3773c7f04c126b0e9bb069ab4e783c390ba461bec8862388536a68",
+      "recordedCareerHash": "63605fb85c296d86f46d2d2f3cdc815ddc085693777f02282c815a71c764d3cb"
+    },
+    "saveRetryDirect": {
+      "injectedFailure": "storage_write_failed",
+      "step": "commit_root",
+      "failedSaveAndRecoveryMs": 687.6519029999981,
+      "previousPendingWorldPreserved": true,
+      "previousCareerPreserved": true,
+      "attemptsAfterFailure": 1,
+      "retrySucceeded": true
+    },
+    "saveRetryResumed": {
+      "injectedFailure": "storage_write_failed",
+      "step": "commit_root",
+      "failedSaveAndRecoveryMs": 766.7467189999988,
+      "previousPendingWorldPreserved": true,
+      "previousCareerPreserved": true,
+      "attemptsAfterFailure": 1,
+      "retrySucceeded": true
+    },
+    "directElapsedMs": 24472.1031,
+    "resumedElapsedMs": 13961.339854999998,
+    "performanceClaim": false
+  },
+  "browser": {
+    "cases": 4,
+    "passed": 4,
+    "projects": [
+      "chromium",
+      "mobile-webkit"
+    ],
+    "viewportWidths": [
+      360,
+      390,
+      1440
+    ],
+    "beforeHead": "6439b43671eeef6a66be4eda7527b447b157c9d6",
+    "beforeHeldAssertionFailed": true,
+    "savedDecisionFieldsUnchanged": true,
+    "physicalIphoneSafari": false
+  }
+}

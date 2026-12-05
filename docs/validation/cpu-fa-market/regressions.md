@@ -20,6 +20,9 @@
 |CPU固定記録/lost履歴の改竄|cpuAcquisitionCompetition.test.js（score/回答消失/勝者不一致拒否）、economyOverwriteIssue検査|
 |checkpoint改竄拒否|checkpoint.test.js / cli.test.js（別プロセスでhash不一致を保存前に拒否）|
 |年俸0の旧市場|annualCpuMarket.test.js。保存を破棄せず候補適格で見送る（独立P2のRED→GREEN）|
+|旧A/B根拠欠落・元CPU再獲得・正常候補混在|annualCpuMarket.eligibility.test.js（実契約整理/ターン・30〜37・cold・不正world拒否）|
+|旧CPU名簿の年齢未記録|annualCpuMarket.eligibility.test.js（正式回答評価の記録不能を理由付き見送り）|
+|競争による回答保留・確認no-op抑止|AnnualMarketTab/AnnualContractTab.test.js、annual-journey.spec.js（Chromium/WebKit・cold・360/390/1440）|
 |不要な全CPU見送り再評価|annualCpuMarket.test.js（cold hit、mutable変更で再評価）。独立レビュー済み|
 
 合成fixtureは実データの供給/獲得件数へ加算しない。ブラウザー追加ケースは公開OFFの内部実ビュー/hookを使う。通常annual Worker/年度完走/実iPhoneの検証とは区別する。

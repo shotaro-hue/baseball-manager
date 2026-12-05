@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { toAnnualState } from '../../engine/contractEconomy';
 import { yearEndGrowthRenewalIssue } from '../../engine/annualYearEndGrowth';
 import { offseasonTurnGrowthIssue } from '../../engine/economyDecisions';
-import { dueAcquisitionDecisions } from '../../engine/acquisitionDecisions';
+import { acquisitionReplyAvailability } from '../../engine/acquisitionDecisions';
 import { isDecisionDue } from '../../engine/decisionClock';
 import { contractEmploymentAt } from '../../engine/contractLedger';
 import { quoteAnnualSpendingPlan } from '../../engine/annualSpending';
@@ -30,7 +30,9 @@ function contractView(gs) {
         group: isIkuseiPlayer(player) ? 'ikusei' : roster === 'farm' ? 'farm' : 'active',
         status: latest ? statusText[latest.status] : future ? '来季契約済み' : eligible ? '要対応' : '継続契約' };
     }));
-    return { entries, due: [...dueRenewalDecisions(gs), ...dueAcquisitionDecisions(gs)], rows: quoteAnnualSpendingPlan(state.spending).filter(r => r.teamId === gs.myId) };
+    const acquisitionReplies = acquisitionReplyAvailability(gs);
+    return { entries, due: [...dueRenewalDecisions(gs), ...acquisitionReplies.ready], held: acquisitionReplies.held,
+      rows: quoteAnnualSpendingPlan(state.spending).filter(r => r.teamId === gs.myId) };
   } catch { return { error: '契約データを確認できないため、更改操作を停止しています。保存データを読み直してください。' }; }
 }
 
@@ -68,14 +70,14 @@ export function AnnualContractTab({ gs, os, focusRequest }) {
   const valid = selected?.eligible && salary.trim() !== '' && Number.isSafeInteger(Number(salary))
     && validContractTerms(selected.player, Number(salary), years);
 
-  const run = async (operation, message) => {
+  const run = async (operation, message, replayMessage = '保存済みの更改を確認しました。') => {
     if (inFlight.current) return;
     inFlight.current = true; setBusy(true); setFeedback(''); setFailure(null);
     try {
       const result = await operation();
       if (!mounted.current) return;
       if (!result?.ok) { setFailure(result ?? { reason: 'economy_commit_failed' }); return; }
-      setConfirmation(null); setFeedback(result.replayed ? '保存済みの更改を確認しました。' : message);
+      setConfirmation(null); setFeedback(result.replayed ? replayMessage : message);
     } catch { if (mounted.current) setFailure({ reason: 'economy_commit_failed' }); }
     finally { inFlight.current = false; if (mounted.current) setBusy(false); }
   };
@@ -109,10 +111,10 @@ export function AnnualContractTab({ gs, os, focusRequest }) {
       {turnGrowthIssue ? <p className="decision-note">{turnGrowthIssue}</p> : growthIssue && <p className="decision-note">成長保存前は保存済みの回答待ち案件を解決するために進行できます。回答待ちがなくなったら年度末成長・要求年俸を保存してください。</p>}
       {waiting.length > 0 && <details><summary>回答予定の選手と条件を確認する</summary><ul>
         {waiting.map(d => <li key={d.proposalId}>{playerNames.get(d.playerId) ?? '選手'}（{d.kind === 'human-renewal' ? '更改' : '獲得'}）：
-          {d.dueDate ? `${d.dueDate} / ` : ''}{isDecisionDue(d, clock) ? '現在回答期日に到達' : replyTurn(d) === null ? '最終期限の確認が必要' : `第${replyTurn(d)}ターン`}
+          {d.dueDate ? `${d.dueDate} / ` : ''}{model.held.some(h => h.proposalId === d.proposalId) ? '他球団の提示を含めて検討中（ターンを進めてください）' : isDecisionDue(d, clock) ? '現在回答期日に到達' : replyTurn(d) === null ? '最終期限の確認が必要' : `第${replyTurn(d)}ターン`}
           {' · '}{money(d.request.action.salary)} / {d.request.action.years}年</li>)}
       </ul></details>}
-      <Button disabled={blocked || Boolean(turnGrowthIssue) || clock.offseasonTurn >= 37} onClick={() => run(() => os.handleAdvanceOffseasonTurn(), 'ターンと期日を迎えた回答を保存しました。')}>オフシーズンを1ターン進める</Button>
+      <Button disabled={blocked || Boolean(turnGrowthIssue) || clock.offseasonTurn >= 37} onClick={() => run(() => os.handleAdvanceOffseasonTurn(), 'オフのターンを進めて保存しました。回答結果は各交渉の状態で確認してください。')}>オフシーズンを1ターン進める</Button>
       {clock.offseasonTurn >= 37 && <p className="decision-note">最終回答ターンに到達しました。届いた回答と未判断の選手を確認してください。次の市場工程への進行は現在準備中です。</p>}
     </section>}
     {clock.phase === 'offseason' && <section aria-label="CPU球団の契約整理">
@@ -130,7 +132,8 @@ export function AnnualContractTab({ gs, os, focusRequest }) {
       ? '保存済みの更改を画面へ反映できませんでした。復旧してから操作してください。'
       : '更改を保存できませんでした。条件は入力欄に残っています。再試行してください。')}</p>}
     {recovery && <Button disabled={busy} onClick={() => run(() => gs.recoverEconomyCommand(), '保存済みの更改を復旧しました。')}>保存済みの更改を復旧する</Button>}
-    {model.due.length > 0 && <Button disabled={blocked} onClick={() => run(() => os.handleResolveRenewals(), '届いた回答を保存しました。')}>届いた回答を確認する</Button>}
+    {model.due.length > 0 && <Button disabled={blocked} onClick={() => run(() => os.handleResolveRenewals(), '届いた回答を保存しました。',
+      '現在、確定できる回答はありません。回答待ちの交渉は日程・ターンの進行後に確認してください。')}>届いた回答を確認する</Button>}
     <div className="decision-layout"><section className="decision-list" ref={focus.list} aria-label="所属選手の契約一覧">
       <PlayerList entries={model.entries} selectedId={selectedId} onSelect={select} actionLabel="の契約を確認" suspended={mobileDetail} />
     </section><section className="decision-detail" aria-label="選んだ選手の契約条件">

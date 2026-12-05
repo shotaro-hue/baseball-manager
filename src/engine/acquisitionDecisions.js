@@ -1,8 +1,7 @@
-import { calcPlayerDemand, evaluateRenewalOffer } from './contract';
 import { contractEconomyMode, reduceEconomyCommand, toAnnualState } from './contractEconomy';
 import { createSeasonContract } from './seasonContract';
 import { isIkuseiPlayer } from './rosterCapacity';
-import { validateMarketPlayer } from './annualAcquisitions';
+import { validateMarketPlayer, acquisitionDecisionPlayerIssue, evaluateAcquisitionOffer } from './annualAcquisitions';
 import { economyRandomContext } from './economyRandom';
 import { replyTiming, isDecisionDue } from './decisionClock';
 
@@ -44,6 +43,29 @@ export function dueAcquisitionDecisions(world) {
   const e = world.contractEconomy;
   return (e?.decisions ?? []).filter(d => isAcquisition(d)
     && d.status === 'pending' && due(d, e.clock));
+}
+
+function rankedMarketOffers(world, playerId) {
+  const e = world.contractEconomy;
+  const tie = d => economyRandomContext(e.randomRoot,
+    { saveId: world.saveId, epoch: e.epoch, season: d.season, subjectId: d.playerId,
+      operationId: JSON.stringify([e.engine.spending.reservations.find(h => h.proposal.id === d.proposalId)?.proposal.marketEntry.id, d.teamId]) },
+    'fa-market-choice').random();
+  return e.decisions.filter(d => isAcquisition(d) && d.status === 'pending' && d.playerId === playerId
+    && d.willAccept && !expired(d, e.clock))
+    .sort((a,b) => b.score-a.score || tie(b)-tie(a) || stable(a.teamId).localeCompare(stable(b.teamId)));
+}
+
+// Read-only UI guidance from the same ordering as resolution. A saved due time
+// is still honoured, but a stronger offer may be awaiting its promised reply.
+export function acquisitionReplyAvailability(world) {
+  const ready = [], held = [], best = new Map(), clock = world.contractEconomy?.clock;
+  for (const d of dueAcquisitionDecisions(world)) {
+    if (!best.has(d.playerId)) best.set(d.playerId, rankedMarketOffers(world, d.playerId)[0]);
+    const winner = best.get(d.playerId);
+    (d.willAccept && !expired(d, clock) && winner && !due(winner, clock) ? held : ready).push(d);
+  }
+  return { ready, held };
 }
 
 function withDecision(world, d) {
@@ -164,22 +186,13 @@ function reduceRequest(world, request, cpu, publicationRevision) {
       if (!player || !team || existing?.proposalId !== a.replaceProposalId) fail('市場選手・差替対象を確認してください。');
       if (existing && due(existing, clock)) fail('回答期日に到達しています。先に回答を確定してください。');
       const entry = validateMarketPlayer(player);
-      if (['A', 'B'].includes(entry.compensationRank) && !entry.compensationBasis) fail('FA補償の根拠が未記録のため提示できません。');
-      // Historical performance belongs to the source club, never the bidder.
-      const assessed = { ...player, ...(player.marketLastStats ? { stats: player.marketLastStats } : {}) };
-      const demand = calcPlayerDemand(assessed, { year: world.year, teams: world.teams,
-        team: world.teams.find(t => t.id === entry.originTeamId),
+      const issue = acquisitionDecisionPlayerIssue(player);
+      if (issue) fail(issue.error);
+      const { demand, evaluation, score } = evaluateAcquisitionOffer(player, { salary: a.salary, years: a.years }, team, {
+        year: world.year, teams: world.teams,
         awards: world.seasonHistory?.awards?.find(x => x.year === world.year),
-        championship: world.seasonHistory?.championships?.find(x => x.year === world.year) });
-      // evalOffer uses a stable wins sort. Put this bidder first among ties
-      // so every club receives the shared rank (1 + clubs with more wins),
-      // rather than rewarding its ID/input position. Saved scores stay fixed.
-      const preferenceTeams = [team, ...world.teams.filter(t => t.id !== team.id)];
-      const evaluation = evaluateRenewalOffer(assessed, { salary: a.salary, years: a.years }, team, preferenceTeams, demand);
-      const score = evaluation.score;
-      if (!Number.isFinite(player.salary) || player.salary <= 0 || !evaluation.valid || !Number.isInteger(score) || score < 0 || score > 100
-        || !(demand.demandSalary > 0) || !Number.isFinite(demand.demandSalary)
-        || !(demand.minAcceptSalary > 0) || !Number.isFinite(demand.minAcceptSalary)) fail('選手の年俸評価に必要な情報を確認してください。');
+        championship: world.seasonHistory?.championships?.find(x => x.year === world.year),
+      });
       const proposalId = decisionId(savedRequest);
       const proposal = { id: proposalId, type: 'sign', teamId, offeredDate: clock.date, marketEntry: entry,
         effectiveDate: clock.phase === 'offseason' ? `${world.year + 1}-02-01` : clock.date,
@@ -244,15 +257,10 @@ function resolveMarketReplies(world) {
       if (expired(d, clock)) finish(d, 'expired', '登録期限または回答期限を過ぎています。');
       else if (!d.willAccept) finish(d, 'rejected');
     }
-    const tie = d => economyRandomContext(world.contractEconomy.randomRoot,
-      { saveId: world.saveId, epoch: world.contractEconomy.epoch, season: d.season,
-        subjectId: d.playerId, operationId: JSON.stringify([world.contractEconomy.engine.spending.reservations.find(h => h.proposal.id === d.proposalId)?.proposal.marketEntry.id, d.teamId]) },
-      'fa-market-choice').random();
     // All participants share the saved score; CPU/human and processing order
     // receive no bonus. The stable tie stream never depends on revision.
     for (;;) {
-      const offers = pending().filter(d => d.willAccept && !expired(d, clock))
-        .sort((a,b) => b.score-a.score || tie(b)-tie(a) || stable(a.teamId).localeCompare(stable(b.teamId)));
+      const offers = rankedMarketOffers(next, playerId);
       const best = offers[0];
       if (!best || !due(best, clock)) break;
       finish(best, 'accepted');

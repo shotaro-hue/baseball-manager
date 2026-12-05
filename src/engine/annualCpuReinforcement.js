@@ -3,7 +3,7 @@ import { nextAnnualRosters } from './annualNextRosters';
 import { createSeasonContract } from './seasonContract';
 import { projectAnnualState, createAnnualAcquisitionPreview } from './annualTransactions';
 import { quoteAnnualSpendingPlan, snapshotAnnualSpendingProposals } from './annualSpending';
-import { validateMarketPlayer } from './annualAcquisitions';
+import { validateMarketPlayer, acquisitionDecisionPlayerIssue, evaluateAcquisitionOffer } from './annualAcquisitions';
 import { ownedPlayers, isIkuseiPlayer } from './renewalRules';
 import { ownedDraftCurrent } from './draftReports';
 import { evaluateOrganizationNeeds } from './organizationNeeds';
@@ -95,8 +95,10 @@ function candidateFor(state,team,p,needs,preview,{priorProposals=[],reserveRows,
   const value=additionValue(team,p,needs),attempts=[];
   const result={playerId:p.id,teamId:team.id,name:p.name??String(p.id),...value,attempts,status:'skip'};
   if(state.spending.reservations.some(h=>h.kind==='offer'&&h.proposal.teamId===team.id&&h.proposal.contract.playerId===p.id))return {...result,reasons:['pending-offer']};
-  if(!Number.isSafeInteger(p.salary)||p.salary<=0)return {...result,status:'constrained',reasons:['market-salary-missing']};
+  if(!Number.isSafeInteger(p.salary))return {...result,status:'constrained',reasons:['market-salary-missing']};
   try {validateMarketPlayer(p);}catch(e){return {...result,status:'constrained',reasons:[e.message]};}
+  const issue=acquisitionDecisionPlayerIssue(p);
+  if(issue)return {...result,status:'constrained',reasons:[issue.reason]};
   const years=!isIkuseiPlayer(p)&&p.age<=28&&(value.currentGain>=10||value.futureGain>=10)?[2,1]:[1];
   for(const term of years) {
     const proposal=proposalFor(state,team,p,term);
@@ -107,6 +109,10 @@ function candidateFor(state,team,p,needs,preview,{priorProposals=[],reserveRows,
     Object.assign(result,{proposal,annualCosts,compensation,totalSalaryManYen:proposal.contract.annualSalaryManYen*term});
     result.score=acquisitionScore(value.value,proposal,compensation);
     if(!value.reasons.length||result.score<=0)return {...result,reasons:['no-marginal-upgrade']};
+    try {
+      evaluateAcquisitionOffer(p,{salary:proposal.contract.annualSalaryManYen,years:term},state.teams.find(t=>t.id===team.id),
+        {year:state.season,teams:state.teams});
+    }catch{return {...result,status:'constrained',reasons:['offer-evaluation-unavailable']};}
     const slots=MAX_SHIHAKA_TOTAL-ownedPlayers(team).filter(p=>!isIkuseiPlayer(p)).length-team.nextRoster.reservedControlledPlayerIds.length;
     if(!isIkuseiPlayer(p)&&slots<=0)return {...result,status:'constrained',reasons:[...value.reasons,'roster-full-with-reservations']};
     const assigned={...team,players:team.players.map(p=>({...p,pos:planningRole(p)})),farm:team.farm.map(p=>({...p,pos:planningRole(p)}))};

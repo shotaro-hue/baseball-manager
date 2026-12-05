@@ -5,8 +5,8 @@ import React from 'react';
 import { act, create } from 'react-test-renderer';
 import { afterEach, expect, it, vi } from 'vitest';
 import { AnnualContractTab } from './AnnualContractTab';
-import { acquisitionFixture } from '../../engine/__tests__/fixtures/acquisitionWorld';
-import { reduceAcquisitionRequest, acquisitionRequest } from '../../engine/acquisitionDecisions';
+import { acquisitionFixture, acquisitionClock } from '../../engine/__tests__/fixtures/acquisitionWorld';
+import { reduceAcquisitionRequest, reduceCpuAcquisitionOffer, acquisitionRequest } from '../../engine/acquisitionDecisions';
 import { renewalFixture } from '../../engine/__tests__/fixtures/renewalWorld';
 import { renewalRequest, reduceRenewalRequest } from '../../engine/renewalDecisions';
 import HubContentRouter from '../hub/HubContentRouter';
@@ -169,6 +169,19 @@ it('resolves overdue acquisition-only promises from an old beyond-deadline contr
  const resolve=vi.fn(async()=>({ok:true}));setup(state(pending),{handleResolveRenewals:resolve});
  expect(text(view.root)).toContain('現在回答期日に到達');expect(button('届いた回答を確認する')).toBeTruthy();
  await act(async()=>{await button('届いた回答を確認する').props.onClick();});expect(resolve).toHaveBeenCalledTimes(1);
+});
+
+it('guides a competition-held acquisition to the next turn without a no-op confirmation on the contract screen', () => {
+ let w=acquisitionFixture({phase:'offseason',date:'2026-12-01'});
+ w=reduceAcquisitionRequest(w,acquisitionRequest(w,{type:'offer',playerId:'free',salary:10000,years:1})).world;
+ w=acquisitionClock(w,'2026-12-01',2);
+ const cpu=reduceCpuAcquisitionOffer(w,acquisitionRequest(w,{type:'offer',teamId:1,playerId:'free',salary:12000,years:3}));
+ expect(cpu.ok,cpu.error).toBe(true);
+ w=acquisitionClock(cpu.world,'2026-12-01',cpu.world.contractEconomy.decisions[0].dueTurn);
+ setup(state(w),{});
+ expect(Boolean(button('届いた回答を確認する'))).toBe(false);
+ expect(text(view.root)).toContain('他球団の提示を含めて検討中');
+ expect(button('オフシーズンを1ターン進める').props.disabled).toBe(false);
 });
 
 it('blocks native empty turns before growth and keeps the growth route available',()=>{

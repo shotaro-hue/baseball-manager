@@ -2,6 +2,69 @@ import { test, expect } from '@playwright/test';
 import { loadFixture, startNewGame, runSingle, saveHub, reloadAndLoad, readSave, waitSaveIdle } from './helpers/progression';
 import { annualSnapshot, progressAnnualBatch, finishAnnualOffseason, prepareAnnualOpeningRoster } from './helpers/annual-journey';
 
+test('annual journey market explains competition-held replies without a no-op confirmation after cold reload', async ({ page }, testInfo) => {
+  await page.route('https://fonts.googleapis.com/**', route => route.fulfill({
+    status: 200, contentType: 'text/css', body: '/* offline progression test */',
+  }));
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  await page.goto('/');
+  const saved = await page.evaluate(async () => {
+    const { acquisitionFixture, acquisitionClock } = await import('/baseball-manager/src/engine/__tests__/fixtures/acquisitionWorld.js');
+    const { acquisitionRequest, reduceAcquisitionRequest, reduceCpuAcquisitionOffer } = await import('/baseball-manager/src/engine/acquisitionDecisions.js');
+    const { saveGame } = await import('/baseball-manager/src/engine/saveload.js');
+    let w = acquisitionFixture({ phase: 'offseason', date: '2026-12-01' });
+    const human = reduceAcquisitionRequest(w, acquisitionRequest(w, { type: 'offer', playerId: 'free', salary: 10000, years: 1 }));
+    if (!human.ok) throw Error(human.error);
+    w = acquisitionClock(human.world, '2026-12-01', 2);
+    const cpu = reduceCpuAcquisitionOffer(w, acquisitionRequest(w, { type: 'offer', teamId: 1, playerId: 'free', salary: 12000, years: 3 }));
+    if (!cpu.ok) throw Error(cpu.error);
+    w = acquisitionClock(cpu.world, '2026-12-01', human.world.contractEconomy.decisions[0].dueTurn);
+    if (!(await saveGame(w)).ok) throw Error('held competition save failed');
+    return w.contractEconomy.decisions;
+  });
+  expect(saved[1].dueTurn).toBeGreaterThan(saved[0].dueTurn);
+  const mount = () => page.evaluate(async () => {
+    const { loadGame } = await import('/baseball-manager/src/engine/saveload.js');
+    const { mountAcquisitionView } = await import('/baseball-manager/tests/helpers/acquisition-hook-harness.jsx');
+    window.competitionHarness = mountAcquisitionView(await loadGame(), { offseason: true });
+  });
+  await mount();
+  await page.getByRole('button', { name: '市場選手の交渉を確認', exact: true }).click();
+  const detail = page.getByRole('region', { name: '選んだ候補の提示条件', exact: true });
+  for (const [width, height] of [[360, 800], [390, 844], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await expect(detail).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await testInfo.attach(`cpu-market-held-${width}`, { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
+  }
+  await expect(detail).toContainText('他球団の提示を含めて検討中');
+  await expect(detail).toContainText(`当初の回答予定：オフ第${saved[0].dueTurn}ターン`);
+  await expect(detail).toContainText('オフのターンを進める');
+  await expect(detail).not.toContainText('1.20億円');
+  await expect(detail.getByRole('spinbutton', { name: '提示年俸（万円）', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: '届いた回答を確認する', exact: true })).toHaveCount(0);
+  expect((await readSave(page)).contractEconomy.decisions).toEqual(saved);
+  await page.reload(); await mount();
+  await page.getByRole('button', { name: '市場選手の交渉を確認', exact: true }).click();
+  await expect(detail).toContainText('他球団の提示を含めて検討中');
+  expect((await readSave(page)).contractEconomy.decisions).toEqual(saved);
+  const result = await page.evaluate(async () => {
+    const { offseasonTurnRequest } = await import('/baseball-manager/src/engine/economyDecisions.js');
+    const gs = window.competitionHarness.current();
+    return gs.commitOffseasonTurnRequest(offseasonTurnRequest(gs), gs.getProgressSessionToken());
+  });
+  expect(result.ok).toBe(true);
+  await waitSaveIdle(page);
+  await expect(detail).toContainText('獲得競争で敗北');
+  const resolved = (await readSave(page)).contractEconomy;
+  expect(resolved.decisions.map(d => d.status)).toEqual(['lost', 'accepted']);
+  expect(resolved.decisions.map(d => d.dueTurn)).toEqual(saved.map(d => d.dueTurn));
+  expect(resolved.engine.spending.reservations).toHaveLength(0);
+  expect(errors).toEqual([]);
+});
+
 test('annual journey internal CPU market competition keeps the losing human offer after UI turns and cold reload', async ({ page }, testInfo) => {
   // This synthetic internal fixture uses the existing real views/hooks/storage.
   // Annual App resume remains gated off; real generated annual CLI runs are a

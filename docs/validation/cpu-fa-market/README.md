@@ -1,5 +1,7 @@
 # GM-01 正式CPU FA市場・獲得競争
 
+2026-12-05: [PR #571の旧セーブ適格条件・回答保留レビュー修正と検証](review-fixes.md)。実5seed評価hash/合成競争hashは修正前後一致。
+
 起点main 03697252 (#570)、着手時に未マージPRなし。schemaVersion1 / DB5 / annual公開OFF / legacy維持。一般公開のannual年度運営の完成とは区別する。
 
 ## 接続
