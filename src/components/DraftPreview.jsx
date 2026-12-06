@@ -6,7 +6,7 @@ import {draftClassSummary,draftReport,publicDraftTier,startDraftEvaluation} from
 import {rankDraftProspects,forecastDraft} from '../engine/draftRules';
 import {analyzeTeamNeeds} from '../engine/trade';
 
-export default function DraftPreviewScreen({teams,myId,year,pool,rules,endedTeams,draftAllocation,onAllocationChange,onStart,startLabel,savedState,onStateChange,evaluation,onEvaluationChange}) {
+export default function DraftPreviewScreen({teams,myId,year,pool,rules,endedTeams,draftAllocation,onAllocationChange,onStart,startLabel,savedState,onStateChange,evaluation,onEvaluationChange,commitStart=false,startDisabled=false}) {
   const {session,update}=useDraftEvaluation({teams,myId,year,pool,draftAllocation,savedState,evaluation,onEvaluationChange});
   const [tab,setTab]=useState(savedState?.tab || 'overview'),[candidateView,setCandidateView]=useState(savedState?.candidateView || {});
   useLayoutEffect(()=>{onStateChange?.({tab,candidateView,...(!onEvaluationChange?{evaluation:session}:{})});},[tab,candidateView,session,onStateChange]);
@@ -25,6 +25,6 @@ export default function DraftPreviewScreen({teams,myId,year,pool,rules,endedTeam
     {tab==='rec'&&<DraftCandidates pool={pool} session={session} rankings={rankings} forecast={forecast} savedState={candidateView} onStateChange={setCandidateView} readOnly/>}
     {tab==='alloc'&&<section className="draft-panel draft-budget"><h2>スカウト予算配分</h2><p>会議開始時に自動調査の対象を確定します。追加調査5ポイントは1位から最終指名まで通算です。</p><label>投手 {allocation.pitcher}% · 野手 {allocation.batter}%<input aria-label="投手スカウト配分" type="range" min="10" max="90" step="5" disabled={!canAllocate} value={allocation.pitcher} onChange={e=>{const pitcher=Number(e.target.value);onAllocationChange?.({pitcher,batter:100-pitcher});}}/></label>
       {['pitcher','batter'].map(key=><p key={key}>{key==='pitcher'?'投手':'野手'}の自動調査：{Math.round(allocation[key]/100*8)}人 · 精度の目安 ±{Math.round(10*(1-allocation[key]/200))}</p>)}<p className="draft-muted">会議開始後は配分を固定します。候補人数が予定数より少ない場合は、その人数まで調査します。</p></section>}
-    <div className="draft-actions"><Button onClick={()=>{update(s=>startDraftEvaluation(s,pool,allocation));onStart?.();}}>{startLabel || 'ドラフト会議を開始する'}</Button></div>
+    <div className="draft-actions"><Button disabled={startDisabled} onClick={()=>{if(!commitStart)update(s=>startDraftEvaluation(s,pool,allocation));onStart?.();}}>{startLabel || 'ドラフト会議を開始する'}</Button></div>
   </div></div>;
 }

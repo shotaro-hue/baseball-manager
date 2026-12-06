@@ -9,23 +9,23 @@ import { draftContractSalary } from './draftSalary';
 ═══════════════════════════════════════════════ */
 
 /** prospectType を確率で抽選する */
-function pickProspectType() {
-  const r = rng(1, 100);
+function pickProspectType(context) {
+  const r = rng(1, 100, context);
   if (r <= PROSPECT_TYPE_WEIGHTS.高卒) return '高卒';
   if (r <= PROSPECT_TYPE_WEIGHTS.高卒 + PROSPECT_TYPE_WEIGHTS.大卒) return '大卒';
   return '社会人';
 }
 
 /** prospectType から entryAge を決定する */
-function entryAgeFromType(type) {
+function entryAgeFromType(type, context) {
   const val = PROSPECT_ENTRY_AGE[type];
-  return Array.isArray(val) ? rng(val[0], val[1]) : val;
+  return Array.isArray(val) ? rng(val[0], val[1], context) : val;
 }
 
 /** prospectType から即戦力スコア（readinessScore）を決定する */
-function readinessFromType(type) {
+function readinessFromType(type, context) {
   const [min, max] = PROSPECT_READINESS_RANGE[type];
-  return rng(min, max);
+  return rng(min, max, context);
 }
 
 export function draftOverallComment(pool) {
@@ -65,18 +65,18 @@ export function recommendForTeam(team, pool) {
     .slice(0, 5);
 }
 
-export function initDraftPool() {
+export function initDraftPool(_team, context) {
   const pitPos = [...Array(32)].map(() => "先発")
     .concat([...Array(27)].map(() => "中継ぎ"))
     .concat([...Array(21)].map(() => "抑え"));  // 80 slots
   const raw = Array.from({ length: DRAFT_POOL_SIZE }, (_, i) => {
     const isPitch = i < pitPos.length;
-    const prospectType = pickProspectType();
-    const age = entryAgeFromType(prospectType);
-    const q = rng(40, 78);
-    const p = makePlayer(isPitch ? pitPos[i] : POSITIONS[i % 8], q, isPitch, age);
+    const prospectType = pickProspectType(context);
+    const age = entryAgeFromType(prospectType, context);
+    const q = rng(40, 78, context);
+    const p = makePlayer(isPitch ? pitPos[i] : POSITIONS[i % 8], q, isPitch, age, false, context);
     p.prospectType = prospectType;
-    p.readinessScore = readinessFromType(prospectType);
+    p.readinessScore = readinessFromType(prospectType, context);
     return p;
   });
   // Old direct-scout reports are archival records, not eligible draft entrants.

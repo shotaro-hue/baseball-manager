@@ -22,7 +22,7 @@ import { MIN_SALARY_SHIHAKA, MAX_SHIHAKA_TOTAL } from '../constants';
 import { createSeasonContract, contractSeasonsRemaining } from './seasonContract';
 import { contractEmploymentAt, contractEmploymentsAt, snapshotContractLedger, applyContractLedgerAction } from './contractLedger';
 import { quoteAnnualSpendingPlan, assessAnnualSpendingChange, reserveContractProposal,
-  commitContractReservation, snapshotAnnualSpendingProposals, cancelContractReservation } from './annualSpending';
+  commitContractReservation, snapshotAnnualSpendingProposals, snapshotAnnualProposal, cancelContractReservation } from './annualSpending';
 import { parseContractDate, registrationDateAllowed } from './contractCalendar';
 import { ownedPlayers, validContractTerms } from './renewalRules';
 import { evaluateRosterCapacity, isIkuseiPlayer } from './rosterCapacity';
@@ -122,6 +122,18 @@ function commandFor(input) {
   return c;
 }
 
+function checkedDraftCapacity(state, team, pendingAcquisitions, pendingPersonnel) {
+  const capacity = evaluateRosterCapacity(team, { ...faPersonnelCapacityContext(state), teams: state.teams });
+  const pendingCount = pendingAcquisitions.filter(h => h.proposal.teamId === team.id && !isIkuseiPlayer(h.player)).length
+    + pendingPersonnel.filter(m => m.teamId === team.id).length;
+  if (!capacity.ok || capacity.overBy || capacity.controlledCount + capacity.acceptedPickCount + pendingCount > MAX_SHIHAKA_TOTAL)
+    fail('加入待ちを含む支配下登録枠を確認してください。');
+  return {...capacity,pendingControlledCount:pendingCount,remainingSlots:Math.max(0,capacity.remainingSlots-pendingCount)};
+}
+export function annualDraftCapacity(state,teamId) {
+  const team=state.teams.find(t=>t.id===teamId);if(!team)fail('球団名簿を確認してください。');
+  return checkedDraftCapacity(state,team,inspectAnnualAcquisitions(state),inspectFaPersonnelMoves(state));
+}
 function inspect(state) {
   if (!state || ![1, 2].includes(state.version) || !Array.isArray(state.teams) || !Array.isArray(state.faPool)
     || !Array.isArray(state.transactions) || !Array.isArray(state.rosterRequirements)
@@ -172,11 +184,7 @@ function inspect(state) {
       if (!validId(p?.id) || playerKeys.has(String(p.id))) fail('選手の所属が重複または無効です。');
       playerKeys.add(String(p.id)); players.set(p.id, p); owners.set(p.id, team.id);
     }
-    const capacity = evaluateRosterCapacity(team, { ...faPersonnelCapacityContext(state), teams: state.teams });
-    const pendingCount = pendingAcquisitions.filter(h => h.proposal.teamId === team.id && !isIkuseiPlayer(h.player)).length
-      + pendingPersonnel.filter(m => m.teamId === team.id).length;
-    if (!capacity.ok || capacity.overBy || capacity.controlledCount + capacity.acceptedPickCount + pendingCount > MAX_SHIHAKA_TOTAL)
-      fail('加入待ちを含む支配下登録枠を確認してください。');
+    const capacity = checkedDraftCapacity(state, team, pendingAcquisitions, pendingPersonnel);
     for (const p of [...capacity.acceptedPicks, ...capacity.acceptedDevelopmentPicks]) {
       if (acceptedRookies.has(p.id)) fail('同じ新人が複数球団で受諾済みになっています。');
       acceptedRookies.set(p.id, { player: p, teamId: team.id });
@@ -466,7 +474,19 @@ function acceptedRookie(state, teamId, playerId) {
   return { team, player };
 }
 
-function rookieCandidate(state, c) {
+function validateRookieReservationSubject(state,p) {
+  const terms=p.contract;
+  const { player } = acceptedRookie(state, p.teamId, terms.playerId);
+  const registrationType = isIkuseiPlayer(player) ? 'development' : 'controlled';
+  if (state.phase !== 'offseason' || terms.purpose !== 'acquisition' || terms.agreementPhase !== 'offseason'
+    || terms.signedSeason !== state.season || terms.startSeason !== state.season + 1
+    || p.effectiveDate !== yearStart(terms.startSeason) || terms.termYears !== 1
+    || terms.registrationType !== registrationType || !validContractTerms(player, terms.annualSalaryManYen, terms.termYears))
+    fail('新人の翌年度契約・区分・年俸・効力日を確認してください。');
+  return player;
+}
+
+function rookieCandidate(state, c, project = withFloors, snapshot = value => value) {
   if (c.type === 'join-rookie') {
     const p = state.spending.reservations.find(h => h.kind === 'rookie' && h.proposal.id === c.proposalId)?.proposal;
     if (!p) fail('入団する新人の有効な契約留保が見つかりません。');
@@ -487,17 +507,11 @@ function rookieCandidate(state, c) {
   }
   if (c.type === 'reserve-rookie') {
     const p = c.proposal, terms = p.contract;
-    const { player } = acceptedRookie(state, p.teamId, terms.playerId);
-    const registrationType = isIkuseiPlayer(player) ? 'development' : 'controlled';
-    if (state.phase !== 'offseason' || terms.purpose !== 'acquisition' || terms.agreementPhase !== 'offseason'
-      || terms.signedSeason !== state.season || terms.startSeason !== state.season + 1
-      || p.effectiveDate !== yearStart(terms.startSeason) || terms.termYears !== 1
-      || terms.registrationType !== registrationType || !validContractTerms(player, terms.annualSalaryManYen, terms.termYears))
-      fail('新人の翌年度契約・区分・年俸・効力日を確認してください。');
+    validateRookieReservationSubject(state,p);
     if (state.spending.resolvedReservations.some(h => h.proposal.id === p.id)
       || state.spending.reservations.some(h => h.proposal.id === p.id || h.proposal.contract.playerId === terms.playerId))
       fail('提示済みまたは解決済みの新人契約を重複留保できません。');
-    return { ...state, spending: reserveAnnualProposal(state, 'rookie', p) };
+    return { ...state, spending: reserveAnnualProposal(state, 'rookie', p, undefined, project, snapshot) };
   }
   if (!['offseason', 'preseason'].includes(state.phase)) fail('新人の辞退はオフまたは開幕前に確定してください。');
   const { player } = acceptedRookie(state, c.teamId, c.playerId);
@@ -742,6 +756,111 @@ export function createAnnualAcquisitionPreview(input) {
       return { ok: true, rows: structuredClone(quoteAnnualSpendingPlan(state.spending)), replayed: false };
     } catch (error) { return { ok: false, error: error.message }; }
   } };
+}
+
+// Read-only draft batch: inspect the unchanged official world once. Native
+// reservation, roster-floor and aggregate spending admission remain shared.
+export function createAnnualRookiePreview(input) {
+  const isolated=structuredClone(input),{state:checked,teams,players}=inspect({...isolated,spending:snapshotAnnualSpendingProposals(isolated.spending)});
+  const pendingAcquisitions=inspectAnnualAcquisitions(checked),pendingPersonnel=inspectFaPersonnelMoves(checked);
+  const proposalCache=new Map();
+  function evaluate(draftContext,proposals,spending=checked.spending) {
+    try {
+      const capacities=new Map(),project=s=>withRosterFloors(s,teams,players,capacities);
+      const updated={...checked,spending,draftContext},seen=new Set();
+      for(const team of updated.teams) {
+        const capacity=checkedDraftCapacity(updated,team,pendingAcquisitions,pendingPersonnel);
+        capacities.set(team.id,capacity);
+        for(const p of [...capacity.acceptedPicks,...capacity.acceptedDevelopmentPicks]) {
+          if(seen.has(p.id))fail('同じ新人が複数球団で受諾済みになっています。');seen.add(p.id);
+        }
+      }
+      const before=project(updated);let after=before;
+      for(const proposal of proposals) {
+        const c=commandFor({id:JSON.stringify(['rookie-quote',proposal.id]),type:'reserve-rookie',proposal});
+        const key=stable(c.proposal);
+        if(!proposalCache.has(key)) {
+          if(proposalCache.size>=256)proposalCache.delete(proposalCache.keys().next().value);
+          proposalCache.set(key,snapshotAnnualProposal(c.proposal));
+        }
+        after=rookieCandidate(after,{...c,proposal:proposalCache.get(key)},project,snapshotAnnualSpendingProposals);
+      }
+      after=project(after);
+      const q=assessTransactionSpending(before,after,'spend',false);
+      if(!q.ok)fail(q.error);return {ok:true,rows:q.rows,spending:snapshotAnnualSpendingProposals(after.spending)};
+    } catch(error){return {ok:false,error:error.message};}
+  }
+
+
+  // Operation-local candidates only. A later nomination adds one liability to
+  // the last admitted immutable candidate instead of replaying the entire class.
+  // Full pool/assignment identity is in the key; source ledger/policy is isolated.
+  const candidates=new Map(),sourceHolds=new Set(checked.spending.reservations.map(h=>h.proposal.id));
+  const contextKey=c=>stable({pool:c.draftPool,drafted:c.drafted,confirmedPicks:c.confirmedPicks});
+  const remember=(key,spending)=>{if(candidates.size>=64)candidates.delete(candidates.keys().next().value);candidates.set(key,spending);};
+  const result=q=>q.ok?{ok:true,rows:structuredClone(q.rows)}:{ok:false,error:q.error};
+  return {quote(draftContext,proposals){return result(evaluate(draftContext,proposals));},
+    quoteIncremental(previous,next,proposals) {
+      try {
+      if(new Set(proposals.map(p=>p.id)).size!==proposals.length || proposals.some(p=>sourceHolds.has(p.id)))
+        return result(evaluate(next,proposals));
+      const previousKey=contextKey(previous),nextKey=contextKey(next);
+      const currentTerms=new Map(proposals.map(p=>[p.id,stable(p)]));
+      let spending=candidates.get(previousKey);
+      if(!spending) {
+        try {
+        const acceptedIds=new Set();
+        for(const team of checked.teams) {
+          const c=checkedDraftCapacity({...checked,draftContext:previous},team,pendingAcquisitions,pendingPersonnel);
+          for(const p of [...c.acceptedPicks,...c.acceptedDevelopmentPicks])acceptedIds.add(p.id);
+        }
+        const q=evaluate(previous,proposals.filter(p=>acceptedIds.has(p.contract.playerId)));
+        if(!q.ok)return result(evaluate(next,proposals));spending=q.spending;remember(previousKey,spending);
+        }catch{return result(evaluate(next,proposals));}
+      }
+      // Removal, corrected terms or a changed assignment must start again from
+      // the formal source; no stale hypothetical hold survives a changed input.
+      const compatible=spending.reservations.every(h=>{
+        if(sourceHolds.has(h.proposal.id))return true;
+        if(currentTerms.get(h.proposal.id)!==stable(h.proposal))return false;
+        try{validateRookieReservationSubject({...checked,draftContext:next},h.proposal);return true;}catch{return false;}
+      });
+      const ids=new Set(spending.reservations.map(h=>h.proposal.id));
+      const q=compatible?evaluate(next,proposals.filter(p=>!ids.has(p.id)),spending):evaluate(next,proposals);
+      if(q.ok)remember(nextKey,q.spending);return result(q);
+      }catch(error){return {ok:false,error:error.message};}
+    }};
+}
+
+// Native rookie-only batch. No world/revision is published by this helper.
+// Same domain/floor/spending admission per child; full inspection at both ends.
+export function createAnnualRookieBatch(input) {
+  const isolated=structuredClone(input), inspected=inspect({...isolated,spending:snapshotAnnualSpendingProposals(isolated.spending)});
+  const {players}=inspected;
+  const pendingAcquisitions=inspectAnnualAcquisitions(inspected.state),pendingPersonnel=inspectFaPersonnelMoves(inspected.state);
+  let state=inspected.state,capacityContext,capacities;
+  const project=s=>{
+    if(capacityContext!==s.draftContext) {
+      capacityContext=s.draftContext;capacities=new Map();const seen=new Set();
+      for(const team of s.teams) {
+        const c=checkedDraftCapacity(s,team,pendingAcquisitions,pendingPersonnel);capacities.set(team.id,c);
+        for(const p of [...c.acceptedPicks,...c.acceptedDevelopmentPicks]){if(seen.has(p.id))fail('同じ新人が複数球団で受諾済みになっています。');seen.add(p.id);}
+      }
+    }
+    return withRosterFloors(s,new Map(s.teams.map(t=>[t.id,t])),players,capacities);
+  };
+  state=project(state);
+  return { apply(command,draftContext=state.draftContext) {
+    try {
+      const c=commandFor(command);if(!['reserve-rookie','decline-rookie'].includes(c.type))fail('新人一括処理の子取引が不正です。');
+      if(state.transactions.some(t=>t.id===c.id))fail('新人の子取引IDが重複しています。');
+      const before=project({...state,draftContext});
+      const after=project(rookieCandidate(before,c,project,snapshotAnnualSpendingProposals));
+      const q=assessTransactionSpending(before,after,'spend',false);if(!q.ok)fail(q.error);
+      state={...after,spending:snapshotAnnualSpendingProposals(after.spending),transactions:[...after.transactions,{id:c.id,signature:stable(c)}]};
+      return {ok:true,state};
+    }catch(error){return {ok:false,state,error:error.message};}
+  }, finish() {return withFloors(state);} };
 }
 
 export function quoteAnnualTransaction(state, command) {

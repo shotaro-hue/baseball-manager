@@ -1,3 +1,4 @@
+import { annualDraftRequest, annualRookieProgress } from '../engine/annualDraft';
 import { compensationRequest, faCompensationProgress } from '../engine/annualFaCompensation';
 import { cpuContractsRequest, cpuContractsId } from '../engine/annualCpuContracts';
 import { offseasonTurnRequest } from '../engine/economyDecisions';
@@ -108,6 +109,8 @@ export function useOffseason(gs) {
   const handleCpuContracts = () => gs.commitCpuContractsRequest
     ? gs.commitCpuContractsRequest(cpuContractsRequest(gs), renewalSession)
     : Promise.resolve({ ok: false, reason: 'economy_not_active' });
+  const handleAnnualDraft = action => gs.commitAnnualDraftRequest?.(annualDraftRequest(gs, action), renewalSession)
+    ?? Promise.resolve({ ok: false, reason: 'economy_api_unavailable' });
   const commitRookie = action => gs.commitRookieRequest
     ? gs.commitRookieRequest(rookieRequest(gs, action), renewalSession)
     : Promise.resolve({ ok: false, reason: 'economy_not_active' });
@@ -205,7 +208,7 @@ export function useOffseason(gs) {
           return false;
         }
         const pending = postingApplicationViews(state).filter(r => r.season === current.year && r.teamId === current.myId);
-        const issue = faCompensationProgress(state).issue ?? (pending.some(r => r.status === 'pending') ? '受信箱で自球団のポスティング申請を承認・拒否してください。'
+        const issue = annualRookieProgress(current).issue ?? faCompensationProgress(state).issue ?? (pending.some(r => r.status === 'pending') ? '受信箱で自球団のポスティング申請を承認・拒否してください。'
           : pending.some(r => r.status === 'approved') ? '受信箱で承認済み申請の海外交渉を確定してください。'
           : !state.transactions.some(t => t.id === postingPhaseId(current.year)) ? '12月1日の海外挑戦の希望確認を先に保存してください。'
           : !state.transactions.some(t => t.id === cpuContractsId(current.year)) ? '契約画面でCPU球団の更改・満了・市場供給を保存してください。'
@@ -1080,7 +1083,7 @@ export function useOffseason(gs) {
     handleSpringTrainingComplete,
     handleContractOffer,
     handleCancelRenewal,
-    handleResolveRenewals, handleAdvanceOffseasonTurn, handleCpuContracts, handleFaCompensation,
+    handleResolveRenewals, handleAdvanceOffseasonTurn, handleCpuContracts, handleAnnualDraft, handleFaCompensation,
     handleContractRenewalSign,
     handleFaPhaseNext,
     handleAcquisitionOffer, handleCancelAcquisition, handleResolveEconomyDecisions, handleReserveRookie, handleDeclineRookie,

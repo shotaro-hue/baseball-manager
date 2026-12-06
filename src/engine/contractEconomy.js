@@ -1,3 +1,5 @@
+import { annualDraftClassProof } from './annualDraftEvidence';
+import { prepareAnnualDraftWorld } from './annualDraftPreparation';
 import { assertCpuContractsCoverage, cpuContractsIssue } from './annualCpuContracts';
 import { requiresYearEndGrowth, growthContextFor, inspectGrowthOpening, yearEndGrowthRenewalIssue } from './annualYearEndGrowth';
 import { nativeFaExerciseOrigins } from './annualFaDeclarations';
@@ -242,9 +244,17 @@ function runCommand(world, command, apply = applyAnnualTransaction) {
   return result instanceof Promise ? result.then(checkResult) : checkResult(result);
 }
 
+function prepareCommandWorld(world, command) {
+  if (command?.transaction?.type === 'prepare-cpu-contracts'
+    && world.contractEconomy?.engine.transactions.some(t => t.yearEndGrowth?.season === world.year)
+    && !world.contractEconomy.engine.transactions.some(t => t.id === command.transaction.id))
+    return prepareAnnualDraftWorld(world);
+  return world;
+}
+
 export function quoteEconomyCommand(world, command) {
   try {
-    const result = runCommand(world, command);
+    const result = runCommand(prepareCommandWorld(world, command), command);
     return { ok: true, rows: result.rows, replayed: result.replayed,
       effects: { transactionId: command.transaction.id, nextRevision: world.contractEconomy.revision + Number(!result.replayed) } };
   } catch (error) { return { ok: false, error: error.message }; }
@@ -252,16 +262,29 @@ export function quoteEconomyCommand(world, command) {
 
 function reducedWorld(world, result) {
   if (result.replayed) return { ok: true, world, replayed: true };
-  const next = fromAnnualState(world, result.state);
+  let next = fromAnnualState(world, result.state);
+  const cpu = result.state.transactions.find(t => t.cpuContracts?.season === world.year
+    && !world.contractEconomy.engine.transactions.some(old => old.id === t.id));
+  if(cpu && world.offseasonPlan?.draftEvaluation)next = { ...next, contractEconomy: { ...next.contractEconomy,
+    engine: { ...next.contractEconomy.engine, transactions: next.contractEconomy.engine.transactions.map(t =>
+      t.id === cpu.id ? { ...t, draftPreparation: annualDraftClassProof(next) } : t) } } };
   return { ok: true, world: { ...next, contractEconomy: { ...next.contractEconomy, revision: world.contractEconomy.revision + 1 } }, replayed: false };
 }
 export function reduceEconomyCommand(world, command) {
+  const original = world;
+  try {
+    world = prepareCommandWorld(world, command);
+  } catch (error) { return { ok: false, world: original, replayed: false, error: error.message }; }
   try { return reducedWorld(world, runCommand(world, command)); }
-  catch (error) { return { ok: false, world, replayed: false, error: error.message }; }
+  catch (error) { return { ok: false, world: original, replayed: false, error: error.message }; }
 }
 export async function reduceEconomyCommandAsync(world, command) {
+  const original = world;
+  try {
+    world = prepareCommandWorld(world, command);
+  } catch (error) { return { ok: false, world: original, replayed: false, error: error.message }; }
   try { return reducedWorld(world, await runCommand(world, command, applyAnnualTransactionAsync)); }
-  catch (error) { return { ok: false, world, replayed: false, error: error.message }; }
+  catch (error) { return { ok: false, world: original, replayed: false, error: error.message }; }
 }
 
 export function createAnnualNewGameWorld({ teams, faPool, myId, saveId, season, policy, randomRoot }) {

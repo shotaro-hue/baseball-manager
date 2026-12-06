@@ -1,0 +1,181 @@
+{
+  "format": 1,
+  "seed": 20261129,
+  "humanPolicy": {
+    "roster": "FULL (validation only)",
+    "retirement": "accept all candidates",
+    "posting": "leave pending human decisions untouched",
+    "renewal": "manual, not automated"
+  },
+  "stage": "market-turn-37",
+  "reportedAt": "2026-12-06T01:21:00.999Z",
+  "careerHash": "1d988a71bad1f9d5e82204a1995c0ba16d3b60bbf37d5f70a9f61e5a2444e49a",
+  "elapsedMs": 465041.612068,
+  "peakRssBytes": 2578165760,
+  "stageNames": [
+    "initial",
+    "closed-season",
+    "open-budget",
+    "retired",
+    "demands",
+    "posted",
+    "cpu-contracts-and-market",
+    "market-turn-1",
+    "market-turn-2",
+    "market-turn-3",
+    "market-turn-4",
+    "market-turn-5",
+    "market-turn-6",
+    "market-turn-7",
+    "market-turn-8",
+    "market-turn-9",
+    "market-turn-10",
+    "market-turn-11",
+    "market-turn-12",
+    "market-turn-13",
+    "market-turn-14",
+    "market-turn-15",
+    "market-turn-16",
+    "market-turn-17",
+    "market-turn-18",
+    "market-turn-19",
+    "market-turn-20",
+    "market-turn-21",
+    "market-turn-22",
+    "market-turn-23",
+    "market-turn-24",
+    "market-turn-25",
+    "market-turn-26",
+    "market-turn-27",
+    "market-turn-28",
+    "market-turn-29",
+    "market-turn-30",
+    "market-turn-31",
+    "market-turn-32",
+    "market-turn-33",
+    "market-turn-34",
+    "market-turn-35",
+    "market-turn-36",
+    "market-turn-37"
+  ],
+  "final": {
+    "reached": "market-turn-37",
+    "continuousYears": 0,
+    "playedSeasons": 1,
+    "stopReason": "第37ターンまで正式市場提示と共通回答を実行。自球団判断・FA補償精算/新人・正式翌春builder/年度切替は未接続。",
+    "games": {
+      "regular": 858,
+      "farmPlayed": 858,
+      "farmUnplayed": [],
+      "farmWarnings": [
+        {
+          "code": "alternative-defense",
+          "playerId": "1ceq8eb",
+          "position": "右翼手",
+          "teamId": 0
+        },
+        {
+          "code": "alternative-defense",
+          "playerId": "6bwq4f3",
+          "position": "右翼手",
+          "teamId": 0
+        },
+        {
+          "code": "alternative-defense",
+          "playerId": "1ceq8eb",
+          "position": "右翼手",
+          "teamId": 0
+        },
+        {
+          "code": "alternative-defense",
+          "playerId": "6bwq4f3",
+          "position": "右翼手",
+          "teamId": 0
+        },
+        {
+          "code": "alternative-defense",
+          "playerId": "1ceq8eb",
+          "position": "右翼手",
+          "teamId": 0
+        },
+        {
+          "code": "alternative-defense",
+          "playerId": "1ceq8eb",
+          "position": "右翼手",
+          "teamId": 0
+        },
+        {
+          "code": "alternative-defense",
+          "playerId": "6bwq4f3",
+          "position": "右翼手",
+          "teamId": 0
+        },
+        {
+          "code": "alternative-defense",
+          "playerId": "1ceq8eb",
+          "position": "右翼手",
+          "teamId": 0
+        },
+        {
+          "code": "alternative-defense",
+          "playerId": "6bwq4f3",
+          "position": "右翼手",
+          "teamId": 0
+        },
+        {
+          "code": "alternative-defense",
+          "playerId": "6bwq4f3",
+          "position": "中堅手",
+          "teamId": 0
+        }
+      ],
+      "postseason": 20
+    },
+    "market": {
+      "formalOffers": 6,
+      "outcomes": {
+        "pending": 0,
+        "accepted": 4,
+        "rejected": 0,
+        "lost": 2,
+        "invalidated": 0,
+        "expired": 0,
+        "cancelled": 0,
+        "replaced": 0
+      },
+      "competedPlayerIds": [
+        "5nvg8w2",
+        "wo0tqk9"
+      ]
+    },
+    "unmodeled": [
+      "現金残高/借入/税/減価償却",
+      "postseason興行収支",
+      "正式スタッフ契約への初期coach接続",
+      "設備投資のannual接続"
+    ]
+  },
+  "finalMarketSupply": {
+    "remaining": 61,
+    "remainingKinds": {
+      "released": 61
+    },
+    "cpuContractOutcomes": {
+      "renewed": 855,
+      "release": 50,
+      "continuing": 35,
+      "expiry": 15
+    }
+  },
+  "handoffChecks": {
+    "year": 2026,
+    "stage": "ready-for-spring",
+    "currentRosterIdsUnchanged": true,
+    "ledgerUnchanged": true,
+    "rookieIdsPresentInCurrentRoster": 0,
+    "changedCandidateFields": [
+      "_drafted",
+      "_r1winner"
+    ]
+  }
+}

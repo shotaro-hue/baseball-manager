@@ -1,7 +1,7 @@
 import { activeRenewalPlans } from './renewalPlanning';
 import { employmentContractId, normalizeEmploymentContract } from './seasonContract';
 import { createContractLedger, applyContractLedgerAction, snapshotContractLedger, isContractLedgerSnapshotRecord, contractLiabilityRows,
-  isContractLedgerExtension } from './contractLedger';
+  isContractLedgerExtension, isContractLedgerSnapshot } from './contractLedger';
 import { parseContractDate } from './contractCalendar';
 import { acquisitionOfferMetadata, acquisitionAnswerMetadata } from './acquisitionMarket';
 import { requiresFaCompensation, faCashCompensationManYen, faCashCompensationCosts, prepareFaCompensations } from './faCompensation';
@@ -25,6 +25,7 @@ const isFaCompensationCostId = value => {
 // CPU candidates may opt in to immutable proposal snapshots. Ordinary saved
 // or caller-mutable proposals are always normalized and validated afresh.
 const proposalSnapshots = new WeakMap(), snapshotHolds = new WeakSet(), snapshotSignatures = new WeakMap();
+const reservationCertificates = new WeakMap();
 const spendingSnapshots = new WeakMap(), immutableValues = new WeakSet(), resolutionSnapshots = new WeakMap();
 function snapshotValue(v) {
   if (!v || typeof v !== 'object' || immutableValues.has(v) || proposalSnapshots.has(v)) return v;
@@ -54,6 +55,9 @@ export function snapshotAnnualSpendingProposals(plan) {
     ledger:snapshotContractLedger(plan.ledger),reservations:Object.freeze(plan.reservations.map(snapshot)),resolvedReservations:Object.freeze(plan.resolvedReservations.map(snapshot)) });
   spendingSnapshots.set(copy,freezeProposal(prepare(copy)));return copy;
 }
+
+// Shares validated immutable terms inside private read-only/native batches.
+export const snapshotAnnualProposal = input => snapshotProposal(input);
 
 function normalizedProposal(input) {
   if (proposalSnapshots.has(input)) return proposalSnapshots.get(input);
@@ -163,10 +167,21 @@ function prepare(plan) {
     holdIds.add(proposal.id); heldContracts.add(proposal.contract.contractId);
     if (parseContractDate(proposal.effectiveDate).year < plan.budgetSeason) fail('過去年度のオファーを留保できません。');
     if (plan.ledger.records.some(r => employmentContractId(r.contract) === proposal.contract.contractId)) fail('確定済み契約を再び留保できません。');
-    // Validate current ownership/overlap and closed years without committing it.
-    applyContractLedgerAction(plan.ledger, proposal);
-    const projected = applyContractLedgerAction(createContractLedger(), proposal);
-    for (const cost of contractLiabilityRows(projected)) {
+    // A certificate is reusable only for this exact deeply immutable proposal
+    // and ledger. New sign/transfer/end/closed-year identities recheck overlap.
+    // All hold uniqueness, dates, budget rows and aggregate admission still run.
+    let ledgerCertificates=reservationCertificates.get(plan.ledger);
+    let certificate=ledgerCertificates?.get(proposal);
+    if (!certificate) {
+      applyContractLedgerAction(plan.ledger, proposal);
+      const rows = contractLiabilityRows(applyContractLedgerAction(createContractLedger(), proposal));
+      certificate = { rows };
+      if (proposalSnapshots.has(proposal) && isContractLedgerSnapshot(plan.ledger)) {
+        if(!ledgerCertificates){ledgerCertificates=new WeakMap();reservationCertificates.set(plan.ledger,ledgerCertificates);}
+        ledgerCertificates.set(proposal,certificate);
+      }
+    }
+    for (const cost of certificate.rows) {
       const row = target(cost.teamId, cost.season); if (!row) continue;
       row.reserved += BigInt(cost.amountManYen);
       row.tokens.push(['hold', hold.kind, proposal.id, cost.contractId, cost.amountManYen]);

@@ -1,0 +1,65 @@
+{
+  "before": {
+    "domainHash": "5b5ec7238962700475201038c588cb75cdce4ef6d22a2c734dddaa0c7ce55f0c",
+    "candidates": 160,
+    "entries": 96,
+    "perTeam": {
+      "0": 5,
+      "1": 8,
+      "2": 9,
+      "3": 9,
+      "4": 8,
+      "5": 9,
+      "6": 9,
+      "7": 8,
+      "8": 6,
+      "9": 9,
+      "10": 7,
+      "11": 9
+    },
+    "logicalIdbBytes": 143913819,
+    "peakRssBytes": 2793562112
+  },
+  "snapshots": {
+    "domainHash": "5b5ec7238962700475201038c588cb75cdce4ef6d22a2c734dddaa0c7ce55f0c",
+    "candidates": 160,
+    "entries": 96,
+    "perTeam": {
+      "0": 5,
+      "1": 8,
+      "2": 9,
+      "3": 9,
+      "4": 8,
+      "5": 9,
+      "6": 9,
+      "7": 8,
+      "8": 6,
+      "9": 9,
+      "10": 7,
+      "11": 9
+    },
+    "logicalIdbBytes": 143518006,
+    "peakRssBytes": 2768248832
+  },
+  "final": {
+    "domainHash": "5b5ec7238962700475201038c588cb75cdce4ef6d22a2c734dddaa0c7ce55f0c",
+    "candidates": 160,
+    "entries": 96,
+    "perTeam": {
+      "0": 5,
+      "1": 8,
+      "2": 9,
+      "3": 9,
+      "4": 8,
+      "5": 9,
+      "6": 9,
+      "7": 8,
+      "8": 6,
+      "9": 9,
+      "10": 7,
+      "11": 9
+    },
+    "logicalIdbBytes": 95986750,
+    "peakRssBytes": 2436366336
+  }
+}

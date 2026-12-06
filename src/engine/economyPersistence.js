@@ -1,3 +1,4 @@
+import { validateAnnualDraftEvidence } from './annualDraftEvidence';
 import { contractEconomyMode, toAnnualState } from './contractEconomy';
 import { hasSelectedTeam } from './teamId';
 import { contractEmploymentAt, isContractLedgerExtension, snapshotContractLedger } from './contractLedger';
@@ -26,6 +27,7 @@ export function validateEconomySave(world) {
     validateRenewalDecisions(world);
     validateAcquisitionDecisions(world);
     validateRookieContracts(world);
+    validateAnnualDraftEvidence(world);
     // The legacy writer may normalize/mint save IDs. Annual identities must
     // survive serialization exactly (including their receipt references).
     if (typeof world.saveId !== 'string' || !world.saveId.trim()

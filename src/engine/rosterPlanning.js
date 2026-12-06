@@ -1,3 +1,4 @@
+import { draftContractSalary } from './draftSalary';
 import {CPU_FA_BUDGET_RESERVE_RATIO,MIN_SALARY_SHIHAKA,MIN_TOTAL_BY_POS} from '../constants';
 import {draftCapacityContext,evaluateRosterCapacity,isIkuseiPlayer,projectRosterCapacity} from './rosterCapacity';
 import {draftNominationCount} from './draftConference';
@@ -110,17 +111,17 @@ export function assessCpuAddition(team,player,context={}){
  const displaced=()=>Math.max(0,plan.draftRemaining-draftRemaining);
  const result=(eligible,reason,projectedCount)=>({eligible,reason,projectedCount,draftRemaining,displacedDraftSlots:displaced(),...comparison});
  if(!plan.ok)return result(false,'invalid-capacity',null);
- const development=context.phase!=='draft'&&isIkuseiPlayer(player);
+ const development=(context.phase!=='draft'||context.annualDraft)&&isIkuseiPlayer(player);
  draftRemaining=Math.min(plan.draftRemaining,Math.max(0,plan.remainingSlots-Number(!development)));
  const projectedCount=plan.controlledCount+plan.acceptedPickCount+Number(!development)+draftRemaining;
  if(!development&&plan.remainingSlots<=0)return result(false,'roster-full',projectedCount);
  if(context.manual)return result(true,'player-choice',projectedCount);
- const salary=context.salary??rookieSalary(player);
+ const salary=context.salary??(context.annualDraft?draftContractSalary(player):rookieSalary(player));
  const budgetReserve=context.phase==='draft'?0:team.budget*CPU_FA_BUDGET_RESERVE_RATIO;
  if(!Number.isFinite(team.budget)||!Number.isFinite(salary)||salary<0)return result(false,'budget-missing',projectedCount);
  const lostOpportunities=plan.draftOpportunities?.slice(draftRemaining)||[];
  const releasedReserve=plan.draftOpportunities?lostOpportunities.reduce((n,p)=>n+p.salary,0):displaced()*MIN_SALARY_SHIHAKA;
- if(plan.rookieReserve-releasedReserve+salary+budgetReserve>team.budget)return result(false,'rookie-budget',projectedCount);
+ if(!context.annualDraft&&plan.rookieReserve-releasedReserve+salary+budgetReserve>team.budget)return result(false,'rookie-budget',projectedCount);
  if(development)return result(true,'development-contract',projectedCount);
  const owned=ownedPlayers(team).filter(p=>!isIkuseiPlayer(p));
  const isCatcher=p=>!p.isPitcher&&p.pos==='捕手';
