@@ -1,3 +1,4 @@
+import { AnnualFaCompensationPanel } from '../AnnualFaCompensationPanel';
 import { cpuContractsId, cpuContractsIssue } from '../../engine/annualCpuContracts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toAnnualState } from '../../engine/contractEconomy';
@@ -115,7 +116,7 @@ export function AnnualContractTab({ gs, os, focusRequest }) {
           {' · '}{money(d.request.action.salary)} / {d.request.action.years}年</li>)}
       </ul></details>}
       <Button disabled={blocked || Boolean(turnGrowthIssue) || clock.offseasonTurn >= 37} onClick={() => run(() => os.handleAdvanceOffseasonTurn(), 'オフのターンを進めて保存しました。回答結果は各交渉の状態で確認してください。')}>オフシーズンを1ターン進める</Button>
-      {clock.offseasonTurn >= 37 && <p className="decision-note">最終回答ターンに到達しました。届いた回答と未判断の選手を確認してください。次の市場工程への進行は現在準備中です。</p>}
+      {clock.offseasonTurn >= 37 && <p className="decision-note">最終回答ターンに到達しました。届いた回答と未判断の選手を確認してください。下のFA補償で保護名簿・補償判断を進めてください。</p>}
     </section>}
     {clock.phase === 'offseason' && <section aria-label="CPU球団の契約整理">
       <h2>CPU球団の契約整理</h2>
@@ -165,5 +166,6 @@ export function AnnualContractTab({ gs, os, focusRequest }) {
     <details><summary>年度別の予算と契約負担</summary><DataTableFrame label="年度別の予算と契約負担"><table><thead><tr><th>年度</th><th>契約年俸</th><th>提示中の確保額</th><th>追加余力</th></tr></thead><tbody>
       {model.rows.map(r => <tr key={r.season}><th>{r.season}</th><td>{money(r.salaryManYen)}</td><td>{money(r.reservedManYen)}</td><td>{money(r.remainingManYen)}</td></tr>)}
     </tbody></table></DataTableFrame></details>
+  <AnnualFaCompensationPanel gs={gs} os={os} />
   </main>;
 }

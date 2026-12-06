@@ -27,6 +27,11 @@ function weights(p) {
   if(['遊撃手','二塁手','中堅手'].includes(p.pos)) return { contact:.23,power:.14,eye:.14,speed:.19,defense:.24,arm:.06 };
   return { contact:.3,power:.28,eye:.2,speed:.1,defense:.08,arm:.04 };
 }
+// Display must not expose the evaluator's historical fallback as recorded data.
+export function recordedOwnedDraftCurrent(player) {
+  const values = player.isPitcher ? player.pitching : player.batting;
+  return Object.keys(weights(player)).every(key => Number.isFinite(values?.[key])) ? ownedDraftCurrent(player) : null;
+}
 // Owned abilities are known; candidates must keep using their observed report.
 export function ownedDraftCurrent(player) {
   const values=player.isPitcher ? player.pitching : player.batting;

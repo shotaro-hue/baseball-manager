@@ -1,3 +1,4 @@
+import { reduceCompensationRequest } from '../engine/annualFaCompensation';
 import { reduceEconomyCommandAsync as reduceCpuContractsRequestAsync } from '../engine/contractEconomy';
 import { reduceYearEndGrowthRequestAsync } from '../engine/humanYearEndGrowth';
 import { requiresYearEndGrowth } from '../engine/annualYearEndGrowth';
@@ -721,7 +722,7 @@ export function useGameState() {
         || saveDirtyTrackerRef.current.snapshot().mutationVersion !== snapshot.mutationVersion)
         return { ok: false, reason: 'economy_session_conflict' };
       if (!reduced.ok) return { ok: false, reason: 'economy_command_invalid', error: reduced.error };
-      if (reduced.replayed) return { ok: true, replayed: true };
+      if (reduced.replayed) return { ok: true, replayed: true, ...(reduced.blockers ? { blockers: reduced.blockers } : {}), ...(reduced.reconsiderations ? { reconsiderations: reduced.reconsiderations } : {}) };
       const world = reduced.world;
       context.world = world; context.status = 'saving';
       // Reading another offer during the autosave cooldown advances the live
@@ -739,7 +740,11 @@ export function useGameState() {
       const options = { careerEntries: structuredClone(context.pendingCareerEntries) };
       if (Array.isArray(dirtySnapshot.dirtyScopes)) options.dirtyScopes = dirtySnapshot.dirtyScopes;
       result = await mod.commitEconomyCandidate(world, expected, economyCommitBindings(), options);
-      if (result.ok) result = await finalizeEconomyCommit(context, result);
+      if (result.ok) {
+        result = await finalizeEconomyCommit(context, result);
+        if (result.ok && reduced.blockers) result = { ...result, blockers: reduced.blockers };
+        if (result.ok && reduced.reconsiderations) result = { ...result, reconsiderations: reduced.reconsiderations };
+      }
       else if (result.reason === 'economy_adoption_required') context.status = 'recovery';
     } catch {
       result = { ok: false, reason: 'economy_commit_failed' };
@@ -772,6 +777,10 @@ export function useGameState() {
   const commitCpuContractsRequest = useCallback((request, sessionToken) => {
     if (!Number.isSafeInteger(sessionToken) || request?.transaction?.type !== 'prepare-cpu-contracts') return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });
     return commitEconomyOperation(request, reduceCpuContractsRequestAsync, sessionToken, { flushPendingBase: true });
+  }, [commitEconomyOperation]);
+  const commitCompensationRequest = useCallback((request, sessionToken) => {
+    if (!Number.isSafeInteger(sessionToken)) return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });
+    return commitEconomyOperation(request, reduceCompensationRequest, sessionToken, { flushPendingBase: true });
   }, [commitEconomyOperation]);
   const commitRookieRequest = useCallback((request, sessionToken) => {
     if (!Number.isSafeInteger(sessionToken)) return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });
@@ -1572,7 +1581,7 @@ export function useGameState() {
     getLatestNewsId,
     markSaveDirty,
     hydrateSavedWorld, hydrateLargeSaveData, getMatchHistorySnapshot, hydrateMatchHistory, applyMatchResultPatch,
-    commitEconomyCommand, commitRenewalRequest, commitAcquisitionRequest, commitDueEconomyRequest, commitOffseasonTurnRequest, commitCpuContractsRequest, commitRookieRequest, commitTradeRequest, commitPostingDecisionRequest, commitPostingMarketRequest, commitPostingGenerationRequest, commitOffseasonPostingRequest, commitOpenOffseasonRequest, commitYearEndRetirementsRequest, commitYearEndGrowthRequest, recoverEconomyCommand,
+    commitCompensationRequest, commitEconomyCommand, commitRenewalRequest, commitAcquisitionRequest, commitDueEconomyRequest, commitOffseasonTurnRequest, commitCpuContractsRequest, commitRookieRequest, commitTradeRequest, commitPostingDecisionRequest, commitPostingMarketRequest, commitPostingGenerationRequest, commitOffseasonPostingRequest, commitOpenOffseasonRequest, commitYearEndRetirementsRequest, commitYearEndGrowthRequest, recoverEconomyCommand,
     resetSaveTracking,
     // derived
     myTeam,

@@ -33,6 +33,8 @@ export function normalizeFaPersonnelSelections(input) {
   if (!Array.isArray(input) || input.length === 0 || input.some(c => !keys(c, ['proposalId', 'teamId', 'playerId'])
     || ![c.proposalId, c.teamId, c.playerId].every(validId))
     || new Set(input.map(c => String(c.proposalId))).size !== input.length) fail();
+  if (input.some((c,i) => input.slice(0,i).some(p => p.teamId === c.teamId && p.playerId === c.playerId)))
+    throw Error('同一受取球団の複数案件で同じ選手を重複指名できません。');
   return ordered(input.map(c => ({ proposalId: c.proposalId, teamId: c.teamId, playerId: c.playerId })));
 }
 
@@ -82,7 +84,18 @@ function groupFor(state, selections) {
   return p;
 }
 
-export function createFaPersonnelSettlement(state, command, signature) {
+// Read-only diagnosis after a rejected group; it shares the formal priority
+// functions and never invents standings or chooses a winner for a tie.
+export function quoteFaPersonnelArbitration(state, input) {
+  try {
+    const selections = normalizeFaPersonnelSelections(input), p = groupFor(state, selections);
+    const collision = new Set(selections.map(c => c.playerId)).size !== selections.length;
+    const priority = collision ? priorityFor(state, p.contract.signedSeason, [p.teamId, ...selections.map(c => c.teamId)]) : null;
+    return { ok: true, priority, ...decide(selections, p.teamId, priority) };
+  } catch (error) { return { ok: false, error: error.message }; }
+}
+
+export function createFaPersonnelSettlement(state, command, signature, { preview = false } = {}) {
   const selections = normalizeFaPersonnelSelections(command.selections), p = groupFor(state, selections);
   if (!((state.phase === 'offseason' && state.season === p.contract.signedSeason)
     || (state.phase === 'preseason' && state.season === p.contract.startSeason))) fail();
@@ -90,7 +103,8 @@ export function createFaPersonnelSettlement(state, command, signature) {
     const other = proposalFor(state, r.proposalId).proposal;
     return other.teamId === p.teamId && other.contract.startSeason === p.contract.startSeason;
   });
-  if (unresolved.length !== selections.length || unresolved.some(r => !selections.some(c => c.proposalId === r.proposalId))) fail();
+  if (selections.some(c => !unresolved.some(r => r.proposalId === c.proposalId))
+    || !preview && (unresolved.length !== selections.length || unresolved.some(r => !selections.some(c => c.proposalId === r.proposalId)))) fail();
   for (const c of selections) {
     const view = faProtectionView(state, { proposalId: c.proposalId });
     if (!view.submitted || !view.candidatePlayerIds.includes(c.playerId)) fail();

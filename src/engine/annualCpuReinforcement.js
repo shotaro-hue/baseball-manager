@@ -26,7 +26,7 @@ const sample = role => ({isPitcher:['先発','中継ぎ','抑え'].includes(role
 const round = n => Math.round(n*100)/100;
 
 
-function needsFor(team) {
+export function needsFor(team) {
   const all=ownedPlayers(team),controlled=all.filter(p=>!isIkuseiPlayer(p));
   const organization=evaluateOrganizationNeeds(team);
   return roles.map(role=>{
@@ -43,7 +43,7 @@ function needsFor(team) {
   });
 }
 
-function additionValue(team,p,needs) {
+export function additionValue(team,p,needs) {
   const mode=getFrontOfficePlanPublic(team).mode;
   const all=ownedPlayers(team),controlled=all.filter(p=>!isIkuseiPlayer(p));
   const evaluate=need=>{
