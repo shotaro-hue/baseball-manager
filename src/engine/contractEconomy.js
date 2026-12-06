@@ -1,3 +1,4 @@
+import { inspectSpringReceipts } from './annualSpringEvidence';
 import { annualDraftClassProof } from './annualDraftEvidence';
 import { prepareAnnualDraftWorld } from './annualDraftPreparation';
 import { assertCpuContractsCoverage, cpuContractsIssue } from './annualCpuContracts';
@@ -110,6 +111,7 @@ function inspectEnvelope(world) {
   inspectBudgetApprovals(spending.authorizations, e.budgetPolicies, supplements);
   inspectAnnualBudgetCoverage(world);
   inspectOpenOffseason(world);
+  inspectSpringReceipts(world);
   if (Object.hasOwn(spending, 'staffContracts') || Object.hasOwn(spending, 'offseasonDepartures')) fail('スタッフ契約・退団記録の投影を支出正本へ重複保存できません。');
   // All NEW native terms are guaranteed; v1 fixtures remain independent.
   const contracts = recordedContracts(spending);

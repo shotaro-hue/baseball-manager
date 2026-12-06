@@ -1,3 +1,4 @@
+import { validateSpringYearChange } from './annualSpring';
 import { validateAnnualDraftEvidence } from './annualDraftEvidence';
 import { contractEconomyMode, toAnnualState } from './contractEconomy';
 import { hasSelectedTeam } from './teamId';
@@ -150,6 +151,7 @@ export function economyOverwriteIssue(previous, next, metadata = economySaveMeta
   // their source object's key order. Never use the caller-owned previous world.
   if (after.revision > before.revision
     && !preservesEconomyHistory(JSON.parse(before.terms), JSON.parse(after.terms))) return 'economy_history_conflict';
+  try { validateSpringYearChange(previous, next); } catch { return 'economy_spring_transition_invalid'; }
   return null;
 }
 

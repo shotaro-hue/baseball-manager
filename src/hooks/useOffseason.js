@@ -1,3 +1,5 @@
+import { generateSpringTraining as buildSpringTraining } from '../engine/springTraining';
+import { springTransitionRequest } from '../engine/annualSpring';
 import { annualDraftRequest, annualRookieProgress } from '../engine/annualDraft';
 import { compensationRequest, faCompensationProgress } from '../engine/annualFaCompensation';
 import { cpuContractsRequest, cpuContractsId } from '../engine/annualCpuContracts';
@@ -32,8 +34,7 @@ import { SEASON_PARAMS, getDefaultParams } from '../data/scheduleParams.js';
 import {
   TRADE_DEADLINE_MONTH, POP_RELEASE_PENALTY, POP_RELEASE_SALARY_THRESHOLD,
   FOREIGN_FA_COUNT_MIN, FOREIGN_FA_COUNT_MAX, MIN_SALARY_SHIHAKA, MIN_SALARY_IKUSEI, ACCEPT_THRESHOLD,
-  CAMP_COND_VARIATION, CAMP_BREAKOUT_COUNT, CAMP_BREAKOUT_COND_BOOST,
-  CAMP_STRUGGLE_COUNT, CAMP_STRUGGLE_COND_HIT, CAMP_MIN_CONDITION,
+  CAMP_MIN_CONDITION,
 } from '../constants';
 import { createEmptyBattedBallProfile } from '../engine/battedBallProfile';
 import { isTeamIdSet } from '../engine/teamId';
@@ -109,6 +110,11 @@ export function useOffseason(gs) {
   const handleCpuContracts = () => gs.commitCpuContractsRequest
     ? gs.commitCpuContractsRequest(cpuContractsRequest(gs), renewalSession)
     : Promise.resolve({ ok: false, reason: 'economy_not_active' });
+  const handleStartAnnualSeason = async goal => {
+    const result = await gs.commitStartAnnualSeasonRequest?.({ ...springTransitionRequest(gs), goal }, renewalSession);
+    if (result?.ok) gs.setScreen('hub');
+    return result;
+  };
   const handleAnnualDraft = action => gs.commitAnnualDraftRequest?.(annualDraftRequest(gs, action), renewalSession)
     ?? Promise.resolve({ ok: false, reason: 'economy_api_unavailable' });
   const commitRookie = action => gs.commitRookieRequest
@@ -200,22 +206,11 @@ export function useOffseason(gs) {
 
   const handleNextYear = async (sourceTeams = teams) => {
     if (!canProgressLegacy()) {
-      if (renewalSession === draftContextRef.current.getProgressSessionToken?.()) {
-        const current = draftContextRef.current;
-        let state;
-        try { state = toAnnualState(current); } catch {
-          notify?.('年度・契約の必須情報を確認できません。新制度の年度切替は進めません。', 'warn');
-          return false;
-        }
-        const pending = postingApplicationViews(state).filter(r => r.season === current.year && r.teamId === current.myId);
-        const issue = annualRookieProgress(current).issue ?? faCompensationProgress(state).issue ?? (pending.some(r => r.status === 'pending') ? '受信箱で自球団のポスティング申請を承認・拒否してください。'
-          : pending.some(r => r.status === 'approved') ? '受信箱で承認済み申請の海外交渉を確定してください。'
-          : !state.transactions.some(t => t.id === postingPhaseId(current.year)) ? '12月1日の海外挑戦の希望確認を先に保存してください。'
-          : !state.transactions.some(t => t.id === cpuContractsId(current.year)) ? '契約画面でCPU球団の更改・満了・市場供給を保存してください。'
-          : 'CPU契約整理とポスティング工程は保存済みです。自球団の未判断・回答待ちは別途確認してください。');
-        notify?.(`${issue} 新制度の翌春への年度切替は未接続のため、年度は進めません。`, 'warn');
-      }
-      return false;
+      if (renewalSession !== draftContextRef.current.getProgressSessionToken?.()) return false;
+      const result = await gs.commitSpringTransitionRequest?.(springTransitionRequest(draftContextRef.current), renewalSession)
+        ?? { ok: false, reason: 'economy_api_unavailable' };
+      if (result.ok) setScreen('new_season');
+      return result;
     }
     if (nextYearTransitionRef.current) return false;
     if (gs.offseasonPlan && gs.screen !== 'spring_training') return false;
@@ -313,69 +308,6 @@ export function useOffseason(gs) {
     }
   };
 
-  const generateSpringTraining = (currentTeams) => {
-    const myT = currentTeams.find(t => t.id === myId);
-    if (!myT) return null;
-    const conditionDeltas = {};
-    currentTeams.forEach(t => {
-      [...t.players, ...(t.farm || [])].forEach(p => {
-        if (p.育成) return;
-        conditionDeltas[p.id] = rng(-CAMP_COND_VARIATION, CAMP_COND_VARIATION);
-      });
-    });
-    // 台頭選手: ファームの若手・高potential
-    const breakoutCandidates = (myT.farm || [])
-      .filter(p => !p.育成 && p.age <= 26 && (p.potential || 50) >= 60)
-      .sort((a, b) => (b.potential || 0) - (a.potential || 0));
-    const breakoutPlayers = breakoutCandidates.slice(0, CAMP_BREAKOUT_COUNT);
-    breakoutPlayers.forEach(p => {
-      conditionDeltas[p.id] = (conditionDeltas[p.id] || 0) + CAMP_BREAKOUT_COND_BOOST;
-    });
-    // 不調選手: 一軍の高齢選手
-    const struggleCandidates = myT.players
-      .filter(p => p.age >= 30)
-      .sort((a, b) => b.age - a.age);
-    const strugglePlayers = struggleCandidates.slice(0, CAMP_STRUGGLE_COUNT);
-    strugglePlayers.forEach(p => {
-      conditionDeltas[p.id] = (conditionDeltas[p.id] || 0) + CAMP_STRUGGLE_COND_HIT;
-    });
-    // 一軍選手のコンディション変動リスト（表示用）
-    const conditionChanges = myT.players.map(p => ({
-      id: p.id, name: p.name, pos: p.pos, isPitcher: p.isPitcher, age: p.age,
-      oldCond: p.condition ?? 100,
-      delta: conditionDeltas[p.id] || 0,
-      newCond: clamp((p.condition ?? 100) + (conditionDeltas[p.id] || 0), CAMP_MIN_CONDITION, 100),
-      stats: p.stats,
-      pitching: p.pitching,
-      batting: p.batting,
-    }));
-    // キャンプイベント
-    const campEvents = [];
-    breakoutPlayers.forEach(p => {
-      campEvents.push({ type: "breakout", playerName: p.name, pos: p.pos, age: p.age, delta: conditionDeltas[p.id] || 0 });
-    });
-    strugglePlayers.forEach(p => {
-      campEvents.push({ type: "struggle", playerName: p.name, pos: p.pos, age: p.age, delta: conditionDeltas[p.id] || 0 });
-    });
-    // ポジション争い（同一ポジションに複数選手）
-    const posGroups = {};
-    myT.players.forEach(p => {
-      if (!posGroups[p.pos]) posGroups[p.pos] = [];
-      posGroups[p.pos].push({
-        ...p,
-        condChange: conditionDeltas[p.id] || 0,
-        newCond: clamp((p.condition ?? 100) + (conditionDeltas[p.id] || 0), CAMP_MIN_CONDITION, 100),
-      });
-    });
-    const rosterBattles = Object.entries(posGroups)
-      .filter(([, ps]) => ps.length >= 2)
-      .map(([pos, competitors]) => ({ pos, competitors }));
-    rosterBattles.slice(0, 2).forEach(({ pos, competitors }) => {
-      const sorted = [...competitors].sort((a, b) => b.condChange - a.condChange);
-      campEvents.push({ type: "battle", pos, winner: sorted[0].name, loser: sorted[1].name, delta: sorted[0].condChange });
-    });
-    return { conditionDeltas, conditionChanges, campEvents, rosterBattles };
-  };
 
   const handleDraftComplete = (pl, dr) => {
     if (!canProgressLegacy()) return false;
@@ -387,7 +319,7 @@ export function useOffseason(gs) {
     const picksFor=teamId=>draftPicksForTeam(pl, dr, teamId).filter(p => !ownedIds.has(p.id));
     const myPicks=picksFor(myId);
     const updatedTeams = result.teams;
-    const stData = generateSpringTraining(updatedTeams);
+    const stData = buildSpringTraining(updatedTeams, myId);
     draftAppliedRef.current = year;
     setTeams(updatedTeams);
     setNewSeasonInfo(prev=>({...(prev||{}),draftCount:myPicks.length,draftNames:myPicks.slice(0,3).map(p=>p.name)}));
@@ -1071,6 +1003,7 @@ export function useOffseason(gs) {
     saveDraftView, resetTransientOffseason,
     developmentSummary, setDevelopmentSummary,
     newSeasonInfo, setNewSeasonInfo,
+    handleStartAnnualSeason,
     springTrainingData,
     draftPool, setDraftPool,
     draftResult, setDraftResult,

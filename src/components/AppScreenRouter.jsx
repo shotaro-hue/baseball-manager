@@ -505,14 +505,19 @@ export default function AppScreenRouter({ app }) {
     return (
       <DeferredScreenFrame screen={screen} gs={gs}>
         <NewSeasonScreen
+          annual={gs.contractEconomy?.mode === 'annual'}
+          needsRecovery={gs.saveResult?.reason === 'economy_adoption_required'}
+          onRecover={gs.recoverEconomyCommand}
           year={year}
           info={os.newSeasonInfo}
+          rosterIssues={myTeam?.springRosterIssues}
           developmentSummary={os.developmentSummary}
           ownerGoal={myTeam?.ownerGoal || 'cs'}
-          onGoalSelect={(goal) =>
+          onGoalSelect={gs.contractEconomy?.mode === 'annual' ? undefined : (goal) =>
             gs.upd(myId, (team) => ({ ...team, ownerGoal: goal }))
           }
-          onStart={() => {
+          onStart={async (goal) => {
+            if (gs.contractEconomy?.mode === 'annual') return os.handleStartAnnualSeason(goal);
             gs.setOffseasonPlan(null);
             setScreen('hub');
             setTab('dashboard');

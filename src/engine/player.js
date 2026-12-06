@@ -1,3 +1,4 @@
+import { makePlayer as makeSeededPlayer } from './playerCore';
 import { rng, rngf, clamp, uid, pname, CITIES } from '../utils';
 import {
   FIELDING_POSITIONS, PLAYER_TYPES_B, PLAYER_TYPES_P, PLAYER_COMMENTS_B, PLAYER_COMMENTS_P, MIN_SALARY_IKUSEI,
@@ -125,22 +126,23 @@ export function applyPositionFields(p) {
  * @param {number} count
  * @returns {Object[]}
  */
-export function generateForeignFaPool(count, year = 2026) {
+export function generateForeignFaPool(count, year = 2026, context) {
+  const randomInt = (a,b) => rng(a,b,context);
   const pool = [];
   const batPositions = ["一塁手","左翼手","右翼手","中堅手","指名打者"];
   const pitPositions = ["先発","先発","先発","抑え","中継ぎ"];
 
   for (let i = 0; i < count; i++) {
     const isPitch = i % 2 === 0;
-    const q = rng(62, 82);
-    const age = rng(22, 32);
+    const q = randomInt(62, 82);
+    const age = randomInt(22, 32);
     const pos = isPitch
-      ? pitPositions[rng(0, pitPositions.length - 1)]
-      : batPositions[rng(0, batPositions.length - 1)];
-    const p = makePlayer(pos, q, isPitch, age, true);
-    p.name = FOREIGN_PLAYER_NAMES[rng(0, FOREIGN_PLAYER_NAMES.length - 1)];
-    p.hometown = FOREIGN_NATIONALITIES[rng(0, FOREIGN_NATIONALITIES.length - 1)];
-    p.salary = rng(8000, 25000);
+      ? pitPositions[randomInt(0, pitPositions.length - 1)]
+      : batPositions[randomInt(0, batPositions.length - 1)];
+    const p = context === undefined ? makePlayer(pos, q, isPitch, age, true) : makeSeededPlayer(pos, q, isPitch, age, true, context);
+    p.name = FOREIGN_PLAYER_NAMES[randomInt(0, FOREIGN_PLAYER_NAMES.length - 1)];
+    p.hometown = FOREIGN_NATIONALITIES[randomInt(0, FOREIGN_NATIONALITIES.length - 1)];
+    p.salary = randomInt(8000, 25000);
     p.contractYearsLeft = 0;
     p.contractYears = 0;
     p.isFA = true;

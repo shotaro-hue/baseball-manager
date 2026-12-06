@@ -1683,3 +1683,11 @@ const [recentResults, setRecentResults] = useState([]);
 | バッチシム結果サマリー | ハイライトメッセージ・順位変動・負傷情報を5試合分まとめて表示 |
 | ダーク/ライトモード | CSS変数ベースで切り替え。localStorage にテーマ設定を保存 |
 | ペナントレース推移グラフ | 全12球団の順位変動折れ線グラフ（gameDay × 順位） |
+
+### Phase 1-C 翌春加入・年度切替（一般annual公開OFF）
+
+正式春引き渡し後、新人契約画面で翌春への進行を確認・確定する。未判断の更改/獲得/引退/海外交渉、未精算補償、未完新人、現所属の翌年度契約欠落はエンジンで拒否し、解決操作を案内する。導入前の完了結果互換を新規native年度へ流用しない。
+
+旧cohortとsignedSeasonを維持したraw翌春stateから既存join-rookie / join-fa / join-fa-personnelを効力日どおり実行する。契約台帳・承認済み予算を正本として投影し、残年数の別減算や旧財布による年度予算の上書きをしない。新人成績/年齢を旧年度へ加算せず、移籍選手は旧球団の実績を記録する。加齢・成績reset・camp・一軍/二軍日程・旧試合/球歴は単一候補として正式barrierへ保存する。
+
+年度receipt、旧計画archive、全world照合でreplay/保存失敗/採用失敗/cold再開を扱う。新年度画面の目標と開始も保存成功後に反映。少人数編成の不成立理由を表示する。schemaVersion 1 / DB5を維持し、通常単日/まとめ/Worker接続・初戦受入は1-D/1-F。詳細は[検証](docs/validation/phase1c-annual-spring/README.md)。

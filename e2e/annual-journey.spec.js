@@ -492,7 +492,7 @@ test('annual journey formal draft keeps failed nomination, cold resumes and hand
   }
   const cpu=page.getByRole('button',{name:'CPU新人の契約を処理する',exact:true});if(await cpu.count())await cpu.click();
   await page.getByRole('button',{name:'新人判断の完了を保存する',exact:true}).click();
-  await expect(page.getByText('新人判断完了・翌春加入工程待ち（春加入処理は次工程です）',{exact:true})).toBeVisible();
+  await expect(page.getByText('新人判断完了・翌春へ進めます（未完了の契約等があれば下に表示します）',{exact:true})).toBeVisible();
   for(const [width,height] of [[360,800],[390,844],[1440,900]]) {
     await page.setViewportSize({width,height});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     await testInfo.attach(`formal-rookie-handoff-${width}`,{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
@@ -520,6 +520,64 @@ test('annual journey formal rookie cold handoff retains CPU receipts and human t
     window.draftHarness=mountRookieView(await loadGame());
   });
   await expect(page.getByText('留保済み・翌春加入待ち',{exact:true})).toHaveCount(2);
-  await expect(page.getByText('新人判断完了・翌春加入工程待ち（春加入処理は次工程です）',{exact:true})).toBeVisible();
+  await expect(page.getByText('新人判断完了・翌春へ進めます（未完了の契約等があれば下に表示します）',{exact:true})).toBeVisible();
   expect(await page.evaluate(()=>{const w=window.draftHarness.current();return {holds:w.contractEconomy.engine.spending.reservations.length,owned:w.teams.flatMap(t=>[...t.players,...t.farm]).some(p=>p.id==='other')};})).toEqual({holds:3,owned:false});
+});
+
+test('annual journey spring commits rookies and the new year atomically, retries saving and cold reloads at three widths', async ({ page }, testInfo) => {
+  await page.goto('/baseball-manager/');
+  await page.evaluate(async () => {
+    const { readySpringFixture } = await import('/baseball-manager/src/engine/__tests__/fixtures/springWorld.js');
+    const { saveGame } = await import('/baseball-manager/src/engine/saveload.js');
+    const { mountRookieView } = await import('/baseball-manager/tests/helpers/rookie-hook-harness.jsx');
+    const w=readySpringFixture(); if (!(await saveGame(w)).ok) throw Error('spring setup save');
+    window.springHarness=mountRookieView(w);
+  });
+  for(const width of [360,390,1440]) {
+    await page.setViewportSize({width,height:844});
+    await expect(page.getByRole('button',{name:'翌春への進行を確認する',exact:true})).toBeEnabled();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+    await page.screenshot({path:testInfo.outputPath(`spring-review-${width}.png`),fullPage:true});
+  }
+  await page.getByRole('button',{name:'翌春への進行を確認する',exact:true}).click();
+  await expect(page.getByRole('button',{name:'2027年度への進行を確定する',exact:true})).toBeVisible();
+  await page.evaluate(()=>{window.springStorageSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='baseball_manager_v1')throw new DOMException('test quota','QuotaExceededError');return window.springStorageSet.call(this,k,v);};});
+  await page.getByRole('button',{name:'2027年度への進行を確定する',exact:true}).click();
+  await expect(page.getByText('保存できませんでした。旧年度は保持しています。再試行してください。',{exact:true})).toBeVisible();
+  expect(await page.evaluate(()=>window.springHarness.current().year)).toBe(2026);
+  await page.evaluate(()=>{Storage.prototype.setItem=window.springStorageSet;});
+  await page.getByRole('button',{name:'2027年度への進行を確定する',exact:true}).click();
+  await expect.poll(() => page.evaluate(() => window.springHarness.current().screen)).toBe('new_season');
+  await expect(page.getByText('2027',{exact:true})).toBeVisible();
+  const next=await page.evaluate(()=>{const gs=window.springHarness.current();return {year:gs.year,players:gs.teams.flatMap(t=>[...t.players,...t.farm]).filter(p=>p.id==='rookie'),screen:gs.screen,days:gs.schedule.length};});
+  expect(next).toMatchObject({year:2027,screen:'new_season',days:146});expect(next.players).toHaveLength(1);expect(next.players[0].age).toBe(18);
+  for(const width of [360,390,1440]) {
+    await page.setViewportSize({width,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+    await page.screenshot({path:testInfo.outputPath(`spring-new-year-${width}.png`),fullPage:true});
+  }
+  await page.reload();
+  const cold=await page.evaluate(async()=>{const {loadGame}=await import('/baseball-manager/src/engine/saveload.js');const {mountRookieView}=await import('/baseball-manager/tests/helpers/rookie-hook-harness.jsx');const w=await loadGame();window.springHarness=mountRookieView(w,{screen:w.offseasonPlan.resumeScreen});return {year:w.year,receipts:w.contractEconomy.cycle.transitionReceipts.length};});
+  expect(cold).toEqual({year:2027,receipts:1});await expect(page.getByText('2027',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'⚾ 開幕！',exact:true}).click();
+  await expect.poll(()=>page.evaluate(()=>window.springHarness.current().screen)).toBe('hub');
+  expect(await page.evaluate(async()=>{const {loadGame}=await import('/baseball-manager/src/engine/saveload.js');const w=await loadGame();return {year:w.year,plan:w.offseasonPlan};})).toEqual({year:2027,plan:null});
+});
+
+test('annual journey spring blocks unresolved rookie decisions in both engine and review UI', async ({ page }) => {
+  await page.goto('/baseball-manager/');
+  const before=await page.evaluate(async()=>{
+    const {springFixture}=await import('/baseball-manager/src/engine/__tests__/fixtures/springWorld.js');
+    const {saveGame}=await import('/baseball-manager/src/engine/saveload.js');
+    const {mountRookieView}=await import('/baseball-manager/tests/helpers/rookie-hook-harness.jsx');
+    const w=springFixture();if(!(await saveGame(w)).ok)throw Error('fixture save');window.springHarness=mountRookieView(w);
+    return localStorage.getItem('baseball_manager_v1');
+  });
+  await expect(page.getByRole('button',{name:'翌春への進行を確認する',exact:true})).toBeDisabled();
+  await expect(page.getByText(/自球団の新人2人が未判断/).first()).toBeVisible();
+  const result=await page.evaluate(async()=>{
+    const gs=window.springHarness.current();const {springTransitionRequest}=await import('/baseball-manager/src/engine/annualSpring.js');
+    const r=await gs.commitSpringTransitionRequest(springTransitionRequest(gs),gs.getProgressSessionToken());
+    return {ok:r.ok,error:r.error,year:window.springHarness.current().year,root:localStorage.getItem('baseball_manager_v1')};
+  });
+  expect(result).toMatchObject({ok:false,year:2026,root:before});expect(result.error).toContain('未判断');
 });

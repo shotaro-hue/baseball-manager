@@ -430,8 +430,9 @@ const GOAL_DEFS = [
   { id: "rebuild", label: "再建", desc: "借金なし・若手育成に専念", color: "#a78bfa" },
 ];
 
-export function NewSeasonScreen({ year, info, developmentSummary, ownerGoal, onGoalSelect, onStart }) {
+export function NewSeasonScreen({ annual = false, needsRecovery = false, onRecover, year, info, rosterIssues = [], developmentSummary, ownerGoal, onGoalSelect, onStart }) {
   const [selectedGoal, setSelectedGoal] = useState(ownerGoal || "cs");
+  const [saving, setSaving] = useState(false), [startError, setStartError] = useState(null);
   const retiredNames = info?.retiredNames || [];
   const draftCount = info?.draftCount || 0;
   const draftNames = info?.draftNames || [];
@@ -440,6 +441,11 @@ export function NewSeasonScreen({ year, info, developmentSummary, ownerGoal, onG
 
   return (
     <div className="app">
+      {rosterIssues.length > 0 && <section className="card" role="status" aria-label="新年度の編成確認">
+        <h2>編成画面で確認してください</h2>
+        <p>加入処理は完了しました。試合に必要な編成が不足しています。</p>
+        <ul>{rosterIssues.map((issue,i)=><li key={i}>{issue}</li>)}</ul>
+      </section>}
       <div style={{ padding: "24px 16px 0", display: "flex", flexDirection: "column", gap: 14 }}>
         {/* 年度バナー */}
         <div style={{ textAlign: "center", paddingBottom: 8 }}>
@@ -496,10 +502,12 @@ export function NewSeasonScreen({ year, info, developmentSummary, ownerGoal, onG
           </div>
         )}
 
+        {startError && <p role="alert">{startError}</p>}
+        {needsRecovery && <button className="btn" disabled={saving} onClick={async()=>{setSaving(true);try{const r=await onRecover?.();if(!r?.ok)setStartError('保存済みの開始状態を復旧できませんでした。再試行してください。');}finally{setSaving(false);}}}>保存済みの開始状態を復旧する</button>}
         {/* 今季オーナー目標 */}
         <div className="card" style={{ background: "rgba(245,200,66,.04)", border: "1px solid rgba(245,200,66,.15)" }}>
           <div className="card-h" style={{ color: "#f5c842" }}>🎯 今季オーナー目標を設定</div>
-          <div style={{ fontSize: 10, color: "#6b7280", marginBottom: 8 }}>目標の達成・未達でオーナー信頼度が変動し、翌年の予算に影響します</div>
+          <div style={{ fontSize: 10, color: "#6b7280", marginBottom: 8 }}>{annual ? '今季の目標を保存します。承認済みの正式予算は維持します。' : '目標の達成・未達でオーナー信頼度が変動し、翌年の予算に影響します'}</div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
             {GOAL_DEFS.map(g => (
               <button key={g.id}
@@ -520,9 +528,16 @@ export function NewSeasonScreen({ year, info, developmentSummary, ownerGoal, onG
         <button
           className="btn btn-gold"
           style={{ width: "100%", padding: "16px 0", fontSize: 16, fontWeight: 700, marginTop: 8, letterSpacing: ".1em" }}
-          onClick={() => { if (onGoalSelect) onGoalSelect(selectedGoal); onStart(); }}
+          disabled={saving || needsRecovery}
+          onClick={async () => {
+            if (saving) return; setSaving(true); setStartError(null);
+            try { if (onGoalSelect) onGoalSelect(selectedGoal); const result = await onStart(selectedGoal);
+              if (result?.ok === false) setStartError(result.error || '開始状態を保存できませんでした。再試行してください。');
+            } catch { setStartError('開始状態を保存できませんでした。再試行してください。'); }
+            finally { setSaving(false); }
+          }}
         >
-          ⚾ 開幕！
+          {saving ? '保存しています…' : '⚾ 開幕！'}
         </button>
       </div>
     </div>
