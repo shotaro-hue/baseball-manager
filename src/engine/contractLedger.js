@@ -148,6 +148,9 @@ export function snapshotContractLedger(ledger) {
   return snapshot;
 }
 
+// Exact immutable identity only; callers cannot mark a mutable ledger trusted.
+export const isContractLedgerSnapshot = ledger => snapshotLedgers.has(ledger);
+
 function viewsFor(ledger) {
   if (snapshotLedgers.has(ledger)) return snapshotLedgers.get(ledger);
   if (!ledger || ![1, 2].includes(ledger.version) || !Array.isArray(ledger.records)

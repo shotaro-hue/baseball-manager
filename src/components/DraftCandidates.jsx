@@ -1,3 +1,6 @@
+import { draftContractSalary } from '../engine/draftSalary';
+import { isIkuseiPlayer } from '../engine/rosterCapacity';
+import { money } from './management/DecisionParts';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {flushSync} from 'react-dom';
 import {Button,StateLabel} from './design-system/primitives';
@@ -21,7 +24,7 @@ export function DraftReportContent({player,report,publicTier,fitReason}) {
   </>;
 }
 
-export default function DraftCandidates({pool,session,onScout,rankings=[],forecast={},onPick,canPick=false,round=1,remainingSlots,savedState,onStateChange,readOnly=false,noNextPick=false}) {
+export default function DraftCandidates({pool,session,onScout,rankings=[],forecast={},onPick,canPick=false,round=1,remainingSlots,savedState,onStateChange,readOnly=false,noNextPick=false,annualYear}) {
   const [view,setView]=useState(()=>({role:'all',type:'all',sort:'team',selected:null,compare:null,listScroll:0,...savedState}));
   const [confirm,setConfirm]=useState(false),[notice,setNotice]=useState('');
   const callback=useRef(onStateChange),listRef=useRef(null),headingRef=useRef(null),returnId=useRef(null),rootRef=useRef(null);
@@ -113,14 +116,21 @@ export default function DraftCandidates({pool,session,onScout,rankings=[],foreca
       {selected?<>
         <Button variant="secondary" onClick={back}>候補一覧に戻る</Button>
         <h2 ref={headingRef} tabIndex={-1}>{selected.name}</h2><p className="draft-muted">{selected.age}歳 · {selected.subtype||selected.pos} · {selected.prospectType || '区分未記録'}</p>
+        {annualYear && <section className="draft-report-section" aria-label="指名する新人の契約条件">
+          <h3>新人契約の条件</h3><p>{isIkuseiPlayer(selected)?'育成':'支配下'} · {annualYear+1}年度 年俸 {money(draftContractSalary(selected))} · 保証付き単年</p>
+          {Number.isSafeInteger(selected.salary)&&draftContractSalary(selected)!==selected.salary&&<p>保存済み年俸 {money(selected.salary)} は最低年俸未満です。留保条件は {money(draftContractSalary(selected))} として確認します。</p>}
+          <p>効力日 {annualYear+1}年2月1日。契約の留保・辞退は指名後に判断します。</p>
+          <p>年俸は条件の表示です。指名確定時に選択済み新人・FA等の加入待ちと合算し、正式な枠・予算審査を行います。</p>
+        </section>}
         <DraftReportContent player={selected} report={report} publicTier={publicDraftTier(session,selected.id)} fitReason={ranking.get(String(selected.id))?.fitReason}/>
         <div className="draft-forecast"><strong>{noNextPick?'次の自球団指名はありません':`${forecastName}：${forecast[selected.id]?.label || '不明'}`}</strong><p>{noNextPick?'残存見込みの予測は対象外です。':'公開評価と球団事情に基づく予想です。'}</p></div>
         {!readOnly&&<Button variant="secondary" aria-label={`${selected.name}を追加調査（1ポイント）`} disabled={!session.locked||session.points<=0||session.scouted.includes(selected.id)} onClick={()=>{flushScroll();onScout?.(selected.id);}}>{session.scouted.includes(selected.id)?'調査済み':'追加調査（1ポイント）'}</Button>}
         {compared&&compared.id!==selected.id?<section className="draft-report-section" aria-label="候補比較"><h3>{compared.name}との比較</h3><table className="draft-compare"><thead><tr><th>評価</th><th>{compared.name}</th><th>{selected.name}</th></tr></thead><tbody>{[
+          ...(annualYear?[['契約年俸',p=>money(draftContractSalary(p))],['契約区分',p=>isIkuseiPlayer(p)?'育成':'支配下']]:[]),
           ['現在能力',p=>draftReport(session,p.id,session.myId)?.currentRange.join('〜')],['将来性',p=>draftBand(draftReport(session,p.id,session.myId)?.future)],['強み',p=>draftReport(session,p.id,session.myId)?.strength],['確度',p=>draftReport(session,p.id,session.myId)?.confidence],['世間',p=>publicDraftTier(session,p.id)],
         ].map(([label,get])=><tr key={label}><th>{label}</th><td>{get(compared)}</td><td>{get(selected)}</td></tr>)}</tbody></table><Button variant="secondary" onClick={()=>changeView(v=>({...v,compare:null}))}>比較を解除</Button></section>
         :<Button variant="secondary" onClick={()=>changeView(v=>({...v,compare:selected.id}))}>{compared?'比較候補に設定済み':'比較に追加'}</Button>}
-        {!readOnly&&(confirm?<section className="draft-confirm" aria-label="指名内容の確認"><h3>{selected.name}を{round===1?'1位':`${round}巡目`}で指名</h3><p>期待役割：{report?.role} · 支配下残枠 {remainingSlots ?? '確認中'}</p><p>確定後は指名を取り消せません。</p><div className="draft-actions"><Button variant="secondary" onClick={()=>{flushScroll();setConfirm(false);}}>選び直す</Button><Button disabled={!canPick} onClick={()=>{flushScroll();if(canPick)onPick?.(selected);}}>指名を確定</Button></div></section>
+        {!readOnly&&(confirm?<section className="draft-confirm" aria-label="指名内容の確認"><h3>{selected.name}を{round===1?'1位':`${round}巡目`}で指名</h3><p>期待役割：{report?.role} · 支配下残枠 {remainingSlots ?? '確認中'}</p>{annualYear&&<p>{isIkuseiPlayer(selected)?'育成':'支配下'} · 年俸 {money(draftContractSalary(selected))} · 単年（{annualYear+1}年2月1日効力）</p>}<p>確定後は指名を取り消せません。</p><div className="draft-actions"><Button variant="secondary" onClick={()=>{flushScroll();setConfirm(false);}}>選び直す</Button><Button disabled={!canPick} onClick={()=>{flushScroll();if(canPick)onPick?.(selected);}}>指名を確定</Button></div></section>
         :<Button disabled={!canPick} onClick={()=>{flushScroll();setConfirm(true);}}>指名内容を確認</Button>)}
       </>:<div className="draft-detail-placeholder"><h2>選手を選んで比較</h2><p>自球団の見立てと世間の評価を見ながら、本命と代替候補を検討できます。</p></div>}
     </div>

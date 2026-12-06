@@ -1,0 +1,823 @@
+{
+  "source": "/tmp/phase1b-played-fixed/20261129.checkpoint.json",
+  "seed": 20261129,
+  "policy": {
+    "humanDraft": "explicit full automatic nomination (validation only)",
+    "humanRookies": "reserve if official admission succeeds, otherwise explicitly decline (validation only)"
+  },
+  "sourceHash": "ce010ae12b648c41fe41ce17a09e4a49546120b81e46f63dfa3a6d4c3100c5a3",
+  "metrics": [
+    {
+      "label": "actual-market37",
+      "rootPayloadBytes": 33555818,
+      "validationMs": 763.5726059999997,
+      "saveMs": 3783.9727409999996,
+      "restoreMs": 2101.125408,
+      "rootBytes": 110,
+      "rss": 1445314560
+    },
+    {
+      "label": "prepare",
+      "samplesMs": [
+        2811.1849939999993,
+        2652.812142999999
+      ],
+      "rss": 1575120896
+    },
+    {
+      "label": "prepare",
+      "rootPayloadBytes": 33556116,
+      "validationMs": 584.1666760000007,
+      "saveMs": 5896.038926999998,
+      "restoreMs": 2606.572976000003,
+      "rootBytes": 110,
+      "rss": 1432989696
+    },
+    {
+      "label": "start",
+      "samplesMs": [
+        4232.395853000002,
+        4624.890173000003
+      ],
+      "rss": 1502875648
+    },
+    {
+      "label": "start",
+      "rootPayloadBytes": 33556585,
+      "validationMs": 693.3408740000013,
+      "saveMs": 5972.163075999997,
+      "restoreMs": 1707.4964790000013,
+      "rootBytes": 108,
+      "rss": 1785667584
+    },
+    {
+      "label": "auto",
+      "samplesMs": [
+        191272.928886,
+        194605.754727
+      ],
+      "rss": 2114842624
+    },
+    {
+      "label": "auto",
+      "rootPayloadBytes": 33895101,
+      "validationMs": 602.3355250000022,
+      "saveMs": 9087.604393000016,
+      "restoreMs": 2588.460441000003,
+      "rootBytes": 109,
+      "rss": 2559983616
+    },
+    {
+      "label": "cpu-contracts",
+      "samplesMs": [
+        8170.121128000028,
+        7752.795864000043
+      ],
+      "rss": 2192375808
+    },
+    {
+      "label": "cpu-contracts",
+      "rootPayloadBytes": 34102313,
+      "validationMs": 622.8194279999589,
+      "saveMs": 5080.009055000031,
+      "restoreMs": 2100.9739180000033,
+      "rootBytes": 110,
+      "rss": 2517426176
+    },
+    {
+      "label": "human-6vmbaym",
+      "rootPayloadBytes": 34104327,
+      "validationMs": 1016.462200000009,
+      "saveMs": 5957.422016999975,
+      "restoreMs": 2607.570041000028,
+      "rootBytes": 110,
+      "rss": 2267844608
+    },
+    {
+      "label": "human-c370vn0",
+      "rootPayloadBytes": 34106341,
+      "validationMs": 975.6096530000214,
+      "saveMs": 5458.385142999934,
+      "restoreMs": 2235.574986999971,
+      "rootBytes": 110,
+      "rss": 2476457984
+    },
+    {
+      "label": "human-r56sww9",
+      "rootPayloadBytes": 34108355,
+      "validationMs": 968.3016109999735,
+      "saveMs": 6434.2411559999455,
+      "restoreMs": 1971.5175240000244,
+      "rootBytes": 110,
+      "rss": 2567495680
+    },
+    {
+      "label": "human-im0e1b4",
+      "rootPayloadBytes": 34110369,
+      "validationMs": 1007.8952409999911,
+      "saveMs": 6506.185769999982,
+      "restoreMs": 2049.1882820000174,
+      "rootBytes": 110,
+      "rss": 2633764864
+    },
+    {
+      "label": "human-e7k71l4",
+      "rootPayloadBytes": 34112381,
+      "validationMs": 959.8758859999944,
+      "saveMs": 5370.602942999918,
+      "restoreMs": 2336.4407390000997,
+      "rootBytes": 110,
+      "rss": 2701078528
+    },
+    {
+      "label": "handoff",
+      "rootPayloadBytes": 34112681,
+      "validationMs": 985.9045549998991,
+      "saveMs": 5423.006093000062,
+      "restoreMs": 1955.1058729999932,
+      "rootBytes": 110,
+      "rss": 2299596800
+    }
+  ],
+  "entries": [
+    {
+      "teamId": 0,
+      "playerId": "6vmbaym",
+      "status": "reserved",
+      "salary": 2000,
+      "development": false
+    },
+    {
+      "teamId": 0,
+      "playerId": "c370vn0",
+      "status": "reserved",
+      "salary": 2000,
+      "development": false
+    },
+    {
+      "teamId": 0,
+      "playerId": "r56sww9",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 0,
+      "playerId": "im0e1b4",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 0,
+      "playerId": "e7k71l4",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 1,
+      "playerId": "t84zh3o",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 1,
+      "playerId": "95n1isz",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 1,
+      "playerId": "729rklu",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 1,
+      "playerId": "xyhnsdk",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 1,
+      "playerId": "u7pzm7i",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 1,
+      "playerId": "aj64xax",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 1,
+      "playerId": "79f6cpm",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 1,
+      "playerId": "n3wk0v6",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 2,
+      "playerId": "h8embc0",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 2,
+      "playerId": "ld2l1ji",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 2,
+      "playerId": "gtdrsnh",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 2,
+      "playerId": "9366sof",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 2,
+      "playerId": "3mck8uf",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 2,
+      "playerId": "fhpmwsu",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 2,
+      "playerId": "x0rqilz",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 2,
+      "playerId": "dife3aw",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 2,
+      "playerId": "k5ph1i1",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 3,
+      "playerId": "not5vjq",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 3,
+      "playerId": "o1go0ta",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 3,
+      "playerId": "qxbt6uu",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 3,
+      "playerId": "7y9tfbk",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 3,
+      "playerId": "2d32pzy",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 3,
+      "playerId": "88zjqq2",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 3,
+      "playerId": "pqnmgwr",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 3,
+      "playerId": "0it6840",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 3,
+      "playerId": "40ea9u3",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 4,
+      "playerId": "ztikyol",
+      "status": "reserved",
+      "salary": 2000,
+      "development": false
+    },
+    {
+      "teamId": 4,
+      "playerId": "0vxxb1g",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 4,
+      "playerId": "yoigsga",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 4,
+      "playerId": "g5ulaqd",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 4,
+      "playerId": "50xz6df",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 4,
+      "playerId": "7hvm7qz",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 4,
+      "playerId": "27jb1tp",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 4,
+      "playerId": "4tih5iv",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 5,
+      "playerId": "60wdqfd",
+      "status": "reserved",
+      "salary": 2000,
+      "development": false
+    },
+    {
+      "teamId": 5,
+      "playerId": "vhze2m0",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 5,
+      "playerId": "7rty0yp",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 5,
+      "playerId": "d9mjfk9",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 5,
+      "playerId": "uz38zv3",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 5,
+      "playerId": "aul8xq4",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 5,
+      "playerId": "ptx0gx9",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 5,
+      "playerId": "p2cqb48",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 5,
+      "playerId": "jdgc6el",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 6,
+      "playerId": "e71tt6a",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 6,
+      "playerId": "vzkjpmi",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 6,
+      "playerId": "16r818f",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 6,
+      "playerId": "4dgmww7",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 6,
+      "playerId": "13dx1t5",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 6,
+      "playerId": "orucrrg",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 6,
+      "playerId": "rbtgsux",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 6,
+      "playerId": "0rt8fgk",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 6,
+      "playerId": "9ws4w1f",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 7,
+      "playerId": "e2a7eh3",
+      "status": "reserved",
+      "salary": 2000,
+      "development": false
+    },
+    {
+      "teamId": 7,
+      "playerId": "o3t0lb8",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 7,
+      "playerId": "3uaf5qv",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 7,
+      "playerId": "z7sozsv",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 7,
+      "playerId": "1s4gbnx",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 7,
+      "playerId": "e2a9er4",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 7,
+      "playerId": "0sede63",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 7,
+      "playerId": "111fepp",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 8,
+      "playerId": "k7fto5m",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 8,
+      "playerId": "li0s1fo",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 8,
+      "playerId": "ad3kxnp",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 8,
+      "playerId": "aegg8jx",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 8,
+      "playerId": "32t7qv6",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 8,
+      "playerId": "tx71vuh",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 9,
+      "playerId": "77eood9",
+      "status": "reserved",
+      "salary": 2000,
+      "development": false
+    },
+    {
+      "teamId": 9,
+      "playerId": "qej4xww",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 9,
+      "playerId": "096cmdm",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 9,
+      "playerId": "bc3ji9q",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 9,
+      "playerId": "it3t8c6",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 9,
+      "playerId": "hfg4knl",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 9,
+      "playerId": "eis64t6",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 9,
+      "playerId": "xor9psp",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 9,
+      "playerId": "ohj7a2u",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 10,
+      "playerId": "9gdsgdp",
+      "status": "reserved",
+      "salary": 2000,
+      "development": false
+    },
+    {
+      "teamId": 10,
+      "playerId": "hsscs3k",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 10,
+      "playerId": "ubr8as0",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 10,
+      "playerId": "uw2nlpe",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 10,
+      "playerId": "ckfx3gz",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 10,
+      "playerId": "987k09w",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 10,
+      "playerId": "m232it8",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    },
+    {
+      "teamId": 11,
+      "playerId": "ho5au48",
+      "status": "reserved",
+      "salary": 2000,
+      "development": false
+    },
+    {
+      "teamId": 11,
+      "playerId": "6gwo70j",
+      "status": "reserved",
+      "salary": 2000,
+      "development": false
+    },
+    {
+      "teamId": 11,
+      "playerId": "gtfsetn",
+      "status": "reserved",
+      "salary": 1500,
+      "development": false
+    },
+    {
+      "teamId": 11,
+      "playerId": "48gd81l",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 11,
+      "playerId": "b6o58zv",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 11,
+      "playerId": "vw8d6ca",
+      "status": "reserved",
+      "salary": 1000,
+      "development": false
+    },
+    {
+      "teamId": 11,
+      "playerId": "x46fac7",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 11,
+      "playerId": "2fk8vox",
+      "status": "reserved",
+      "salary": 500,
+      "development": false
+    },
+    {
+      "teamId": 11,
+      "playerId": "1eb600z",
+      "status": "reserved",
+      "salary": 420,
+      "development": false
+    }
+  ],
+  "complete": true,
+  "candidates": 160,
+  "peakRssBytes": 2768248832,
+  "finalHash": "36578d705cc6c33583fc0e83246240b56366c90f6ca89e082e15ba6b871df36a",
+  "logicalIdbBytes": 143518006,
+  "canonicalDomainHash": "5b5ec7238962700475201038c588cb75cdce4ef6d22a2c734dddaa0c7ce55f0c",
+  "canonicalHashScope": "all world data except per-publication saveManifest transport IDs; sorted JSON keys; array order retained"
+}

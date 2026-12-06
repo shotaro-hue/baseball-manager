@@ -26,7 +26,7 @@ export function draftParticipation(team,pool,drafted={},context={}) {
   if(count>=maxPicks)return result('pick-limit');
   const capacity=evaluateRosterCapacity(team,{...context,draftPool:pool,drafted});
   if(!capacity.ok)return result('invalid-capacity');
-  if(capacity.remainingSlots<=0)return result('roster-full');
+  if(capacity.remainingSlots<=0&&!(context.annualDraft&&pool.some(p=>(p.isIkusei||p.育成)&&!p._drafted&&!Object.hasOwn(drafted,p.id))))return result('roster-full');
   const used=new Set(Object.values(context.confirmedPicks || {}).map(p=>String(p?.id ?? p)));
   if(!pool.some(p=>!p._drafted&&!Object.hasOwn(drafted,p.id)&&!used.has(String(p.id))))return result('pool-exhausted');
   return result(null);
@@ -35,4 +35,4 @@ export function draftParticipation(team,pool,drafted={},context={}) {
 export const draftEndLabel = reason => ({manual:'選択終了', 'no-upgrade':'戦力更新候補なし',
   'roster-full':'支配下枠が満員','pick-limit':'指名上限に到達','pool-exhausted':'候補なし',
   'catcher-reserve':'捕手補充用の枠を留保','normal-target':'通常の補強目標に到達','rookie-budget':'新人年俸の留保不足','draft-opportunity':'新人獲得機会を留保','budget-missing':'予算を確認できません',
-  'invalid-capacity':'人数データを確認できません'})[reason] || reason;
+  'formal-rejection':'正式審査を通過する候補なし','invalid-capacity':'人数データを確認できません'})[reason] || reason;

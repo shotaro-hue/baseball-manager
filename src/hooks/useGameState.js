@@ -1,3 +1,4 @@
+import { reduceAnnualDraftRequestAsync } from '../engine/annualDraft';
 import { reduceCompensationRequest } from '../engine/annualFaCompensation';
 import { reduceEconomyCommandAsync as reduceCpuContractsRequestAsync } from '../engine/contractEconomy';
 import { reduceYearEndGrowthRequestAsync } from '../engine/humanYearEndGrowth';
@@ -782,6 +783,10 @@ export function useGameState() {
     if (!Number.isSafeInteger(sessionToken)) return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });
     return commitEconomyOperation(request, reduceCompensationRequest, sessionToken, { flushPendingBase: true });
   }, [commitEconomyOperation]);
+  const commitAnnualDraftRequest = useCallback((request, sessionToken) => {
+    return commitEconomyOperation(request, reduceAnnualDraftRequestAsync, sessionToken, { flushPendingBase: true });
+  }, [commitEconomyOperation]);
+
   const commitRookieRequest = useCallback((request, sessionToken) => {
     if (!Number.isSafeInteger(sessionToken)) return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });
     return commitEconomyOperation(request, reduceRookieRequest, sessionToken);
@@ -1581,7 +1586,7 @@ export function useGameState() {
     getLatestNewsId,
     markSaveDirty,
     hydrateSavedWorld, hydrateLargeSaveData, getMatchHistorySnapshot, hydrateMatchHistory, applyMatchResultPatch,
-    commitCompensationRequest, commitEconomyCommand, commitRenewalRequest, commitAcquisitionRequest, commitDueEconomyRequest, commitOffseasonTurnRequest, commitCpuContractsRequest, commitRookieRequest, commitTradeRequest, commitPostingDecisionRequest, commitPostingMarketRequest, commitPostingGenerationRequest, commitOffseasonPostingRequest, commitOpenOffseasonRequest, commitYearEndRetirementsRequest, commitYearEndGrowthRequest, recoverEconomyCommand,
+    commitCompensationRequest, commitEconomyCommand, commitRenewalRequest, commitAcquisitionRequest, commitDueEconomyRequest, commitOffseasonTurnRequest, commitCpuContractsRequest, commitAnnualDraftRequest, commitRookieRequest, commitTradeRequest, commitPostingDecisionRequest, commitPostingMarketRequest, commitPostingGenerationRequest, commitOffseasonPostingRequest, commitOpenOffseasonRequest, commitYearEndRetirementsRequest, commitYearEndGrowthRequest, recoverEconomyCommand,
     resetSaveTracking,
     // derived
     myTeam,

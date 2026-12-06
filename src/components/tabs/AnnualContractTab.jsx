@@ -1,3 +1,4 @@
+import { AnnualDraftEntry } from '../AnnualDraftConference';
 import { AnnualFaCompensationPanel } from '../AnnualFaCompensationPanel';
 import { cpuContractsId, cpuContractsIssue } from '../../engine/annualCpuContracts';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -101,6 +102,7 @@ export function AnnualContractTab({ gs, os, focusRequest }) {
     return null;
   };
   return <main className={`management-decisions ${selectedId !== null ? 'decision-selected' : ''}`} data-ds="contract-management">
+    <AnnualDraftEntry gs={gs} os={os} />
     <h1>契約更改</h1><p>来季の条件を提示し、回答を確認します。今季の年俸・所属は変わりません。</p>
     {growthIssue && <section aria-label="更改前の年度末成長"><p>{growthIssue}</p>
       <Button disabled={blocked} onClick={() => gs.setScreen('retire_phase')}>年度末成長の保存へ</Button></section>}

@@ -12,7 +12,7 @@ export const r2 = (v) => Math.round(v * 100) / 100;
 export const r3 = (v) => Math.round(v * 1000) / 1000;
 
 // ユニークID
-export const uid = () => Math.random().toString(36).slice(2, 9);
+export const uid = context => (context === undefined ? Math.random() : context.random()).toString(36).slice(2, 9);
 
 // フォーマッタ
 export const fmtAvg = (h, ab) =>
@@ -72,8 +72,8 @@ const FIRST_NAMES = [
 
 export const CITIES = ["東京","大阪","横浜","名古屋","福岡","仙台","広島","札幌","千葉","所沢","神戸","京都"];
 
-export const pname = () =>
-  `${LAST_NAMES[rng(0, LAST_NAMES.length - 1)]}　${FIRST_NAMES[rng(0, FIRST_NAMES.length - 1)]}`;
+export const pname = context =>
+  `${LAST_NAMES[rng(0, LAST_NAMES.length - 1, context)]}　${FIRST_NAMES[rng(0, FIRST_NAMES.length - 1, context)]}`;
 
 // NPBカレンダー: gameDay 1〜143 を月日にマッピング
 // scheduleが渡された場合はschedule[gameDay].dateを返す（実際の日程に準拠）

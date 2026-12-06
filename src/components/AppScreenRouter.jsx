@@ -1,3 +1,4 @@
+import AnnualDraftConference from './AnnualDraftConference';
 import { Suspense, lazy, useState, useCallback } from 'react';
 import '../calm-draft.css';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -384,6 +385,10 @@ export default function AppScreenRouter({ app }) {
         </ErrorBoundary>
       </DeferredScreenFrame>
     );
+  }
+
+  if (gs.contractEconomy?.mode === 'annual' && ['draft_preview', 'draft_lottery', 'draft'].includes(screen)) {
+    return <DeferredScreenFrame screen={draftSteps.includes(gs.offseasonPlan?.resumeScreen) ? gs.offseasonPlan.resumeScreen : screen} gs={gs}><AnnualDraftConference gs={gs} os={os} /></DeferredScreenFrame>;
   }
 
   if (screen === 'draft_preview' && os.draftPool) {

@@ -433,3 +433,93 @@ test('annual journey FA compensation recovers a CPU tie without repeating the fa
  await expect(panel.getByRole('button',{name:'補償工程を進める（CPU判断・精算）',exact:true})).toHaveCount(0);
  expect((await readSave(page)).contractEconomy.engine).toEqual(before);
 });
+
+test('annual journey formal draft keeps failed nomination, cold resumes and hands off rookie decisions', async ({ page }, testInfo) => {
+  await page.route('https://fonts.googleapis.com/**',r=>r.fulfill({status:200,contentType:'text/css',body:''}));
+  await page.goto('/');
+  await page.evaluate(async()=>{
+    const {draftFixture}=await import('/baseball-manager/src/engine/__tests__/fixtures/annualDraftWorld.js');
+    const {saveGame}=await import('/baseball-manager/src/engine/saveload.js');
+    if(!(await saveGame(draftFixture())).ok)throw Error('fixture save failed');
+  });
+  const mount=()=>page.evaluate(async()=>{
+    const {loadGame}=await import('/baseball-manager/src/engine/saveload.js');
+    const {mountRookieView}=await import('/baseball-manager/tests/helpers/rookie-hook-harness.jsx');
+    window.draftHarness=mountRookieView(await loadGame(),{screen:'draft_preview'});
+  });
+  await mount();
+  await page.getByRole('button',{name:'保存済み候補の準備を確認する',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'2027年 ドラフト展望',exact:true})).toBeVisible();
+  for(const [width,height] of [[360,800],[390,844],[1440,900]]) {
+    await page.setViewportSize({width,height});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await testInfo.attach(`formal-draft-preview-${width}`,{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.getByRole('button',{name:'正式ドラフトを開始する',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'1位指名',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:/支配下新人/}).first().click();
+  await page.setViewportSize({width:360,height:800});
+  await expect(page.locator('section[aria-label="指名する新人の契約条件"]')).toContainText('年俸 600万円');
+  await testInfo.attach('formal-nomination-terms-360',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+  await page.getByRole('button',{name:'指名内容を確認',exact:true}).click();
+  const before=await page.evaluate(()=>window.draftHarness.current().contractEconomy.revision);
+  await page.evaluate(()=>{
+    window.originalDraftStorageWrite=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(k,v){if(k==='baseball_manager_v1')throw new DOMException('quota','QuotaExceededError');return window.originalDraftStorageWrite.call(this,k,v);};
+  });
+  await page.getByRole('button',{name:'指名を確定',exact:true}).click();
+  await expect(page.getByRole('alert')).toContainText('失敗');
+  expect(await page.evaluate(()=>window.draftHarness.current().contractEconomy.revision)).toBe(before);
+  await page.evaluate(()=>{Storage.prototype.setItem=window.originalDraftStorageWrite;});
+  await page.getByRole('button',{name:'指名を確定',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'1位競合・抽選',exact:true})).toBeVisible();
+  await page.reload();await mount();
+  await expect(page.getByRole('heading',{name:'1位競合・抽選',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'くじを引く！',exact:true}).click();
+  await page.getByRole('button',{name:'CPU球団の指名へ進む',exact:true}).click();
+
+  await expect(page.getByRole('heading',{name:'2巡目以降の指名',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'残りの指名を自動操作する',exact:true}).click();
+  await page.getByRole('button',{name:'新人契約・結果を確認する',exact:true}).click();
+  await page.getByRole('button',{name:'支配下新人の留保条件を確認',exact:true}).click();
+  await page.getByRole('button',{name:'この条件を留保する',exact:true}).click();
+  await expect(page.getByText('留保済み・翌春加入待ち',{exact:true}).first()).toBeVisible();
+  for(let i=0;i<10;i++) {
+    const next=page.getByRole('button',{name:/の留保条件を確認$/});if(!(await next.count()))break;
+    await next.first().click();await page.getByRole('button',{name:'この条件を留保する',exact:true}).click();
+    await expect(page.getByRole('button',{name:'この条件を留保する',exact:true})).toHaveCount(0);
+  }
+  const cpu=page.getByRole('button',{name:'CPU新人の契約を処理する',exact:true});if(await cpu.count())await cpu.click();
+  await page.getByRole('button',{name:'新人判断の完了を保存する',exact:true}).click();
+  await expect(page.getByText('新人判断完了・翌春加入工程待ち（春加入処理は次工程です）',{exact:true})).toBeVisible();
+  for(const [width,height] of [[360,800],[390,844],[1440,900]]) {
+    await page.setViewportSize({width,height});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await testInfo.attach(`formal-rookie-handoff-${width}`,{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+  }
+  const result=await page.evaluate(()=>{const w=window.draftHarness.current();return {stage:w.contractEconomy.cycle.stage,owned:w.teams.flatMap(t=>[...t.players,...t.farm]).some(p=>p.id==='rookie')};});
+  expect(result).toEqual({stage:'ready-for-spring',owned:false});
+});
+
+test('annual journey formal rookie cold handoff retains CPU receipts and human terms',async({page})=>{
+  await page.route('https://fonts.googleapis.com/**',r=>r.fulfill({status:200,contentType:'text/css',body:''}));
+  await page.goto('/');
+  await page.evaluate(async()=>{
+    const {rookieFixture}=await import('/baseball-manager/src/engine/__tests__/fixtures/rookieWorld.js');
+    const {annualDraftRequest,reduceAnnualDraftRequest}=await import('/baseball-manager/src/engine/annualDraft.js');
+    const {rookieRequest,reduceRookieRequest}=await import('/baseball-manager/src/engine/rookieContracts.js');
+    const {saveGame}=await import('/baseball-manager/src/engine/saveload.js');let w=rookieFixture();
+    for(const playerId of ['rookie','development']){const r=reduceRookieRequest(w,rookieRequest(w,{type:'reserve',playerId}));if(!r.ok)throw Error(r.error);w=r.world;}
+    for(const type of ['cpu-contracts','handoff']){const r=reduceAnnualDraftRequest(w,annualDraftRequest(w,{type}));if(!r.ok)throw Error(r.error);w=r.world;}
+    if(!(await saveGame(w)).ok)throw Error('handoff save failed');
+  });
+  await page.reload();
+  await page.evaluate(async()=>{
+    const {loadGame}=await import('/baseball-manager/src/engine/saveload.js');
+    const {mountRookieView}=await import('/baseball-manager/tests/helpers/rookie-hook-harness.jsx');
+    window.draftHarness=mountRookieView(await loadGame());
+  });
+  await expect(page.getByText('留保済み・翌春加入待ち',{exact:true})).toHaveCount(2);
+  await expect(page.getByText('新人判断完了・翌春加入工程待ち（春加入処理は次工程です）',{exact:true})).toBeVisible();
+  expect(await page.evaluate(()=>{const w=window.draftHarness.current();return {holds:w.contractEconomy.engine.spending.reservations.length,owned:w.teams.flatMap(t=>[...t.players,...t.farm]).some(p=>p.id==='other')};})).toEqual({holds:3,owned:false});
+});

@@ -18,40 +18,46 @@ export const emptyStats = () => ({
   IP: 0, ER: 0, BBp: 0, HBPp: 0, Kp: 0, HRp: 0, Hp: 0, BF: 0, W: 0, L: 0, SV: 0, HLD: 0, QS: 0, BS: 0,
 });
 
-const makePers = (age) => ({
-  money: rng(20, 90), winning: rng(20, 90), playing: rng(30, 95),
-  hometown: rng(0, 80), loyalty: rng(10, 85),
-  stability: rng(age > 28 ? 50 : 20, age > 28 ? 90 : 70),
-  future: rng(age < 27 ? 50 : 10, age < 27 ? 90 : 60),
-  overseas: rng(0, 100),
+const makePers = (age, context) => {
+  const randomInt = (a,b) => rng(a,b,context);
+  return ({
+  money: randomInt(20, 90), winning: randomInt(20, 90), playing: randomInt(30, 95),
+  hometown: randomInt(0, 80), loyalty: randomInt(10, 85),
+  stability: randomInt(age > 28 ? 50 : 20, age > 28 ? 90 : 70),
+  future: randomInt(age < 27 ? 50 : 10, age < 27 ? 90 : 60),
+  overseas: randomInt(0, 100),
 });
+};
 
-function assignSecondaryPositions(player) {
+function assignSecondaryPositions(player, context) {
+  const randomInt = (a,b) => rng(a,b,context);
   const rules = SECONDARY_POSITION_RULES[player.pos];
   if (!rules) return;
   for (const [secPos, minProf, maxProf] of rules) {
-    if (rng(0, 99) < 75) {
-      player.positions[secPos] = rng(minProf, maxProf);
+    if (randomInt(0, 99) < 75) {
+      player.positions[secPos] = randomInt(minProf, maxProf);
     }
   }
 }
 
-export function makePlayer(pos, q, isPitch, ageOverride, isForeign = false) {
-  const s = (b = 0) => clamp(rng(q - 18 + b, q + 15 + b), 25, 99);
-  const age = ageOverride ?? rng(18, 36);
+export function makePlayer(pos, q, isPitch, ageOverride, isForeign = false, context) {
+  const randomInt = (a,b) => rng(a,b,context);
+  const random = () => context === undefined ? Math.random() : context.random();
+  const s = (b = 0) => clamp(randomInt(q - 18 + b, q + 15 + b), 25, 99);
+  const age = ageOverride ?? randomInt(18, 36);
   const player = {
-    id: uid(), name: pname(), pos, age, potential: rng(55, 99),
+    id: uid(context), name: pname(context), pos, age, potential: randomInt(55, 99),
     isPitcher: isPitch, isForeign, salary: 0,
-    contractYears: rng(1, 3), contractYearsLeft: rng(1, 3),
-    育成: false, isFA: false, condition: rng(80, 100), form: 50,
+    contractYears: randomInt(1, 3), contractYearsLeft: randomInt(1, 3),
+    育成: false, isFA: false, condition: randomInt(80, 100), form: 50,
     injury: null, injuryDaysLeft: 0, injuryPart: null, injuryHistory: [],
     trainingFocus: null,
     devGoal: null,
     lastTalkGameDay: 0,
     postingRequested: false,
-    morale: rng(60, 100), trust: 50,
-    hometown: CITIES[rng(0, CITIES.length - 1)],
-    personality: makePers(age), skills: [],
+    morale: randomInt(60, 100), trust: 50,
+    hometown: CITIES[randomInt(0, CITIES.length - 1)],
+    personality: makePers(age, context), skills: [],
     growthPhase: age <= 24 ? 'growth' : age <= 29 ? 'peak' : age <= 33 ? 'earlyDecline' : 'decline',
     stats: emptyStats(),
     stats2: { PA: 0, H: 0, HR: 0, W: 0, IP: 0, ER: 0, K: 0 },
@@ -64,7 +70,7 @@ export function makePlayer(pos, q, isPitch, ageOverride, isForeign = false) {
   };
 
   if (isPitch) {
-    player.hand = Math.random() < 0.30 ? 'left' : 'right';
+    player.hand = random() < 0.30 ? 'left' : 'right';
     player.pitching = {
       velocity: s(5), control: s(), stamina: s(-3), breaking: s(),
       variety: s(-5), sharpness: s(-2), tempo: s(-8), clutchP: s(-5),
@@ -74,7 +80,7 @@ export function makePlayer(pos, q, isPitch, ageOverride, isForeign = false) {
     const ov = (player.pitching.velocity + player.pitching.control * 1.2 + player.pitching.stamina + player.pitching.breaking + player.pitching.clutchP * 0.3) / 4.5;
     player.salary = Math.max(MIN_SALARY_IKUSEI, clamp(Math.round((ov * 60 - 2800) / 500) * 500, 0, 50000));
   } else {
-    player.batHand = Math.random() < 0.3 ? 'left' : (Math.random() < 0.06 ? 'switch' : 'right');
+    player.batHand = random() < 0.3 ? 'left' : (random() < 0.06 ? 'switch' : 'right');
     player.batting = {
       contact: s(), power: s(), eye: s(-5), speed: s(), arm: s(-5),
       defense: s(-5), catching: s(-3), stealSkill: s(-8), baseRunning: s(-5),
@@ -86,9 +92,9 @@ export function makePlayer(pos, q, isPitch, ageOverride, isForeign = false) {
 
   const types = isPitch ? PLAYER_TYPES_P : PLAYER_TYPES_B;
   const comments = isPitch ? PLAYER_COMMENTS_P : PLAYER_COMMENTS_B;
-  player.playerType = types[rng(0, types.length - 1)];
-  player.playerComment = comments[rng(0, comments.length - 1)];
-  if (!isPitch) assignSecondaryPositions(player);
+  player.playerType = types[randomInt(0, types.length - 1)];
+  player.playerComment = comments[randomInt(0, comments.length - 1)];
+  if (!isPitch) assignSecondaryPositions(player, context);
   return player;
 }
 

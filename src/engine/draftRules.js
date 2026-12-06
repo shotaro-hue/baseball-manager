@@ -16,9 +16,9 @@ export const remainingDraftSlots = (team, pool = [], drafted = {}, context = {})
   const capacity = evaluateRosterCapacity(team, { ...context, draftPool: pool, drafted });
   return capacity.ok ? capacity.remainingSlots : 0;
 };
-export const draftRefused = (player, isMyTeam) => isMyTeam
-  && rngf(0, 1) < clamp((player.potential - 70) / 200, 0, .15);
-export const drawDraftWinner = teams => teams[rng(0, teams.length - 1)];
+export const draftRefused = (player, isMyTeam, context) => isMyTeam
+  && rngf(0, 1, context) < clamp((player.potential - 70) / 200, 0, .15);
+export const drawDraftWinner = (teams, context) => teams[rng(0, teams.length - 1, context)];
 const pitcherRole = { '先発': 'starter', '中継ぎ': 'reliever', '抑え': 'closer' };
 
 function uncoveredActiveShortage(role) {
@@ -123,7 +123,7 @@ export function forecastDraft(teams,pool,myId,context={}) {
 
 export function chooseDraftProspect(team,pool,round=1,acceptedPicks=[],draftContext={}) {
   const continuation=draftRulesFor(draftContext.rules).version===2
-    ? evaluateDraftContinuation(team,pool,round,acceptedPicks,draftContext):null;
+    ? draftContext.continuation ?? evaluateDraftContinuation(team,pool,round,acceptedPicks,draftContext):null;
   const candidates=draftRulesFor(draftContext.rules).version===2
     ? continuation.candidates : pool;
   const chosen=p=>{

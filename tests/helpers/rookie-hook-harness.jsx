@@ -6,7 +6,7 @@ import { useGameState } from '../../src/hooks/useGameState';
 import { useOffseason } from '../../src/hooks/useOffseason';
 import AppScreenRouter from '../../src/components/AppScreenRouter';
 
-export function mountRookieView(world, { legacy = false } = {}) {
+export function mountRookieView(world, { legacy = false, screen = 'draft_review' } = {}) {
   let committed;
   function Harness() {
     const gs = useGameState(), os = useOffseason(gs);
@@ -20,7 +20,7 @@ export function mountRookieView(world, { legacy = false } = {}) {
   flushSync(() => root.render(<Harness />));
   flushSync(() => {
     if (!committed.hydrateSavedWorld(world, { progressToken: committed.getProgressToken(), sessionToken: committed.getProgressSessionToken() })) throw Error('hydration rejected');
-    committed.setScreen('draft_review');
+    committed.setScreen(screen);
   });
   return { current: () => committed, unmount: () => { flushSync(() => root.unmount()); target.remove(); app.style.display = ''; } };
 }
