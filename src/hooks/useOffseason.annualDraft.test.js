@@ -72,3 +72,37 @@ it('publishes actual CPU rookie child receipts in a single revision without huma
   expect(annualRookieProgress(gs).humanPending).toHaveLength(2);
   const saved=await loadGame();expect(saved.contractEconomy.engine.spending.reservations).toHaveLength(1);
 });
+
+it.each(['unstarted', 'market-open', 'handoff-market-open'])('rejects %s at the public save barrier without publishing a candidate', async kind => {
+  const w = draftFixture();
+  if (kind !== 'unstarted') {
+    w.contractEconomy.clock.offseasonTurn = 36;
+    w.offseasonPlan.draftViews = { draft: { pickIdx: 0 } };
+  }
+  if (kind === 'handoff-market-open') {
+    w.offseasonPlan.draftViews.lottery = { annualVersion: 1, phase: 'done' };
+    w.offseasonPlan.draftResult = { pool: w.offseasonPlan.draftPool, drafted: {} };
+  }
+  await setup(w);
+  const root = storage.get(primary), saved = await loadGame(), revision = gs.contractEconomy.revision;
+  expect(await run(() => os.handleAnnualDraft({ type: kind === 'handoff-market-open' ? 'handoff' : 'resume' })))
+    .toMatchObject({ ok: false, reason: 'economy_command_invalid', error: expect.stringMatching(kind === 'unstarted' ? /保存済み.*会議/ : /第37ターン/) });
+  expect(storage.get(primary)).toBe(root);
+  expect(await loadGame()).toEqual(saved);
+  expect(gs.contractEconomy.revision).toBe(revision);
+  expect(gs.offseasonPlan).toEqual(saved.offseasonPlan);
+});
+
+it('saves and cold-restores a zero-index legacy conference without replacing its class or rules', async () => {
+  const w = draftFixture(); delete w.offseasonPlan.draftRules;
+  w.offseasonPlan.draftViews = { draft: { pickIdx: 0, drafted: {}, log: [] } };
+  await setup(w);
+  const revision = gs.contractEconomy.revision;
+  expect(await run(() => os.handleAnnualDraft({ type: 'resume' }))).toMatchObject({ ok: true });
+  const saved = await loadGame();
+  expect(saved.contractEconomy.revision).toBe(revision + 1);
+  expect(saved.offseasonPlan.draftPool).toEqual(w.offseasonPlan.draftPool);
+  expect(saved.offseasonPlan.draftRules).toBeUndefined();
+  expect(saved.offseasonPlan.draftViews.lottery).toMatchObject({ annualVersion: 1, phase: 'done' });
+  expect(gs.offseasonPlan).toEqual(saved.offseasonPlan);
+});

@@ -2,6 +2,7 @@ import { snapshotRookieOperationWorld } from '../engine/rookieContracts';
 import { annualDraftCapacity } from '../engine/annualTransactions';
 import { useMemo, useRef, useState } from 'react';
 import { annualDraftStartIssue, annualRookieProgress } from '../engine/annualDraft';
+import { hasSavedAnnualDraftConference } from '../engine/annualDraftResume';
 import { draftRulesFor, draftNominationCount, draftEndLabel } from '../engine/draftConference';
 import { rankDraftProspects } from '../engine/draftRules';
 import { toAnnualState } from '../engine/contractEconomy';
@@ -57,7 +58,7 @@ export default function AnnualDraftConference({gs,os}) {
   if(p?.draftResult)return <><p role="status">ドラフト結果を保存済みです。</p><Button disabled={op.blocked} onClick={()=>gs.setScreen('draft_review')}>新人契約・結果を確認する</Button></>;
   if(!pool.length&&!p?.draftPool)return <><AnnualDraftEntry gs={gs} os={os}/>{op.feedback}</>;
   if(!p?.draftEvaluation)return <>{op.feedback}<p>保存済み候補の観測を引き継いで準備します。</p><Button disabled={op.blocked} onClick={()=>run({type:'prepare'})}>保存済み候補の準備を確認する</Button></>;
-  if((l.phase||d.pickIdx!=null||d.log?.length||pool.some(p=>p._drafted))&&l.annualVersion!==1)return <>{op.feedback}<p>旧会議の保存済み指名・抽選結果を引き継ぎます。候補・観測・会議ルールは保持します。</p><Button disabled={op.blocked} onClick={()=>run({type:'resume'})}>保存済みの会議を再開する</Button></>;
+  if(hasSavedAnnualDraftConference(p)&&l.annualVersion!==1)return <>{op.feedback}<p>旧会議の保存済み指名・抽選結果を引き継ぎます。候補・観測・会議ルールは保持します。</p><Button disabled={op.blocked} onClick={()=>run({type:'resume'})}>保存済みの会議を再開する</Button></>;
   if(!l.phase)return <>{op.feedback}<DraftPreview teams={teams} myId={gs.myId} year={gs.year} pool={pool} rules={rules}
     commitStart startDisabled={op.blocked||!!issue} evaluation={p.draftEvaluation} draftAllocation={p.draftAllocation}
     onAllocationChange={v=>{if(!op.blocked)op.run({type:'allocation',pitcher:v.pitcher});}}

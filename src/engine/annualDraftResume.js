@@ -1,6 +1,13 @@
 // Explicit, save-barrier migration of the existing encoded conference view.
 // Saved observations, nominations and drawn winners are evidence, not RNG input.
+export function hasSavedAnnualDraftConference(plan) {
+  const l=plan?.draftViews?.lottery??{},d=plan?.draftViews?.draft??{};
+  return !!(plan?.draftResult||l.phase||d.pickIdx!=null||d.done||d.log?.length
+    ||Object.keys(d.drafted??{}).length||Object.keys(l.confirmedPicks??{}).length
+    ||plan?.draftPool?.some(p=>p._drafted));
+}
 export function resumeAnnualDraftWorld(world) {
+  if(!hasSavedAnnualDraftConference(world.offseasonPlan))throw Error('再開する保存済みの会議がありません。');
   const p=world.offseasonPlan,l=p.draftViews?.lottery??{},d=p.draftViews?.draft??{},pool=p.draftPool;
   if(l.annualVersion===1)return world;
   const playerId=id=>{const found=pool.find(p=>String(p.id)===String(id));if(!found)throw Error('保存済み指名の候補がありません。');return found.id;};

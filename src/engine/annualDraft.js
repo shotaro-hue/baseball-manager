@@ -1,6 +1,6 @@
 import { ownedPlayers } from './renewalRules';
 import { yieldToBrowser } from './yieldToBrowser';
-import { resumeAnnualDraftWorld } from './annualDraftResume';
+import { hasSavedAnnualDraftConference, resumeAnnualDraftWorld } from './annualDraftResume';
 import { annualDraftProof, validateAnnualDraftEvidence } from './annualDraftEvidence';
 import { toAnnualState, fromAnnualState } from './contractEconomy';
 import { prepareAnnualDraftWorld } from './annualDraftPreparation';
@@ -24,6 +24,13 @@ const stable = v => JSON.stringify(v, (_, x) => x && typeof x === 'object' && !A
   ? Object.fromEntries(Object.keys(x).sort().map(k => [k,x[k]])) : x);
 const receiptId = r => JSON.stringify(['annual-draft', r.season, r.baseRevision]);
 const sorted = teams => [...teams].sort((a,b) => a.wins-b.wins);
+// Completed pre-integration saves did not record native annual prerequisites.
+// Keep those results authoritative; native openings and migrated conferences
+// must satisfy the same chronology at every progression boundary.
+function requiresDraftProgression(world) {
+  return world.offseasonPlan?.draftViews?.lottery?.annualVersion===1
+    ||world.contractEconomy.cycle.transitionReceipts.some(r=>r.kind==='open-offseason'&&r.season===world.year);
+}
 export function annualDraftRequest(world, action) {
   return { saveId:world.saveId, epoch:world.contractEconomy?.epoch, baseRevision:world.contractEconomy?.revision,
     season:world.year, action:structuredClone(action) };
@@ -228,7 +235,12 @@ function* annualDraftSteps(world,r) {
     if(r.baseRevision!==e.revision)fail('ドラフトのrevisionが古くなっています。');
     const {conference,finish,advanceCpu,nomination,nominateRound,drawRound,saveViews}=['prepare','cpu-contracts','handoff'].includes(a.type)?{}:conferenceOperations(world,validatedState);
     if(e.clock.phase!=='offseason'||world.offseasonPlan?.year!==world.year||world.offseasonPlan.draftApplied)fail('冬の正式ドラフトで操作してください。');
+    if(!['prepare','allocation','scout','cpu-contracts','handoff'].includes(a.type)
+      ||a.type==='handoff'&&requiresDraftProgression(world)) {
+      const issue=annualDraftStartIssue(world,validatedState);if(issue)fail(issue);
+    }
     if(a.type==='resume') {
+      if(!hasSavedAnnualDraftConference(world.offseasonPlan))fail('再開する保存済みの会議がありません。');
       world=resumeAnnualDraftWorld(prepareAnnualDraftWorld(world));
       const c=conference(world);if(c.draft.done&&!world.offseasonPlan.draftResult)world=finish(world);
       else if(c.lottery.phase==='done'&&!world.offseasonPlan.draftResult)world=yield* advanceCpu(world);
@@ -265,6 +277,7 @@ function* annualDraftSteps(world,r) {
     } else {
       if(world.offseasonPlan.draftResult)fail('正式ドラフトは完了済みです。');
       const c=conference(world);if(!c.pool||!c.evaluation)fail('先に新人候補を準備してください。');
+      if(!['allocation','scout','start'].includes(a.type)&&c.lottery.annualVersion!==1)fail('保存済みの会議を再開してください。');
       if(a.type==='allocation') {
         if(c.evaluation.locked||!Number.isInteger(a.pitcher)||a.pitcher<10||a.pitcher>90)fail('観測開始後の配分変更はできません。');
         const allocation={pitcher:a.pitcher,batter:100-a.pitcher};
@@ -274,8 +287,7 @@ function* annualDraftSteps(world,r) {
         if(evaluation===c.evaluation)fail('調査済み、または調査ポイントがありません。');
         world={...world,offseasonPlan:{...c.p,draftEvaluation:evaluation}};
       } else if(a.type==='start') {
-        const issue=annualDraftStartIssue(world,validatedState);if(issue)fail(issue);
-        if(c.lottery.phase||c.draft.pickIdx!=null||c.draft.log?.length||c.pool.some(p=>p._drafted))fail('保存済みの会議を再開してください。');
+        if(hasSavedAnnualDraftConference(world.offseasonPlan))fail('保存済みの会議を再開してください。');
         world=saveViews(world,{...c.lottery,annualVersion:1,phase:'select',activeTeams:sorted(c.teams).map(t=>t.id),confirmedPicks:{},hazureRound:0},c.draft,
           {draftEvaluation:startDraftEvaluation(c.evaluation,c.pool),resumeScreen:'draft_lottery'});
       } else if(a.type==='draw') {

@@ -2,6 +2,7 @@ import { initDraftPool } from './draft';
 import { ensureDraftEvaluation } from './draftReports';
 import { newDraftRules } from './draftConference';
 import { economyRandomContext } from './economyRandom';
+import { hasSavedAnnualDraftConference } from './annualDraftResume';
 
 // Pure preparation. The caller publishes this with its existing save barrier.
 // An empty saved pool is still a saved class; never replace old rules/reports.
@@ -12,7 +13,7 @@ export function prepareAnnualDraftWorld(world) {
   const saved = p.draftResult?.pool ?? p.draftPool;
   const views=p.draftViews??{},view=p.resumeScreen==='draft_lottery'?views.lottery??views.draft:views.draft??views.lottery;
   const savedEvaluation=p.draftEvaluation??view?.evaluation??views.lottery?.evaluation??views.draft?.evaluation;
-  const observed = p.draftResult || savedEvaluation || p.draftRules || views.lottery?.phase;
+  const observed = hasSavedAnnualDraftConference(p) || savedEvaluation || p.draftRules;
   // Generic annual projection historically materialized [] before preparation.
   // A recorded empty class with observations/rules is still authoritative.
   if(observed && !Array.isArray(saved))throw Error('観測・会議に対応する保存済み候補がありません。');

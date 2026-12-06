@@ -61,3 +61,5 @@
 ## 検証と計測
 
 最終件数・実データ結果・計測値・CIは [results.md](results.md) へ記録する。実機iPhone Safari、物理媒体の強制終了、長期運営、春builderは今回未検証/対象外。Node/fake-IDBの量・RSSを実iPhoneの物理容量/メモリとして扱わない。
+
+PR #574の追加指摘（resumeの保存済み会議・年度工程、handoff迂回）の再現・共通審査調査・修正・旧保存互換性は [追加検証](resume-review.md) を参照。
