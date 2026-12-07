@@ -1,3 +1,4 @@
+import { reduceSpringTransitionRequestAsync, reduceStartAnnualSeasonRequest } from '../engine/annualSpring';
 import { reduceAnnualDraftRequestAsync } from '../engine/annualDraft';
 import { reduceCompensationRequest } from '../engine/annualFaCompensation';
 import { reduceEconomyCommandAsync as reduceCpuContractsRequestAsync } from '../engine/contractEconomy';
@@ -355,8 +356,7 @@ export function useGameState() {
     allStarDone, allStarResult, lastPressDay, pressEvent,
   }), [gameResultsMap, allTeamResultsMap, allTeamBoxScoresMap, scheduleArchive, recentResults,
     allStarDone, allStarResult, lastPressDay, pressEvent]);
-  const hydrateMatchHistory = useCallback(saved => {
-    if (economyCommitRef.current) return false;
+  const adoptMatchHistory = useCallback(saved => {
     const next = matchHistorySnapshot(saved);
     setAllTeamResultsMapState(next.allTeamResultsMap);
     setAllTeamBoxScoresMapState(next.allTeamBoxScoresMap);
@@ -368,6 +368,10 @@ export function useGameState() {
     setAllStarDoneState(next.allStarDone);
     setAllStarResultState(next.allStarResult);
   }, []);
+  const hydrateMatchHistory = useCallback(saved => {
+    if (economyCommitRef.current) return false;
+    return adoptMatchHistory(saved);
+  }, [adoptMatchHistory]);
   const applyMatchResultPatch = useCallback(patch => {
     if (economyCommitRef.current) return false;
     const next = mergeMatchResultPatch(getMatchHistorySnapshot(), patch);
@@ -658,6 +662,7 @@ export function useGameState() {
         pendingEconomyAdoptionRef.current = { world, committed, resolve: finish };
         // Increment the progress fence only once React commits the world.
         setSeasonHistoryState(world.seasonHistory);
+        adoptMatchHistory(world);
         dispatch(action);
       });
     },
@@ -738,7 +743,7 @@ export function useGameState() {
         context.pendingCareerEntries = [...pendingCareerEntriesRef.current];
       }
       const mod = await loadSaveModule();
-      const options = { careerEntries: structuredClone(context.pendingCareerEntries) };
+      const options = { careerEntries: structuredClone([...context.pendingCareerEntries, ...(reduced.careerEntries ?? [])]) };
       if (Array.isArray(dirtySnapshot.dirtyScopes)) options.dirtyScopes = dirtySnapshot.dirtyScopes;
       result = await mod.commitEconomyCandidate(world, expected, economyCommitBindings(), options);
       if (result.ok) {
@@ -785,6 +790,16 @@ export function useGameState() {
   }, [commitEconomyOperation]);
   const commitAnnualDraftRequest = useCallback((request, sessionToken) => {
     return commitEconomyOperation(request, reduceAnnualDraftRequestAsync, sessionToken, { flushPendingBase: true });
+  }, [commitEconomyOperation]);
+
+  const commitSpringTransitionRequest = useCallback((request, sessionToken) => {
+    if (!Number.isSafeInteger(sessionToken)) return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });
+    return commitEconomyOperation(request, reduceSpringTransitionRequestAsync, sessionToken, { flushPendingBase: true });
+  }, [commitEconomyOperation]);
+
+  const commitStartAnnualSeasonRequest = useCallback((request, sessionToken) => {
+    if (!Number.isSafeInteger(sessionToken)) return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });
+    return commitEconomyOperation(request, reduceStartAnnualSeasonRequest, sessionToken, { flushPendingBase: true });
   }, [commitEconomyOperation]);
 
   const commitRookieRequest = useCallback((request, sessionToken) => {
@@ -869,8 +884,10 @@ export function useGameState() {
       refreshSaveQueueState();
     }
     if (!result.ok) setSaveResult(result);
+    else if (context.world.contractEconomy?.clock.phase === 'preseason' && context.world.contractEconomy.cycle.stage === 'new-season')
+      setScreen(context.world.offseasonPlan?.resumeScreen ?? 'hub');
     return result;
-  }, [economyCommitBindings, finalizeEconomyCommit, refreshSaveQueueState]);
+  }, [economyCommitBindings, finalizeEconomyCommit, refreshSaveQueueState, setScreen]);
 
   // gameDay が進んだとき、記者会見インターバルを超えていれば会見イベントをセット
   useEffect(()=>{
@@ -909,6 +926,15 @@ export function useGameState() {
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[year,teams.length]);
+
+  useEffect(() => {
+    if (contractEconomy?.mode !== 'annual' || !schedule) return;
+    let current = true;
+    loadScheduleModule().then(mod => {
+      if (current) setAllStarTriggerDay(mod.calcAllStarTriggerDay(schedule, (SEASON_PARAMS[year] || getDefaultParams(year)).allStarSkipDates));
+    });
+    return () => { current = false; };
+  }, [contractEconomy?.mode, schedule, year]);
 
   const myTeam = useMemo(()=>teams.find(t=>t.id===myId),[teams,myId]);
   // Command snapshot also advances synchronously to reject repeated clicks.
@@ -1586,7 +1612,7 @@ export function useGameState() {
     getLatestNewsId,
     markSaveDirty,
     hydrateSavedWorld, hydrateLargeSaveData, getMatchHistorySnapshot, hydrateMatchHistory, applyMatchResultPatch,
-    commitCompensationRequest, commitEconomyCommand, commitRenewalRequest, commitAcquisitionRequest, commitDueEconomyRequest, commitOffseasonTurnRequest, commitCpuContractsRequest, commitAnnualDraftRequest, commitRookieRequest, commitTradeRequest, commitPostingDecisionRequest, commitPostingMarketRequest, commitPostingGenerationRequest, commitOffseasonPostingRequest, commitOpenOffseasonRequest, commitYearEndRetirementsRequest, commitYearEndGrowthRequest, recoverEconomyCommand,
+    commitStartAnnualSeasonRequest, commitSpringTransitionRequest, commitCompensationRequest, commitEconomyCommand, commitRenewalRequest, commitAcquisitionRequest, commitDueEconomyRequest, commitOffseasonTurnRequest, commitCpuContractsRequest, commitAnnualDraftRequest, commitRookieRequest, commitTradeRequest, commitPostingDecisionRequest, commitPostingMarketRequest, commitPostingGenerationRequest, commitOffseasonPostingRequest, commitOpenOffseasonRequest, commitYearEndRetirementsRequest, commitYearEndGrowthRequest, recoverEconomyCommand,
     resetSaveTracking,
     // derived
     myTeam,

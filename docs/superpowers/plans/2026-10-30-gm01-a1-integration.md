@@ -399,3 +399,7 @@ CPU: 保護は編成需要/現在/将来/年齢/確定契約/給与から選定�
 ### 2026-12-06 Phase 1-B 新人年度接続
 
 Task 6の人間新人基盤（#532）とTask 9の既存CPU評価を再利用し、候補準備→正式ドラフト→人/CPUの冬の留保/辞退→春工程待ちを年度進行・正式保存へ接続。[依存・範囲・検証](../../validation/phase1b-annual-draft/README.md)。合算審査、旧会議の観測/当選引継ぎ、単一revision、加入待ちの非先行加入を維持する。Task 10の春builderは未実装で、旧cohortのdraftContextとholdを保全してjoin-rookieへ渡す責務が残る。Task 6/9/10やA1全体を完了扱いにせず、一般公開OFFを維持する。
+
+### 2026-12-06 Phase 1-C 翌春の正式加入・年度切替
+
+Task 10の春builderをannualSpringへ実装。旧cohortをraw AnnualStateへ渡して正式joinを成立させ、旧所属の球歴を確定し、新人以外の年次処理・camp・編成/日程・二軍更新・年度receiptを一候補で保存する。未来契約を正本として投影し、旧nextClubBudget/remainingContractAfterSeasonはannualで呼ばない。新年度の目標/開始も正式保存へ接続。[依存・検証](../../validation/phase1c-annual-spring/README.md)。通常試合/Workerと翌年度初戦は1-D/1-Fへ残し、Task 10全体・年間完走・一般公開の完了としない。

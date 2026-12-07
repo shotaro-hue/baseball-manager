@@ -863,6 +863,46 @@ export function createAnnualRookieBatch(input) {
   }, finish() {return withFloors(state);} };
 }
 
+// An isolated spring batch: immutable spending proofs are shared, while each
+// child uses the same join, capacity, floor and all-year spending admission.
+// Historical provenance is inspected in full at both boundaries; joins cannot
+// modify it. No intermediate state or unchecked projection escapes the batch.
+export function createAnnualSpringJoinBatch(input) {
+  const isolated=structuredClone(input);
+  const checked=inspect({...isolated,spending:snapshotAnnualSpendingProposals(isolated.spending)});
+  if(checked.state.phase!=='preseason')fail('春の正式加入は開幕前に処理してください。');
+  const players=checked.players;
+  let state=checked.state,finished=false;
+  const project=s=>{
+    const acquisitions=inspectAnnualAcquisitions(s),personnel=inspectFaPersonnelMoves(s);
+    const capacities=new Map(s.teams.map(t=>[t.id,checkedDraftCapacity(s,t,acquisitions,personnel)]));
+    return withRosterFloors(s,new Map(s.teams.map(t=>[t.id,t])),players,capacities);
+  };
+  state=project(state);
+  return {
+    apply(command) {
+      try {
+        if(finished)fail('加入一括処理は確定済みです。');
+        const c=commandFor(command),signature=stable(c);
+        if(!['join-rookie','join-fa','join-fa-personnel'].includes(c.type))fail('春の加入一括処理の子取引が不正です。');
+        if(state.transactions.some(t=>t.id===c.id))fail('加入の子取引IDが重複しています。');
+        const before=state;
+        assertRetirementCommandCompatible(before,c);
+        const candidate=c.type==='join-rookie'?rookieCandidate(before,c):c.type==='join-fa'?faCandidate(before,c):joinFaPersonnel(before,c,signature);
+        const after=project(candidate),q=assessTransactionSpending(before,after,'spend',false);
+        if(!q.ok)fail(q.error);
+        state={...after,spending:snapshotAnnualSpendingProposals(after.spending),
+          transactions:c.type==='join-fa-personnel'?after.transactions:[...after.transactions,{id:c.id,signature}]};
+        return {ok:true};
+      }catch(error){return {ok:false,error:error.message};}
+    },
+    finish() {
+      if(finished)fail('加入一括処理は確定済みです。');
+      finished=true;return withFloors(state);
+    }
+  };
+}
+
 export function quoteAnnualTransaction(state, command) {
   try { const r = candidate(state, command); return { ok: true, rows: r.rows, replayed: r.replayed, ...(r.personnel ? { personnel: r.personnel } : {}) }; }
   catch (error) { return { ok: false, error: error.message }; }

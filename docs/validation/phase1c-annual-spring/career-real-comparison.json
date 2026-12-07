@@ -1,0 +1,177 @@
+{
+  "beforeYear": 2026,
+  "afterYear": 2027,
+  "beforeRoster": 894,
+  "afterRoster": 998,
+  "joinTypes": {
+    "join-rookie": 100,
+    "join-fa": 4,
+    "join-fa-personnel": 0
+  },
+  "oldContractRecords": 1918,
+  "newContractRecords": 2018,
+  "allOldContractsUnchanged": true,
+  "rookieTermsAndAgePreserved": true,
+  "veteransAgedOnce": true,
+  "approvedAndAvailableBudgetsUnchanged": true,
+  "cohortPreserved": true,
+  "operatingFinancesPreserved": 12,
+  "newYearStatsReset": true,
+  "farmYear": 2027,
+  "farmNextRound": 1,
+  "farmArchives": 1,
+  "matchArchives": 1,
+  "scheduleDays": 146,
+  "standingsYears": [
+    2026
+  ],
+  "clubs": [
+    {
+      "teamId": 0,
+      "roster": 14,
+      "controlled": 14,
+      "development": 0,
+      "budgetBefore": 252301,
+      "budgetAfter": 252301,
+      "rosterIssues": [
+        "DHなしの先発は重複なしで8人必要です",
+        "DHなしの捕手は1人必要です",
+        "DHなしの一塁手は1人必要です",
+        "DHなしの右翼手は1人必要です",
+        "DHありの先発は重複なしで9人必要です",
+        "DHありの捕手は1人必要です",
+        "DHありの一塁手は1人必要です",
+        "DHありの右翼手は1人必要です",
+        "DHありのDHは1人必要です"
+      ]
+    },
+    {
+      "teamId": 1,
+      "roster": 83,
+      "controlled": 68,
+      "development": 15,
+      "budgetBefore": 456866,
+      "budgetAfter": 456866,
+      "rosterIssues": []
+    },
+    {
+      "teamId": 2,
+      "roster": 82,
+      "controlled": 70,
+      "development": 12,
+      "budgetBefore": 148338,
+      "budgetAfter": 148338,
+      "rosterIssues": []
+    },
+    {
+      "teamId": 3,
+      "roster": 78,
+      "controlled": 66,
+      "development": 12,
+      "budgetBefore": 319521,
+      "budgetAfter": 319521,
+      "rosterIssues": []
+    },
+    {
+      "teamId": 4,
+      "roster": 108,
+      "controlled": 68,
+      "development": 40,
+      "budgetBefore": 562788,
+      "budgetAfter": 562788,
+      "rosterIssues": []
+    },
+    {
+      "teamId": 5,
+      "roster": 81,
+      "controlled": 67,
+      "development": 14,
+      "budgetBefore": 184609,
+      "budgetAfter": 184609,
+      "rosterIssues": []
+    },
+    {
+      "teamId": 6,
+      "roster": 122,
+      "controlled": 68,
+      "development": 54,
+      "budgetBefore": 303420,
+      "budgetAfter": 303420,
+      "rosterIssues": []
+    },
+    {
+      "teamId": 7,
+      "roster": 79,
+      "controlled": 68,
+      "development": 11,
+      "budgetBefore": 208218,
+      "budgetAfter": 208218,
+      "rosterIssues": []
+    },
+    {
+      "teamId": 8,
+      "roster": 84,
+      "controlled": 65,
+      "development": 19,
+      "budgetBefore": 2,
+      "budgetAfter": 2,
+      "rosterIssues": []
+    },
+    {
+      "teamId": 9,
+      "roster": 87,
+      "controlled": 66,
+      "development": 21,
+      "budgetBefore": 73657,
+      "budgetAfter": 73657,
+      "rosterIssues": []
+    },
+    {
+      "teamId": 10,
+      "roster": 86,
+      "controlled": 70,
+      "development": 16,
+      "budgetBefore": 372304,
+      "budgetAfter": 372304,
+      "rosterIssues": []
+    },
+    {
+      "teamId": 11,
+      "roster": 94,
+      "controlled": 67,
+      "development": 27,
+      "budgetBefore": 194570,
+      "budgetAfter": 194570,
+      "rosterIssues": []
+    }
+  ],
+  "hashes": {
+    "beforeEconomy": "e58a41ec633892f5dd34786dd127766648ac2731896fb5ab186f8dedc3b3a7fa",
+    "afterEconomy": "6c5a522809cef60c635aacacc906a7ffb28d9fb355fea6e1db73e8664b99ecdf",
+    "cohort": "f5a972e0c99b58ebe0805692686a961fa655d95716ee62a934536119f2d55f08",
+    "oldFinances": "7966f9be72571a044976e8984d8cd4708897bb337e6e31a262c006e09bf05d0d"
+  },
+  "playerCareerChecks": {
+    "players": 1032,
+    "archived": 739,
+    "rookiesWithoutOldSeason": 100,
+    "priorEntriesPreserved": 3736,
+    "allMatched": true
+  },
+  "historyBytes": {
+    "before": {
+      "careers": 3311048,
+      "seasonHistory": 243,
+      "scheduleArchive": 2,
+      "farmCompetition": 1025813
+    },
+    "after": {
+      "careers": 3800599,
+      "seasonHistory": 1985193,
+      "scheduleArchive": 3519161,
+      "farmCompetition": 1105,
+      "farmArchives": 232148,
+      "annualOffseasons": 1751357
+    }
+  }
+}

@@ -1,3 +1,5 @@
+import { MATCH_HISTORY_FIELDS } from '../engine/matchHistory';
+import { validateSpringYearChange } from '../engine/annualSpring';
 import { clamp } from '../utils';
 import { contractEconomyMode, toAnnualState } from '../engine/contractEconomy';
 import { validateEconomyClock } from '../engine/economyCalendar';
@@ -23,7 +25,7 @@ export const G = {
 };
 
 const domainFields = ['teams', 'gameDay', 'year', 'myId', 'saveId', 'farmCompetition', 'farmCompetitionVersion', 'battedBallReceipt',
-  'faPool', 'faYears', 'offseasonPlan', 'mailbox', 'news', 'seasonHistory', 'schedule', 'contractEconomy'];
+  'faPool', 'faYears', 'offseasonPlan', 'mailbox', 'news', 'seasonHistory', 'schedule', 'contractEconomy', ...MATCH_HISTORY_FIELDS];
 const legacyWrites = new Set([G.APPLY_PROGRESS, G.SET_TEAMS, G.UPD_TEAM, G.SET_GAME_DAY, G.SET_YEAR,
   G.SET_MY_ID, G.SET_SAVE_ID, G.SET_FA_POOL, G.SET_FA_YEARS, G.SET_OFFSEASON_PLAN, G.SET_SCHEDULE,
   G.SET_FARM_COMPETITION, G.ANSWER_INTERVIEW]);
@@ -110,6 +112,7 @@ export function gameStateReducer(state, action) {
           || world.contractEconomy?.epoch !== e.epoch || world.contractEconomy.revision !== e.revision + 1) return state;
         toAnnualState(world);
         validateEconomyClock(world, state);
+        validateSpringYearChange(state, world);
         const next = { ...state };
         // Absence is meaningful to save validators (e.g. an unmigrated farm).
         // Do not manufacture present-but-undefined payloads on adoption.

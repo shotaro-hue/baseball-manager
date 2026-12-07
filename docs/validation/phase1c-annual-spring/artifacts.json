@@ -1,0 +1,30 @@
+{
+  "retention": "Cloud task temporary disk lifetime only; reproduce via README commands",
+  "artifacts": [
+    {
+      "path": "/tmp/phase1c-compat-acceptance/ready.checkpoint.json",
+      "bytes": 51245091,
+      "sha256": "10dd4ec8b9d15d51ad87d097165ce03a87530218396fe83ba6c0a39ff74beff5"
+    },
+    {
+      "path": "/tmp/phase1c-compat-acceptance/spring.checkpoint.json",
+      "bytes": 36915394,
+      "sha256": "cc965f1c388e6c07d881ca62c430569003c9960b8d6372dea62bc63c32966e3c"
+    },
+    {
+      "path": "/tmp/phase1c-compat-acceptance/storage.json",
+      "bytes": 92017778,
+      "sha256": "ded36a345eaa6b17e2aaaa0d351718feaf2ad6b22cdf3037d198d9f31257736b"
+    },
+    {
+      "path": "/tmp/phase1c-compat-acceptance/final.json",
+      "bytes": 33114640,
+      "sha256": "dae71311a53e1dd039b4382bbe1853e243c4dc63168335be419daabb0ad28a36"
+    },
+    {
+      "path": "/tmp/phase1c-real/20261129.checkpoint.json",
+      "bytes": 127686263,
+      "sha256": "08fe83c8f8f75145eed7b647c86f346f1bd48725df55720f0b8f758f00274771"
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { contractEmploymentAt } from '../engine/contractLedger';
+import { springTransitionIssue } from '../engine/annualSpring';
 import { annualRookieProgress } from '../engine/annualDraft';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { validateEconomySave } from '../engine/economyPersistence';
@@ -30,16 +32,26 @@ function rookieView(gs) {
         development: contract ? contract.registrationType === 'development' : isIkuseiPlayer(player),
         status: declined.has(player.id) ? 'declined' : hold?.resolution === 'accepted' ? 'accepted' : hold && !hold.resolution ? 'reserved' : 'unfunded' };
     });
-    return { entries, row: quoteAnnualSpendingPlan(state.spending).find(r => r.teamId === gs.myId && r.season === gs.year + 1) };
+    const arrivals = state.acquisitions.filter(a => !a.joinedDate).flatMap(a => {
+      const p = state.spending.resolvedReservations.find(h => h.proposal.id === a.proposalId)?.proposal;
+      return p?.teamId === gs.myId ? [{ player: a.player, contract: p.contract, date: p.effectiveDate, type: 'FA' }] : [];
+    });
+    for (const m of state.faPersonnelMoves.filter(m => m.teamId === gs.myId && !m.joinedDate)) {
+      const p = contractEmploymentAt(state.spending.ledger, m.effectiveDate).find(e => e.contract.playerId === m.player.id && e.teamId === m.teamId)?.contract;
+      arrivals.push({ player: m.player, contract: p, date: m.effectiveDate, type: '人的補償' });
+    }
+    return { entries, arrivals, row: quoteAnnualSpendingPlan(state.spending).find(r => r.teamId === gs.myId && r.season === gs.year + 1) };
   } catch { return { error: '新人の指名結果・契約データを確認できません。保存データを読み直してください。' }; }
 }
 
 export default function AnnualRookieContracts({ gs, os }) {
+  const [springConfirm, setSpringConfirm] = useState(false);
   const [action, setAction] = useState(null), [busy, setBusy] = useState(false), [failure, setFailure] = useState(null), [feedback, setFeedback] = useState('');
   const inFlight = useRef(false), mounted = useRef(true), heading = useRef(null);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const model = useMemo(() => rookieView(gs), [gs.contractEconomy, gs.offseasonPlan, gs.teams, gs.myId, gs.year, gs.faPool, gs.schedule]),
     progress = useMemo(() => !model.error ? annualRookieProgress(gs) : null, [model]), selected = model.entries?.find(e => e.player.id === action?.playerId);
+  const springIssue = useMemo(() => { try { return springTransitionIssue(gs); } catch { return '年度・契約データを確認できません。再読み込みしてください。'; } }, [model, gs.year]);
   const recovery = failure?.reason === 'economy_adoption_required' || gs.saveResult?.reason === 'economy_adoption_required';
   const blocked = busy || gs.saveQueueState?.isSaving || recovery;
   const preview = useMemo(() => action ? reduceRookieRequest(gs, rookieRequest(gs, action)) : null, [action, gs.contractEconomy, gs.offseasonPlan, gs.teams]);
@@ -89,7 +101,23 @@ export default function AnnualRookieContracts({ gs, os }) {
       {progress?.cpuPending.length > 0 && <Button disabled={blocked} onClick={() => run(() => os.handleAnnualDraft({ type: 'cpu-contracts' }), 'CPU新人の契約判断を保存しました。')}>CPU新人の契約を処理する</Button>}
       <details><summary>CPU新人の契約状態と理由</summary>{progress?.entries.filter(e => e.teamId !== gs.myId).map(e => <p key={e.player.id}>{gs.teams.find(t => t.id === e.teamId)?.name}：{e.player.name} · {e.development ? '育成' : '支配下'} · {e.status === 'reserved' ? '正式な枠・給与・予算審査を通過し留保済み' : e.status === 'declined' ? (gs.contractEconomy.engine.transactions.flatMap(t => t.cpuRookies ?? []).find(r => r.playerId === e.player.id)?.reason ?? '正式審査を通過せず辞退') : '契約未判断'}</p>)}</details>
       <Button disabled={blocked || !progress?.complete} onClick={() => run(() => os.handleAnnualDraft({ type: 'handoff' }), '翌春加入工程へ引き渡せる状態を保存しました。年度・名簿は進めません。')}>新人判断の完了を保存する</Button>
-      {gs.contractEconomy.cycle.stage === 'ready-for-spring' && <p role="status">新人判断完了・翌春加入工程待ち（春加入処理は次工程です）</p>}
+      {gs.contractEconomy.cycle.stage === 'ready-for-spring' && <p role="status">新人判断完了・翌春へ進めます（未完了の契約等があれば下に表示します）</p>}
+    </section>
+    <section aria-label="翌春への年度切替">
+      <h3>翌春への年度切替</h3>
+      <p>補強結果と契約条件を確認し、{gs.year + 1}年度へ進みます。新人・FA・人的補償の正式加入、年次記録と新日程をまとめて保存します。</p>
+      {model.arrivals.length > 0 && <details><summary>FA・人的補償の加入待ち {model.arrivals.length}人</summary>
+        <ul>{model.arrivals.map(a => <li key={a.player.id}>{a.player.name} · {a.type} · 年俸{money(a.contract?.annualSalaryManYen)} · {a.contract?.startSeason}〜{a.contract?.endSeason}年度 · 効力日 {a.date}</li>)}</ul>
+      </details>}
+      {springIssue && <p role="status">{springIssue}</p>}
+      <Button disabled={blocked || !!springIssue} onClick={() => setSpringConfirm(true)}>翌春への進行を確認する</Button>
+      {springConfirm && <DecisionConfirmation title="翌春への進行の最終確認" fallbackFocus={heading}
+        onCancel={() => { if (!inFlight.current) setSpringConfirm(false); }} confirmLabel={`${gs.year + 1}年度への進行を確定する`}
+        onConfirm={() => run(() => os.handleSpringTransition(), '新年度を保存しました。')} error={busy ? '保存の完了を待ってください。' : springIssue}>
+        {failure && <p role="alert">{failure.error || '保存できませんでした。旧年度は保持しています。再試行してください。'}</p>}
+        <p>契約留保済みの新人と効力日を迎える加入待ち選手が正式に加わります。未確定の判断があれば進行を拒否します。</p>
+        <p>保存成功後に新年度へ切り替わります。失敗時はここから再試行できます。</p>
+      </DecisionConfirmation>}
     </section>
     {action && selected && <DecisionConfirmation key={`${action.type}:${typeof action.playerId}:${action.playerId}`}
       title="新人契約の最終確認" fallbackFocus={heading} onCancel={() => { if (!inFlight.current) setAction(null); }}

@@ -1,3 +1,4 @@
+import { validateSpringYearChange } from './annualSpring';
 import { retirementCareerEntries } from './annualRetirements';
 import { validateEconomyClock } from './economyCalendar';
 import { validatePostseasonSave } from './playoff';
@@ -660,8 +661,10 @@ async function saveGameImpl(state, options = {}, onPublished) {
     const indexedDbStart = isDevEnv ? performance.now() : 0;
     let previous = null;
     const known = validatedRoots.get(localStorage);
-    if (known?.saveId === safeState.saveId) previous = known;
+    if (known?.saveId === safeState.saveId && known.year === safeState.year) previous = known;
     else try { if (currentRaw) previous = await readSaveRoot(currentRaw); } catch { /* recovery */ }
+    if (previous && previous !== known && previous.year !== safeState.year && previous.contractEconomy?.mode === 'annual')
+      await hydrateSaveCandidate(previous, { strict: true });
     const economyIssue = economyOverwriteIssue(previous, safeState,
       previous === known ? known?.economySave : economySaveMetadata(previous));
     if (economyIssue) return failedSave(economyIssue, 'validate_previous', 'saveGame');
@@ -944,8 +947,8 @@ const canonicalEconomy = value => JSON.stringify(value, (_, item) => item && typ
 const adoptionFields = ['saveId', 'myId', 'year', 'gameDay', 'teams', 'faPool', 'faYears',
   'offseasonPlan', 'schedule', 'news', 'mailbox', 'seasonHistory', 'contractEconomy', 'farmCompetition', 'farmCompetitionVersion', 'battedBallReceipt'];
 // Presence and undefined are part of the state contract, not JSON omissions.
-const adoptionContent = world => canonicalEconomy(adoptionFields.map(key =>
-  [key, Object.hasOwn(world ?? {}, key), typeof world?.[key], world?.[key]]));
+const adoptionContent = world => canonicalEconomy([adoptionFields.map(key =>
+  [key, Object.hasOwn(world ?? {}, key), typeof world?.[key], world?.[key]]), matchHistorySnapshot(world)]);
 function economyCommitFailure(reason) { return { ok: false, reason }; }
 function matchesCommitSession(current, expected) {
   return current?.world?.saveId === expected.saveId
@@ -1027,6 +1030,7 @@ export function commitEconomyCandidate(candidate, expected, bindings, options = 
             || !matchesCommitSession(bindings.readCurrent(), identity)
             || adoptionContent(bindings.readCurrent().world) !== entry.baseContent) return economyCommitFailure('economy_candidate_stale');
           validateEconomyClock(snapshot, base.world);
+          validateSpringYearChange(base.world, snapshot);
           return null;
         },
         published: raw => { entry.raw = raw; },
