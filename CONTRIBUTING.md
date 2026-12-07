@@ -33,25 +33,19 @@ npm run dev
 
 ## Validation
 
-Test execution is tiered so fast, focused iteration does not repeat long regressions
-already enforced by PR CI. See [the test inventory and strategy](./docs/TEST_STRATEGY.md).
-
-During development, run the tests relevant to the change:
+The shared policy is [AGENTS.md — 検証](./AGENTS.md#検証--変更影響に応じた3段階運用):
+run focused local checks, use the exact PR commit's required CI for the full gate,
+and add coverage according to risk. Select relevant local commands from examples
+like these; running every example in sequence is not required:
 
 ```bash
 npx vitest run src/engine/__tests__/simulation.test.js
-npm run test:fast
 npm run test:e2e -- save-generations.spec.js --workers=1 --retries=0
 ```
 
-Before merging, require the GitHub CI for the exact PR commit to pass. It runs
-`npm run build`, `npm test` (including the heavier tests), and core browser E2E.
-For a release, broad UI redesign, or other changes whose risk exceeds core CI,
-run the entire browser suite using `npm run test:e2e -- --workers=1 --retries=0`
-or the manual `Extended Browser E2E` GitHub Actions workflow.
-
-Never delete, skip, or weaken a failing test merely to obtain a green check.
-When CI hasn't run, don't claim that it passed.
+Docs-only changes need local diff, consistency, and reference checks; required
+CI still runs unchanged. For boundary scenarios and historical measurements,
+consult the relevant section of [TEST_STRATEGY.md](./docs/TEST_STRATEGY.md).
 
 ## Pull request description
 
@@ -65,12 +59,7 @@ Please include:
 
 ## Project principles
 
-Changes are generally prioritized in this order:
-
-1. correctness and progression blockers
-2. decision quality and explainability
-3. long-term franchise depth
-4. visual polish
+Use [ROADMAP.md](./ROADMAP.md) for current priorities, scope, and acceptance gates.
 
 Large features that add complexity without improving player decisions may be declined or deferred.
 
