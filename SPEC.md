@@ -1693,3 +1693,8 @@ const [recentResults, setRecentResults] = useState([]);
 旧年度所属は加入前名簿・当年の正式退団/FA宣言・人的補償記録を参照し、同球団への再加入も保存対象とする。既存の旧市場所属観測は保持し、未知の所属を翌年度の雇用先で補完しない。同じ球歴キーの保存済みentryは上書き・通算再加算せず、compactとIndexedDBの差分を同一年度保存で確定する。serviceYears / ikuseiYearsは加入前の在籍・区分・年数から更新し、未契約の年度や新規外国人・新人に在籍実績を追加しない。
 
 年度receipt、旧計画/旧球団収支の必須proof付きarchive、全world照合でreplay/保存失敗/採用失敗/cold再開を扱う。新年度画面の目標と開始も保存成功後に反映。少人数編成の不成立理由を表示する。schemaVersion 1 / DB5を維持し、通常単日/まとめ/Worker接続・初戦受入は1-D/1-F。詳細は[検証](docs/validation/phase1c-annual-spring/README.md)。
+
+
+### Phase 1-D 第1分割: 通常進行Workerの識別境界
+
+通常legacyの単日/まとめWorkerはversion1のtask/mode/saveId/epoch/revision/session/年度/開始位置/球団を送受信で照合する。PROGRESS・履歴chunk・DONE・CANCEL・ERRORも同じ識別情報を要求し、古いprotocol・別セーブ・遅着/二重完了を採用しない。annualは正式候補producerと保存後採用が未接続のため通常試合開始前に理由を表示して拒否する。単日コアもannual/未知/不足engineを旧処理へfallbackしない。annual-playedのraw batch検証経路は通常候補の代替ではない。schema1/DB5/一般公開OFF/既存annual保存審査を維持。Phase 1-D全体の完了ではない。[接続棚卸し・残工程・検証](docs/validation/phase1d-worker-boundary/README.md)。

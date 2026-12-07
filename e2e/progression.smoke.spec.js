@@ -1,3 +1,4 @@
+import { registerSeasonProgressProtocolCases } from './helpers/season-progress-protocol-cases';
 import {registerGrowthAppCases} from './helpers/growth-app-cases';
 import {registerGrowthDesignCases} from './helpers/growth-design-cases';
 import {registerPlanningAppCases} from './helpers/planning-app-cases';
@@ -11,6 +12,7 @@ import { startNewGame, mainNavigation, openBatch, runBatch, runSingle, startSing
 // Preserve the emergency-coverage scenarios independently of new-game roster calibration.
 const injuryTeams=JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/injury-rosters-122d02b-seed1.json.gz',import.meta.url))));
 
+registerSeasonProgressProtocolCases();
 registerGrowthAppCases();
 registerGrowthDesignCases();
 registerPlanningDesignCases();

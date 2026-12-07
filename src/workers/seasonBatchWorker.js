@@ -1,3 +1,4 @@
+import { validateSeasonProgressStart, validateSeasonProgressReply } from './seasonProgressProtocol.js';
 import {
   simulateSeasonBatch,
   SeasonBatchCancelledError,
@@ -6,6 +7,7 @@ import { simulateSingleDay } from './singleDayCore.js';
 
 let activeTaskId = null;
 let cancelRequested = false;
+let activeProtocol = null;
 
 self.onmessage = (event) => {
   const message = event?.data;
@@ -14,7 +16,10 @@ self.onmessage = (event) => {
   try {
     if (message.type === 'CANCEL') {
       if (activeTaskId && message.payload?.taskId === activeTaskId) {
-        cancelRequested = true;
+        try {
+          validateSeasonProgressReply(message.payload, activeProtocol);
+          cancelRequested = true;
+        } catch { /* A stale cancel must not cancel another session. */ }
       }
       return;
     }
@@ -34,7 +39,9 @@ self.onmessage = (event) => {
       throw new Error('taskId is required');
     }
 
+    const protocol = validateSeasonProgressStart(message.payload);
     activeTaskId = taskId;
+    activeProtocol = protocol;
     cancelRequested = false;
 
     const commonArgs = {
@@ -45,8 +52,9 @@ self.onmessage = (event) => {
         self.postMessage({
           type: 'PROGRESS',
           payload: {
-            taskId,
             ...progress,
+            taskId,
+            protocol,
           },
         });
       },
@@ -56,6 +64,7 @@ self.onmessage = (event) => {
           type: 'ARCHIVE_CHUNK',
           payload: {
             taskId,
+            protocol,
             chunk,
           },
         });
@@ -76,8 +85,9 @@ self.onmessage = (event) => {
         });
 
     if (cancelRequested || activeTaskId !== taskId) {
-      self.postMessage({ type: 'CANCEL', payload: { taskId } });
+      self.postMessage({ type: 'CANCEL', payload: { taskId, protocol } });
       activeTaskId = null;
+      activeProtocol = null;
       return;
     }
 
@@ -85,23 +95,28 @@ self.onmessage = (event) => {
       type: 'DONE',
       payload: {
         taskId,
+        protocol,
         result,
       },
     });
     activeTaskId = null;
+    activeProtocol = null;
   } catch (error) {
     const taskId = message?.payload?.taskId || activeTaskId || null;
+    const protocol = message?.payload?.protocol;
     if (error instanceof SeasonBatchCancelledError || cancelRequested) {
-      self.postMessage({ type: 'CANCEL', payload: { taskId } });
+      self.postMessage({ type: 'CANCEL', payload: { taskId, protocol } });
     } else {
       self.postMessage({
         type: 'ERROR',
         payload: {
           taskId,
+          protocol,
           message: error instanceof Error ? error.message : 'Worker error',
         },
       });
     }
     activeTaskId = null;
+    activeProtocol = null;
   }
 };

@@ -37,7 +37,7 @@ function setup({ normal = false } = {}) {
   }
   act(() => { api.handleBatchSim(1); });
   const worker = workers[0], taskId = worker.message.payload.taskId;
-  const send = (type, payload) => worker.onmessage({ data: { type, payload: { taskId, ...payload } } });
+  const send = (type, payload) => worker.onmessage({ data: { type, payload: { taskId, protocol: worker.message.payload.protocol, ...payload } } });
   const emitter = createBattedBallRunEmitter(chunk => send('ARCHIVE_CHUNK', { chunk }), { runId: worker.message.payload.archiveRunId ?? taskId });
   return { gs, send, emitter, get state() { return state; }, stale() { token++; },
     finish(summary) { send('DONE', { result: { nextState: { ...state, gameDay: 2, news: [], mailbox: [], seasonHistory: {}, faPool: [] },

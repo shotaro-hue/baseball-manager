@@ -16,7 +16,7 @@ afterEach(() => { act(() => view?.unmount()); start.mockClear(); });
 function setup({ played = 140, plan = null, gameDay = played + 1 } = {}) {
   let api;
   const teams = TEAM_DEFS.map(def => ({...buildTeam(def), wins: played, losses: 0, draws: 0}));
-  const gs = {teams, myId:teams[0].id, myTeam:teams[0], gameDay, year:2026, schedule:generateSeasonSchedule(2026,teams), offseasonPlan:plan,
+  const gs = {saveId:'boundary-save',teams, myId:teams[0].id, myTeam:teams[0], gameDay, year:2026, schedule:generateSeasonSchedule(2026,teams), offseasonPlan:plan,
     getGameResultsMap:()=>({}), getSeasonHistory:()=>({}), getNewsBySelector:()=>[], getMailboxBySelector:()=>[], getScheduleArchive:()=>[],
     setIsAutoSaveSuspended:vi.fn(),setScreen:vi.fn(),notify:vi.fn(),setPregameError:vi.fn(),
     setNews:vi.fn(),setMailbox:vi.fn(),setSeasonHistory:vi.fn(),setFaPool:vi.fn(),setSaveRevision:vi.fn(),setSaveExists:vi.fn()};
@@ -59,7 +59,7 @@ it('starts a dated postseason from the actual final-game entry', async () => {
   const worker = workers.at(-1);
   const nextTeams = h.gs.teams.map(t => ({ ...t, wins: 143 }));
   await act(async () => {
-    worker.onmessage({ data: { type: 'DONE', payload: { taskId: start.mock.lastCall[0].payload.taskId, result: {
+    worker.onmessage({ data: { type: 'DONE', payload: { taskId: start.mock.lastCall[0].payload.taskId, protocol: start.mock.lastCall[0].payload.protocol, result: {
       nextState: { teams: nextTeams, gameDay: 144, news: [], mailbox: [], seasonHistory: {}, faPool: [] },
       shouldEnterPlayoff: true, batchResults: [], batchMeta: {},
     } } } });

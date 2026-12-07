@@ -1,3 +1,4 @@
+import { assertSeasonProgressSupported } from './seasonProgressProtocol';
 import {prepareFarmProgress,finishFarmProgress} from '../engine/farmProgression';
 import {selectFarmUsage} from '../engine/farmSelectors';
 import { regularSeasonRequest } from '../engine/seasonProgress';
@@ -268,6 +269,7 @@ export function simulateSingleDay({
   onArchiveChunk,
   archiveRunId,
 }) {
+  assertSeasonProgressSupported(snapshot);
   const request = regularSeasonRequest(snapshot, 1);
   if (!request.count) throw new Error(request.reason);
   const matchup = getMyMatchup(snapshot.schedule, snapshot.gameDay, snapshot.myId);

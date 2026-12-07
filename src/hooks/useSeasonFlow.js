@@ -1,3 +1,4 @@
+import { assertSeasonProgressSupported, createSeasonProgressProtocol, validateSeasonProgressReply } from '../workers/seasonProgressProtocol';
 import {prepareFarmProgress,finishFarmProgress} from '../engine/farmProgression';
 import {selectFarmUsage} from '../engine/farmSelectors';
 import { saveFeedback } from '../engine/saveFeedback';
@@ -128,7 +129,12 @@ export function useSeasonFlow(gs) {
   const startingRef = useRef(false);
   const appliedGameRef = useRef(null);
   const requestRegularGames = count => regularSeasonRequest({ teams, myId, gameDay, year, schedule, offseasonPlan: gs.offseasonPlan, gameResultsMap: getGameResultsMap() }, count);
+  const allowProgress = () => {
+    try { assertSeasonProgressSupported(gs); return true; }
+    catch (error) { notify(error.message, 'warn'); return false; }
+  };
   const allowRegularGames = count => {
+    if (!allowProgress()) return 0;
     const request = requestRegularGames(count);
     if (!request.count) notify(request.reason, 'warn');
     if (request.count && gameDay + request.count > SEASON_GAMES) {
@@ -202,6 +208,7 @@ export function useSeasonFlow(gs) {
   },[myTeam]);
 
   const tryGenerateCpuOffer = (teamsArr = teams) => {
+    if (!allowProgress()) return;
     const offerMyTeam = teamsArr.find(t => t.id === myId);
     if (!offerMyTeam) return;
     const currentDate = gameDayToDate(gameDay, schedule);
@@ -380,6 +387,7 @@ export function useSeasonFlow(gs) {
     activeArchiveRunRef.current = archiveRun;
     const baseToken = gs.getProgressToken?.();
     const snapshot = {
+      ...(gs.contractEconomy !== undefined ? { contractEconomy: gs.contractEconomy } : {}),
       battedBallReceipt: gs.battedBallReceipt,
       ...(gs.farmCompetition ? {farmCompetition:gs.farmCompetition,farmCompetitionVersion:1} : {}),
       teams,
@@ -424,6 +432,7 @@ export function useSeasonFlow(gs) {
     });
 
     try {
+      const protocol = createSeasonProgressProtocol(snapshot, { taskId, sessionToken: gs.getProgressSessionToken?.() ?? 0 });
       if (seasonProgressWorkerRef.current) {
         seasonProgressWorkerRef.current.terminate();
       }
@@ -432,15 +441,18 @@ export function useSeasonFlow(gs) {
       seasonProgressWorkerRef.current = worker;
 
       const result = await new Promise((resolve, reject) => {
+        let settled = false;
         workerResolveRef.current = resolve;
         worker.onerror = () => reject(new Error("Single-day worker crashed"));
         worker.onmessage = (event) => {
           const message = event?.data;
           if (!message || typeof message !== "object") return;
           const payload = message.payload || {};
-          if (payload.taskId !== seasonProgressTaskIdRef.current) return;
+          if (settled || payload.taskId !== seasonProgressTaskIdRef.current) return;
 
-          if(!canAdopt(baseToken)) { resolve(null); return; }
+          if(!canAdopt(baseToken) || protocol.sessionToken !== (gs.getProgressSessionToken?.() ?? 0)) { settled = true; resolve(null); return; }
+          try { validateSeasonProgressReply(payload, protocol); }
+          catch (error) { settled = true; reject(error); return; }
           if (message.type === "ARCHIVE_CHUNK") {
             archiveRun?.append(payload.chunk);
             return;
@@ -459,16 +471,19 @@ export function useSeasonFlow(gs) {
           }
 
           if (message.type === "DONE") {
+            settled = true;
             resolve(payload.result || null);
             return;
           }
 
           if (message.type === "CANCEL") {
+            settled = true;
             resolve(null);
             return;
           }
 
           if (message.type === "ERROR") {
+            settled = true;
             reject(new Error(payload.message || "Single-day worker error"));
           }
         };
@@ -477,6 +492,7 @@ export function useSeasonFlow(gs) {
           type: "START",
           payload: {
             taskId,
+            protocol,
             archiveRunId,
             mode: "singleDay",
             snapshot,
@@ -604,6 +620,7 @@ export function useSeasonFlow(gs) {
 
   // Mode selected ↁEstart appropriate game type
   const handleModeSelect = mode => {
+    if (!allowProgress()) return;
     if(batchProgress) return;
     setGameMode(mode);
     if(mode==="tactical"){
@@ -826,6 +843,7 @@ export function useSeasonFlow(gs) {
     const currentGameResultsMap = getGameResultsMap();
     const currentScheduleArchive = getScheduleArchive();
     const snapshot = {
+      ...(gs.contractEconomy !== undefined ? { contractEconomy: gs.contractEconomy } : {}),
       battedBallReceipt: gs.battedBallReceipt,
       ...(gs.farmCompetition ? {farmCompetition:gs.farmCompetition,farmCompetitionVersion:1} : {}),
       teams,
@@ -873,6 +891,7 @@ export function useSeasonFlow(gs) {
     });
 
     try {
+      const protocol = createSeasonProgressProtocol(snapshot, { taskId, sessionToken: gs.getProgressSessionToken?.() ?? 0 });
       if (seasonProgressWorkerRef.current) {
         seasonProgressWorkerRef.current.terminate();
       }
@@ -881,6 +900,7 @@ export function useSeasonFlow(gs) {
       seasonProgressWorkerRef.current = worker;
 
       const result = await new Promise((resolve, reject) => {
+        let settled = false;
         workerResolveRef.current = resolve;
         worker.onerror = () => {
           reject(new Error("Season batch worker crashed"));
@@ -889,9 +909,11 @@ export function useSeasonFlow(gs) {
           const message = event?.data;
           if (!message || typeof message !== "object") return;
           const payload = message.payload || {};
-          if (payload.taskId !== seasonProgressTaskIdRef.current) return;
+          if (settled || payload.taskId !== seasonProgressTaskIdRef.current) return;
 
-          if(!canAdopt(baseToken)) { resolve(null); return; }
+          if(!canAdopt(baseToken) || protocol.sessionToken !== (gs.getProgressSessionToken?.() ?? 0)) { settled = true; resolve(null); return; }
+          try { validateSeasonProgressReply(payload, protocol); }
+          catch (error) { settled = true; reject(error); return; }
           if (message.type === "ARCHIVE_CHUNK") {
             archiveRun?.append(payload.chunk);
             return;
@@ -910,16 +932,19 @@ export function useSeasonFlow(gs) {
           }
 
           if (message.type === "DONE") {
+            settled = true;
             resolve(payload.result || null);
             return;
           }
 
           if (message.type === "CANCEL") {
+            settled = true;
             resolve(null);
             return;
           }
 
           if (message.type === "ERROR") {
+            settled = true;
             reject(new Error(payload.message || "Season batch worker error"));
           }
         };
@@ -928,6 +953,7 @@ export function useSeasonFlow(gs) {
           type: "START",
           payload: {
             taskId,
+            protocol,
             archiveRunId,
             snapshot,
             count: safeCount,
