@@ -55,3 +55,19 @@ npm run test:e2e -- progression.smoke.spec.js --grep 'E1 annual progress boundar
 通常annualの全試合生成経路の正式候補化、日次時計/due、8/1、正式CPUトレード/人の提案、不可避の編成不能/PS休養、All-Star、postseason、CAS保存と復旧、正式翌春から合法なGM判断で編成を整えた実試合/別process再開、annualの性能/RSS/IDB・UI応答性は未完成。14人の#575自球団を健全な開幕証拠へ流用しない。本分割では新年度試合を実行しないため、能力/給与/予算/枠/契約の直接補正も補強代行も行わない。実iPhone、Phase 1-Fの年間通し、複数年運営も未検証。
 
 既存raw証跡は削除しない。今回のローカルログ・ブラウザtraceは `/tmp/phase1d-*.log` とworkspaceの `test-results/`・`playwright-report/`（Cloudタスクの一時ディスク存続期間のみ）。上記コマンドで再生成可能。CIのrawはActions artifact（既存14日保持）。Gitには小型の結果と代表画像のみを格納する。
+
+## Browser / Node性能の結果
+
+Chromiumの360/390/1440pxで3/3成功（21.5秒）。専用fixtureは正式saveGame→loadGame→hydrateSavedWorldと実useGameState/useSeasonFlow/HubShellを使う。単日/まとめボタンで拒否理由を表示し、警告の左右はviewport内、正式セーブの年度/日程/全contractEconomy不変。代表画像は [browser/](browser/)。一般Appではannualの再開自体をOFFゲートで拒否するため、その画面を迂回して製品版を公開した検証ではない。初回E2EはAppゲートで3/3失敗し、専用ハーネスへ修正した。ゲートは変更しない。WebKitはローカルのシステムライブラリ不足があり、CI実行結果を別途記載する。
+
+`NODE_ENV=production node scripts/benchmark-season-worker.mjs /tmp/phase1d-worker` は実Worker handlerをNode worker_threads + Vite SSRで実行する。初年度実名簿legacy fixtureの単日/5試合まとめ、実名簿annualの拒否を計測。入力不変を照合し、試合数やrootを操作して正常化しない。乱数固定/スコア同値比較、正式翌年初戦、annual保存性能の証明ではない。初回1sampleのみで改善/劣化の因果は断定しない。[raw小型値](performance.json)。
+
+| 経路 | snapshot / protocol | postMessage同期 | 最初の進捗まで | handler実行 | 往復終了 |
+|---|---:|---:|---:|---:|---:|
+| legacy単日 | 2,842,390 / 197 B | 16.8ms | 294.7ms | 536.0ms | 695.0ms |
+| legacy5試合 | 2,842,390 / 193 B | 20.1ms | 89.6ms | 546.4ms | 628.0ms |
+| annual拒否 | 10,745,817 / 223 B | 35.8ms | なし | 34.6ms | 118.9ms |
+
+値はNode v24.22.3、warm handler読込後。最初の進捗には転送/デシリアライズと初期準備を含み、純粋な転送時間ではない。最大RSSはNode **process全体の累積high-water**（単日1,001,360 / まとめ1,017,584 / annual拒否1,069,752 KiB）で、worker専有メモリやブラウザ/iPhone値ではない。annualの10.7MBを送るのは拒否境界を測るこの任意CLIだけで、製品Hookは送信前に拒否する。protocol自体は200B前後で、全world/契約/履歴の追加コピーはしない。Nodeの初期転送・進行以外の保存時間/root/IDB論理量、CPU正式審査時間、実機UI応答性は本分割では未計測。
+
+再生成CLIはソースと同じrootで実行する。今回の性能rawは `/tmp/phase1d-worker/performance.json`（Cloudタスクの一時ディスク存続期間のみ）。ブラウザ画像はGitにも保持する。今回のWebKit対象名は既存mobile grepの `E1 new game` に合わせ、CI設定の変更なしで既存progression smokeに収集する。
