@@ -1,12 +1,30 @@
 import {it,expect} from 'vitest';
 import {readySpringFixture} from './fixtures/springWorld';
-import {toAnnualState,fromAnnualState} from '../contractEconomy';
+import {toAnnualState,fromAnnualState,createAnnualNewGameWorld} from '../contractEconomy';
 import {createAnnualSpringJoinBatch,applyAnnualTransaction,projectAnnualState} from '../annualTransactions';
 import {contractEmploymentAt} from '../contractLedger';
 import {projectEmploymentPlayer} from '../seasonContract';
 import {reduceSpringTransitionRequest,springTransitionRequest,validateSpringYearChange} from '../annualSpring';
 import {startClubFinance} from '../clubFinance';
 import {validateEconomySave} from '../economyPersistence';
+import {economyFixture,economyPolicy} from './fixtures/economyWorld';
+import {nextSeasonForDepartureTest} from './fixtures/inSeasonDepartures';
+
+it('keeps receipt-free pre-integration domain saves separate from formal and native year changes',()=>{
+ const clubs=economyFixture().teams.map(t=>({...t,players:t.players.map(p=>({...p,contractYearsLeft:3}))}));
+ const old=createAnnualNewGameWorld({teams:clubs,faPool:[],myId:0,saveId:'old-domain',season:2026,policy:economyPolicy(clubs),randomRoot:{algorithmVersion:1,seed:'old-domain'}});
+ const next=nextSeasonForDepartureTest(old),compat={allowPreIntegrationDomain:true};
+ expect(()=>validateSpringYearChange(old,next,compat)).not.toThrow();
+ expect(()=>validateSpringYearChange(old,next)).toThrow(); // CAS stays strict.
+ for(const change of [w=>{w.offseasonPlan={year:w.year};},w=>{w.contractEconomy.cycle.stage='postseason';},
+  w=>{w.contractEconomy.cycle.transitionReceipts=[{kind:'open-offseason',season:w.year-1}];},
+  w=>{w.contractEconomy.engine.transactions.push({id:'draft',annualDraft:true});}]) {
+  const source=structuredClone(old);change(source);
+  expect(()=>validateSpringYearChange(source,next,compat)).toThrow();
+ }
+ const ready=readySpringFixture();expect(()=>validateSpringYearChange(ready,{...next,offseasonPlan:null},compat)).toThrow();
+ expect(()=>validateSpringYearChange(old,{...next,year:2028},compat)).toThrow();
+});
 
 function springState(w){
  const s=toAnnualState(w),jobs=new Map(contractEmploymentAt(s.spending.ledger,'2027-02-01').map(e=>[e.contract.playerId,e]));

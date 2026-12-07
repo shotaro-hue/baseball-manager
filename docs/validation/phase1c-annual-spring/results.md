@@ -28,36 +28,37 @@ PR #574の新人96/FA4は比較資料であり固定期待値ではない。今�
 
 ## 合成・ブラウザ・CI
 
-- 新規engine9件、batch6件、Hook2件に、既存の正式取引・保存採用/復旧・legacy多年度回帰を接続。最終guard関連4ファイル44件成功。描画用fixtureを既存makePlayer+seeded contextで作る変更後は春3ファイル17件を再確認。重複する検証件数は合算しない。
+- 新規engine9件、batch7件、Hook2件に、既存の正式取引・保存採用/復旧・legacy多年度回帰を接続。guard関連4ファイル44件に加え、保存互換の修正後は既存migration151件/inseason-release5件を含む4ファイル172件成功。描画用fixtureを既存makePlayer+seeded contextで作る変更後は春3ファイル17件を再確認。重複する検証件数は合算しない。
 - batchと単件正式取引の結果一致（69→70支配下・育成・FA・人的移管）、呼出元隔離、各子取引の引退予約guard、財務保全とsource binding、cold archive破損/必須proof削除、sync/async完全一致を確認。
 - 不成立/未判断/未精算、辞退/拒否、将来効力日・既加入・過年度取引、複数年契約、stale/session、保存失敗/再試行、採用失敗/復旧、旧セーブ互換の拒否例を含む。
 - Chromium/mobile WebKitで新春シナリオ、未判断拒否、既存posting工程拒否、既存inline/large保存採用の計10件成功。春シナリオは360/390/1440px、保存失敗で旧2026年を維持→再試行→2027年・所属/契約/日程→再読込→目標/開始保存を確認。最終の春6件（両browserで移行/拒否/新年度の実Hub契約・編成・日程）も成功。契約600万円・新年度2027表示と3幅の収まりを確認。代表画像は[browser/](browser/)へ保存。
 - 全annualローカル実行は、2CPUで複数実データ処理と競合したタイムアウトや、検証中のVite HMRによる保存module二重queueを記録した。成功扱いしない。サーバーを完全終了し、ソースを固定した対象再実行で確認した。追加Hub検証の初回は最小fixtureのbatting欠落を検出し、製品と同じ生成元でfixtureを作るようにした。Hubの遅延読込と独立したcold画面シナリオで各操作を確認し、timeout/retryは維持。最終の全必須セットはGitHub CIで判定する。
 - 先行HEADのCIで見つかった既存保存採用の欠落とhandleNextYearのbool戻り値互換を修正。全match historyを正規化して比較・reducer採用し、詳細結果は別handleSpringTransitionへ公開した。既存assertionは維持。新E2EのGoogle Fontsは既存テスト同様に応答を固定し、外部font swap中のクリック位置変化を除いた。
+- 先行CIが検出した導入前domain保存の年度跨ぎ回帰3件も修正。初期factory型・計画/receiptなしの両側証跡を確認する汎用save互換に限定し、正式CASは常にstrict。年代判定や不足receiptの生成はしない。既存テストは無変更で172件成功。
 - 本番build成功。最終HEADのbuild・全unit/physics/stress・必須E2E14件はPR Checksの同一SHAで確認する。
 
 ## 性能・論理保存量
 
-Node v24.22.3、Cloud 2CPU/8GB、NODE_ENV=production、fake-indexeddb、同じ正式ready checkpoint、非圧縮JSON。最終ドメインコードを単独実行した計測値。JSONのproductionSourceHashは全srcを対象とし、その後の変更は目標選択の色/高さ・編成警告余白だけ（年度エンジンは同一）。物理iPhoneの速度・使用容量ではない。
+Node v24.22.3、Cloud 2CPU/8GB、NODE_ENV=production、fake-indexeddb、同じ正式ready checkpoint、非圧縮JSON。保存互換修正後の最終コードを単独実行した計測値。JSONのproductionSourceHashは非テストsrcを対象とし、記録時と提出コードは一致する。物理iPhoneの速度・使用容量ではない。
 
 | 処理 | 実測 |
 |---|---:|
-| 春builder | 22.225秒 |
-| 内・正式加入104人 | 16.502秒 |
-| 内・選手年次更新 | 0.122秒 |
-| 内・日程/二軍/最終検証等の合計 | 2.644秒 |
-| gateを含むreduce全体 | 27.150秒 |
-| 正式commit（CAS・旧world読込・検証・保存等） | 27.532秒 |
-| 春単独save / 同process load | 5.117秒 / 2.024秒 |
-| 別process exact cold load | 2.287秒 |
-| 最大RSS / cold別process最大RSS | 2,200,776,704 B / 1,397,039,104 B |
+| 春builder | 21.853秒 |
+| 内・正式加入104人 | 15.688秒 |
+| 内・選手年次更新 | 0.119秒 |
+| 内・日程/二軍/最終検証等の合計 | 2.879秒 |
+| gateを含むreduce全体 | 26.471秒 |
+| 正式commit（CAS・旧world読込・検証・保存等） | 24.176秒 |
+| 春単独save / 同process load | 3.885秒 / 2.137秒 |
+| 別process exact cold load | 1.961秒 |
+| 最大RSS / cold別process最大RSS | 2,104,422,400 B / 1,359,003,648 B |
 
 builder内の残り時間はraw state構築・境界審査・旧記録整理等。scheduleFarmAndFinalValidationMsを純粋な日程生成時間と解釈しない。Hookはjoin間でevent loopへyieldし、保存中表示/別セーブsession検査を維持する。
 
 | 保存対象（UTF-8論理JSON） | 移行前 | 翌春 | 正式開始後 |
 |---|---:|---:|---:|
 | root本文（root-body参照解決後・世代chunk未展開） | 39,050,850 B | 27,606,611 B | 27,591,524 B |
-| localStorage root manifest | 110 B | 110 B | 109 B |
+| localStorage root manifest | 110 B | 110 B | 110 B |
 
 最終IDB論理JSON **92,015,926 B**（save_chunks12行、世代保持を含む）。球歴JSONは3,311,048→3,800,599 B（+489,551 B）、seasonHistoryは243→1,985,193 B、試合archiveは2→3,519,161 B、現二軍データは1,025,813→1,105 B（過年度分をarchiveへ）。項目別の追加量は[comparison.json](comparison.json)のhistoryBytes参照。世代内への重複や古いrootの保持があるため各項目を単純加算してIDB総量と比較しない。
 

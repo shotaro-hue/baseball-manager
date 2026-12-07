@@ -1,7 +1,7 @@
 {
   "source": "/tmp/phase1c-final/ready.checkpoint.json",
   "node": "v24.22.3",
-  "productionSourceHash": "45e6c06ce7bb691545f3f7d111faed0791270e104dd246fa4220082fff15929b",
+  "productionSourceHash": "946a69044b2c2ceff454028c0485b90202c505ac4d44cbca7a4d51d839749f3c",
   "seed": 20261129,
   "policy": {
     "humanDraft": "explicit full automatic nomination (validation only)",
@@ -12,39 +12,39 @@
     {
       "label": "ready-import",
       "rootPayloadBytes": 39050850,
-      "validationMs": 1424.7286109999995,
-      "saveMs": 6519.499014,
-      "restoreMs": 2767.4183890000004,
+      "validationMs": 2266.861581,
+      "saveMs": 6999.120462999999,
+      "restoreMs": 3214.173709999999,
       "rootBytes": 110,
-      "rss": 1308581888
+      "rss": 1482358784
     },
     {
       "label": "spring",
       "rootPayloadBytes": 27606611,
-      "validationMs": 914.1677460000064,
-      "saveMs": 5116.618533999994,
-      "restoreMs": 2024.1559149999957,
+      "validationMs": 918.5775419999991,
+      "saveMs": 3885.443711999993,
+      "restoreMs": 2136.941497000007,
       "rootBytes": 110,
-      "rss": 1732173824
+      "rss": 1761017856
     },
     {
       "label": "season-start",
       "rootPayloadBytes": 27591524,
-      "validationMs": 915.2339860000066,
-      "saveMs": 4317.633346999995,
-      "restoreMs": 2992.7789619999967,
-      "rootBytes": 109,
-      "rss": 1723322368
+      "validationMs": 879.5972849999962,
+      "saveMs": 4725.624581000011,
+      "restoreMs": 1960.2549500000023,
+      "rootBytes": 110,
+      "rss": 1705242624
     }
   ],
   "spring": {
-    "builderMs": 22224.847713,
-    "joinsMs": 16502.085067999997,
-    "annualUpdateMs": 121.9343699999954,
-    "scheduleFarmAndFinalValidationMs": 2644.277860000002,
-    "totalReduceMs": 27150.470758,
+    "builderMs": 21852.949137999996,
+    "joinsMs": 15688.404406000001,
+    "annualUpdateMs": 119.17228500000056,
+    "scheduleFarmAndFinalValidationMs": 2879.4230210000023,
+    "totalReduceMs": 26471.296381999997,
     "joins": 104,
-    "commitMs": 27531.905924
+    "commitMs": 24175.704830000002
   },
   "comparison": {
     "beforeYear": 2026,
@@ -848,7 +848,7 @@
   ],
   "complete": true,
   "candidates": 160,
-  "peakRssBytes": 2200776704,
-  "finalHash": "c4267ce462813275f2d99e8172ae3c85727fa35678ed0703df7bb8ec0b0c8975",
+  "peakRssBytes": 2104422400,
+  "finalHash": "dae71311a53e1dd039b4382bbe1853e243c4dc63168335be419daabb0ad28a36",
   "logicalIdbBytes": 92015926
 }

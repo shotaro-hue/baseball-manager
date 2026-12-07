@@ -198,8 +198,22 @@ export async function reduceSpringTransitionRequestAsync(world,request) {
   return step.value;
 }
 
-export function validateSpringYearChange(previous,next) {
+// A1-1a's pre-integration domain factory predates the live annual lifecycle.
+// Its trusted-clock saves have no plan or lifecycle receipts. Keep that narrow
+// persistence contract; a formal CAS operation never opts into this exception.
+function preIntegrationDomainYearChange(previous,next) {
+  const emptyLifecycle=w=>{
+    const e=w.contractEconomy,id=JSON.stringify(['new-game',w.saveId]);
+    return !w.offseasonPlan && e.epoch===id && e.migration?.migrationId===id
+      && e.cycle.stage==='new-season' && e.cycle.transitionReceipts.length===0
+      && !e.engine.transactions.some(t=>t.annualDraft);
+  };
+  return next.year===previous.year+1 && next.contractEconomy.clock.phase==='preseason'
+    && emptyLifecycle(previous) && emptyLifecycle(next);
+}
+export function validateSpringYearChange(previous,next,{allowPreIntegrationDomain=false}={}) {
   if (previous.year===next.year) return;
+  if (allowPreIntegrationDomain && preIntegrationDomainYearChange(previous,next)) return;
   const receipt=next.contractEconomy.cycle.transitionReceipts.find(r=>r.id===springTransitionId(previous));
   const issue=springTransitionIssue(previous);
   const archive=next.seasonHistory?.annualOffseasons?.find(a=>a.year===previous.year);

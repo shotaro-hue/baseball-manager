@@ -34,3 +34,9 @@
 その後の目視確認で新年度目標の文字色・WebKit内の説明文収まりを当該画面だけ修正。ブラウザで3幅の実領域照合と画像を確認する。独立レビューの結論で実データ・ブラウザ・最終CIを代替しない。
 
 追加の実Hub検証・seeded fixture・harness差分もread-onlyで確認し、新たな確定P0〜P2なし。契約選択の曖昧な部分一致を`新人の契約を確認`の完全一致に修正。製品ロジックはd02606ebから変更なし。春6件成功、最終HEADの同一CIで完全一致selectorも確認する。
+
+## 保存互換のCI回帰修正
+
+先行d02606ebの全unit CIが既存の年度閉鎖・FA再加入・過年度退団履歴保存の3件を検出した。原因は、導入前domain保存形式のtrusted-clock保存にも新春receiptを一律必須にしたこと。既存の151件migration/5件in-season releaseテストは無変更で維持し、両側が初期factory型・計画/receiptなし・stage new-season・annualDraftなし・1年先preseasonの場合だけ汎用saveの既存審査へ戻した。正式CASには例外を渡さない。native/過年度receipt/旧plan/履歴削除/複数年飛越の拒否を追加。関連4ファイル172件成功。
+
+レビュアーが保存済みroot側の審査、同年度のreceipt/transaction prefix保全、正式openのplan+receipt追加、CASのstrict既定値をread-onlyで確認。『初期factory型は作成年代を識別しない』という説明上の注意を反映し、確定P0〜P2なし。修正後の最終sourceで実データsuffix、別processの全world/球歴照合、replay無変更を再検証して成功。

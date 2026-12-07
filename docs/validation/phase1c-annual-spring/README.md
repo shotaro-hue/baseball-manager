@@ -19,6 +19,8 @@
 
 未判断の人間更改・獲得・posting・引退、未精算補償、未完新人を無断解決しない。native年度は実receiptを必須にし、#574の導入前完了結果だけの互換例外を保持する。未契約の現所属は更改/退団確定を案内し、台帳にない契約を補わない。少人数による不成立編成は可視化し、強制獲得・能力変更はしない。
 
+A1-1aの導入前domain保存形式は、保存前後とも初期factoryのepoch/migrationId・planなし・stage new-season・receipt空・annualDraft取引なし・翌年preseasonという範囲で、既存のclock/history保存審査を維持する。これは作成年代の判定ではない。汎用saveだけの互換経路であり、正式CAS/reducerは常に春receiptを必須とする。nativeのopen/draft/spring履歴を持つ状態や候補側だけの履歴削除ではこの例外に入らない。
+
 新年度画面の目標/「開幕」は新しい正式開始候補として一度保存する。これは年度加入・campの再実行や通常試合の接続ではない。保存失敗時の再試行、保存後採用失敗の復旧を表示する。
 
 採用しなかった方法：旧handleNextYearの丸ごと利用（nextClubBudgetと手動残年数減算が正式正本と競合）、world.yearだけ変更（旧cohort消失）、nextAnnualRostersの実加入利用（正式joinの先行投影）、snapshotの年齢/成績直接更新（人的移管receipt破損）、工程ごとの途中保存（再開境界を増やす）。
@@ -36,6 +38,6 @@ node scripts/compare-phase1c.mjs /tmp/phase1c-spring
 
 実データの人間操作はCLI限定の明示方針：pending posting拒否、未更改満了は正式expiry、市場取引を手動上書きせず、ドラフト全委任、新人は正式審査を通る留保または辞退。製品内でこの方針を自動適用しない。給与・予算・能力・枠の直接修正はしない。
 
-正式readyを再利用する場合は入力を`/tmp/phase1c-final/ready.checkpoint.json`にする（元seed・球歴を保持）。最終ドメイン計測のraw checkpoint/root/IDB exportは`/tmp/phase1c-final-acceptance`、生成元は`/tmp/phase1c-real`と`/tmp/phase1c-final`。先行`/tmp/phase1c-spring`等の証跡も保全。保持はこのCloudタスクの一時ディスク存続期間のみ。上記CLIで再生成可能。Gitには要約・ハッシュ・少数代表画像を残し、大型rawを含めない。既存証跡を削除しない。
+正式readyを再利用する場合は入力を`/tmp/phase1c-final/ready.checkpoint.json`にする（元seed・球歴を保持）。最終ドメイン計測のraw checkpoint/root/IDB exportは`/tmp/phase1c-compat-acceptance`（先行計測は`/tmp/phase1c-final-acceptance`）、生成元は`/tmp/phase1c-real`と`/tmp/phase1c-final`。先行`/tmp/phase1c-spring`等の証跡も保全。保持はこのCloudタスクの一時ディスク存続期間のみ。上記CLIで再生成可能。Gitには要約・ハッシュ・少数代表画像を残し、大型rawを含めない。既存証跡を削除しない。
 
 結果・性能・容量・独立レビューと未検証事項は [results.md](results.md) を参照。
