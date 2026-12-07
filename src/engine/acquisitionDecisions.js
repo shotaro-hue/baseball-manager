@@ -229,16 +229,16 @@ function reduceRequest(world, request, cpu, publicationRevision) {
 
 // Keep saved consent and reply clocks. A due bidder waits for a stronger live
 // offer's promised reply; its terms can still be cancelled/replaced until due.
-function resolveMarketReplies(world) {
+export function resolveMarketReplies(world, apply = native) {
   const clock = world.contractEconomy.clock;
   let next = world;
   const finish = (d, status, failureReason) => {
     const id = dkey(d, 'reply', d.proposalId);
-    let result = native(next, { id, type: status === 'accepted' ? 'accept-fa' : status === 'rejected' ? 'reject-fa' : 'cancel-fa', proposalId: d.proposalId });
+    let result = apply(next, { id, type: status === 'accepted' ? 'accept-fa' : status === 'rejected' ? 'reject-fa' : 'cancel-fa', proposalId: d.proposalId });
     if (!result.ok) {
       if (status !== 'accepted') fail(result.error);
       status = 'invalidated'; failureReason = result.error;
-      result = native(next, { id, type: 'cancel-fa', proposalId: d.proposalId });
+      result = apply(next, { id, type: 'cancel-fa', proposalId: d.proposalId });
     }
     next = withDecision(resultWorld(result), { ...d, status, resolvedClock: { ...clock }, resolutionTransactionId: id,
       ...(failureReason ? { failureReason } : {}) });

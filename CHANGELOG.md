@@ -1,5 +1,11 @@
 # 変更履歴
 
+## Phase 1-D-2
+
+- 内部annualの通常自動・まとめ試合を正式候補/日次契約/CPU間取引/履歴/CAS保存・採用・再開へ接続。特殊日程と戦術等の未接続境界は安全停止。公開OFF/schema1/DB5を維持。
+- 試合進行時の変更scopeを保存へ渡し、clean baseで新規履歴が旧chunkに置き換わる問題を防止。保存失敗の同一結果再試行とpublish後の復旧を検証。
+
+
 ## 2026-12-07 — Phase 1-D 第1分割（通常試合は未接続）
 
 - 単日/まとめWorkerにversion・契約mode・save/epoch/revision/session・年度/開始位置の相互照合を追加。履歴chunkも受領前に検査し、二重完了・遅着を破棄する。

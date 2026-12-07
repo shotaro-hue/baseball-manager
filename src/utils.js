@@ -2,9 +2,17 @@
    UTILITIES
 ═══════════════════════════════════════════════ */
 
+// A synchronous calculation scope reuses the existing RNG consumers without
+// replacing Math.random or leaking a stream across Worker jobs / exceptions.
+let calculationRandom;
+export function withRandomContext(context, calculate) {
+  const previous = calculationRandom;
+  calculationRandom = context;
+  try { return calculate(); } finally { calculationRandom = previous; }
+}
 // 乱数
-export const rng  = (a, b, context) => Math.floor((context === undefined ? Math.random() : context.random()) * (b - a + 1)) + a;
-export const rngf = (a, b, context) => (context === undefined ? Math.random() : context.random()) * (b - a) + a;
+export const rng  = (a, b, context) => Math.floor(((context ?? calculationRandom) === undefined ? Math.random() : (context ?? calculationRandom).random()) * (b - a + 1)) + a;
+export const rngf = (a, b, context) => ((context ?? calculationRandom) === undefined ? Math.random() : (context ?? calculationRandom).random()) * (b - a) + a;
 export const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 // 丸め
@@ -12,7 +20,7 @@ export const r2 = (v) => Math.round(v * 100) / 100;
 export const r3 = (v) => Math.round(v * 1000) / 1000;
 
 // ユニークID
-export const uid = context => (context === undefined ? Math.random() : context.random()).toString(36).slice(2, 9);
+export const uid = context => ((context ?? calculationRandom) === undefined ? Math.random() : (context ?? calculationRandom).random()).toString(36).slice(2, 9);
 
 // フォーマッタ
 export const fmtAvg = (h, ab) =>

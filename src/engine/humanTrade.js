@@ -74,24 +74,8 @@ export function reduceTradeRequest(world, request) {
       fail('移籍対象選手の未回答の更改提示を取り消してから、条件を確認してください。');
     const result = reduce();
     if (!result.ok) return result;
-    const mine = world.teams.find(t => t.id === r.teamId), other = world.teams.find(t => t.id === a.toId);
-    const outgoing = ownedPlayers(mine).filter(p => a.outgoingIds.includes(p.id)), incoming = ownedPlayers(other).filter(p => a.incomingIds.includes(p.id));
-    const names = list => list.map(p => p.name).join('、') || 'なし';
-    const detail = `${mine.name}が${names(incoming)}を獲得 / ${names(outgoing)}を放出`;
-    const history = player => {
-      const joinYear = Number(player.careerLogSummary?.firstYear || 0) || Number(player.recentCareerLog?.[0]?.year || 0);
-      return { ...player, exitYear: world.year, exitReason: 'トレード', tenure: joinYear > 0 ? world.year - joinYear + 1 : 1 };
-    };
-    const timestamp = Date.parse(`${r.date}T00:00:00Z`);
-    return { ...result, world: { ...result.world,
-      teams: result.world.teams.map(t => t.id === mine.id || t.id === other.id
-        ? { ...t, history: [...(t.history ?? []), ...(t.id === mine.id ? outgoing : incoming).map(history)] } : t),
-      mailbox: result.world.mailbox.map(m => m.id === a.mailId ? { ...m, read: true, resolved: true } : m),
-      news: [{ id, timestamp, type: 'trade', headline: `【移籍】${names(incoming)}が${mine.name}へ`, source: 'Baseball Times',
-        dateLabel: r.date, body: detail }, ...world.news].slice(0, 50),
-      seasonHistory: { ...world.seasonHistory, transfers: [...(world.seasonHistory?.transfers ?? []), { id, timestamp,
-        year: world.year, day: world.gameDay, type: 'trade', headline: `【トレード成立】${mine.name} ↔ ${other.name}`,
-        fromTeam: other.name, toTeam: mine.name, playersIn: incoming.map(p => p.name), playersOut: outgoing.map(p => p.name), cash: a.cashManYen, detail }].slice(-400) } } };
+    return recordAnnualTrade(world, result, { fromId: r.teamId, toId: a.toId,
+      outgoingIds: a.outgoingIds, incomingIds: a.incomingIds, cashManYen: a.cashManYen, mailId: a.mailId, id, date: r.date });
   } catch (error) { return { ok: false, world, replayed: false, error: error.message }; }
 }
 
@@ -110,4 +94,26 @@ export function previewHumanTrade(world, request) {
     outgoing: a.outgoingIds.map(id => players.find(p => p.id === id)), incoming: a.incomingIds.map(id => players.find(p => p.id === id)), contracts,
     costs: contractLiabilityRows(state.spending.ledger).filter(r => ids.has(r.playerId) && r.season >= world.year),
     rows: quoteAnnualSpendingPlan(state.spending).filter(r => [request.teamId, a.toId].includes(r.teamId) && r.season >= world.year && r.season <= end) };
+}
+
+// Shared presentation/history projection after native ownership admission.
+export function recordAnnualTrade(world, result, { fromId, toId, outgoingIds, incomingIds, cashManYen, mailId, id, date }) {
+  const mine = world.teams.find(t => t.id === fromId), other = world.teams.find(t => t.id === toId);
+  const outgoing = ownedPlayers(mine).filter(p => outgoingIds.includes(p.id)), incoming = ownedPlayers(other).filter(p => incomingIds.includes(p.id));
+  const names = list => list.map(p => p.name).join('、') || 'なし';
+  const detail = `${mine.name}が${names(incoming)}を獲得 / ${names(outgoing)}を放出`;
+  const history = player => {
+    const joinYear = Number(player.careerLogSummary?.firstYear || 0) || Number(player.recentCareerLog?.[0]?.year || 0);
+    return { ...player, exitYear: world.year, exitReason: 'トレード', tenure: joinYear > 0 ? world.year - joinYear + 1 : 1 };
+  };
+  const timestamp = Date.parse(`${date}T00:00:00Z`);
+  return { ...result, world: { ...result.world,
+    teams: result.world.teams.map(t => t.id === mine.id || t.id === other.id
+      ? { ...t, history: [...(t.history ?? []), ...(t.id === mine.id ? outgoing : incoming).map(history)] } : t),
+    mailbox: result.world.mailbox.map(m => m.id === mailId ? { ...m, read: true, resolved: true } : m),
+    news: [{ id, timestamp, type: 'trade', headline: `【移籍】${names(incoming)}が${mine.name}へ`, source: 'Baseball Times',
+      dateLabel: date, body: detail }, ...world.news].slice(0, 50),
+    seasonHistory: { ...world.seasonHistory, transfers: [...(world.seasonHistory?.transfers ?? []), { id, timestamp,
+      year: world.year, day: world.gameDay, type: 'trade', headline: `【トレード成立】${mine.name} ↔ ${other.name}`,
+      fromTeam: other.name, toTeam: mine.name, playersIn: incoming.map(p => p.name), playersOut: outgoing.map(p => p.name), cash: cashManYen, detail }].slice(-400) } } };
 }

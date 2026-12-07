@@ -1,0 +1,16 @@
+# 独立レビュー
+
+別コンテキストのread-onlyレビュアーへ、mainとの差分、Phase1-D-2要件、実名簿入口initialWorld、正式producer/日次resolver/Hook保存・採用を渡した。実装者の自己確認と区別する。
+
+| 指摘 | 再現/実行経路 | 対応 |
+| --- | --- | --- |
+| P1 特別日程hint消失 | hydrateのdomain snapshotにallStarTriggerDayなし、UI既定72との不一致 | 正式producer/UI許可判断とも日程から境界を再導出。hint削除回帰 |
+| P1 候補審査不足 | scoreを999へ変更/receipt削除しても採用検査成功 | 両球団スコア/勝敗/rf/ra/自球団/旧履歴/日付receipt/収支再計算を審査。各改変拒否回帰 |
+| P2 resource解放漏れ | calculate→外側fenceまでにunmount、context未登録 | reduced取得直後にresource登録。seal後unmountでdiscard確認 |
+| P2 ニュース満杯で欠落 | 新旧配列長差が0 | ID集合差分へ変更。50件fixtureでも新試合ニュース保持 |
+| P2 CPU表示履歴欠落 | native tradeには人取引の球団/移籍履歴なし | recordAnnualTradeを人/CPUで共有。成立receiptと履歴を照合 |
+| P1 保存chunkのscope不足 | 保存ok/day2なのにHook getGameResultsMap1なし。実装者/独立側で同じ失敗を確認 | reduced.dirtyScopesと既存scopeを合成し4変更scopeを明示。正式load/hydrate/次試合を回帰 |
+
+追認では上記修正経路と拒否テストを確認。追加の個人成績改変通過にもchecksumを進行receiptへ結び、HR+20の改変拒否を追認。永続proofのID順序はlocaleに依存しない比較へ変更した。最終差分の総括はPR本文で確定する。
+
+独立側Node/Vite SSRの参考1sample（保存/転送なし）: 単日producer701.6ms、追加照合50.5ms、5試合1730.5ms、追加照合54.2ms。計測中の開発差分を含み、正式性能表とは別。全clone1回＋各日のraw core clone/正式投影・検査がある。初年度5試合で重大障害は再現せず、長期履歴/実iPhoneの保証ではない。

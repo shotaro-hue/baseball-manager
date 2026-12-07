@@ -49,12 +49,16 @@ it.each(['missing', 'unknown', 'saveId', 'revision', 'mode'])('rejects %s START 
   expect(run(p)).toEqual([expect.objectContaining({ type: 'ERROR' })]);
 });
 
-it.each(['batch', 'singleDay'])('refuses real annual %s with no legacy fallback', mode => {
+it.each(['batch', 'singleDay'])('produces formal real annual %s with no legacy fallback', mode => {
   const snapshot = initialWorld(20261129);
-  const p = { taskId: 'annual-task', mode, snapshot, count: 1,
+  const before = structuredClone(snapshot);
+  const p = { taskId: 'annual-task', mode, snapshot, count: 1, archiveRunId: 'annual-archive',
     protocol: createSeasonProgressProtocol(snapshot, { taskId: 'annual-task', sessionToken: 2 }) };
   const messages = run(p);
-  expect(messages).toHaveLength(1);
-  expect(messages[0]).toMatchObject({ type: 'ERROR', payload: { taskId: p.taskId, protocol: p.protocol,
-    message: expect.stringMatching(/新契約制度.*通常試合/) } });
+  expect(messages.at(-1).type).toBe('DONE');
+  expect(messages.every(m => JSON.stringify(m.payload.protocol) === JSON.stringify(p.protocol))).toBe(true);
+  const w = messages.at(-1).payload.result.nextState;
+  expect(w.gameDay).toBe(2); expect(w.contractEconomy.revision).toBe(snapshot.contractEconomy.revision+1);
+  expect(w.teams.every(t=>t.wins+t.losses+t.draws===1)).toBe(true);
+  expect(snapshot).toEqual(before);
 });

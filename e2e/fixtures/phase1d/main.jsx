@@ -6,6 +6,7 @@ import { useGameState } from '../../../src/hooks/useGameState';
 import { useSeasonFlow } from '../../../src/hooks/useSeasonFlow';
 import { useOffseason } from '../../../src/hooks/useOffseason';
 import HubShell from '../../../src/components/hub/HubShell';
+import AppScreenRouter from '../../../src/components/AppScreenRouter';
 import { loadGame } from '../../../src/engine/saveload';
 import '../../../src/styles.css';
 
@@ -24,6 +25,7 @@ function Harness() {
   }, []);
   if (error) return <p role="alert">{error}</p>;
   if (!ready || !gs.myTeam) return <p>検証用セーブを読み込んでいます</p>;
-  return <HubShell state={{ gs }} flows={{ sf, os }} app={{ gs, sf, os }} />;
+  if (gs.screen === 'hub') return <HubShell state={{ gs }} flows={{ sf, os }} app={{ gs, sf, os }} />;
+  return <AppScreenRouter app={{ gs, sf, os }} />;
 }
 createRoot(document.getElementById('root')).render(<Harness />);

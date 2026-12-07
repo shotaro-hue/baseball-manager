@@ -662,6 +662,7 @@ export function useGameState() {
         pendingEconomyAdoptionRef.current = { world, committed, resolve: finish };
         // Increment the progress fence only once React commits the world.
         setSeasonHistoryState(world.seasonHistory);
+        setSaveRevision(Number(world.saveRevision) || 0);
         adoptMatchHistory(world);
         dispatch(action);
       });
@@ -723,6 +724,7 @@ export function useGameState() {
       // Hold the existing mutation/save barrier while posting yields to paint.
       // No candidate, including a replay, may outlive its original session.
       const reduced = await reduce(base, command);
+      context.archiveRun = reduced.archiveRun;
       if (!economyMountedRef.current || economyCommitRef.current !== context
         || progressSessionRef.current !== expected.sessionToken || progressTokenRef.current !== expected.progressToken
         || saveDirtyTrackerRef.current.snapshot().mutationVersion !== snapshot.mutationVersion)
@@ -744,8 +746,9 @@ export function useGameState() {
       }
       const mod = await loadSaveModule();
       const options = { careerEntries: structuredClone([...context.pendingCareerEntries, ...(reduced.careerEntries ?? [])]) };
-      if (Array.isArray(dirtySnapshot.dirtyScopes)) options.dirtyScopes = dirtySnapshot.dirtyScopes;
+      if (Array.isArray(dirtySnapshot.dirtyScopes)) options.dirtyScopes = [...new Set([...dirtySnapshot.dirtyScopes, ...(reduced.dirtyScopes ?? [])])];
       result = await mod.commitEconomyCandidate(world, expected, economyCommitBindings(), options);
+      if (result.ok || result.reason === 'economy_adoption_required') context.archiveRun?.adopt();
       if (result.ok) {
         result = await finalizeEconomyCommit(context, result);
         if (result.ok && reduced.blockers) result = { ...result, blockers: reduced.blockers };
@@ -755,12 +758,27 @@ export function useGameState() {
     } catch {
       result = { ok: false, reason: 'economy_commit_failed' };
     } finally {
+      if (context.status !== 'recovery') await context.archiveRun?.discard();
       if (context.status !== 'recovery' && economyCommitRef.current === context) economyCommitRef.current = null;
       refreshSaveQueueState();
     }
     if (!result.ok) setSaveResult(result);
     return result;
   }, [economyCommitBindings, finalizeEconomyCommit, refreshSaveQueueState, beginTrackedSave, queueSave, completeTrackedSave]);
+
+  // The callback calculates and seals history under the existing operation
+  // barrier. It cannot publish or adopt; the common CAS route owns both.
+  const commitAnnualGameRequest = useCallback((request, calculate, sessionToken) => {
+    if (!Number.isSafeInteger(sessionToken) || typeof calculate !== 'function')
+      return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });
+    return commitEconomyOperation(request, async (base, command) => {
+      const candidate = await calculate(base, command);
+      try { const { validateAnnualGameCandidate } = await import('../engine/annualGameProgress'); validateAnnualGameCandidate(base, command, candidate); }
+      catch (error) { await candidate?.archiveResource?.discard(); throw error; }
+      return { ok: true, world: candidate.nextState, replayed: false, archiveRun: candidate.archiveResource,
+        dirtyScopes: ['matchHistory', 'seasonHistory', 'news', 'mailbox'] };
+    }, sessionToken, { flushPendingBase: true });
+  }, [commitEconomyOperation]);
 
   const commitEconomyCommand = useCallback(command =>
     commitEconomyOperation(command, reduceEconomyCommand), [commitEconomyOperation]);
@@ -1612,7 +1630,7 @@ export function useGameState() {
     getLatestNewsId,
     markSaveDirty,
     hydrateSavedWorld, hydrateLargeSaveData, getMatchHistorySnapshot, hydrateMatchHistory, applyMatchResultPatch,
-    commitStartAnnualSeasonRequest, commitSpringTransitionRequest, commitCompensationRequest, commitEconomyCommand, commitRenewalRequest, commitAcquisitionRequest, commitDueEconomyRequest, commitOffseasonTurnRequest, commitCpuContractsRequest, commitAnnualDraftRequest, commitRookieRequest, commitTradeRequest, commitPostingDecisionRequest, commitPostingMarketRequest, commitPostingGenerationRequest, commitOffseasonPostingRequest, commitOpenOffseasonRequest, commitYearEndRetirementsRequest, commitYearEndGrowthRequest, recoverEconomyCommand,
+    commitAnnualGameRequest, commitStartAnnualSeasonRequest, commitSpringTransitionRequest, commitCompensationRequest, commitEconomyCommand, commitRenewalRequest, commitAcquisitionRequest, commitDueEconomyRequest, commitOffseasonTurnRequest, commitCpuContractsRequest, commitAnnualDraftRequest, commitRookieRequest, commitTradeRequest, commitPostingDecisionRequest, commitPostingMarketRequest, commitPostingGenerationRequest, commitOffseasonPostingRequest, commitOpenOffseasonRequest, commitYearEndRetirementsRequest, commitYearEndGrowthRequest, recoverEconomyCommand,
     resetSaveTracking,
     // derived
     myTeam,
