@@ -22,18 +22,12 @@ Why is this the right tradeoff for the simulator and its maintenance?
 
 ## Validation
 
-Use checks appropriate to the change. For docs-only changes, record minimal diff, consistency, and reference checks; the existing required CI still applies. Distinguish technical unit/save tests from actual gameplay verification. Never mark an unperformed check as successful.
+Follow [AGENTS.md](../AGENTS.md#検証--変更影響に応じた3段階運用). Use local checks for the affected scope and required CI for the exact PR HEAD; do not repeat the full suite locally by default. Docs-only changes need diff, consistency, and reference checks. Distinguish unit/save tests from actual gameplay verification; unperformed checks are not passes.
 
-- [ ] `npm test`
-- [ ] `npm run build`
-- [ ] Relevant manual scenario tested
-- [ ] E2E tests run when browser flow changed
-
-Commands / scenarios:
-
-```text
-
-```
+- Local commands / scenarios and results:
+- Required CI: HEAD / run link / result (or pending / not run):
+- Review: self / independent, with risk-based reason and findings:
+- Remaining risks / unverified items:
 
 ## Feature completion status / next priority
 
