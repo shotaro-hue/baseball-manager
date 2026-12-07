@@ -17,4 +17,18 @@
 | 人的補償の比較が過去の最初の契約を取得 | 効力日のcontractEmploymentAtから移管後の雇用を取得 |
 | 新archiveと新checksumの双方を改変すると元cohort消失を見逃す | 年度保存境界で元plan全文・元annualDraftProofを比較。具体的破損回帰 |
 
-春syncエンジン・Hookの独立実行は初回7件、追加後8件成功。最終追加後の実装者focused検証は32件成功。最終read-only再確認で上記修正を確認し、レビュー範囲内で未解消の確定P0〜P2なし。実データ・ブラウザ・CI成功を独立レビューの自己申告だけで代替していない。
+## 最終再レビュー（2026-12-07）
+
+`final_integrity_review`が最新の差分・正式入口・実データ結果をread-onlyで再確認。追加指摘も具体的な経路を確認して修正した。
+
+| 確認した問題 | 対応・回帰 |
+|---|---|
+| 年度更新で既存clubFinance全文が消える | 全12球団の実記録を旧オフarchiveへ保存、元stateと全文一致、必須version/proof。coldでproof/archiveを消すdowngradeも拒否 |
+| 大規模加入で毎回の全履歴再正規化が累積 | 単一隔離batch・既存spending snapshot、前後full inspect、各子の枠/floor/全年度支出。単件oracleと69→70/育成/FA/人的一致 |
+| batchで単件の引退予約guardが抜ける | 各childに同じassertRetirementCommandCompatible、既予約選手の加入拒否を確認 |
+| CIの既存direct bindingが履歴を採用しない | reducerにMATCH_HISTORY_FIELDSを含め、未記録のloader既定値もmatchHistorySnapshotで正規化比較 |
+| handleNextYearのbool APIがobjectへ変化 | bool互換を維持し、詳細spring結果は専用adapterへ分離 |
+
+レビュアー最終回答：「両修正を最新ソースで確認。batch加入ごとにnativeと同じ引退予約guard、全春receiptで財務archive version・proof・記録を必須化。対応cold破損回帰と44件成功ログを確認。レビュー範囲内で未解消の確定P0〜P2なし。」コード編集はしていない。
+
+その後の目視確認で新年度目標の文字色・WebKit内の説明文収まりを当該画面だけ修正。ブラウザで3幅の実領域照合と画像を確認する。独立レビューの結論で実データ・ブラウザ・最終CIを代替しない。

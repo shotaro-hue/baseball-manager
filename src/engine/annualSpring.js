@@ -1,3 +1,5 @@
+import { yieldToBrowser } from './yieldToBrowser';
+import { recordedSpringFinances, springFinanceProof } from './annualSpringEvidence';
 import { rankLeague, standingsContext } from './standings';
 import { annualDraftProof } from './annualDraftEvidence';
 import { toAnnualState, fromAnnualState } from './contractEconomy';
@@ -9,7 +11,7 @@ import { yearEndRetirementsId } from './annualYearEndRetirements';
 import { postingApplicationViews } from './annualPostingApplications';
 import { postingPhaseId } from './annualPostingPhase';
 import { cpuContractsId } from './annualCpuContracts';
-import { applyAnnualTransaction, projectAnnualState } from './annualTransactions';
+import { createAnnualSpringJoinBatch, projectAnnualState } from './annualTransactions';
 import { contractEmploymentAt, closeContractLedgerThrough } from './contractLedger';
 import { projectEmploymentPlayer } from './seasonContract';
 import { economyClockFor } from './economyCalendar';
@@ -67,8 +69,9 @@ export function springTransitionIssue(world, state = toAnnualState(world)) {
 }
 // No partial world is saved. In particular, raw state carries the OLD cohort
 // until every join-rookie has consumed its unchanged signed-season terms.
-export function reduceSpringTransitionRequest(original, request) {
+function* springTransitionSteps(original, request) {
   try {
+    yield;
     validateEconomySave(original);
     const e = original.contractEconomy, r = request;
     if (!r || Object.keys(r).length !== 4 || Object.keys(r).some(k => !['saveId','epoch','season','baseRevision'].includes(k))
@@ -101,10 +104,13 @@ export function reduceSpringTransitionRequest(original, request) {
       ...pendingFa.filter(h=>h.proposal.contract.startSeason===nextYear && h.proposal.effectiveDate<=clock.date).map(h=>({type:'join-fa',proposalId:h.proposalId})),
       ...personnel.filter(h=>h.effectiveDate<=clock.date).map(h=>({type:'join-fa-personnel',proposalId:h.proposalId}))];
     const joinsStarted = performance.now();
+    const batch=createAnnualSpringJoinBatch(state);
     for (const c of commands) {
-      const result = applyAnnualTransaction(state,{id:JSON.stringify([id,c.type,c.proposalId]),...c});
-      if (!result.ok) fail(result.error); state=result.state;
+      const result = batch.apply({id:JSON.stringify([id,c.type,c.proposalId]),...c});
+      if (!result.ok) fail(result.error);
+      yield;
     }
+    state=batch.finish();
     const joinsMs = performance.now()-joinsStarted, rookieIds = new Set(commands.filter(c=>c.type==='join-rookie').map(c=>
       state.spending.resolvedReservations.find(h=>h.proposal.id===c.proposalId).proposal.contract.playerId));
     const oldOwners = new Map(original.teams.flatMap(t=>[...t.players,...t.farm].map(p=>[p.id,p.faArchivedYear===year&&p.faOriginTeamId!==t.id?original.teams.find(club=>club.id===p.faOriginTeamId):t])));
@@ -161,9 +167,10 @@ export function reduceSpringTransitionRequest(original, request) {
     const rank=league=>rankLeague(original.teams,league,standingsContext(original.seasonHistory,original.allTeamResultsMap,year)).teams
       .map(t=>Object.fromEntries(['id','name','emoji','wins','losses','draws','rf','ra'].filter(k=>t[k]!==undefined).map(k=>[k,t[k]])));
     const standingsHistory=standings.some(r=>r.year===year)?standings:[...standings,{year,central:rank('セ'),pacific:rank('パ')}];
-    const receipt={id,kind,version:1,draftProof:annualDraftProof(original),season:year,nextSeason:nextYear,baseRevision:e.revision,revision:e.revision+1,
+    const clubFinances=recordedSpringFinances(original);
+    const receipt={id,kind,version:1,financeArchiveVersion:1,financeProof:springFinanceProof(clubFinances),draftProof:annualDraftProof(original),season:year,nextSeason:nextYear,baseRevision:e.revision,revision:e.revision+1,
       joinIds:commands.map(c=>JSON.stringify([id,c.type,c.proposalId])),careerEntries:careers.length};
-    world={...world,seasonHistory:{...world.seasonHistory,standingsHistory,annualOffseasons:[...(world.seasonHistory?.annualOffseasons??[]),{year,plan:original.offseasonPlan}]},faPool:nextFaPool,faYears:{},
+    world={...world,seasonHistory:{...world.seasonHistory,standingsHistory,annualOffseasons:[...(world.seasonHistory?.annualOffseasons??[]),{year,plan:original.offseasonPlan,clubFinances}]},faPool:nextFaPool,faYears:{},
       allStarTriggerDay:calcAllStarTriggerDay(nextSchedule,params.allStarSkipDates),
       offseasonPlan:{version:1,year:nextYear,myId:original.myId,stage:'new_season',resumeScreen:'new_season',completedYear:year,
         spring:camp,seasonInfo:{...original.offseasonPlan.seasonInfo,draftCount:state.teams.find(t=>t.id===original.myId).farm.filter(p=>rookieIds.has(p.id)).length,draftNames:state.teams.find(t=>t.id===original.myId).farm.filter(p=>rookieIds.has(p.id)).slice(0,3).map(p=>p.name)}},
@@ -178,6 +185,19 @@ export function reduceSpringTransitionRequest(original, request) {
   } catch(error) {return {ok:false,world:original,replayed:false,error:error.message};}
 }
 
+export function reduceSpringTransitionRequest(world,request) {
+  const steps=springTransitionSteps(world,request);let step;
+  do {step=steps.next();}while(!step.done);
+  return step.value;
+}
+export async function reduceSpringTransitionRequestAsync(world,request) {
+  const steps=springTransitionSteps(world,request);let step,lastYield=-Infinity;
+  while(!(step=steps.next()).done) {
+    if(performance.now()-lastYield>=16){await yieldToBrowser();lastYield=performance.now();}
+  }
+  return step.value;
+}
+
 export function validateSpringYearChange(previous,next) {
   if (previous.year===next.year) return;
   const receipt=next.contractEconomy.cycle.transitionReceipts.find(r=>r.id===springTransitionId(previous));
@@ -186,6 +206,7 @@ export function validateSpringYearChange(previous,next) {
   if (issue || next.year!==previous.year+1 || !receipt || receipt.baseRevision!==previous.contractEconomy.revision
     || receipt.revision!==receipt.baseRevision+1 || next.contractEconomy.revision!==receipt.revision
     || next.contractEconomy.clock.phase!=='preseason' || next.contractEconomy.cycle.stage!=='new-season'
+    || receipt.financeArchiveVersion!==1 || stable(archive?.clubFinances)!==stable(recordedSpringFinances(previous))
     || stable(receipt.draftProof)!==stable(annualDraftProof(previous)) || stable(archive?.plan)!==stable(previous.offseasonPlan)
     || next.gameDay!==1 || receipt.joinIds.some(id=>!next.contractEconomy.engine.transactions.some(t=>t.id===id)))
     fail(issue??'正式な翌春への年度移行証跡が必要です。');

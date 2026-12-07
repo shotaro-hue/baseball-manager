@@ -1,4 +1,4 @@
-import { reduceSpringTransitionRequest, reduceStartAnnualSeasonRequest } from '../engine/annualSpring';
+import { reduceSpringTransitionRequestAsync, reduceStartAnnualSeasonRequest } from '../engine/annualSpring';
 import { reduceAnnualDraftRequestAsync } from '../engine/annualDraft';
 import { reduceCompensationRequest } from '../engine/annualFaCompensation';
 import { reduceEconomyCommandAsync as reduceCpuContractsRequestAsync } from '../engine/contractEconomy';
@@ -794,7 +794,7 @@ export function useGameState() {
 
   const commitSpringTransitionRequest = useCallback((request, sessionToken) => {
     if (!Number.isSafeInteger(sessionToken)) return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });
-    return commitEconomyOperation(request, reduceSpringTransitionRequest, sessionToken, { flushPendingBase: true });
+    return commitEconomyOperation(request, reduceSpringTransitionRequestAsync, sessionToken, { flushPendingBase: true });
   }, [commitEconomyOperation]);
 
   const commitStartAnnualSeasonRequest = useCallback((request, sessionToken) => {

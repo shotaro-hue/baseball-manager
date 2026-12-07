@@ -444,7 +444,7 @@ export function NewSeasonScreen({ annual = false, needsRecovery = false, onRecov
       {rosterIssues.length > 0 && <section className="card" role="status" aria-label="新年度の編成確認">
         <h2>編成画面で確認してください</h2>
         <p>加入処理は完了しました。試合に必要な編成が不足しています。</p>
-        <ul>{rosterIssues.map((issue,i)=><li key={i}>{issue}</li>)}</ul>
+        <ul style={{ paddingLeft: 24 }}>{rosterIssues.map((issue,i)=><li key={i}>{issue}</li>)}</ul>
       </section>}
       <div style={{ padding: "24px 16px 0", display: "flex", flexDirection: "column", gap: 14 }}>
         {/* 年度バナー */}
@@ -511,14 +511,16 @@ export function NewSeasonScreen({ annual = false, needsRecovery = false, onRecov
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
             {GOAL_DEFS.map(g => (
               <button key={g.id}
+                aria-pressed={selectedGoal === g.id}
                 onClick={() => setSelectedGoal(g.id)}
                 style={{
+                  display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "flex-start", minWidth: 0, minHeight: 112, height: "auto", lineHeight: 1.5,
                   background: selectedGoal === g.id ? `${g.color}18` : "rgba(255,255,255,.03)",
                   border: `1px solid ${selectedGoal === g.id ? g.color : "rgba(255,255,255,.08)"}`,
                   borderRadius: 6, padding: "8px 10px", cursor: "pointer", textAlign: "left",
                   transition: ".15s",
                 }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color: selectedGoal === g.id ? g.color : "#e5e7eb", marginBottom: 2 }}>{g.label}</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: selectedGoal === g.id ? g.color : "#17243a", marginBottom: 2 }}>{g.label}</div>
                 <div style={{ fontSize: 10, color: "#6b7280" }}>{g.desc}</div>
               </button>
             ))}

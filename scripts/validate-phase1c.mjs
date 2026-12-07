@@ -38,7 +38,7 @@ try {
     w=cold;const rootPayloadBytes=Buffer.byteLength(await readRootBody(storage.get('baseball_manager_v1')));
     report.metrics.push({label,rootPayloadBytes,validationMs:validated-t,saveMs:serialized-validated,restoreMs:performance.now()-serialized,rootBytes:Buffer.byteLength(storage.get('baseball_manager_v1')??''),rss:process.memoryUsage().rss});
   }
-  await persist('actual-market37');delete source.careers;
+  await persist(source.stage==='ready-for-spring'?'ready-import':'actual-market37');delete source.careers;
   if(source.stage!=='ready-for-spring') {
   // Validation-only explicit GM policy: unrenewed expired human contracts
   // enter the market through the existing formal transaction. No direct edits.
@@ -79,8 +79,10 @@ try {
   const candidate=reduceSpringTransitionRequest(w,request);if(!candidate.ok)throw Error(candidate.error);
   report.spring={...candidate.metrics,totalReduceMs:performance.now()-start,joins:candidate.world.contractEconomy.cycle.transitionReceipts.at(-1).joinIds.length};
   const session={world:w,sessionToken:1,progressToken:1};
+  const commitStarted=performance.now();
   const committed=await commitEconomyCandidate(candidate.world,{saveId:w.saveId,epoch:w.contractEconomy.epoch,baseRevision:w.contractEconomy.revision,sessionToken:1,progressToken:1},
     {readCurrent:()=>session,adopt:(world,ack,canAdopt)=>{if(!canAdopt())return false;session.world=world;session.progressToken++;return true;}},{careerEntries:candidate.careerEntries,skipCompression:true});
+  report.spring.commitMs=performance.now()-commitStarted;
   if(!committed.ok)throw Error('spring commit:'+JSON.stringify(committed));w=session.world;await persist('spring');
   if(!reduceSpringTransitionRequest(w,request).replayed)throw Error('spring replay failed');
   const same=v=>JSON.stringify(v);
@@ -99,5 +101,5 @@ try {
   const progress=annualRookieProgress(before);report.entries=progress.entries.map(e=>({teamId:e.teamId,playerId:e.player.id,status:e.status,salary:e.salary,development:e.development}));report.complete=progress.complete;
   report.candidates=before.offseasonPlan.draftPool.length;report.peakRssBytes=process.resourceUsage().maxRSS*1024;report.finalHash=hash(w);
   const db=await openBaseballManagerDb();report.logicalIdbBytes=await new Promise((resolve,reject)=>{const tx=db.transaction([...db.objectStoreNames],'readonly');let bytes=0;for(const name of db.objectStoreNames){const r=tx.objectStore(name).getAll();r.onsuccess=()=>bytes+=Buffer.byteLength(JSON.stringify(r.result));}tx.oncomplete=()=>resolve(bytes);tx.onerror=()=>reject(tx.error);});db.close();
-  writeFileSync(`${out}/report.json`,JSON.stringify(report,null,2));writeFileSync(`${out}/final.json`,JSON.stringify(w));console.log(JSON.stringify({complete:report.complete,candidates:report.candidates,entries:report.entries,metrics:report.metrics}));
+  writeFileSync(`${out}/report.json`,JSON.stringify(report,null,2));writeFileSync(`${out}/final.json`,JSON.stringify(w));console.log(JSON.stringify({complete:report.complete,candidates:report.candidates,entries:report.entries.length,metrics:report.metrics}));
 } finally {await vite.close();}

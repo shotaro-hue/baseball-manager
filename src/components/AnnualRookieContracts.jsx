@@ -113,7 +113,7 @@ export default function AnnualRookieContracts({ gs, os }) {
       <Button disabled={blocked || !!springIssue} onClick={() => setSpringConfirm(true)}>翌春への進行を確認する</Button>
       {springConfirm && <DecisionConfirmation title="翌春への進行の最終確認" fallbackFocus={heading}
         onCancel={() => { if (!inFlight.current) setSpringConfirm(false); }} confirmLabel={`${gs.year + 1}年度への進行を確定する`}
-        onConfirm={() => run(() => os.handleNextYear(), '新年度を保存しました。')} error={busy ? '保存の完了を待ってください。' : springIssue}>
+        onConfirm={() => run(() => os.handleSpringTransition(), '新年度を保存しました。')} error={busy ? '保存の完了を待ってください。' : springIssue}>
         {failure && <p role="alert">{failure.error || '保存できませんでした。旧年度は保持しています。再試行してください。'}</p>}
         <p>契約留保済みの新人と効力日を迎える加入待ち選手が正式に加わります。未確定の判断があれば進行を拒否します。</p>
         <p>保存成功後に新年度へ切り替わります。失敗時はここから再試行できます。</p>

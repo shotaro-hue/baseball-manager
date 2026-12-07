@@ -525,6 +525,7 @@ test('annual journey formal rookie cold handoff retains CPU receipts and human t
 });
 
 test('annual journey spring commits rookies and the new year atomically, retries saving and cold reloads at three widths', async ({ page }, testInfo) => {
+  await page.route('https://fonts.googleapis.com/**',route=>route.fulfill({status:200,contentType:'text/css',body:'/* offline spring acceptance */'}));
   await page.goto('/baseball-manager/');
   await page.evaluate(async () => {
     const { readySpringFixture } = await import('/baseball-manager/src/engine/__tests__/fixtures/springWorld.js');
@@ -553,6 +554,7 @@ test('annual journey spring commits rookies and the new year atomically, retries
   expect(next).toMatchObject({year:2027,screen:'new_season',days:146});expect(next.players).toHaveLength(1);expect(next.players[0].age).toBe(18);
   for(const width of [360,390,1440]) {
     await page.setViewportSize({width,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+    expect(await page.locator('button[aria-pressed]').evaluateAll(buttons=>buttons.length===4&&buttons.every(button=>[...button.children].every(child=>child.getBoundingClientRect().bottom<=button.getBoundingClientRect().bottom)))).toBe(true);
     await page.screenshot({path:testInfo.outputPath(`spring-new-year-${width}.png`),fullPage:true});
   }
   await page.reload();

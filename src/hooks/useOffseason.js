@@ -204,14 +204,15 @@ export function useOffseason(gs) {
 
   const appendCareerEntryWithSummary = (player, entry) => appendCareerEntryToPlayer(player, entry);
 
+  const handleSpringTransition = async () => {
+    if (renewalSession !== draftContextRef.current.getProgressSessionToken?.()) return { ok: false, reason: 'economy_session_conflict' };
+    const result = await gs.commitSpringTransitionRequest?.(springTransitionRequest(draftContextRef.current), renewalSession)
+      ?? { ok: false, reason: 'economy_api_unavailable' };
+    if (result.ok) setScreen('new_season');
+    return result;
+  };
   const handleNextYear = async (sourceTeams = teams) => {
-    if (!canProgressLegacy()) {
-      if (renewalSession !== draftContextRef.current.getProgressSessionToken?.()) return false;
-      const result = await gs.commitSpringTransitionRequest?.(springTransitionRequest(draftContextRef.current), renewalSession)
-        ?? { ok: false, reason: 'economy_api_unavailable' };
-      if (result.ok) setScreen('new_season');
-      return result;
-    }
+    if (!canProgressLegacy()) return (await handleSpringTransition()).ok === true;
     if (nextYearTransitionRef.current) return false;
     if (gs.offseasonPlan && gs.screen !== 'spring_training') return false;
     nextYearTransitionRef.current = true;
@@ -1003,7 +1004,7 @@ export function useOffseason(gs) {
     saveDraftView, resetTransientOffseason,
     developmentSummary, setDevelopmentSummary,
     newSeasonInfo, setNewSeasonInfo,
-    handleStartAnnualSeason,
+    handleSpringTransition, handleStartAnnualSeason,
     springTrainingData,
     draftPool, setDraftPool,
     draftResult, setDraftResult,

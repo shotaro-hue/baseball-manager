@@ -945,10 +945,10 @@ function releaseEconomyCommit(storage, entry) {
 const canonicalEconomy = value => JSON.stringify(value, (_, item) => item && typeof item === 'object' && !Array.isArray(item)
   ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item);
 const adoptionFields = ['saveId', 'myId', 'year', 'gameDay', 'teams', 'faPool', 'faYears',
-  'offseasonPlan', 'schedule', 'news', 'mailbox', 'seasonHistory', 'contractEconomy', 'farmCompetition', 'farmCompetitionVersion', 'battedBallReceipt', 'gameResultsMap', 'allTeamResultsMap', 'allTeamBoxScoresMap', 'scheduleArchive', 'allStarDone', 'allStarResult', 'recentResults', 'lastPressDay', 'pressEvent'];
+  'offseasonPlan', 'schedule', 'news', 'mailbox', 'seasonHistory', 'contractEconomy', 'farmCompetition', 'farmCompetitionVersion', 'battedBallReceipt'];
 // Presence and undefined are part of the state contract, not JSON omissions.
-const adoptionContent = world => canonicalEconomy(adoptionFields.map(key =>
-  [key, Object.hasOwn(world ?? {}, key), typeof world?.[key], world?.[key]]));
+const adoptionContent = world => canonicalEconomy([adoptionFields.map(key =>
+  [key, Object.hasOwn(world ?? {}, key), typeof world?.[key], world?.[key]]), matchHistorySnapshot(world)]);
 function economyCommitFailure(reason) { return { ok: false, reason }; }
 function matchesCommitSession(current, expected) {
   return current?.world?.saveId === expected.saveId
