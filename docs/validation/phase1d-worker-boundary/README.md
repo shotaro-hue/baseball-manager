@@ -47,7 +47,7 @@ Worker本体の同期コアが実行中はメッセージループに戻らず�
 
 ```sh
 npx vitest run src/workers/__tests__/seasonProgressProtocol.test.js src/workers/__tests__/seasonBatchWorker.protocol.test.js src/workers/__tests__/singleDayEconomyBoundary.test.js src/hooks/useSeasonFlow.protocol.test.js --maxWorkers=2 --minWorkers=2
-npm run test:e2e -- progression.smoke.spec.js --grep 'E1 annual progress boundary' --workers=1 --retries=0
+npm run test:e2e -- progression.smoke.spec.js --grep 'annual progress boundary' --workers=1 --retries=0
 ```
 
 ## 残要件・受入の限界
@@ -64,7 +64,7 @@ Chromiumの360/390/1440pxで3/3成功（21.5秒）。専用fixtureは正式saveG
 
 | 経路 | snapshot / protocol | postMessage同期 | 最初の進捗まで | handler実行 | 往復終了 |
 |---|---:|---:|---:|---:|---:|
-| legacy単日 | 2,842,390 / 197 B | 16.8ms | 294.7ms | 536.0ms | 695.0ms |
+| legacy単日 | 2,842,390 / 197 B | 91.5ms | 294.7ms | 536.0ms | 695.0ms |
 | legacy5試合 | 2,842,390 / 193 B | 20.1ms | 89.6ms | 546.4ms | 628.0ms |
 | annual拒否 | 10,745,817 / 223 B | 35.8ms | なし | 34.6ms | 118.9ms |
 
