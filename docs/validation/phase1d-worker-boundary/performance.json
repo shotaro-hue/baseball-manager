@@ -1,0 +1,51 @@
+{
+  "node": "v24.22.3",
+  "scope": "Node worker_threads + Vite SSR; warm handler, input clone + first progress; not browser/iPhone",
+  "samples": [
+    {
+      "mode": "singleDay",
+      "count": 1,
+      "economyMode": "legacy",
+      "protocolBytes": 197,
+      "snapshotBytes": 2842390,
+      "postMessageMs": 91.45270900000014,
+      "firstProgressMs": 294.70268399999986,
+      "executionMs": 535.9962729999997,
+      "elapsedMs": 695.030041,
+      "maxRssKiB": 1001360,
+      "outcome": "DONE",
+      "error": null,
+      "nextGameDay": 2
+    },
+    {
+      "mode": "batch",
+      "count": 5,
+      "economyMode": "legacy",
+      "protocolBytes": 193,
+      "snapshotBytes": 2842390,
+      "postMessageMs": 20.098715000000084,
+      "firstProgressMs": 89.6326140000001,
+      "executionMs": 546.3806290000002,
+      "elapsedMs": 628.0325319999993,
+      "maxRssKiB": 1017584,
+      "outcome": "DONE",
+      "error": null,
+      "nextGameDay": 6
+    },
+    {
+      "mode": "batch",
+      "count": 1,
+      "economyMode": "annual",
+      "protocolBytes": 223,
+      "snapshotBytes": 10745817,
+      "postMessageMs": 35.84728299999915,
+      "firstProgressMs": null,
+      "executionMs": 34.64946600000076,
+      "elapsedMs": 118.86159199999929,
+      "maxRssKiB": 1069752,
+      "outcome": "ERROR",
+      "error": "新契約制度の通常試合はまだ接続されていません。現在の正式セーブを保持したまま、対応版をお待ちください。",
+      "nextGameDay": null
+    }
+  ]
+}

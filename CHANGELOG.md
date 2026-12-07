@@ -1,5 +1,11 @@
 # 変更履歴
 
+## 2026-12-07 — Phase 1-D 第1分割（通常試合は未接続）
+
+- 単日/まとめWorkerにversion・契約mode・save/epoch/revision/session・年度/開始位置の相互照合を追加。履歴chunkも受領前に検査し、二重完了・遅着を破棄する。
+- annualの旧単日/Hook取引への迂回を開始前に拒否し、未接続の理由を表示。legacyの試合/取引/保存は維持。正式annual試合・CPU取引・保存接続は残工程。
+- [接続表・再現・検証・限界](docs/validation/phase1d-worker-boundary/README.md)。schema1/DB5/一般annual公開OFF、既存保存審査を維持。
+
 ## 2026-12-07 PR #575 旧年度球歴の保全
 
 - FA宣言・自由契約後に同じ球団へ再加入する選手も、正式な旧所属根拠で旧年度の公式戦・ポストシーズン球歴を保存してから初期化する。

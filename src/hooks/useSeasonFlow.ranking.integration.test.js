@@ -96,7 +96,7 @@ it.each([
     await vi.waitFor(() => expect(workers).toHaveLength(1));
   }
   const worker = workers[0], payload = worker.message.payload;
-  const send = (type, extra) => worker.onmessage({ data: { type, payload: { taskId: payload.taskId, ...extra } } });
+  const send = (type, extra) => worker.onmessage({ data: { type, payload: { taskId: payload.taskId, protocol: payload.protocol, ...extra } } });
   const options = { ...payload, onArchiveChunk: chunk => send('ARCHIVE_CHUNK', { chunk }), isCancelled: () => false };
   const result = mode === 'batch' ? simulateSeasonBatch(options) : simulateSingleDay(options);
   if (mode === 'batch') expect(result.batchMeta.afterRank).toBe(1);

@@ -40,7 +40,7 @@ it('publishes the final batch game and dated plan together, then cold resumes wi
   act(() => sf.handleBatchSim(1));
   const worker = workers[0], { taskId, snapshot, archiveRunId } = worker.message.payload;
   expect(snapshot.offseasonPlan).toBeNull();
-  const send = (type, payload) => worker.onmessage({ data: { type, payload: { taskId, ...payload } } });
+  const send = (type, payload) => worker.onmessage({ data: { type, payload: { taskId, protocol: worker.message.payload.protocol, ...payload } } });
   const result = simulateSeasonBatch({ snapshot, count: 1, archiveRunId,
     onArchiveChunk: chunk => send('ARCHIVE_CHUNK', { chunk }), isCancelled: () => false });
   expect(result.shouldEnterPlayoff).toBe(true);
