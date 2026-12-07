@@ -565,6 +565,43 @@ test('annual journey spring commits rookies and the new year atomically, retries
   expect(await page.evaluate(async()=>{const {loadGame}=await import('/baseball-manager/src/engine/saveload.js');const w=await loadGame();return {year:w.year,plan:w.offseasonPlan};})).toEqual({year:2027,plan:null});
 });
 
+test('annual journey spring cold year exposes formal contracts roster and schedule at three widths',async({page},testInfo)=>{
+  await page.route('https://fonts.googleapis.com/**',route=>route.fulfill({status:200,contentType:'text/css',body:''}));
+  await page.setViewportSize({width:1440,height:844});await page.goto('/baseball-manager/');
+  await page.evaluate(async()=>{
+    const {readySpringFixture}=await import('/baseball-manager/src/engine/__tests__/fixtures/springWorld.js');
+    const {reduceSpringTransitionRequest,reduceStartAnnualSeasonRequest,springTransitionRequest}=await import('/baseball-manager/src/engine/annualSpring.js');
+    const {saveGame}=await import('/baseball-manager/src/engine/saveload.js');let w=readySpringFixture();
+    const spring=reduceSpringTransitionRequest(w,springTransitionRequest(w));if(!spring.ok)throw Error(spring.error);w=spring.world;
+    const started=reduceStartAnnualSeasonRequest(w,{...springTransitionRequest(w),goal:'cs'});if(!started.ok)throw Error(started.error);
+    if(!(await saveGame(started.world)).ok)throw Error('new year save');
+  });
+  await page.reload();
+  await page.evaluate(async()=>{
+    const {loadGame}=await import('/baseball-manager/src/engine/saveload.js');const {mountRookieView}=await import('/baseball-manager/tests/helpers/rookie-hook-harness.jsx');
+    window.springHarness=mountRookieView(await loadGame(),{screen:'hub',hub:true,tab:'contract'});
+  });
+  const active=page.locator('[data-hub-route]:not([hidden])');
+  await expect(active).toHaveAttribute('data-hub-route','contract');
+  await expect(active.getByRole('region',{name:'所属選手の契約一覧'})).toContainText('新人');
+  await active.getByRole('button',{name:'新人の契約を確認',exact:true}).click();
+  await expect(active.getByRole('region',{name:'選んだ選手の契約条件'})).toContainText('600万円');
+  for(const width of [360,390,1440]){
+    await page.setViewportSize({width,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await page.screenshot({path:testInfo.outputPath(`spring-contract-${width}.png`),fullPage:true});
+  }
+  for(const tab of ['roster','schedule']) {
+    await page.getByRole('complementary',{name:'監督メニュー'}).getByRole('button',{name:tab==='roster'?'編成':'日程',exact:true}).click();
+    await expect(active).toHaveAttribute('data-hub-route',tab);
+    if(tab==='roster')await expect(active).toContainText('新人');
+    else await expect(active).toContainText('2027');
+    for(const width of [360,390,1440]){
+      await page.setViewportSize({width,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      await page.screenshot({path:testInfo.outputPath(`spring-${tab}-${width}.png`),fullPage:true});
+    }
+  }
+});
+
 test('annual journey spring blocks unresolved rookie decisions in both engine and review UI', async ({ page }) => {
   await page.goto('/baseball-manager/');
   const before=await page.evaluate(async()=>{

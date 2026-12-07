@@ -19,7 +19,7 @@ CLI限定の明示的GM方針は、pending postingを正式拒否、未更改満
 | 旧収支 | 12球団をannualOffseasonsへ全文保存。元state照合と必須proofで改変/削除を拒否 |
 | 旧cohort | 候補・抽選・指名・留保を含む旧plan全文一致。signedSeasonを保持 |
 | 年次処理 | 継続選手は一度加齢、新人は加齢しない。新年度成績reset、旧所属の球歴patch739件 |
-| 一軍 / 二軍 | 日程146日枠（通常143+All-Star関連枠）、二軍2027年・nextRound1 |
+| 一軍 / 二軍 | 日程配列146要素（先頭null＋公式143round＋All-Star2枠）、二軍2027年・nextRound1 |
 | 過去記録 | 2026順位、試合archive1、二軍archive1、旧オフ計画・収支を保存 |
 | cold再開 | exact root + 全IDB行を別Nodeプロセス/別IDBFactoryへ再投入。world全文・全球歴一致 |
 | replay | 古い春requestをcold後に再投入して同一world参照、年度/加入/球歴に変化なし |
@@ -28,11 +28,11 @@ PR #574の新人96/FA4は比較資料であり固定期待値ではない。今�
 
 ## 合成・ブラウザ・CI
 
-- 新規engine9件、batch6件、Hook2件に、既存の正式取引・保存採用/復旧・legacy多年度回帰を接続。最終guard関連4ファイル44件成功。重複する検証件数は合算しない。
+- 新規engine9件、batch6件、Hook2件に、既存の正式取引・保存採用/復旧・legacy多年度回帰を接続。最終guard関連4ファイル44件成功。描画用fixtureを既存makePlayer+seeded contextで作る変更後は春3ファイル17件を再確認。重複する検証件数は合算しない。
 - batchと単件正式取引の結果一致（69→70支配下・育成・FA・人的移管）、呼出元隔離、各子取引の引退予約guard、財務保全とsource binding、cold archive破損/必須proof削除、sync/async完全一致を確認。
 - 不成立/未判断/未精算、辞退/拒否、将来効力日・既加入・過年度取引、複数年契約、stale/session、保存失敗/再試行、採用失敗/復旧、旧セーブ互換の拒否例を含む。
-- Chromium/mobile WebKitで新春シナリオ、未判断拒否、既存posting工程拒否、既存inline/large保存採用の計10件成功。春シナリオは360/390/1440px、保存失敗で旧2026年を維持→再試行→2027年・所属/契約/日程→再読込→目標/開始保存を確認。最終目標UI修正後の春4件も成功。代表画像は[browser/](browser/)へ保存。
-- 全annualローカル実行は、2CPUで複数実データ処理と競合したタイムアウトや、検証中のVite HMRによる保存module二重queueを記録した。成功扱いしない。サーバーを完全終了し、ソースを固定した対象再実行で確認した。最終の全必須セットはGitHub CIで判定する。
+- Chromium/mobile WebKitで新春シナリオ、未判断拒否、既存posting工程拒否、既存inline/large保存採用の計10件成功。春シナリオは360/390/1440px、保存失敗で旧2026年を維持→再試行→2027年・所属/契約/日程→再読込→目標/開始保存を確認。最終の春6件（両browserで移行/拒否/新年度の実Hub契約・編成・日程）も成功。契約600万円・新年度2027表示と3幅の収まりを確認。代表画像は[browser/](browser/)へ保存。
+- 全annualローカル実行は、2CPUで複数実データ処理と競合したタイムアウトや、検証中のVite HMRによる保存module二重queueを記録した。成功扱いしない。サーバーを完全終了し、ソースを固定した対象再実行で確認した。追加Hub検証の初回は最小fixtureのbatting欠落を検出し、製品と同じ生成元でfixtureを作るようにした。Hubの遅延読込と独立したcold画面シナリオで各操作を確認し、timeout/retryは維持。最終の全必須セットはGitHub CIで判定する。
 - 先行HEADのCIで見つかった既存保存採用の欠落とhandleNextYearのbool戻り値互換を修正。全match historyを正規化して比較・reducer採用し、詳細結果は別handleSpringTransitionへ公開した。既存assertionは維持。新E2EのGoogle Fontsは既存テスト同様に応答を固定し、外部font swap中のクリック位置変化を除いた。
 - 本番build成功。最終HEADのbuild・全unit/physics/stress・必須E2E14件はPR Checksの同一SHAで確認する。
 
@@ -56,7 +56,7 @@ builder内の残り時間はraw state構築・境界審査・旧記録整理等�
 
 | 保存対象（UTF-8論理JSON） | 移行前 | 翌春 | 正式開始後 |
 |---|---:|---:|---:|
-| root本文（chunks展開後） | 39,050,850 B | 27,606,611 B | 27,591,524 B |
+| root本文（root-body参照解決後・世代chunk未展開） | 39,050,850 B | 27,606,611 B | 27,591,524 B |
 | localStorage root manifest | 110 B | 110 B | 109 B |
 
 最終IDB論理JSON **92,015,926 B**（save_chunks12行、世代保持を含む）。球歴JSONは3,311,048→3,800,599 B（+489,551 B）、seasonHistoryは243→1,985,193 B、試合archiveは2→3,519,161 B、現二軍データは1,025,813→1,105 B（過年度分をarchiveへ）。項目別の追加量は[comparison.json](comparison.json)のhistoryBytes参照。世代内への重複や古いrootの保持があるため各項目を単純加算してIDB総量と比較しない。
