@@ -43,7 +43,7 @@ Worker本体の同期コアが実行中はメッセージループに戻らず�
 
 - 新規: protocol 23件、実Worker handler 9件、Hook 11件、単日制度境界4件。実12球団生成と既存実名簿セーブfixtureを使用。単日/まとめの実計算、全応答のidentity、不一致10項目、engine不足、旧protocol、二重/遅延/キャンセル/ロード、元world不変を検査。
 - 関連: 保存/順位/receipt 6ファイル30件、単日/まとめ/CPU取引/一二軍/既存期中処理等8ファイル57件（新規との重複あり）。既存テストの削除・期待値緩和・skip追加なし。既存Mock応答に新protocol echoだけを追加した。
-- Browser、性能、独立レビュー、最終CIは検証完了後に追記する。未実行を合格としない。
+- Browser/性能は下記、独立レビューは[review.md](review.md)。最終HEADの必須14 CIは[PR #576](https://github.com/shotaro-hue/baseball-manager/pull/576)の本文とChecksを正本とする。未実行を合格としない。
 
 ```sh
 npx vitest run src/workers/__tests__/seasonProgressProtocol.test.js src/workers/__tests__/seasonBatchWorker.protocol.test.js src/workers/__tests__/singleDayEconomyBoundary.test.js src/hooks/useSeasonFlow.protocol.test.js --maxWorkers=2 --minWorkers=2
