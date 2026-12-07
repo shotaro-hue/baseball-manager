@@ -1,0 +1,110 @@
+[
+  {
+    "scenario": "fa",
+    "playerId": "v-0",
+    "year": 2026,
+    "teamId": 0,
+    "regular": {
+      "PA": 20,
+      "H": 5
+    },
+    "postseason": {
+      "PA": 4,
+      "H": 2
+    },
+    "careerTotalHits": 5,
+    "careerTotalPA": 20,
+    "serviceYears": 9,
+    "ikuseiYears": 0,
+    "separateProcess": {
+      "year": 2027,
+      "restoreMs": 55.032037999999375,
+      "fullWorldMatches": true,
+      "fullCareersMatch": true,
+      "playerCareersAndClubsChecked": 20,
+      "replayUnchanged": true,
+      "peakRssBytes": 676790272
+    }
+  },
+  {
+    "scenario": "release",
+    "playerId": "v-0",
+    "year": 2026,
+    "teamId": 0,
+    "regular": {
+      "PA": 20,
+      "H": 5
+    },
+    "postseason": {
+      "PA": 4,
+      "H": 2
+    },
+    "careerTotalHits": 5,
+    "careerTotalPA": 20,
+    "serviceYears": 9,
+    "ikuseiYears": 0,
+    "separateProcess": {
+      "year": 2027,
+      "restoreMs": 76.90613300000041,
+      "fullWorldMatches": true,
+      "fullCareersMatch": true,
+      "playerCareersAndClubsChecked": 20,
+      "replayUnchanged": true,
+      "peakRssBytes": 712200192
+    }
+  },
+  {
+    "scenario": "release-development",
+    "playerId": "v-0",
+    "year": 2026,
+    "teamId": 0,
+    "regular": {
+      "PA": 20,
+      "H": 5
+    },
+    "postseason": {
+      "PA": 4,
+      "H": 2
+    },
+    "careerTotalHits": 5,
+    "careerTotalPA": 20,
+    "serviceYears": 8,
+    "ikuseiYears": 3,
+    "separateProcess": {
+      "year": 2027,
+      "restoreMs": 85.19502600000033,
+      "fullWorldMatches": true,
+      "fullCareersMatch": true,
+      "playerCareersAndClubsChecked": 20,
+      "replayUnchanged": true,
+      "peakRssBytes": 720437248
+    }
+  },
+  {
+    "scenario": "dismissal",
+    "playerId": "v-0",
+    "year": 2026,
+    "teamId": 0,
+    "regular": {
+      "PA": 20,
+      "H": 5
+    },
+    "postseason": {
+      "PA": 4,
+      "H": 2
+    },
+    "careerTotalHits": 5,
+    "careerTotalPA": 20,
+    "serviceYears": 9,
+    "ikuseiYears": 0,
+    "separateProcess": {
+      "year": 2027,
+      "restoreMs": 127.05692199999976,
+      "fullWorldMatches": true,
+      "fullCareersMatch": true,
+      "playerCareersAndClubsChecked": 20,
+      "replayUnchanged": true,
+      "peakRssBytes": 728285184
+    }
+  }
+]

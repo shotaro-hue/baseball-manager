@@ -18,7 +18,7 @@ import { economyClockFor } from './economyCalendar';
 import { inspectAnnualAcquisitions } from './annualAcquisitions';
 import { inspectFaPersonnelMoves } from './faPersonnel';
 import { draftCapacityContext, isIkuseiPlayer } from './rosterCapacity';
-import { appendCareerEntryToPlayer, makeCareerEntry } from './careerStats';
+import { appendCareerEntryToPlayer, getCareerEntryKey, makeCareerEntry } from './careerStats';
 import { hasRecordedFirstTeamSeason } from './seasonParticipants';
 import { prepareOffseasonFreeAgent } from './offseasonMarket';
 import { emptyStats } from './playerCore';
@@ -89,6 +89,20 @@ function* springTransitionSteps(original, request) {
     const started = performance.now(), year = original.year, nextYear = year + 1;
     const clock = economyClockFor({season:nextYear, phase:'preseason'});
     const pendingFa = inspectAnnualAcquisitions(state), personnel = inspectFaPersonnelMoves(state);
+    // Capture the completed season before joins/projected contracts reset fields
+    // (notably ikuseiYears). A future employer is never a previous-season owner.
+    const clubs = new Map(original.teams.map(t => [t.id,t]));
+    const previousPlayers = new Map(original.teams.flatMap(t=>[...t.players,...t.farm].map(p=>[p.id,p])));
+    for (const p of [...original.faPool,...pendingFa.map(m=>m.player),...personnel.map(m=>m.player)]) previousPlayers.set(p.id,p);
+    const oldOwners = new Map(original.teams.flatMap(t=>[...t.players,...t.farm].map(p=>[p.id,
+      p.faArchivedYear===year&&p.faOriginTeamId!==t.id?clubs.get(p.faOriginTeamId):t])));
+    for (const p of previousPlayers.values()) if (!oldOwners.has(p.id) && p.faEnteredYear===year)
+      oldOwners.set(p.id,clubs.get(p.faOriginTeamId)); // legacy observed origin only
+    // Formal departure/declaration records take precedence over listing metadata.
+    for (const d of [...(state.offseasonDepartures??[]),...(state.faDeclarations??[])]) if (d.season===year) {
+      oldOwners.set(d.player.id,clubs.get(d.teamId));
+    }
+    for (const m of personnel) oldOwners.set(m.player.id,clubs.get(m.fromTeamId));
     const pendingIds = new Set([...pendingFa, ...personnel].map(m => m.player.id));
     const employment = new Map(contractEmploymentAt(state.spending.ledger, clock.date).map(e => [e.contract.playerId,e]));
     // Registration/contract terms change only through the authoritative ledger.
@@ -113,37 +127,38 @@ function* springTransitionSteps(original, request) {
     state=batch.finish();
     const joinsMs = performance.now()-joinsStarted, rookieIds = new Set(commands.filter(c=>c.type==='join-rookie').map(c=>
       state.spending.resolvedReservations.find(h=>h.proposal.id===c.proposalId).proposal.contract.playerId));
-    const oldOwners = new Map(original.teams.flatMap(t=>[...t.players,...t.farm].map(p=>[p.id,p.faArchivedYear===year&&p.faOriginTeamId!==t.id?original.teams.find(club=>club.id===p.faOriginTeamId):t])));
-    for (const m of personnel) oldOwners.set(m.player.id,original.teams.find(t=>t.id===m.fromTeamId));
     const careers=[];
-    const annualPlayer = (p, team, wasActive) => {
+    const annualPlayer = (p, wasActive) => {
       if (rookieIds.has(p.id)) return p;
       let archived=p;
-      const origin=oldOwners.get(p.id);
-      if (p.faArchivedYear !== year && origin && (wasActive || hasRecordedFirstTeamSeason(p) || hasRecordedFirstTeamSeason({stats:p.playoffStats}))) {
+      const previous=previousPlayers.get(p.id)??p, origin=oldOwners.get(p.id);
+      if (p.faArchivedYear !== year && origin && (wasActive || (previous.faEnteredYear===year && previous.faOriginRoster!=='farm')
+        || hasRecordedFirstTeamSeason(p) || hasRecordedFirstTeamSeason({stats:p.playoffStats}))) {
         const entry=makeCareerEntry(p.stats,p.playoffStats,year,origin.id,origin.name);
-        archived=appendCareerEntryToPlayer(p,entry);careers.push({playerId:String(p.id),careerEntry:entry});
+        const saved=[...(p.recentCareerLog??[]),...(p.careerLog??[])].some(row=>getCareerEntryKey(row)===getCareerEntryKey(entry));
+        if (!saved) { archived=appendCareerEntryToPlayer(p,entry);careers.push({playerId:String(p.id),careerEntry:entry}); }
       } else if (!origin) {
-        archived=prepareOffseasonFreeAgent(p,year,team?.id);
+        archived=prepareOffseasonFreeAgent(p,year);
         if (archived.recentCareerLog !== p.recentCareerLog) {
           const entry=makeCareerEntry(p.stats,p.playoffStats,year,p.faOriginTeamId,p.faOriginTeamName);
           careers.push({playerId:String(p.id),careerEntry:entry});
         }
       }
-      const worked=!!origin || p.faEnteredYear===year;
-      const development=isIkuseiPlayer(p), age=Number.isFinite(p.age)?p.age+1:p.age;
+      const worked=!!origin || previous.faEnteredYear===year;
+      const development=isIkuseiPlayer(previous), age=Number.isFinite(p.age)?p.age+1:p.age;
       const context=economyRandomContext(e.randomRoot,{saveId:original.saveId,epoch:e.epoch,season:year,subjectId:p.id,operationId:id},'annual-player');
       return {...archived,age,stats:emptyStats(),playoffStats:emptyStats(),recentPitchingDays:[],lastPitched:false,injury:null,injuryDaysLeft:0,
         fatigue:0,registrationCooldownDays:0,condition:clamp((p.condition??100)+20,60,100),postingRequested:false,
         growthPhase:age<=24?'growth':age<=29?'peak':age<=33?'earlyDecline':'decline',
         retireStyle:p.retireStyle??(age>=35?rng(0,100,context):undefined),
-        serviceYears:!worked?p.serviceYears:development?(p.serviceYears??0):(p.serviceYears??0)+1,ikuseiYears:!worked?p.ikuseiYears:development?(p.ikuseiYears??0)+1:0};
+        serviceYears:!worked?previous.serviceYears:development?(previous.serviceYears??0):(previous.serviceYears??0)+1,
+        ikuseiYears:!worked?previous.ikuseiYears:development?(previous.ikuseiYears??0)+1:0};
     };
     const active=new Set(original.teams.flatMap(club=>club.players.map(p=>p.id)));
     const annualStarted=performance.now();
     let nextTeams=state.teams.map(t=>{
       return {...startClubFinance(t,nextYear),wins:0,losses:0,draws:0,rf:0,ra:0,rotIdx:0,winStreak:0,loseStreak:0,
-        players:t.players.map(p=>annualPlayer(p,t,active.has(p.id))),farm:t.farm.map(p=>annualPlayer(p,t,active.has(p.id))),
+        players:t.players.map(p=>annualPlayer(p,active.has(p.id))),farm:t.farm.map(p=>annualPlayer(p,active.has(p.id))),
         managementMeta:{...t.managementMeta,lastRosterDay:0,lastLineupDay:0}};
     });
     const camp=generateSpringTraining(nextTeams,original.myId,economyRandomContext(e.randomRoot,
@@ -162,7 +177,7 @@ function* springTransitionSteps(original, request) {
     let world=original.farmCompetition?advanceFarmYear(original,{year:nextYear,teams:nextTeams,nextSchedule}):
       {...original,...nextSeasonMatchHistory(original,year,original.schedule,original.myId),year:nextYear,gameDay:1,teams:nextTeams,schedule:nextSchedule};
     const foreignRandom=economyRandomContext(e.randomRoot,{saveId:original.saveId,epoch:e.epoch,season:year,subjectId:original.myId,operationId:id},'foreign-supply');
-    const nextFaPool=[...state.faPool.map(p=>annualPlayer(p,null,false)),...generateForeignFaPool(rng(FOREIGN_FA_COUNT_MIN,FOREIGN_FA_COUNT_MAX,foreignRandom),nextYear,foreignRandom)];
+    const nextFaPool=[...state.faPool.map(p=>annualPlayer(p,false)),...generateForeignFaPool(rng(FOREIGN_FA_COUNT_MIN,FOREIGN_FA_COUNT_MAX,foreignRandom),nextYear,foreignRandom)];
     const standings=original.seasonHistory?.standingsHistory??[];
     const rank=league=>rankLeague(original.teams,league,standingsContext(original.seasonHistory,original.allTeamResultsMap,year)).teams
       .map(t=>Object.fromEntries(['id','name','emoji','wins','losses','draws','rf','ra'].filter(k=>t[k]!==undefined).map(k=>[k,t[k]])));

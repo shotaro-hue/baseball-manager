@@ -16,7 +16,18 @@ try {
  assertSameWorld(fingerprintWorld(checkpoint.world),fingerprintWorld(w),'phase1c separate-process');
  const actual=(await readCareerGeneration(w)).players.map(([playerId,careerEntries])=>({playerId,careerEntries}));
  const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');if(hash(actual)!==hash(checkpoint.careers))throw Error('career mismatch');
+ const people=world=>new Map([...world.teams.flatMap(t=>[...t.players,...t.farm].map(p=>[String(p.id),{player:p,teamId:t.id}])),
+   ...world.faPool.map(p=>[String(p.id),{player:p,teamId:null}])]);
+ const expectedPeople=people(checkpoint.world),actualPeople=people(w),careerById=new Map(actual.map(r=>[r.playerId,r.careerEntries]));
+ let checkedPlayers=0;
+ for(const [id,expected]of expectedPeople) {
+   const restored=actualPeople.get(id),entries=careerById.get(id)??[];
+   if(!restored||restored.teamId!==expected.teamId||JSON.stringify(restored.player.careerLogSummary)!==JSON.stringify(expected.player.careerLogSummary)
+     ||JSON.stringify(restored.player.recentCareerLog)!==JSON.stringify(expected.player.recentCareerLog))throw Error(`cold player career/club mismatch:${id}`);
+   for(const row of restored.player.recentCareerLog??[])if(!entries.some(e=>hash(e)===hash(row)))throw Error(`cold compact/IDB mismatch:${id}:${row.year}`);
+   checkedPlayers++;
+ }
  const replay=reduceSpringTransitionRequest(w,checkpoint.request);if(!replay.ok||!replay.replayed||replay.world!==w)throw Error('cold replay failed');
- writeFileSync(`${dir}/resume.json`,JSON.stringify({year:w.year,restoreMs,fullWorldMatches:true,fullCareersMatch:true,replayUnchanged:true,peakRssBytes:process.resourceUsage().maxRSS*1024},null,2));
+ writeFileSync(`${dir}/resume.json`,JSON.stringify({year:w.year,restoreMs,fullWorldMatches:true,fullCareersMatch:true,playerCareersAndClubsChecked:checkedPlayers,replayUnchanged:true,peakRssBytes:process.resourceUsage().maxRSS*1024},null,2));
  console.log('Separate-process exact-root cold resume passed');
 }finally{await vite.close();}

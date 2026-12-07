@@ -1690,4 +1690,6 @@ const [recentResults, setRecentResults] = useState([]);
 
 旧cohortとsignedSeasonを維持したraw翌春stateから既存join-rookie / join-fa / join-fa-personnelを効力日どおり実行する。契約台帳・承認済み予算を正本として投影し、残年数の別減算や旧財布による年度予算の上書きをしない。新人成績/年齢を旧年度へ加算せず、移籍選手は旧球団の実績を記録する。加齢・成績reset・camp・一軍/二軍日程・旧試合/球歴は単一候補として正式barrierへ保存する。
 
+旧年度所属は加入前名簿・当年の正式退団/FA宣言・人的補償記録を参照し、同球団への再加入も保存対象とする。既存の旧市場所属観測は保持し、未知の所属を翌年度の雇用先で補完しない。同じ球歴キーの保存済みentryは上書き・通算再加算せず、compactとIndexedDBの差分を同一年度保存で確定する。serviceYears / ikuseiYearsは加入前の在籍・区分・年数から更新し、未契約の年度や新規外国人・新人に在籍実績を追加しない。
+
 年度receipt、旧計画/旧球団収支の必須proof付きarchive、全world照合でreplay/保存失敗/採用失敗/cold再開を扱う。新年度画面の目標と開始も保存成功後に反映。少人数編成の不成立理由を表示する。schemaVersion 1 / DB5を維持し、通常単日/まとめ/Worker接続・初戦受入は1-D/1-F。詳細は[検証](docs/validation/phase1c-annual-spring/README.md)。

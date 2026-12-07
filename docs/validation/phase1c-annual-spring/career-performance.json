@@ -1,0 +1,177 @@
+{
+  "node": "v24.22.3",
+  "cpuCgroup": "200000 100000",
+  "memoryLimitBytes": 8589934592,
+  "sourceHash": "71a22cca5abe40cf3137166e1aae417ae8c67ec27bd1cbebfef3e1ed89e367eb",
+  "baselineHead": "88f2b5432a885e95e0c56090d38562493f1ad739",
+  "baselineProductionSourceHash": "946a69044b2c2ceff454028c0485b90202c505ac4d44cbca7a4d51d839749f3c",
+  "fixedProductionSourceHash": "e24766c76557e3294e5b0701e7349e304e36b1c194a6bb5cf80d4637cc7d98f3",
+  "baseline": {
+    "spring": {
+      "builderMs": 25965.961903999996,
+      "joinsMs": 18568.017580000003,
+      "annualUpdateMs": 126.45362000000023,
+      "scheduleFarmAndFinalValidationMs": 3189.6341180000018,
+      "totalReduceMs": 31715.92335,
+      "joins": 104,
+      "commitMs": 33081.767294000005
+    },
+    "peakRssBytes": 2083266560,
+    "logicalIdbBytes": 92015926,
+    "metrics": [
+      {
+        "label": "ready-import",
+        "rootPayloadBytes": 39050850,
+        "validationMs": 2016.6359789999997,
+        "saveMs": 7115.143048,
+        "restoreMs": 3922.442300999999,
+        "rootBytes": 110,
+        "rss": 1056759808
+      },
+      {
+        "label": "spring",
+        "rootPayloadBytes": 27606611,
+        "validationMs": 1110.6273619999993,
+        "saveMs": 4705.035355,
+        "restoreMs": 2707.649458,
+        "rootBytes": 110,
+        "rss": 1547907072
+      },
+      {
+        "label": "season-start",
+        "rootPayloadBytes": 27591524,
+        "validationMs": 1162.4052049999882,
+        "saveMs": 5550.567335,
+        "restoreMs": 2726.9297179999994,
+        "rootBytes": 110,
+        "rss": 1822978048
+      }
+    ]
+  },
+  "fixed": {
+    "spring": {
+      "builderMs": 29323.521674,
+      "joinsMs": 21417.181535000003,
+      "annualUpdateMs": 147.99929899999552,
+      "scheduleFarmAndFinalValidationMs": 3553.0142350000024,
+      "totalReduceMs": 35452.92237300001,
+      "joins": 104,
+      "commitMs": 36037.07825500001
+    },
+    "peakRssBytes": 2040967168,
+    "logicalIdbBytes": 92012614,
+    "metrics": [
+      {
+        "label": "ready-import",
+        "rootPayloadBytes": 39050850,
+        "validationMs": 3283.0933779999996,
+        "saveMs": 8398.000677000002,
+        "restoreMs": 4925.920255999998,
+        "rootBytes": 110,
+        "rss": 1042251776
+      },
+      {
+        "label": "spring",
+        "rootPayloadBytes": 27603575,
+        "validationMs": 1156.5122390000033,
+        "saveMs": 4754.656688999996,
+        "restoreMs": 2879.306958000001,
+        "rootBytes": 109,
+        "rss": 1500577792
+      },
+      {
+        "label": "season-start",
+        "rootPayloadBytes": 27588488,
+        "validationMs": 1188.0656109999982,
+        "saveMs": 5481.188674999998,
+        "restoreMs": 3079.3802580000047,
+        "rootBytes": 110,
+        "rss": 1458855936
+      }
+    ]
+  },
+  "fixedRepeat": {
+    "spring": {
+      "builderMs": 28440.618477000004,
+      "joinsMs": 20674.355382,
+      "annualUpdateMs": 158.50957100000232,
+      "scheduleFarmAndFinalValidationMs": 3439.7889940000023,
+      "totalReduceMs": 34262.047967,
+      "joins": 104,
+      "commitMs": 35103.82421299999
+    },
+    "peakRssBytes": 2068844544,
+    "logicalIdbBytes": 92012614,
+    "metrics": [
+      {
+        "label": "ready-import",
+        "rootPayloadBytes": 39050850,
+        "validationMs": 2154.601318,
+        "saveMs": 7212.812637999999,
+        "restoreMs": 3887.1894460000003,
+        "rootBytes": 109,
+        "rss": 1378385920
+      },
+      {
+        "label": "spring",
+        "rootPayloadBytes": 27603575,
+        "validationMs": 1216.7452330000087,
+        "saveMs": 5648.110520999995,
+        "restoreMs": 2537.207899000001,
+        "rootBytes": 110,
+        "rss": 1658376192
+      },
+      {
+        "label": "season-start",
+        "rootPayloadBytes": 27588488,
+        "validationMs": 1119.1387269999977,
+        "saveMs": 5758.733580999993,
+        "restoreMs": 3084.7461160000094,
+        "rootBytes": 110,
+        "rss": 1616379904
+      }
+    ]
+  },
+  "baselineRepeat": {
+    "spring": {
+      "builderMs": 28060.636722,
+      "joinsMs": 19848.026608999997,
+      "annualUpdateMs": 158.49236799999926,
+      "scheduleFarmAndFinalValidationMs": 3527.510721000006,
+      "totalReduceMs": 34167.562750000005,
+      "joins": 104,
+      "commitMs": 32791.955293
+    },
+    "peakRssBytes": 2046713856,
+    "logicalIdbBytes": 92015926,
+    "metrics": [
+      {
+        "label": "ready-import",
+        "rootPayloadBytes": 39050850,
+        "validationMs": 2899.0091949999996,
+        "saveMs": 8570.169347,
+        "restoreMs": 3974.143199000002,
+        "rootBytes": 110,
+        "rss": 1058918400
+      },
+      {
+        "label": "spring",
+        "rootPayloadBytes": 27606611,
+        "validationMs": 1166.4840810000023,
+        "saveMs": 4999.149681999988,
+        "restoreMs": 2679.3228420000087,
+        "rootBytes": 110,
+        "rss": 1510342656
+      },
+      {
+        "label": "season-start",
+        "rootPayloadBytes": 27591524,
+        "validationMs": 1146.4603260000004,
+        "saveMs": 5867.613201,
+        "restoreMs": 3002.057646000001,
+        "rootBytes": 110,
+        "rss": 1471053824
+      }
+    ]
+  }
+}

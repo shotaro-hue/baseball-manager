@@ -5,12 +5,13 @@ import { reduceRookieRequest, rookieRequest } from '../../rookieContracts';
 import { reduceAnnualDraftRequest, annualDraftRequest } from '../../annualDraft';
 import { makePlayer } from '../../playerCore';
 import { economyRandomContext } from '../../economyRandom';
-export function springFixture({count=1}={}) {
+export function springFixture({count=1, playerOverrides={}, faPool=[]}={}) {
   const random=economyRandomContext({algorithmVersion:1,seed:'spring-fixture'},{saveId:'spring-save',epoch:0,season:2026,subjectId:'players',operationId:'fixture'},'player-generation');
   const teams=TEAM_DEFS.map(t=>({...t,coaches:[],budget:50000,players:[{...makePlayer('捕手',50,false,27,false,random),id:`v-${t.id}`,name:`継続${t.id}`,age:27,pos:'捕手',salary:1000,
     contractYearsLeft:3,condition:80,stats:{PA:20,H:5},playoffStats:{PA:4,H:2}}],farm:[]}));
   for (const t of teams) { const p=t.players[0]; t.players=Array.from({length:count},(_,i)=>({...structuredClone(p),id:i===0?p.id:`${p.id}-${i}`})); }
-  let w=createAnnualNewGameWorld({teams,faPool:[],myId:0,saveId:'spring-save',season:2026,policy:economyPolicy(teams,2026,500000),randomRoot:{algorithmVersion:1,seed:'spring'}});
+  for (const t of teams) t.players=t.players.map(p=>({...p,...playerOverrides[p.id]}));
+  let w=createAnnualNewGameWorld({teams,faPool,myId:0,saveId:'spring-save',season:2026,policy:economyPolicy(teams,2026,500000),randomRoot:{algorithmVersion:1,seed:'spring'}});
   const e=w.contractEconomy;
   for(const key of ['authorizations','rosterRequirements','budgetPolicies']) {
     const rows=key==='authorizations'?e.engine.spending[key]:key==='rosterRequirements'?e.engine[key]:e[key];

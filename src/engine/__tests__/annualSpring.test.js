@@ -50,7 +50,9 @@ it('joins FA and personnel with old-club history and preserves the transferred c
  w=fromAnnualState(w,s);const move=structuredClone(w.contractEconomy.engine.faPersonnelMoves[0]),terms=structuredClone(w.contractEconomy.engine.spending.ledger.records.find(r=>r.contract.playerId==='v-0').contract);
  const r=reduceSpringTransitionRequest(w,springTransitionRequest(w));expect(r.error).toBeUndefined();
  const next=r.world,moved=[...next.teams[1].players,...next.teams[1].farm].find(p=>p.id==='v-0');
- expect(moved.age).toBe(28);expect(moved.recentCareerLog.at(-1)).toMatchObject({teamId:0,year:2026});
+ expect(moved.age).toBe(28);expect(moved.recentCareerLog.at(-1)).toMatchObject({teamId:0,year:2026,stats:{PA:20,H:5},playoffStats:{PA:4,H:2}});
+ expect(moved.careerLogSummary).toMatchObject({totalPlateAppearances:20,totalHits:5});
+ expect(r.careerEntries.filter(c=>c.playerId==='v-0')).toEqual([{playerId:'v-0',careerEntry:moved.recentCareerLog.at(-1)}]);
  expect(next.contractEconomy.engine.faPersonnelMoves[0].player).toEqual(move.player);
  expect(next.contractEconomy.engine.spending.ledger.records.find(r=>r.contract.playerId==='v-0').contract).toEqual(terms);
  expect(next.contractEconomy.engine.acquisitions[0].joinedDate).toBe('2027-02-01');

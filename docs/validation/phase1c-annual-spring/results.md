@@ -1,5 +1,7 @@
 # Phase 1-C 検証結果
 
+以下は初回検証。PR #575の追加レビュー修正後の結果・同条件比較は [career-review-fix.md](career-review-fix.md) を参照。
+
 2026-12-07。基準main `93deac69edc35c553863d3c930f56d56b6ab05dd`（#574）。最終HEAD・必須14件のCI結果は[PR #575](https://github.com/shotaro-hue/baseball-manager/pull/575)のChecksとPR本文を参照。一般annual公開OFF、schemaVersion 1 / DB5、legacy経路を維持。CI設定・timeout・retryの変更、既存テストの削除・緩和・skip追加なし。
 
 ## 実データの入口と結果

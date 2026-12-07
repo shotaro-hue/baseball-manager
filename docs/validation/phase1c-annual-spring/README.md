@@ -1,5 +1,7 @@
 # Phase 1-C — 翌春加入・年度切替
 
+PR #575の同球団再加入に関する追加レビュー修正・選手別照合は [career-review-fix.md](career-review-fix.md) を参照。以下の初回検証証跡も保持する。
+
 基準main `93deac69edc35c553863d3c930f56d56b6ab05dd`（#574 merged）。開始時open PRなし。schemaVersion 1 / DB5 / 一般annual公開OFF / legacy維持。通常の試合・Worker接続と翌年度初戦は1-D/1-Fへ残す。
 
 ## 正本と処理順
