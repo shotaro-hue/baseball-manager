@@ -1,4 +1,9 @@
-export default function ModeSelectScreen({ myTeam, oppTeam, gameDay, onSelect, onBack, isProcessing = false, processingPhase = '' }) {
+import { useState } from 'react';
+
+export default function ModeSelectScreen({ myTeam, oppTeam, gameDay, onSelect, onBack, isProcessing = false, processingPhase = '', recoveryRequired = false, onRecover }) {
+  const [recovering, setRecovering] = useState(false);
+  const [recoveryFailed, setRecoveryFailed] = useState(false);
+  const blocked = isProcessing || recoveryRequired;
   return (
     <div className="app">
       <div className="mode-wrap">
@@ -16,15 +21,16 @@ export default function ModeSelectScreen({ myTeam, oppTeam, gameDay, onSelect, o
           <div
             className="mode-card tactical"
             role="button"
-            tabIndex={isProcessing ? -1 : 0}
-            onClick={() => { if (!isProcessing) onSelect?.('tactical'); }}
+            aria-disabled={blocked}
+            tabIndex={blocked ? -1 : 0}
+            onClick={() => { if (!blocked) onSelect?.('tactical'); }}
             onKeyDown={(event) => {
-              if (isProcessing) return;
+              if (blocked) return;
               if (event.key !== 'Enter' && event.key !== ' ') return;
               event.preventDefault();
               onSelect?.('tactical');
             }}
-            style={isProcessing ? { opacity: 0.5, cursor: 'not-allowed' } : undefined}
+            style={blocked ? { opacity: 0.5, cursor: 'not-allowed' } : undefined}
           >
             <div style={{ fontSize: 42, marginBottom: 10 }}>🎮</div>
             <div style={{ fontFamily: "'Bebas Neue',cursive", fontSize: 28, color: '#f5c842', letterSpacing: '.1em', marginBottom: 6 }}>
@@ -39,15 +45,16 @@ export default function ModeSelectScreen({ myTeam, oppTeam, gameDay, onSelect, o
           <div
             className="mode-card auto"
             role="button"
-            tabIndex={isProcessing ? -1 : 0}
-            onClick={() => { if (!isProcessing) onSelect?.('auto'); }}
+            aria-disabled={blocked}
+            tabIndex={blocked ? -1 : 0}
+            onClick={() => { if (!blocked) onSelect?.('auto'); }}
             onKeyDown={(event) => {
-              if (isProcessing) return;
+              if (blocked) return;
               if (event.key !== 'Enter' && event.key !== ' ') return;
               event.preventDefault();
               onSelect?.('auto');
             }}
-            style={isProcessing ? { opacity: 0.5, cursor: 'not-allowed' } : undefined}
+            style={blocked ? { opacity: 0.5, cursor: 'not-allowed' } : undefined}
           >
             <div style={{ fontSize: 42, marginBottom: 10 }}>⚡</div>
             <div style={{ fontFamily: "'Bebas Neue',cursive", fontSize: 28, color: '#34d399', letterSpacing: '.1em', marginBottom: 6 }}>
@@ -66,7 +73,17 @@ export default function ModeSelectScreen({ myTeam, oppTeam, gameDay, onSelect, o
           </div>
         )}
 
-        <button onClick={onBack} disabled={isProcessing} style={{ background: 'transparent', border: 'none', color: '#374151', cursor: isProcessing ? 'not-allowed' : 'pointer', fontSize: 12, marginTop: 4, opacity: isProcessing ? 0.5 : 1 }}>
+        {recoveryRequired && <section role="alert" style={{ maxWidth: 520, width: '100%', color: '#162b3d', background: '#fff', padding: 16, boxSizing: 'border-box' }}>
+          <p>試合は正式保存済みですが、画面への反映を確認できませんでした。再計算せず保存済みの試合を復旧します。</p>
+          <button className="btn" style={{ minHeight: 44, background: '#1764d8', color: '#fff', border: 0, padding: '10px 16px' }} disabled={recovering} onClick={async () => {
+            setRecovering(true); setRecoveryFailed(false);
+            try { const result = await onRecover?.(); setRecoveryFailed(!result?.ok); }
+            catch { setRecoveryFailed(true); }
+            finally { setRecovering(false); }
+          }}>{recovering ? '復旧を確認中' : '保存済みの試合を復旧'}</button>
+          {recoveryFailed && <p>復旧を確認できません。再読込して保存済みの試合から再開してください。</p>}
+        </section>}
+        <button onClick={onBack} disabled={blocked} style={{ background: 'transparent', border: 'none', color: '#374151', cursor: isProcessing ? 'not-allowed' : 'pointer', fontSize: 12, marginTop: 4, opacity: isProcessing ? 0.5 : 1 }}>
           ← ハブに戻る
         </button>
       </div>

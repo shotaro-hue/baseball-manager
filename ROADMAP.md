@@ -51,7 +51,7 @@ V1.0は外部向け販売・公開サービス化を意味しない。新制度�
 
 年度進行は独立したエンジン処理へ寄せ、Hookは操作と保存成功後の画面反映を担当する。共通取引の入口を維持し、個別ルールを重複実装しない。性能計測を開始し、長期検証を妨げるボトルネックを先に解消する。
 
-**直近:** 1-Aは既存の補償取引を人/CPUの判断・保存・第37ターン後の操作へ接続（[範囲・検証](./docs/validation/phase1a-fa-compensation/README.md)）。1-Bの先行は不要。1-Bは正式ドラフト・新人契約判断・加入待ちまでを接続（[範囲・検証](./docs/validation/phase1b-annual-draft/README.md)）。1-Cは正式join・年次記録・新日程・二軍・年度保存と新シーズン開始を接続（[範囲・検証](./docs/validation/phase1c-annual-spring/README.md)）。通常試合/Worker・翌年度初戦の正式接続は1-D/1-Fへ残す。一般公開OFFを維持する。1-Dは[Worker識別・旧制度迂回防止](./docs/validation/phase1d-worker-boundary/README.md)の第1分割まで。通常annual試合・期中CPU取引・正式候補保存の接続は未完了で、次に優先する。
+**直近:** 1-Aは既存の補償取引を人/CPUの判断・保存・第37ターン後の操作へ接続（[範囲・検証](./docs/validation/phase1a-fa-compensation/README.md)）。1-Bの先行は不要。1-Bは正式ドラフト・新人契約判断・加入待ちまでを接続（[範囲・検証](./docs/validation/phase1b-annual-draft/README.md)）。1-Cは正式join・年次記録・新日程・二軍・年度保存と新シーズン開始を接続（[範囲・検証](./docs/validation/phase1c-annual-spring/README.md)）。通常試合/Worker・翌年度初戦の正式接続は1-D/1-Fへ残す。一般公開OFFを維持する。1-Dは第1分割のWorker境界に続き、[第2分割の通常annual自動/まとめ・日次due・CPU間正式取引・CAS保存/再開](./docs/validation/phase1d-formal-games/README.md)を統合。特殊日程前/最終公式戦前で停止し、戦術/不戦/PS・人向けCPU提案・健全な翌春初戦と通年受入は未完了。次は安全停止境界の正式進行を優先する。
 
 ## 4. Phase 2 — 長期運営の安定化
 

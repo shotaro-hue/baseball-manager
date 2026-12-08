@@ -165,6 +165,14 @@ export function fromAnnualState(world, input) {
     fail('取引結果のworld・年度・revisionが一致しません。');
   if (JSON.stringify(input.spending?.staffContracts) !== JSON.stringify(world.contractEconomy.staffContracts)) fail('スタッフ年度契約の投影が正本と一致しません。');
   if (JSON.stringify(input.faExerciseBirth) !== JSON.stringify(world.contractEconomy.faExerciseBirth)) fail('FA行使出生証跡の投影が正本と一致しません。');
+  const next = projectAnnualWorld(world, input);
+  toAnnualState(next);
+  return next;
+}
+
+// Unpublished domain projection for the civil-day scheduler. Callers must
+// validate the final canonical world before exposing it to persistence.
+export function projectAnnualWorld(world, input) {
   const state = projectAnnualState(input), rows = quoteAnnualSpendingPlan(state.spending);
   const rosterDate = state.phase === 'offseason' ? `${String(state.season).padStart(4, '0')}-11-30` : state.date;
   const employed = new Map(contractEmploymentAt(state.spending.ledger, rosterDate).map(e => [e.contract.playerId, e]));
@@ -186,7 +194,6 @@ export function fromAnnualState(world, input) {
   engine.spending = persistedSpending;
   const next = { ...world, teams, faPool: state.faPool, offseasonPlan: projectDraftPlan(world, state),
     contractEconomy: { ...world.contractEconomy, engine, incomeReceipts: state.incomeReceipts ?? world.contractEconomy.incomeReceipts } };
-  toAnnualState(next);
   return next;
 }
 

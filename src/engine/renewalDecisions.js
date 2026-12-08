@@ -208,24 +208,31 @@ export function reduceRenewalRequest(world, request) {
       next = withDecision(resultWorld(native(world, transaction)), { ...d, status: 'cancelled', resolvedClock: { ...e.clock },
         resolutionRequest: structuredClone(request), resolutionTransactionId: transaction.id });
     } else {
-      next = world;
-      for (const d of dueRenewalDecisions(world)) {
-        const expired = d.season !== world.year || (e.clock.phase === 'offseason' && e.clock.offseasonTurn > d.deadlineTurn);
-        const transaction = { id: key('reply', d.proposalId), type: expired ? 'cancel-renewal' : d.willAccept ? 'accept-renewal' : 'reject-renewal',
-          proposalId: d.proposalId, ...(!expired && d.willAccept ? { contractId: d.contractId } : {}) };
-        let result = native(next, transaction), status = expired ? 'invalidated' : d.willAccept ? 'accepted' : 'rejected';
-        let failureReason = expired ? '回答期限を過ぎています。' : undefined;
-        if (!result.ok) {
-          if (!d.willAccept || expired) fail(result.error);
-          failureReason = result.error; status = 'invalidated';
-          result = native(next, { id: transaction.id, type: 'cancel-renewal', proposalId: d.proposalId });
-        }
-        next = withDecision(resultWorld(result), { ...d, status, resolvedClock: { ...e.clock },
-          resolutionTransactionId: transaction.id, ...(failureReason ? { failureReason } : {}) });
-      }
+      next = resolveRenewalReplies(world);
     }
     next = { ...next, contractEconomy: { ...next.contractEconomy, revision: e.revision + 1 } };
     validateRenewalDecisions(next); toAnnualState(next);
     return { ok: true, world: next, replayed: false };
   } catch (error) { return { ok: false, world, replayed: false, error: error.message }; }
+}
+
+// Shared by explicit answers and unpublished civil-day progression.
+export function resolveRenewalReplies(world, apply = native) {
+  const e = world.contractEconomy;
+  let next = world;
+    for (const d of dueRenewalDecisions(world)) {
+      const expired = d.season !== world.year || (e.clock.phase === 'offseason' && e.clock.offseasonTurn > d.deadlineTurn);
+      const transaction = { id: key('reply', d.proposalId), type: expired ? 'cancel-renewal' : d.willAccept ? 'accept-renewal' : 'reject-renewal',
+        proposalId: d.proposalId, ...(!expired && d.willAccept ? { contractId: d.contractId } : {}) };
+      let result = apply(next, transaction), status = expired ? 'invalidated' : d.willAccept ? 'accepted' : 'rejected';
+      let failureReason = expired ? '回答期限を過ぎています。' : undefined;
+      if (!result.ok) {
+        if (!d.willAccept || expired) fail(result.error);
+        failureReason = result.error; status = 'invalidated';
+        result = apply(next, { id: transaction.id, type: 'cancel-renewal', proposalId: d.proposalId });
+      }
+      next = withDecision(resultWorld(result), { ...d, status, resolvedClock: { ...e.clock },
+        resolutionTransactionId: transaction.id, ...(failureReason ? { failureReason } : {}) });
+    }
+  return next;
 }

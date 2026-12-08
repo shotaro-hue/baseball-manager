@@ -29,7 +29,7 @@ jobs:
 
   progression-e2e-suites:
     name: e2e-${{ matrix.suite.name }}
-    # Playwright 1.56 supports Ubuntu 24.04; ubuntu-latest moved to 26.04.
+    # Keep the browser suite on the supported Ubuntu 24.04 image.
     runs-on: ubuntu-24.04
     # Includes browser/OS dependency setup. Observed apt mirror delays consumed
     # the former 15-minute budget before otherwise passing tests could finish.
@@ -43,7 +43,13 @@ jobs:
           - name: annual-and-extended
             files: annual-journey.spec.js batch-100.spec.js batch.spec.js contract-renewal.spec.js game.spec.js hub.spec.js tactical-actions.spec.js title.spec.js ui-foundation.spec.js
           - name: initialization-and-progression
-            files: progression.smoke.spec.js initialization.spec.js
+            files: --config=scripts/ci/progression-e2e.config.js progression.smoke.spec.js initialization.spec.js
+            progression_group: progression
+          # Preserve the complete original case set; reduce per-job work, not
+          # assertions, browser coverage, workers, retries or the 30-minute cap.
+          - name: progression-roster-and-ui
+            files: --config=scripts/ci/progression-e2e.config.js progression.smoke.spec.js initialization.spec.js
+            progression_group: roster-and-ui
           - name: qa-d1-draft-browser
             files: --config=scripts/qa-d1-browser.config.js
           - name: match-history
@@ -74,6 +80,9 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Verify progression E2E coverage is complete and disjoint
+        if: ${{ matrix.suite.progression_group != '' }}
+        run: node scripts/ci/verify-progression-e2e.mjs
       # Azure (#477) and EC2 (#744) mirrors exhausted setup time before tests.
       # Keep Ubuntu's signed archive, assertions, retries and test budget.
       - name: Use Ubuntu archive for browser dependencies
@@ -84,11 +93,15 @@ jobs:
           sudo python3 scripts/ci/use-ubuntu-archive.py
       - name: Install Chromium and WebKit
         run: npx playwright install --with-deps chromium webkit
+      - name: Verify WebKit bundle contains the fixed network library
+        run: node scripts/ci/verify-webkit-network.mjs
       - name: Run E2E subset (one worker, no retries)
         env:
           QA_D1_CAPTURE: ${{ matrix.suite.name == 'qa-d1-draft-browser' && '1' || '' }}
           QA_D1_STAGE: final-ci
           QA_D1_EVIDENCE: test-results/qa-d1-evidence
+          CI_PROGRESSION_GROUP: ${{ matrix.suite.progression_group }}
+          DEBUG: ${{ matrix.suite.name == 'hub-navigation' && 'pw:browser' || '' }}
         run: npm run test:e2e -- ${{ matrix.suite.files }} --workers=1 --retries=0
       - name: Verify production archive exclusion in both browsers
         if: ${{ matrix.suite.name == 'save-portable-backup-probe' }}

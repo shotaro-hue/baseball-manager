@@ -1,3 +1,4 @@
+import { annualGameCount, annualGameRequest, annualGameStopMessage } from '../engine/annualGameProgress';
 import { assertSeasonProgressSupported, createSeasonProgressProtocol, validateSeasonProgressReply } from '../workers/seasonProgressProtocol';
 import {prepareFarmProgress,finishFarmProgress} from '../engine/farmProgression';
 import {selectFarmUsage} from '../engine/farmSelectors';
@@ -133,7 +134,11 @@ export function useSeasonFlow(gs) {
     try { assertSeasonProgressSupported(gs); return true; }
     catch (error) { notify(error.message, 'warn'); return false; }
   };
-  const allowRegularGames = count => {
+  const allowRegularGames = (count, formal = false) => {
+    if (formal && gs.contractEconomy?.mode === 'annual') {
+      try { return annualGameCount({ ...gs, gameResultsMap: getGameResultsMap() }, count); }
+      catch (error) { notify(error.message, 'warn'); return 0; }
+    }
     if (!allowProgress()) return 0;
     const request = requestRegularGames(count);
     if (!request.count) notify(request.reason, 'warn');
@@ -378,7 +383,86 @@ export function useSeasonFlow(gs) {
     return { opp: null, isHome: true, venueNote: null };
   };
 
+  // All annual entry points share one calculation/seal/commit/adopt path.
+  const runAnnualGames = async (count, single) => {
+    if (seasonProgressTaskIdRef.current || !gs.commitAnnualGameRequest) return;
+    const taskId = uid(), session = gs.getProgressSessionToken(), baseToken = gs.getProgressToken();
+    const request = annualGameRequest(gs, count);
+    seasonProgressTaskIdRef.current = taskId;
+    isBatchCancelledRef.current = false;
+    setBatchProgress({ current: 0, total: count, phase: '正式試合の計算', startedAt: Date.now() });
+    let result, archiveRun, handedOff = false;
+    try {
+      const saved = await gs.commitAnnualGameRequest(request, async (base, command) => {
+        const archiveRunId = createSaveId();
+        archiveRun = createBattedBallReceiptRun({ saveId: base.saveId, runId: archiveRunId, previousReceipt: base.battedBallReceipt ?? null });
+        activeArchiveRunRef.current = archiveRun;
+        const protocol = createSeasonProgressProtocol(base, { taskId, sessionToken: session });
+        const worker = new SeasonBatchWorker();
+        seasonProgressWorkerRef.current = worker;
+        result = await new Promise((resolve, reject) => {
+          let settled = false;
+          const finish = (error, value) => {
+            if (settled) return;
+            settled = true; workerResolveRef.current = null;
+            if (error) reject(error); else resolve(value);
+          };
+          workerResolveRef.current = () => finish(new Error('画面を離れたため試合計算を破棄しました。'));
+          worker.onerror = () => finish(new Error('試合Workerが停止しました。正式セーブは保持しています。'));
+          worker.onmessage = event => {
+            if (settled) return;
+            const { type, payload } = event?.data ?? {};
+            if (!canAdopt(baseToken) || session !== gs.getProgressSessionToken()) return finish(new Error('古い試合応答を破棄しました。'));
+            try {
+              validateSeasonProgressReply(payload, protocol);
+              if (type === 'ARCHIVE_CHUNK') archiveRun.append(payload.chunk);
+              else if (type === 'PROGRESS') setBatchProgress(prev => ({ ...prev, ...payload }));
+              else if (type === 'DONE') finish(null, payload.result);
+              else if (type === 'ERROR' || type === 'CANCEL') finish(new Error(payload.message ?? '試合候補を破棄しました。'));
+            } catch (error) { finish(error); }
+          };
+          worker.postMessage({ type: 'START', payload: { taskId, protocol, snapshot: base, archiveRunId,
+            mode: single ? 'singleDay' : 'batch', count: command.count } });
+        });
+        worker.terminate(); seasonProgressWorkerRef.current = null;
+        if (!result || !canAdopt(baseToken) || session !== gs.getProgressSessionToken()) throw Error('古い試合候補を破棄しました。');
+        result.nextState.battedBallReceipt = await archiveRun.seal(result.archiveRun);
+        if (!canAdopt(baseToken) || session !== gs.getProgressSessionToken()) throw Error('履歴待機中に状態が変更されました。');
+        if (result.nextState.battedBallReceipt.coverage === 'incomplete') throw Error('打球履歴を確認できないため正式試合を保存しませんでした。');
+        setBatchProgress(prev => ({ ...prev, phase: '正式保存・採用確認' }));
+        // Ownership passes to the existing commit context before persistence.
+        // Flow cleanup/unmount must never delete a published history head.
+        activeArchiveRunRef.current = null; handedOff = true;
+        return { ...result, archiveResource: archiveRun };
+      }, session);
+      if (!saved.ok) {
+        if (mountedRef.current && session === gs.getProgressSessionToken()) setScreen('hub');
+        notify(saved.reason === 'economy_adoption_required'
+          ? '試合は保存済みです。保存の復旧操作または再読込で再開してください。再計算は行いません。'
+          : saved.error ?? '正式試合を保存できませんでした。元の確定状態を保持しています。', 'warn');
+        return;
+      }
+      if (!mountedRef.current || session !== gs.getProgressSessionToken()) return;
+      if (single) { setGameResult(result.userGameResult); setScreen('result'); }
+      else {
+        setBatchResults(result.batchResults); setBatchMeta(result.batchMeta);
+        setBatchContext({ saveId, year, myId, sessionToken: session }); setScreen('batch_result');
+      }
+      if (result.gameProgress?.stopReason) {
+        const { requestedCount, completedCount, stopReason } = result.gameProgress;
+        notify(`${annualGameStopMessage(stopReason)} ${requestedCount}試合の要求中${completedCount}試合を完了し、結果は正式保存済みです。`, 'warn');
+      }
+    } finally {
+      workerResolveRef.current = null;
+      seasonProgressWorkerRef.current?.terminate(); seasonProgressWorkerRef.current = null;
+      if (!handedOff) await archiveRun?.discard();
+      activeArchiveRunRef.current = null; seasonProgressTaskIdRef.current = null;
+      if (mountedRef.current) setBatchProgress(null);
+    }
+  };
+
   const runSingleDaySimulation = async ({ oppId, useDh, isHome, simulationMode = "detailed" }) => {
+    if (gs.contractEconomy?.mode === 'annual') return runAnnualGames(1, true);
     if (!myTeam || !isTeamIdSet(oppId) || seasonProgressTaskIdRef.current || !allowRegularGames(1)) return;
 
     const startedAt = Date.now();
@@ -443,7 +527,7 @@ export function useSeasonFlow(gs) {
       const result = await new Promise((resolve, reject) => {
         let settled = false;
         workerResolveRef.current = resolve;
-        worker.onerror = () => reject(new Error("Single-day worker crashed"));
+        worker.onerror = () => { settled = true; reject(new Error("Single-day worker crashed")); };
         worker.onmessage = (event) => {
           const message = event?.data;
           if (!message || typeof message !== "object") return;
@@ -564,7 +648,7 @@ export function useSeasonFlow(gs) {
   // Pick opponent and go to mode select
   const handleStartGame = async () => {
     if (savedPostseason) { setScreen(gs.offseasonPlan.resumeScreen === 'retire_phase' ? 'retire_phase' : 'playoff'); return; }
-    if (startingRef.current || seasonProgressTaskIdRef.current || batchProgress || !allowRegularGames(1)) return;
+    if (startingRef.current || seasonProgressTaskIdRef.current || batchProgress || !allowRegularGames(1, true)) return;
     startingRef.current = true;
     try {
       const {opp,isHome}=await pickOpponentFromSchedule(gameDay);
@@ -620,7 +704,7 @@ export function useSeasonFlow(gs) {
 
   // Mode selected ↁEstart appropriate game type
   const handleModeSelect = mode => {
-    if (!allowProgress()) return;
+    if (gs.contractEconomy?.mode !== 'annual' || mode !== 'auto') { if (!allowProgress()) return; }
     if(batchProgress) return;
     setGameMode(mode);
     if(mode==="tactical"){
@@ -795,8 +879,9 @@ export function useSeasonFlow(gs) {
   const handleBatchSim = (count, autoManageMyTeam=false) => {
     if (savedPostseason) { setScreen(gs.offseasonPlan.resumeScreen === 'retire_phase' ? 'retire_phase' : 'playoff'); return; }
     if (startingRef.current || seasonProgressTaskIdRef.current) return;
-    const actual = allowRegularGames(count);
-    if (actual) runBatchGames(actual, autoManageMyTeam);
+    const actual = allowRegularGames(count, true);
+    // Preserve player intent; the annual producer independently enforces its safe ceiling.
+    if (actual) runBatchGames(gs.contractEconomy?.mode === 'annual' ? count : actual, autoManageMyTeam);
   };
 
 
@@ -825,6 +910,10 @@ export function useSeasonFlow(gs) {
   };
 
   const runBatchGames = async (count, autoManageMyTeam=false) => {
+    if (gs.contractEconomy?.mode === 'annual') {
+      if (autoManageMyTeam) { notify('新契約制度の全委任まとめ進行は未接続です。現在の編成で進行してください。', 'warn'); return; }
+      return runAnnualGames(count, false);
+    }
     if (seasonProgressTaskIdRef.current || startingRef.current) return;
     const safeCount = allowRegularGames(count);
     if (safeCount <= 0) {
@@ -903,7 +992,7 @@ export function useSeasonFlow(gs) {
         let settled = false;
         workerResolveRef.current = resolve;
         worker.onerror = () => {
-          reject(new Error("Season batch worker crashed"));
+          settled = true; reject(new Error("Season batch worker crashed"));
         };
         worker.onmessage = (event) => {
           const message = event?.data;

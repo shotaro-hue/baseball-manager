@@ -2,6 +2,7 @@ import React from 'react';
 import { act, create } from 'react-test-renderer';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { useSeasonFlow } from './useSeasonFlow';
+import { economyClockFor } from '../engine/economyCalendar';
 import { initialWorld } from '../../scripts/annual-played/path';
 const { workers, archive } = vi.hoisted(() => ({ workers: [], archive: {
   append: vi.fn(), seal: vi.fn(async () => null), adopt: vi.fn(), discard: vi.fn(async () => {}),
@@ -74,10 +75,10 @@ it('drops late chunks and results after cancellation', async () => {
   expect(h.gs.applyProgressCandidate).not.toHaveBeenCalled(); expect(h.gs.handleSave).not.toHaveBeenCalled();
 });
 
-it('blocks all annual game entry points and direct legacy trade mail before any mutation', async () => {
+it('blocks unconnected annual tactical/callback and direct legacy trade mail before any mutation', async () => {
   const world = initialWorld(20261129), before = structuredClone(world), h = setup(world);
   await act(async () => {
-    await api.handleStartGame(); api.handleBatchSim(5); api.handleSeasonSim(); api.handleModeSelect('tactical');
+    api.handleModeSelect('tactical');
     await api.handleAutoSimEnd({ score: { my: 1, opp: 0 } });
     await api.handleTacticalGameEnd({ score: { my: 1, opp: 0 } });
     api.tryGenerateCpuOffer();
@@ -86,4 +87,89 @@ it('blocks all annual game entry points and direct legacy trade mail before any 
   expect(h.gs.applyProgressCandidate).not.toHaveBeenCalled(); expect(h.gs.setScreen).not.toHaveBeenCalled();
   expect(h.gs.notify).toHaveBeenCalledWith(expect.stringMatching(/新契約制度.*通常試合/), 'warn');
   expect(world).toEqual(before);
+});
+
+function annualHarness(world=initialWorld(20261129)) {
+ world.contractEconomy.clock=economyClockFor({season:world.year,phase:'season',schedule:world.schedule,gameDay:world.gameDay});
+ const commit=vi.fn(async(request,calculate)=>{try {await calculate(world,request);return {ok:true};}catch(error){return {ok:false,error:error.message};}});
+ archive.seal.mockResolvedValue({version:1,saveId:world.saveId,coverage:'legacy_unverified',head:null});
+ const h=setup({...world,commitAnnualGameRequest:commit});
+ return {...h,commit};
+}
+it.each(['PROGRESS','ARCHIVE_CHUNK','DONE','CANCEL','ERROR'])('rejects annual mismatched %s before sealing or publication',async type=>{
+ const h=annualHarness(),worker=h.start();
+ await act(async()=>{send(worker,type,{chunk:{},result:result(h)},{...worker.message.payload.protocol,baseRevision:999});});
+ expect(archive.append).not.toHaveBeenCalled();expect(archive.seal).not.toHaveBeenCalled();
+ expect(h.gs.setScreen).toHaveBeenCalledWith('hub');expect(worker.terminated).toBe(true);
+});
+it('closes the annual receiver on Worker crash, ignoring its delayed chunks and DONE',async()=>{
+ const h=annualHarness(),worker=h.start();
+ await act(async()=>{worker.onerror();send(worker,'ARCHIVE_CHUNK',{chunk:{}});send(worker,'DONE',{result:result(h)});});
+ expect(archive.append).not.toHaveBeenCalled();expect(archive.seal).not.toHaveBeenCalled();expect(h.gs.setScreen).toHaveBeenCalledWith('hub');
+});
+it('rechecks annual session after history seal and never publishes the stale candidate',async()=>{
+ const h=annualHarness(),worker=h.start();let release;
+ archive.seal.mockImplementationOnce(()=>new Promise(r=>{release=r;}));
+ await act(async()=>{send(worker,'DONE',{result:result(h)});});
+ expect(archive.seal).toHaveBeenCalledTimes(1);h.reload();
+ await act(async()=>{release({version:1,saveId:h.gs.saveId,coverage:'complete',head:null});send(worker,'ARCHIVE_CHUNK',{chunk:{}});});
+ expect(archive.append).not.toHaveBeenCalled();expect(h.gs.setScreen).not.toHaveBeenCalled();expect(archive.discard).toHaveBeenCalled();
+});
+
+it.each([
+ ['all-star', 5, /オールスター/],
+ ['final-regular-game', 5, /最終公式戦/],
+ ['decision', 5, /契約回答.*判断/],
+ [null, 5, null],
+])('preserves the annual requested count and notifies %s only after saving', async (stopReason, requestedCount, message) => {
+ const world=initialWorld(20261129);
+ if(stopReason==='all-star') {
+  world.gameDay=world.allStarTriggerDay-3;
+  world.teams.forEach(t=>{t.wins=world.gameDay-1;t.losses=0;t.draws=0;});
+ }
+ if(stopReason==='final-regular-game') {
+  world.allStarDone=true;world.gameDay=141;
+  world.teams.forEach(t=>{t.wins=140;t.losses=0;t.draws=0;});
+ }
+ const h=annualHarness(world);
+ act(()=>api.handleBatchSim(requestedCount));
+ const worker=workers.at(-1);
+ expect(h.commit.mock.calls[0][0].count).toBe(requestedCount);
+ expect(worker.message.payload.count).toBe(requestedCount);
+ expect(h.gs.notify).not.toHaveBeenCalled();
+ const completedCount=stopReason ? 2 : 5;
+ await act(async()=>send(worker,'DONE',{result:{...result(h),stoppedAtBoundary:!!stopReason,
+  gameProgress:{requestedCount,executableCount:stopReason==='decision'?5:completedCount,completedCount,stopReason}}}));
+ expect(h.gs.setScreen).toHaveBeenCalledWith('batch_result');
+ if(message) {
+  expect(h.gs.notify).toHaveBeenCalledWith(expect.stringMatching(message),'warn');
+  expect(h.gs.notify).toHaveBeenCalledWith(expect.stringContaining('正式保存済み'),'warn');
+ } else expect(h.gs.notify).not.toHaveBeenCalled();
+});
+it.each(['all-star','final-regular-game'])('does not calculate or save at the zero-game %s boundary', async reason=>{
+ const world=initialWorld(20261129);
+ world.allStarDone=reason==='final-regular-game';
+ world.gameDay=world.allStarDone?143:world.allStarTriggerDay-1;
+ world.teams.forEach(t=>{t.wins=world.gameDay-1;t.losses=0;t.draws=0;});
+ const h=annualHarness(world);
+ act(()=>api.handleBatchSim(5));
+ expect(h.commit).not.toHaveBeenCalled();expect(workers).toHaveLength(0);
+ expect(h.gs.notify).toHaveBeenCalledWith(expect.stringMatching(reason==='all-star'?/オールスター/:/最終公式戦/),'warn');
+ expect(h.gs.notify.mock.calls[0][0]).not.toContain('保存済み');
+});
+it('preserves the season request while the annual engine retains its safe ceiling',()=>{
+ const h=annualHarness();act(()=>api.handleSeasonSim());
+ expect(h.commit.mock.calls[0][0].count).toBe(143);
+ expect(workers.at(-1).message.payload.count).toBe(143);
+});
+
+it('does not claim a boundary result was saved when formal publication fails', async()=>{
+ const h=annualHarness();
+ h.commit.mockImplementationOnce(async(request,calculate)=>{await calculate(h.gs,request);return {ok:false,error:'保存失敗テスト'};});
+ act(()=>api.handleBatchSim(5));const worker=workers.at(-1);
+ await act(async()=>send(worker,'DONE',{result:{...result(h),gameProgress:{requestedCount:5,executableCount:2,completedCount:2,stopReason:'all-star'}}}));
+ expect(h.gs.setScreen).not.toHaveBeenCalledWith('batch_result');
+ expect(h.gs.notify).toHaveBeenCalledWith('保存失敗テスト','warn');
+ expect(h.gs.notify.mock.calls.some(([text])=>text.includes('正式保存済み'))).toBe(false);
+ expect(h.commit).toHaveBeenCalledTimes(1);
 });

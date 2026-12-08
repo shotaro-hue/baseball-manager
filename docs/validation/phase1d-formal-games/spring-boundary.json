@@ -1,0 +1,25 @@
+{
+  "source": "existing annual-played -> validate-phase1c, validation-only human expiry/draft policy; no player/fund/contract patch",
+  "seed": 20261129,
+  "year": 2027,
+  "phase": "preseason",
+  "roster": 14,
+  "budget": 252301,
+  "rosterIssues": [
+    "DHなしの先発は重複なしで8人必要です",
+    "DHなしの捕手は1人必要です",
+    "DHなしの一塁手は1人必要です",
+    "DHなしの右翼手は1人必要です",
+    "DHありの先発は重複なしで9人必要です",
+    "DHありの捕手は1人必要です",
+    "DHありの一塁手は1人必要です",
+    "DHありの右翼手は1人必要です",
+    "DHありのDHは1人必要です"
+  ],
+  "played": false,
+  "inputUnchanged": true,
+  "issue": "DHなしの先発は重複なしで8人必要です",
+  "worldSha256": "e790445545debc68ba72b5bd5d48d7463d52540f570b1a7573ab5244f6538e79",
+  "healthyOpeningAccepted": false,
+  "remaining": "Manual renewals or legal reinforcement and a formal no-game reply/date progression route must be validated before claiming scenario E."
+}

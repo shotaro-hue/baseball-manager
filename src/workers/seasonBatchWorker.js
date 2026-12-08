@@ -1,3 +1,4 @@
+import { annualGameRequest, produceAnnualGames } from '../engine/annualGameProgress';
 import { validateSeasonProgressStart, validateSeasonProgressReply } from './seasonProgressProtocol.js';
 import {
   simulateSeasonBatch,
@@ -71,7 +72,9 @@ self.onmessage = (event) => {
       },
     };
 
-    const result = mode === 'singleDay'
+    const result = protocol.economyMode === 'annual'
+      ? produceAnnualGames({ snapshot, request: annualGameRequest(snapshot, mode === 'singleDay' ? 1 : count), ...commonArgs })
+      : mode === 'singleDay'
       ? simulateSingleDay({
           snapshot,
           gameContext,

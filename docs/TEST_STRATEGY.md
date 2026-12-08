@@ -2,6 +2,10 @@
 
 通常開発の実行方針・再実行条件・ログの読み方は [AGENTS.mdの検証節](../AGENTS.md#検証--変更影響に応じた3段階運用) に集約する。本書は必要な境界検証と過去の棚卸しを参照する資料で、毎回の全文読込は不要。現在のテスト対象・CI経路は対象コードと [CI定義](../.github/workflows/ci.yml) を確認する。
 
+PR #579の進行E2Eは`initialization-and-progression`と`progression-roster-and-ui`の相補な2群で実行する。元のChromium/WebKit選択を継承し、F03/F04/UI-03/UI-01Bだけを後者へ分ける。両群の事前検査`node scripts/ci/verify-progression-e2e.mjs`は元configと実際の`--list`集合・期待状態・注釈・期限を照合する。2026-12-08時点で116件＝36件＋80件、欠落/重複0。テスト本体、assertion、workers=1/retries=0、30分ジョブ上限、artifactの保持条件は維持し、集約ゲートは両方を必須にする。[原因・実測・検証記録](./validation/phase1d-formal-games/README.md)。
+
+WebKitの既知libsoup不具合対策としてPlaywrightをexact 1.64.0へ固定し、Linux公式bundle内のWPE/GTK libsoupが3.6.6以上であることを`verify-webkit-network.mjs`で開始前に検査する。システム側パッケージの版は代替証拠にしない。1.64のdevice screen転送変更は各device configの`screen: undefined`で従来条件を維持する。hub-navigation群の`DEBUG=pw:browser`は診断ログのみで、PWDEBUGや再試行・期限緩和は使わない。通常E2Eの旧新版列挙872件・期待状態/期限/注釈は一致し、新版で全必須CIを確認する。
+
 ## 2026-11-03追記: 境界をまたぐ変更の受入
 
 契約・予算・保存・年度進行では、実際の生成/読込データ→正式操作→実保存→冷読込→次の正式操作を、変更の影響に応じて検証する。単体fixtureの成功と実経路の成功を区別する（#532の生成年俸と契約最低額、#536の保存可能だが獲得不能な市場状態の再発防止）。

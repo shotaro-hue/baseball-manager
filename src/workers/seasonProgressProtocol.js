@@ -1,3 +1,4 @@
+import { annualGameCount } from '../engine/annualGameProgress';
 import { SEASON_GAMES } from '../constants';
 import { contractEconomyMode } from '../engine/contractEconomy';
 
@@ -52,6 +53,7 @@ export function validateSeasonProgressStart(payload) {
   if (!['batch', 'singleDay'].includes(mode)) throw new Error('未知の試合進行方式です。');
   const expected = createSeasonProgressProtocol(snapshot, { taskId, sessionToken: protocol.sessionToken });
   validateSeasonProgressReply(payload, expected);
-  assertSeasonProgressSupported(snapshot);
+  if (protocol.economyMode === 'annual') annualGameCount(snapshot, mode === 'singleDay' ? 1 : payload.count);
+  else assertSeasonProgressSupported(snapshot);
   return protocol;
 }

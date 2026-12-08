@@ -39,12 +39,13 @@ it('rejects unknown execution modes, invalid sessions, task mismatch and protoco
 
 let annual;
 beforeAll(() => { annual = initialWorld(20261129); });
-it('retains the real annual identity but refuses execution until a formal candidate producer is connected', () => {
+it('retains the real annual identity and admits only the formal supported range', () => {
   const before = structuredClone(annual);
   const p = createSeasonProgressProtocol(annual, options);
   expect(p).toMatchObject({ economyMode: 'annual', saveId: annual.saveId, epoch: annual.contractEconomy.epoch,
     baseRevision: annual.contractEconomy.revision, year: 2026, startGameDay: 1 });
-  expect(() => validateSeasonProgressStart({ taskId: 'task', protocol: p, snapshot: annual })).toThrow(/新契約制度.*通常試合/);
+  expect(validateSeasonProgressStart({ taskId: 'task', protocol: p, snapshot: annual, count: 1 })).toEqual(p);
+  expect(() => validateSeasonProgressStart({ taskId: 'task', protocol: p, snapshot: annual })).toThrow();
   expect(annual).toEqual(before);
 });
 

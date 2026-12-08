@@ -44,6 +44,7 @@ import {
 } from '../engine/rosterAutomation';
 
 const MAX_BATCH_BOX_SCORE_KEEP = 120;
+export const MAX_CPU_HIGHLIGHTS = 8;
 const DEFAULT_PROGRESS_THROTTLE_MS = 250;
 const DEFAULT_PROGRESS_PHASE = 'Simulating games';
 
@@ -626,7 +627,7 @@ export function simulateSeasonBatch({
       const drew = sim.score.my === sim.score.opp;
       const homeWon = sim.won;
       const margin = Math.abs(sim.score.my - sim.score.opp);
-      if (!drew && (margin >= 4 || margin <= 1) && cpuHighlights.length < 8) {
+      if (!drew && (margin >= 4 || margin <= 1) && cpuHighlights.length < MAX_CPU_HIGHLIGHTS) {
         cpuHighlights.push({
           homeTeam: { short: homeTeam.short, emoji: homeTeam.emoji, color: homeTeam.color },
           awayTeam: { short: awayTeam.short, emoji: awayTeam.emoji, color: awayTeam.color },

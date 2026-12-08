@@ -37,17 +37,19 @@ export default defineConfig({
   },
 
   projects: [
+    // Preserve pre-1.64 viewport-derived screen emulation when the official
+    // browser bundle is upgraded for the libsoup network-process fix.
     {
       name: 'chromium',
       use: {
-        ...devices['Desktop Chrome'],
+        ...devices['Desktop Chrome'], screen: undefined,
       },
     },
     {
       name: 'mobile-webkit',
       testMatch: ['**/eligibility-detail.spec.js', '**/initialization.spec.js', '**/annual-journey.spec.js', '**/progression.smoke.spec.js', '**/finance.spec.js', '**/save-generations.spec.js', '**/career-generations.spec.js', '**/hub-navigation.spec.js', '**/club-reading.spec.js', '**/management-decisions.spec.js', '**/management-lists.spec.js', '**/core-reliability.spec.js', '**/offseason-save-feedback.spec.js', '**/offseason-save-progression.spec.js', '**/save-capacity.spec.js', '**/save-capacity-ui.spec.js', '**/archive-lock.spec.js', '**/storage-version-fence.spec.js', '**/batted-ball-receipts.spec.js'],
       grep: /eligibility detail|local master|annual journey|E1 new game|E2 final regular game|finance|save generations|career generations|hub navigation|club reading|management decisions|management lists|core reliability|offseason save|save capacity|archive lock|storage version fence|archive receipts/,
-      use: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 } },
+      use: { ...devices['iPhone 13'], screen: undefined, viewport: { width: 390, height: 844 } },
     },
   ],
 });
