@@ -11,7 +11,7 @@ import { resolveMarketReplies } from './acquisitionDecisions';
 import { validateEconomySave } from './economyPersistence';
 import { economyClockFor } from './economyCalendar';
 import { economyRandomContext } from './economyRandom';
-import { regularSeasonRequest } from './seasonProgress';
+import { regularSeasonRequest, regularSeasonProgress } from './seasonProgress';
 import { mergeMatchResultPatch } from './matchHistory';
 import { simulateSeasonBatch } from '../workers/seasonBatchCore';
 import { createBattedBallRunEmitter } from './battedBallRun';
@@ -32,6 +32,8 @@ export function annualGameCount(world, count) {
   if (contractEconomyMode(world) !== 'annual') fail('正式annual試合のworldが必要です。');
   const r = regularSeasonRequest(world, count);
   if (!r.count) fail(r.reason);
+  if (world.teams.some(t => { const p = regularSeasonProgress(t); return !p.valid || p.playedGames !== world.gameDay - 1; }))
+    fail('全球団の公式戦成績と日程の進行位置が一致しません。');
   const e = world.contractEconomy;
   if (!['playing','new-season'].includes(e.cycle.stage) || e.clock.phase === 'offseason'
     || world.offseasonPlan || (e.clock.phase === 'preseason' && !e.cycle.transitionReceipts.some(t => t.kind === 'annual-season-start' && t.season === world.year)))

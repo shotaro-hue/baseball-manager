@@ -20,3 +20,5 @@
 個人成績HR+20はproofとの不一致で拒否。正式保存→load/hydrate→次試合、dirtyScopes修正後の履歴、seal後のresource解放、publish後recoverを独立実行で追認した。さらに採用失敗時にmode_selectへ残り復旧説明が見えないP1を指摘し、ModeSelectの明示recover UIと既存barrier維持、実画面のfault→復旧→書込1回/day2/reloadテストを追認した。
 
 指摘8件の修正を追認。レビュー対象は実装commit `5b262204cee893c88b0eac82984c4f1bffe05507`とその復旧UI追加差分。接続済み範囲に残る確定P0〜P2なし。未接続特殊日程/戦術/不戦/翌年度E/長期・実iPhone・最終HEAD必須CIを完了扱いにしない。
+
+最終自己確認で追加した開始CPU成績/round照合の小差分も、別の独立コンテキストで追認した。既存regularSeasonProgressを共有し、annual入口だけへ適用。正常/既存seasonProgressを含む30/30成功、確定P0〜P2なし。

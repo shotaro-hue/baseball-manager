@@ -91,3 +91,7 @@ it('retains new game news after the news list is full', () => {
  const r=play(w,1);
  expect(r.nextState.news).toHaveLength(50);expect(r.nextState.news[0].type).not.toBe('test');
 });
+it('rejects a formal starting world whose CPU standings disagree with the scheduled round',()=>{
+ const w=freshWorld();w.teams[1].wins++;
+ expect(()=>annualGameCount(w,1)).toThrow(/全球団.*進行位置/);
+});

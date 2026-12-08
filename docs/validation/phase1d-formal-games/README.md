@@ -101,3 +101,13 @@ NODE_ENV=production node scripts/resume-phase1c.mjs /tmp/phase1d2-spring
 ```
 
 rawのroot/IDB export/ready/spring checkpointは上記`/tmp`（一時ディスク存続期間）。新規の長期保存形式ではない。小型の拒否/復元結果とSHA-256をGitへ残す。最終性能JSONは個人成績proof・重複審査除去を含むproducerで再計測した。初回値との差をコード改善の因果効果と断定しない。CPU正式取引の候補について共通CAS→cold loadの台帳/所属/予算/移籍履歴一致も追加検証成功した。
+
+開始worldについても、自球団だけでなく全CPUの公式戦成績が開始roundと一致することを計算前に要求する。CPU成績だけ1試合先行する条件は修正前に受入→修正後拒否（RED→GREEN）。producerの正常/拒否8件は成功した。
+
+## CIの間欠失敗の扱い
+
+`227f944f`のCI run 47950703000では本体build/全単体・統合、annual進行/復旧を含む初期化進行群などは成功したが、既存WebKitのfinance 1280px（選手詳細が見つからない）とhuman rookie 1440px（2件目の留保完了表示が見つからない）が各1件失敗した。該当画面に関係するruntimeが同じ直前run 47948839988は両群成功。独立read-only確認でも、今回の共通commit変更からこの症状に至る確定経路は確認できていない。原因を確定した・解消したとは報告しない。
+
+CI artifactのAzure blob取得はproxyのCONNECT 403で阻止された。代わりにDebian公式パッケージのchecksumを照合し、不足WebKitライブラリを`/tmp/phase1d-webkit`へ展開して両ケースをローカル実行し、既存assert/期限/retry0のまま各1/1成功した。ライブラリは実在/リンクを確認し、user領域を見ないhost preflightだけを環境変数で省いた。テストskip・期待値緩和・CI設定変更・システムライブラリ変更はない。ローカルWebKit全suite/実iPhone成功という意味ではない。
+
+最終HEADの必須CIはPR本文で確認し、この旧runの失敗を隠さない。原因未確定の間欠UI失敗は残リスクとして保持する。今回と関係する実装差分・再現のない画面へ推測だけの修正は加えない。
