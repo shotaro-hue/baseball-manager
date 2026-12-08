@@ -43,7 +43,13 @@ jobs:
           - name: annual-and-extended
             files: annual-journey.spec.js batch-100.spec.js batch.spec.js contract-renewal.spec.js game.spec.js hub.spec.js tactical-actions.spec.js title.spec.js ui-foundation.spec.js
           - name: initialization-and-progression
-            files: progression.smoke.spec.js initialization.spec.js
+            files: --config=scripts/ci/progression-e2e.config.js progression.smoke.spec.js initialization.spec.js
+            progression_group: progression
+          # Preserve the complete original case set; reduce per-job work, not
+          # assertions, browser coverage, workers, retries or the 30-minute cap.
+          - name: progression-roster-and-ui
+            files: --config=scripts/ci/progression-e2e.config.js progression.smoke.spec.js initialization.spec.js
+            progression_group: roster-and-ui
           - name: qa-d1-draft-browser
             files: --config=scripts/qa-d1-browser.config.js
           - name: match-history
@@ -74,6 +80,9 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Verify progression E2E coverage is complete and disjoint
+        if: ${{ matrix.suite.progression_group != '' }}
+        run: node scripts/ci/verify-progression-e2e.mjs
       # Azure (#477) and EC2 (#744) mirrors exhausted setup time before tests.
       # Keep Ubuntu's signed archive, assertions, retries and test budget.
       - name: Use Ubuntu archive for browser dependencies
@@ -89,6 +98,7 @@ jobs:
           QA_D1_CAPTURE: ${{ matrix.suite.name == 'qa-d1-draft-browser' && '1' || '' }}
           QA_D1_STAGE: final-ci
           QA_D1_EVIDENCE: test-results/qa-d1-evidence
+          CI_PROGRESSION_GROUP: ${{ matrix.suite.progression_group }}
         run: npm run test:e2e -- ${{ matrix.suite.files }} --workers=1 --retries=0
       - name: Verify production archive exclusion in both browsers
         if: ${{ matrix.suite.name == 'save-portable-backup-probe' }}

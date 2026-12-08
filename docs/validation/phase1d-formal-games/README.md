@@ -127,3 +127,16 @@ CI artifactのAzure blob取得はproxyのCONNECT 403で阻止された。代わ�
 関連検証の初回（Vitest2workersとブラウザ/SSR検査を同時実行）は14ファイル109件中108成功、`useGameState.annualGames.test.js`の保存失敗→再試行1件が10秒timeout。同時プロセスのCPU負荷を確認し、assertion・期限・CIを変えず、負荷を分離して当該ファイルを検証する。ローカルWebKitはOSライブラリ不足で起動要件を満たさず、最新HEADのCIで結果を確認する。最終CI/実行URL・独立追認はPRの最新報告を参照。
 
 本修正は表示用集計と通知のみ。request形状/Worker protocol1/保存境界、乱数消費、world更新、schema1/DB5/公開OFF/legacy/CAS/barrier/復旧は維持。AS/第143戦/PS等の正式接続、翌年自球団14人で初戦不成立、通年/複数年/実iPhoneは引き続き未解決・未検証。マージ/自動マージは実行しない。
+
+## PR #579 CI安定化（2026-12-08）
+
+開始HEAD `c9150ae0dfc0bc6094a30fae1cff6b557a3c7647` / main `ce4d5ebce97bb59d51c51c279e5335f795ec1c4b`。run [48001224437 attempt 1](https://github.com/shotaro-hue/baseball-manager/actions/runs/48001224437/attempts/1)は116件中108件、[attempt 2](https://github.com/shotaro-hue/baseball-manager/actions/runs/48001224437/attempts/2)は109件成功後、進行群が30分ジョブ上限でcancelled。assertion失敗なし、集約failureを含む12/14で未達。旧成功runとの共通ケースは所要時間中央値約1.48倍で、annual実行前の未変更legacy初期化も既に遅い。実行環境差の詳細は未確定であり、環境原因と断定しない。過密な単一ジョブの処理量を減らして、この変動下でも完走する余裕を作る。
+
+- 同じ2specを元のproject設定のまま、F03/F04/UI-03/UI-01Bの80件と、残る36件へ分ける。相補なgrepInvertを追加し、WebKitの既存grep/testMatchを保持する。テスト本体・実行順序の前提・beforeEach/afterEach・assertionは変更しない。
+- 直近の成功済み109件を分けた実測合計は36件側のうち29件が587.8秒、80件側が1092.126秒。残7件は36件側で未完了だったため、この数値を完走時間とは扱わない。準備時間を含む実際の余裕は新HEADのCIで確認する。
+- `verify-progression-e2e.mjs`は元configと両群のPlaywright実列挙を比較し、116＝36＋80・欠落/重複0、project設定、期待状態、注釈、期限の一致を検査。サーバー1件/root cwd、workers=1/retries=0も審査する。無効な分割指定は開始前に拒否する。
+- 共通configを単一オブジェクトで継承し、webServer重複を防ぐ。testDir/outputDir、Vite cwd、HTML reportを元のrootへ固定する。両群のCI条件（CI=1、reuseExistingServer=false）で実ブラウザを起動し、annual390pxが1/1・UI-03B埋込確認が1/1成功。既存のUbuntu archiveテストも1/1成功。
+- 既存の`e2e-initialization-and-progression`を保持し、`e2e-progression-roster-and-ui`を追加。build＋13 E2E群＋集約の全15チェックとなり、集約のneedsは全matrix成功を引き続き要求する。30分上限・各test期限・workers=1/retries=0・artifact保持14日は変えない。
+- 独立レビューでWebKit選択、テスト集合、実行設定、共有前処理依存、必須集約を確認。新たな確定P0〜P2なし。最終SHA/全必須CIの実行URLと結果はPR本文の最新報告を参照する。
+
+旧ログと[attempt 1 artifact](https://github.com/shotaro-hue/baseball-manager/actions/runs/48001224437/artifacts/16141804477)、[attempt 2 artifact](https://github.com/shotaro-hue/baseball-manager/actions/runs/48001224437/artifacts/16144029890)は保持条件を変更しない。Cloud作業領域`/workspace/pr579-validation/`にもログと初回artifactの控えがある（Cloudタスクの保持期間に依存、報告から取得可能）。ゲーム/セーブ/乱数/公開ゲートは変更せず、翌年度14人・未接続日程・実iPhone等の既知課題は未解決のまま。
