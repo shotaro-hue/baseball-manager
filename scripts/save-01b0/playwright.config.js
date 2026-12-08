@@ -8,8 +8,8 @@ export default defineConfig({
   webServer: { command: 'npm run dev -- --host 127.0.0.1 --port 5193 --strictPort',
     url: 'http://127.0.0.1:5193/baseball-manager/', reuseExistingServer: !process.env.CI, timeout: 60_000 },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 } } },
-    { name: 'mobile-webkit', use: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], screen: undefined, viewport: { width: 390, height: 844 } } },
+    { name: 'mobile-webkit', use: { ...devices['iPhone 13'], screen: undefined, viewport: { width: 390, height: 844 },
       ...(process.env.SAVE_01B0_WEBKIT_EXECUTABLE ? { launchOptions: { executablePath: process.env.SAVE_01B0_WEBKIT_EXECUTABLE } } : {}) } },
   ],
 });

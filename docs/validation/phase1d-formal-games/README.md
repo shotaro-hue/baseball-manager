@@ -140,3 +140,16 @@ CI artifactのAzure blob取得はproxyのCONNECT 403で阻止された。代わ�
 - 独立レビューでWebKit選択、テスト集合、実行設定、共有前処理依存、必須集約を確認。新たな確定P0〜P2なし。最終SHA/全必須CIの実行URLと結果はPR本文の最新報告を参照する。
 
 旧ログと[attempt 1 artifact](https://github.com/shotaro-hue/baseball-manager/actions/runs/48001224437/artifacts/16141804477)、[attempt 2 artifact](https://github.com/shotaro-hue/baseball-manager/actions/runs/48001224437/artifacts/16144029890)は保持条件を変更しない。Cloud作業領域`/workspace/pr579-validation/`にもログと初回artifactの控えがある（Cloudタスクの保持期間に依存、報告から取得可能）。ゲーム/セーブ/乱数/公開ゲートは変更せず、翌年度14人・未接続日程・実iPhone等の既知課題は未解決のまま。
+
+### 分割実測と別件のWebKitクラッシュ
+
+分割HEAD `3d143908`の[run 48034375211](https://github.com/shotaro-hue/baseball-manager/actions/runs/48034375211)で、36件側はjob13分38秒（E2E11分44秒）、80件側はjob14分55秒（E2E12分51秒）で成功。元116件すべてを30分上限内に完了し、分割効果を確認した。ただし別の既存hub-navigation群が57/58成功後、WebKit761pxの`page.reload()`で失敗したため全体は13/15、必須CI未達。再実行せず[artifact 16155764372](https://github.com/shotaro-hue/baseball-manager/actions/runs/48034375211/artifacts/16155764372)を保全した。
+
+- traceでは保存後のteams/mailbox比較まで成功し、reload開始約1.51秒後にWebSocketが`Network process crashed`を報告、続いてdocument navigationが`WebKit encountered an internal error`で失敗。アプリpageerror/保存不一致や待機時間超過とは異なる。新分割configはこのhub群には適用していない。
+- CIと同じUbuntu WebKit2215の公式zipを直接確認し、同梱libsoup 3.6.5を確認。[Playwright #42803](https://github.com/microsoft/playwright/issues/42803)はHMR WebSocketとnavigation中断で同じNetworkProcessクラッシュを報告し、[WebKit #74619](https://github.com/WebKit/WebKit/pull/74619)でlibsoup3.6.6へ修正、maintainerはPlaywright1.64収録を明言している。ただし今回のnative core/stackは未取得のため、同一の解放済みメモリ参照と断定はしない。
+- 隔離worktreeで公式exact Playwright1.64.0（Node>=20、WebKit2370/27.2、libsoup3.6.6）を評価。WPE/GTK両bundleの3.6.6を確認し、旧3.6.5を与えた検査は拒否することを確認。システムライブラリの差替えや例外握りつぶしは採用しない。
+- 同じ失敗ケースを旧新版それぞれ固定5回・worker1/retry0・同じassertion/期限で診断し、各5/5成功（旧版も非再現）。これをクラッシュ解決の証明にはせず、既知不良bundleの除去と新HEADの全CIを別に確認する。ローカルのみ不足OSライブラリを/tmpへ展開し、実依存解決後にldconfigキャッシュ由来の事前検査を省略した。CIは通常の公式環境/ホスト検査を維持する。
+- 通常E2E全体は更新前後872＝872件、論理case集合・期待状態・期限・注釈の欠落/追加/変化0。全6device configに`screen: undefined`を追加して1.64のscreen転送変更を抑え、viewport/touch/deviceScaleFactor等の従来条件を維持する。device descriptor差はブラウザ版を表すUAのみ。新旧snapshotのデフォルトは意味が同じで、旧`missing`値を新版へ明示転記しない。非互換のaccessibility API利用等はない。
+- package/lockの更新はPlaywright関連3パッケージと旧Darwin optional依存の除去に限定。CIのブラウザインストール直後にWPE/GTKの実bundle内libsoup版>=3.6.6とSHAを検査する。これはbundle内容の検証であり、プロセスmapsでの実ロード観測や今回rootcause確定とは区別する。hub群だけ`DEBUG=pw:browser`を追加し、PWDEBUG/期限変更/成功までの再試行は使わない。
+
+失敗ログ・trace・旧新版の固定5回診断・全872件の列挙比較は`/workspace/pr579-validation/`に保存（Cloudタスクの保持期間に依存）。新HEADの全15必須CIと最終判断はPR本文へ記録し、旧run失敗を成功結果で隠さない。

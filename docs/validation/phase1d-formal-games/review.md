@@ -31,3 +31,7 @@
 ## 2026-12-08 CI分割の独立レビュー
 
 `c9150ae0`後のCI分割差分を別レビュアーが確認。単一webServer/root cwd、元のブラウザ・grep/testMatch、期限/実行条件を継承し、独自にCI=1の列挙検査を実行して116＝36＋80・欠落重複0を追認。beforeAll/serialや他test結果への依存の欠落なし。元のbeforeEach/afterEachも両群で適用される。集約ゲートは両matrix群を必須に維持し、テスト/期待値/期限/品質ゲートの緩和なし。残る確定P0〜P2なし。実ブラウザ・最終SHA・全CI結果はPRの最新報告で区別する。
+
+### 公式WebKit修正bundleの独立レビュー
+
+別レビュアーがNetworkProcessクラッシュのtrace、同梱libsoup3.6.5、上流修正と1.64収録根拠を照合。exact1.64.0/Node20対応、依存更新範囲、全6configのscreen互換対応、device差がUA版のみであること、872件の列挙条件一致を追認した。WPE/GTK bundle検査も独自実行して新3.6.6成功と旧3.6.5拒否を確認。DEBUG=pw:browserは診断出力で期限/retryを変えず、全matrix必須の集約も維持。確定P0〜P2なし。旧版も診断5回非再現のため、本件rootcause確定や全必須CI成功とは区別する。最終SHA/CIはPR本文で追認する。
