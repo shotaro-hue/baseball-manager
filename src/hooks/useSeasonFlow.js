@@ -1,4 +1,4 @@
-import { annualGameCount, annualGameRequest } from '../engine/annualGameProgress';
+import { annualGameCount, annualGameRequest, annualGameStopMessage } from '../engine/annualGameProgress';
 import { assertSeasonProgressSupported, createSeasonProgressProtocol, validateSeasonProgressReply } from '../workers/seasonProgressProtocol';
 import {prepareFarmProgress,finishFarmProgress} from '../engine/farmProgression';
 import {selectFarmUsage} from '../engine/farmSelectors';
@@ -448,7 +448,10 @@ export function useSeasonFlow(gs) {
         setBatchResults(result.batchResults); setBatchMeta(result.batchMeta);
         setBatchContext({ saveId, year, myId, sessionToken: session }); setScreen('batch_result');
       }
-      if (result.stoppedAtBoundary) notify('判断または未接続の日程境界で停止しました。結果は正式保存済みです。', 'warn');
+      if (result.gameProgress?.stopReason) {
+        const { requestedCount, completedCount, stopReason } = result.gameProgress;
+        notify(`${annualGameStopMessage(stopReason)} ${requestedCount}試合の要求中${completedCount}試合を完了し、結果は正式保存済みです。`, 'warn');
+      }
     } finally {
       workerResolveRef.current = null;
       seasonProgressWorkerRef.current?.terminate(); seasonProgressWorkerRef.current = null;
@@ -877,7 +880,8 @@ export function useSeasonFlow(gs) {
     if (savedPostseason) { setScreen(gs.offseasonPlan.resumeScreen === 'retire_phase' ? 'retire_phase' : 'playoff'); return; }
     if (startingRef.current || seasonProgressTaskIdRef.current) return;
     const actual = allowRegularGames(count, true);
-    if (actual) runBatchGames(actual, autoManageMyTeam);
+    // Preserve player intent; the annual producer independently enforces its safe ceiling.
+    if (actual) runBatchGames(gs.contractEconomy?.mode === 'annual' ? count : actual, autoManageMyTeam);
   };
 
 

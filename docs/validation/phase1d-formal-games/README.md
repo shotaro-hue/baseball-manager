@@ -111,3 +111,19 @@ rawのroot/IDB export/ready/spring checkpointは上記`/tmp`（一時ディス�
 CI artifactのAzure blob取得はproxyのCONNECT 403で阻止された。代わりにDebian公式パッケージのchecksumを照合し、不足WebKitライブラリを`/tmp/phase1d-webkit`へ展開して両ケースをローカル実行し、既存assert/期限/retry0のまま各1/1成功した。ライブラリは実在/リンクを確認し、user領域を見ないhost preflightだけを環境変数で省いた。テストskip・期待値緩和・CI設定変更・システムライブラリ変更はない。ローカルWebKit全suite/実iPhone成功という意味ではない。
 
 最終HEADの必須CIはPR本文で確認し、この旧runの失敗を隠さない。原因未確定の間欠UI失敗は残リスクとして保持する。今回と関係する実装差分・再現のない画面へ推測だけの修正は加えない。
+
+
+## PR #579 追加レビュー修正（2026-12-08）
+
+開始時HEAD `24686ad03c2faec5eaac5f434416ab9320f37ff1`、最新main `ce4d5ebce97bb59d51c51c279e5335f795ec1c4b`、AGENTS/関連仕様・既存テストと照合して次の2件を独立再現した。
+
+- P2: 各試合のcoreは正しく負傷/注目試合を返すが、annual producerが最後のbatchMetaだけを採用していた。完了した試合のイベントを順に連結し、coreの既存選定と共通上限8件を再利用。開始順位/戦績と終了順位/戦績を保持し、BatchResultの既存表示へそのまま渡す（画面本体の変更不要）。
+- P3: Hookの安全検査でcountを切り詰めてからrequestへ渡し、元の要求数が失われていた。annualのみ要求数を保持し、Worker/候補審査の既存annualGameCountで上限を維持。非永続gameProgressにrequestedCount/executableCount/completedCount/stopReasonを返し、保存成功後に特別日程・最終公式戦前・契約回答を区別して通知。0件は計算/保存前に理由だけを通知し、保存済みと誤表示しない。
+
+追加回帰: `annualGameProgress.summary.test.js` 5件と`useSeasonFlow.protocol.test.js`追加8件（同ファイル計26件）。第2戦のみ1日負傷→第5戦までに回復を強制し、表示に残ること、全期間なしの場合のみ「負傷なし」、CPUの期間先頭8件、開始/終了順位戦績、単日5回とのteams/一二軍/履歴/news/mailbox同等、途中停止の完了分だけ、最終戦前/契約回答、要求数保持、正常時通知なし、0件開始なし、保存失敗時の表示を検証。修正前の負傷欠落と要求数喪失/契約回答通知の失敗を確認し、追加後31/31成功。重いfixture準備は段階別beforeAllへ分離し、既定timeoutを維持。
+
+既存ブラウザ進行テストの固定乱数を`summary-0`に設定し、第5戦に発生・第6戦に発生なしの負傷を、第2〜6戦の5試合まとめ結果に表示するassertionを追加。実Worker→正式保存→結果→cold reload→次試合、360/390/1440pxを維持し、CPU8件と保存済み表示も確認する。一般annual公開OFFのため既存内部fixtureを使い、実iPhoneの証拠にはしない。
+
+関連検証の初回（Vitest2workersとブラウザ/SSR検査を同時実行）は14ファイル109件中108成功、`useGameState.annualGames.test.js`の保存失敗→再試行1件が10秒timeout。同時プロセスのCPU負荷を確認し、assertion・期限・CIを変えず、負荷を分離して当該ファイルを検証する。ローカルWebKitはOSライブラリ不足で起動要件を満たさず、最新HEADのCIで結果を確認する。最終CI/実行URL・独立追認はPRの最新報告を参照。
+
+本修正は表示用集計と通知のみ。request形状/Worker protocol1/保存境界、乱数消費、world更新、schema1/DB5/公開OFF/legacy/CAS/barrier/復旧は維持。AS/第143戦/PS等の正式接続、翌年自球団14人で初戦不成立、通年/複数年/実iPhoneは引き続き未解決・未検証。マージ/自動マージは実行しない。

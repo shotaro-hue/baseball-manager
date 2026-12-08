@@ -13,7 +13,7 @@ import { economyClockFor } from './economyCalendar';
 import { economyRandomContext } from './economyRandom';
 import { regularSeasonRequest, regularSeasonProgress } from './seasonProgress';
 import { mergeMatchResultPatch } from './matchHistory';
-import { simulateSeasonBatch } from '../workers/seasonBatchCore';
+import { simulateSeasonBatch, MAX_CPU_HIGHLIGHTS } from '../workers/seasonBatchCore';
 import { createBattedBallRunEmitter } from './battedBallRun';
 import { generateCpuCpuTrade, evaluateFrontOfficePlan } from './trade';
 import { applyManagementPolicy, ROSTER_AUTOMATION_MODES, validateTeamRoster } from './rosterAutomation';
@@ -23,7 +23,13 @@ import { withRandomContext, rngf } from '../utils';
 
 const fail = message => { throw Error(message); };
 const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
-export const ANNUAL_SPECIAL_BOUNDARY = '新契約制度のオールスター・最終公式戦以降は未接続です。正式セーブを保持して停止しました。';
+export function annualGameStopMessage(reason) {
+  return {
+    'all-star': '新契約制度のオールスター等の特別日程は未接続のため、手前で停止しました。',
+    'final-regular-game': '新契約制度の最終公式戦以降は未接続のため、最終公式戦の手前で停止しました。',
+    decision: '契約回答が届いたため、判断待ちで停止しました。',
+  }[reason];
+}
 export function annualGameRequest(world, count) {
   return { saveId: world.saveId, epoch: world.contractEconomy?.epoch, baseRevision: world.contractEconomy?.revision,
     year: world.year, startGameDay: world.gameDay, count };
@@ -43,7 +49,7 @@ export function annualGameCount(world, count) {
   if (!Number.isInteger(trigger)) fail('特別日程の境界を確認できません。');
   const end = Math.min(SEASON_GAMES, !world.allStarDone ? trigger - 1 : SEASON_GAMES);
   const safe = Math.min(r.count, end - world.gameDay);
-  if (safe <= 0) fail(ANNUAL_SPECIAL_BOUNDARY);
+  if (safe <= 0) fail(annualGameStopMessage(end === SEASON_GAMES ? 'final-regular-game' : 'all-star'));
   return safe;
 }
 function inspectRequest(world, request) {
@@ -116,7 +122,8 @@ export function produceAnnualGames({ snapshot, request, onProgress, onArchiveChu
   let world = structuredClone(snapshot);
   const archive = createBattedBallRunEmitter(onArchiveChunk, { runId: archiveRunId });
   const results = [], dates = [], cpuTrades = [];
-  let firstMeta, lastMeta, userGameResult;
+  let firstMeta, lastMeta, userGameResult, decisionBoundary = false;
+  const injuries = [], cpuHighlights = [];
   // Stable per-round streams make retries and single vs batch independent of
   // save units, task IDs, archive IDs and publication revisions.
   const context = day => economyRandomContext(snapshot.contractEconomy.randomRoot, { saveId: snapshot.saveId,
@@ -132,6 +139,9 @@ export function produceAnnualGames({ snapshot, request, onProgress, onArchiveChu
       const r = simulateSeasonBatch({ snapshot: world, count: 1, autoManageMyTeam: false,
         archiveRunId, isCancelled, onArchiveChunk: chunk => archive.add(chunk.records) });
       results.push(...r.batchResults); firstMeta ??= r.batchMeta; lastMeta = r.batchMeta;
+      injuries.push(...r.batchMeta.injuries);
+      // The core already selects qualifying CPU games in day/pair order.
+      cpuHighlights.push(...r.batchMeta.cpuHighlights.slice(0, MAX_CPU_HIGHLIGHTS - cpuHighlights.length));
       const g = r.gameResultsMapPatch[day];
       userGameResult = { ...g, score: { my: g.myScore, opp: g.oppScore }, gameNo: day };
       // Canonicalize incidental display IDs/timestamps, never game outcomes.
@@ -159,7 +169,7 @@ export function produceAnnualGames({ snapshot, request, onProgress, onArchiveChu
     onProgress?.({ current: index+1, total: count, phase: '正式試合候補', avgMsPerGame: 0, etaSec: 0 });
     // A delivered human reply is a review boundary; never choose a new offer.
     if (world.contractEconomy.decisions.some(d => d.teamId === world.myId && d.resolvedClock
-      && d.resolvedClock.date > snapshot.contractEconomy.clock.date)) break;
+      && d.resolvedClock.date > snapshot.contractEconomy.clock.date)) { decisionBoundary = true; break; }
   }
   const receipt = { id: JSON.stringify(['annual-games',snapshot.year,snapshot.gameDay,world.gameDay]), kind: 'annual-games',
     version: 1, season: world.year, startGameDay: snapshot.gameDay, nextGameDay: world.gameDay,
@@ -168,10 +178,14 @@ export function produceAnnualGames({ snapshot, request, onProgress, onArchiveChu
     revision: baseRevision+1, cycle: { ...world.contractEconomy.cycle,
       transitionReceipts: [...world.contractEconomy.cycle.transitionReceipts,receipt] } } };
   // validateAnnualGameCandidate below includes the full final save inspection.
+  const completedCount = world.gameDay - snapshot.gameDay;
+  const stopReason = decisionBoundary ? 'decision' : completedCount < request.count
+    ? world.gameDay === SEASON_GAMES ? 'final-regular-game' : 'all-star' : null;
   const result = { nextState: world, archiveRun: archive.finish(), batchResults: results,
     userGameResult,
-    batchMeta: { ...lastMeta, beforeRank: firstMeta.beforeRank, beforeRecord: record(snapshot), afterRecord: record(world) },
-    stoppedAtBoundary: world.gameDay - snapshot.gameDay < request.count };
+    batchMeta: { ...lastMeta, beforeRank: firstMeta.beforeRank, beforeRecord: record(snapshot), afterRecord: record(world), injuries, cpuHighlights },
+    gameProgress: { requestedCount: request.count, executableCount: count, completedCount, stopReason },
+    stoppedAtBoundary: completedCount < request.count };
   validateAnnualGameCandidate(snapshot, request, result);
   return result;
 }

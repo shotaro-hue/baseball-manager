@@ -12,7 +12,11 @@ export function registerSeasonProgressProtocolCases() {
       if (ANNUAL_ECONOMY_RELEASE_ENABLED) throw new Error('public annual gate must remain off');
       const { initialWorld } = await import('/baseball-manager/scripts/annual-played/path.js');
       const { saveGame } = await import('/baseball-manager/src/engine/saveload.js');
-      if (!(await saveGame(initialWorld(20261129))).ok) throw new Error('annual starting save failed');
+      const world = initialWorld(20261129);
+      // Fixed game stream: injury on game 5, none on game 6. The five-game
+      // batch after the opening single must retain that earlier alert.
+      world.contractEconomy.randomRoot.seed = 'summary-0';
+      if (!(await saveGame(world)).ok) throw new Error('annual starting save failed');
     });
     const saved = async () => page.evaluate(async () => {
       const { loadGame } = await import('/baseball-manager/src/engine/saveload.js');
@@ -46,6 +50,11 @@ export function registerSeasonProgressProtocolCases() {
     expect(batch.gameDay).toBe(7); expect(batch.teams.every(t=>t.wins+t.losses+t.draws===6)).toBe(true);
     expect(batch.economy.revision).toBe(first.economy.revision+1);
     expect(batch.farm.nextRound).toBe(7); expect(Object.keys(batch.history)).toHaveLength(6);
+    await expect(page.locator('.batch-state')).toContainText('保存済み');
+    await page.getByText('負傷・リーグの詳細', { exact: true }).click();
+    await expect(page.locator('.batch-disclosure')).toContainText('田口 麗斗 · 軽微 · 10日');
+    await expect(page.locator('.batch-disclosure')).not.toContainText('負傷なし');
+    await expect(page.locator('.batch-disclosure p').filter({ hasText: /Blowout|Close game/ })).toHaveCount(8);
     await page.reload(); await expect(page.locator('.topbar')).toBeVisible();
     expect(await saved()).toEqual(batch);
     await startSingle(page, width < 768);
