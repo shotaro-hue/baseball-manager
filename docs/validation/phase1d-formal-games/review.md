@@ -14,3 +14,9 @@
 追認では上記修正経路と拒否テストを確認。追加の個人成績改変通過にもchecksumを進行receiptへ結び、HR+20の改変拒否を追認。永続proofのID順序はlocaleに依存しない比較へ変更した。最終差分の総括はPR本文で確定する。
 
 独立側Node/Vite SSRの参考1sample（保存/転送なし）: 単日producer701.6ms、追加照合50.5ms、5試合1730.5ms、追加照合54.2ms。計測中の開発差分を含み、正式性能表とは別。全clone1回＋各日のraw core clone/正式投影・検査がある。初年度5試合で重大障害は再現せず、長期履歴/実iPhoneの保証ではない。
+
+## 最終追認
+
+個人成績HR+20はproofとの不一致で拒否。正式保存→load/hydrate→次試合、dirtyScopes修正後の履歴、seal後のresource解放、publish後recoverを独立実行で追認した。さらに採用失敗時にmode_selectへ残り復旧説明が見えないP1を指摘し、ModeSelectの明示recover UIと既存barrier維持、実画面のfault→復旧→書込1回/day2/reloadテストを追認した。
+
+指摘8件の修正を追認。レビュー対象は実装commit `5b262204cee893c88b0eac82984c4f1bffe05507`とその復旧UI追加差分。接続済み範囲に残る確定P0〜P2なし。未接続特殊日程/戦術/不戦/翌年度E/長期・実iPhone・最終HEAD必須CIを完了扱いにしない。

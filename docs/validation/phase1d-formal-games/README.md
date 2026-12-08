@@ -45,7 +45,7 @@ NODE_ENV=production node scripts/benchmark-season-worker.mjs /tmp/phase1d2-perfo
 
 新規producer: 実12球団入力不変、再試行同値、単日2回と2試合まとめのteams/履歴一致（revision等は合理的な差）、条件付き7/31→8/3休養日scheduler、CPU正式成立/拒否/期限、欠落receipt/改変score/収支拒否、ニュース満杯時の保持。期限fixtureとCPU交換fixtureは意図的条件であり、自然発生の実績ではない。
 
-Hook実保存5件: 計算中の別操作/二重起動拒否、正式保存→採用→load/hydrate→次試合、write失敗時のroot/world保持、同一結果再試行で二重計上なし、seal後unmountのresource解放、publish後ack失敗→recoverでroot再書込/試合再実行なしを確認。既存正式保存18件、人取引43件、Worker/契約等116件も成功。
+Hook実保存6件: 計算中の別操作/二重起動拒否、正式保存→採用→load/hydrate→次試合、write失敗時のroot/world保持、同一結果再試行で二重計上なし、seal後unmountのresource解放、publish後ack失敗→recoverでroot再書込/試合再実行なしを確認。既存正式保存18件、人取引43件、Worker/契約等116件も成功。
 
 画面は既存fixtureで正式saveGame→loadGame→hydrateSavedWorld、実HubShell/ModeSelect/Result/BatchResult、実WorkerとIndexedDBを使う。単日→再読込→5試合→再読込→次単日、全12球団成績/二軍/保存済み履歴を照合する。拒否のみだった既存3幅のケースをこの強い実操作ケースへ置換したため、ケース予算を90秒（各実処理30秒、再試行0）としている。既存テストのskip/削除・CI設定/既存Worker異常系の期限緩和なし。初回ルータ不足と開発中HMRによる失敗を成功に数えない。
 
@@ -58,14 +58,14 @@ Hook実保存5件: 計算中の別操作/二重起動拒否、正式保存→採
 | annual | 単日3回 | 5試合3回 |
 | --- | --- | --- |
 | 入力snapshot / protocol | 10,745,817B / 227B | 10,745,817B / 223B |
-| postMessage同期 | 78.8〜180.7ms | 89.8〜103.4ms |
-| Worker handler（正式候補生成を含む） | 1,474.5〜1,949.0ms | 2,784.8〜3,761.2ms |
-| 往復 | 1,738.0〜2,453.1ms | 3,099.7〜4,046.0ms |
-| 正式CAS保存/採用 | 3,241.0〜4,849.7ms | 3,011.8〜4,355.8ms |
-| 履歴seal / projection | 1.6〜27.1 / 23.1〜144.0ms | 1.1〜2.3 / 156.6〜219.2ms |
+| postMessage同期 | 41.2〜69.9ms | 36.6〜53.5ms |
+| Worker handler（正式候補生成を含む） | 828.2〜873.0ms | 2,009.4〜3,035.6ms |
+| 往復 | 970.7〜1,092.9ms | 2,148.5〜3,258.3ms |
+| 正式CAS保存/採用 | 2,332.9〜3,247.2ms | 2,448.5〜3,162.6ms |
+| 履歴seal / projection | 0.9〜1.4 / 19.1〜46.9ms | 1.4〜1.6 / 147.3〜179.3ms |
 | root参照 / IDB value全体 | 107〜108B / 約1.88MB | 107〜108B / 約3.12MB |
 
-rootが小さいのは外部root-body/chunk参照方式による。容量をrootだけで評価しない。maxRSSは同一Node processの累積high-water約0.90〜1.07GiB（Worker専有値ではない）。snapshotのコピーと契約/保存審査が大きい。公開前の実iPhone・長期履歴での測定/必要な改善は残る。今回、保存審査/履歴/契約処理を性能のために省略しない。#576や今回legacyの条件差から改善/悪化を断定しない。UI応答性の定量評価と実iPhoneは未検証。
+rootが小さいのは外部root-body/chunk参照方式による。容量をrootだけで評価しない。maxRSSは同一Node processの累積high-water約1.00〜1.11GiB（Worker専有値ではない）。snapshotのコピーと契約/保存審査が大きい。公開前の実iPhone・長期履歴での測定/必要な改善は残る。今回、保存審査/履歴/契約処理を性能のために省略しない。#576や今回legacyの条件差から改善/悪化を断定しない。UI応答性の定量評価と実iPhoneは未検証。
 
 ## 残受入と次優先
 
@@ -79,3 +79,25 @@ rootが小さいのは外部root-body/chunk参照方式による。容量をroot
 開発中の新規Hookケースでは、1ケース内の2正式保存が競合負荷下で既定10秒を超えたため、初期化をbeforeEach、保存/復元と次試合の責務を別ケースへ分離した。実計算・正式保存・次試合のassertは維持し、timeout/skip/retry/CI設定は変更しない。producer末尾の全world審査は直後の候補審査でも同じ同期worldに行っていたため重複1回だけを除去した。
 
 ローカル最終関連30件（producer7、Hook保存5、Hook protocol18）が2workerで成功。旧処理拒否/実Worker/契約/legacy財務等116件も成功。Chromium3幅は実操作3/3成功（代表画像は[browser](browser/)）。最終コードの全必須CIは別途PRで確認する。
+
+独立追加レビューで、保存barrier中の通常自動はmode_selectからhubへ戻れず復旧操作が見えない経路を確認した。ModeSelectへ既存recoverを明示接続し、復旧待ちの再試合/戻るを遮断する。実publish/React採用後にack読取を失敗させ、説明/復旧ボタン→day2ホーム→再読込、primary書込1回をChromium390pxで確認した（[画像](browser/recovery-390.png)）。barrierの緩和はしていない。
+
+復旧案内はChromium360/390/1440pxで3/3成功。新規ボタンは44px以上の操作領域を持ち、復旧待ちの通常計算/戻るを無効化する。既存モード画面の全面刷新は行わない。
+
+## シナリオEの実データ確認（未達）
+
+2026年seed20261129の実858試合/二軍143round/正式PS/市場37ターンを既存CLIで再生成し、既存正式春builder→年度開始→正式保存→別process復元を実行した。2027年・world全体・球歴・1,141選手の所属/コンパクト球歴が一致し、春のreplayは不変（[別process記録](spring-resume.json)）。これは翌年度初戦の成功を意味しない。
+
+[編成不足の証拠](spring-boundary.json): 自球団14人、正式余力252,301万円、捕手/一塁/右翼/打順不足。共通producerで初戦を要求すると「DHなしの先発は重複なしで8人必要です」で拒否し入力hash不変。#575の14人を開幕成功根拠へ流用せず、今回も成功扱いにしない。直接の資金不足ではなく、検証CLIで人間更改を行わず未更改を満了退団させた方針が編成不足の原因である。これを全ての合法なGM経路で開幕不能と一般化しない。
+
+合法な冬の更改維持、または補強と回答待ち日付進行・編成を通常操作で成立させ、十分な名簿から翌年初戦/CAS/再開まで検証する残受入を1-D/1-Fに保持する。現preseasonで編成不能のまま回答を待つ場合、試合をしない正式な日付進行のUI接続も未検証/未接続である。重要判断の自動代行や選手/給与/予算/契約補填で穴埋めしない。
+
+再生成:
+
+```sh
+node scripts/validate-annual-played.mjs --out /tmp/phase1d2-spring-source --seed 20261129 --stop-after market-turn-37
+NODE_ENV=production node scripts/validate-phase1c.mjs /tmp/phase1d2-spring-source/20261129.checkpoint.json /tmp/phase1d2-spring
+NODE_ENV=production node scripts/resume-phase1c.mjs /tmp/phase1d2-spring
+```
+
+rawのroot/IDB export/ready/spring checkpointは上記`/tmp`（一時ディスク存続期間）。新規の長期保存形式ではない。小型の拒否/復元結果とSHA-256をGitへ残す。最終性能JSONは個人成績proof・重複審査除去を含むproducerで再計測した。初回値との差をコード改善の因果効果と断定しない。CPU正式取引の候補について共通CAS→cold loadの台帳/所属/予算/移籍履歴一致も追加検証成功した。

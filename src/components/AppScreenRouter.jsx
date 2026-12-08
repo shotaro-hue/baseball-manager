@@ -166,6 +166,8 @@ export default function AppScreenRouter({ app }) {
           onBack={() => setScreen('hub')}
           isProcessing={!!sf.batchProgress}
           processingPhase={sf.batchProgress?.phase || ''}
+          recoveryRequired={gs.isEconomyRecoveryPending || gs.saveResult?.reason === 'economy_adoption_required'}
+          onRecover={async () => { const result = await gs.recoverEconomyCommand(); if (result.ok) setScreen('hub'); return result; }}
         />
       </DeferredScreenFrame>
     );

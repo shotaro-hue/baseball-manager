@@ -88,3 +88,24 @@ it('continues the next game from a formally saved and hydrated played world',asy
  expect(await settle(start(annualGameRequest(w,1)))).toMatchObject({ok:true});
  expect(gs.gameDay).toBe(3);const loaded=await loadGame();expect(loaded.gameDay).toBe(3);expect(Object.keys(loaded.gameResultsMap)).toHaveLength(2);
 });
+
+it('publishes an admitted CPU exchange through the common CAS and cold-loads contracts, ownership and history',async()=>{
+ const {applyAnnualCpuTrade}=await import('../engine/annualGameProgress');
+ const {commitEconomyCandidate}=await import('../engine/saveload');
+ const w=prepared,buyer=w.teams[1],seller=w.teams[2];let admitted;
+ for(const a of [...buyer.players,...buyer.farm].filter(p=>!p.isIkusei).slice(0,8)) {
+  for(const b of [...seller.players,...seller.farm].filter(p=>!p.isIkusei&&p.isPitcher===a.isPitcher).slice(0,8)) {
+   admitted=applyAnnualCpuTrade(w,{buyerId:buyer.id,sellerId:seller.id,sellerGets:a,buyerGets:b},'saved-fixture');
+   if(admitted.ok)break;
+  }
+  if(admitted?.ok)break;
+ }
+ expect(admitted?.ok,admitted?.error).toBe(true);
+ let current={world:w,sessionToken:1,progressToken:1};
+ const r=await commitEconomyCandidate(admitted.world,{saveId:w.saveId,epoch:w.contractEconomy.epoch,baseRevision:w.contractEconomy.revision,sessionToken:1,progressToken:1},{readCurrent:()=>current,
+  adopt:async(world,ack,canAdopt)=>{if(!canAdopt())return false;current={...current,world,progressToken:2};return true;}});
+ expect(r.ok,r.reason).toBe(true);const restored=await loadGame();
+ expect(restored.contractEconomy).toEqual(admitted.world.contractEconomy);
+ expect(restored.teams.map(t=>[t.id,t.players.map(p=>p.id),t.farm.map(p=>p.id),t.budget])).toEqual(admitted.world.teams.map(t=>[t.id,t.players.map(p=>p.id),t.farm.map(p=>p.id),t.budget]));
+ expect(restored.seasonHistory.transfers.at(-1)).toEqual(admitted.world.seasonHistory.transfers.at(-1));
+});

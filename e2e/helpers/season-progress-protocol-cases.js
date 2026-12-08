@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { startSingle, openBatch } from './progression';
 
 export function registerSeasonProgressProtocolCases() {
+  registerAnnualProgressRecoveryCase();
   for (const width of [360, 390, 1440]) test(`E1 new game annual progress boundary plays saves and resumes at ${width}px`, async ({ page }, testInfo) => {
     test.setTimeout(90_000); // Three real Worker/CAS/save/reload operations, replacing a refusal-only check.
     await page.setViewportSize({ width, height: width === 360 ? 800 : width === 390 ? 844 : 900 });
@@ -54,4 +55,36 @@ export function registerSeasonProgressProtocolCases() {
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
     await page.screenshot({ path:testInfo.outputPath(`annual-progress-${width}.png`),fullPage:true });
   });
+}
+
+// Publish/ack fault uses the real save and adoption route. It never alters a
+// candidate or game outcome, and recovery must not write or calculate again.
+export function registerAnnualProgressRecoveryCase() {
+ for(const width of [360,390,1440]) test(`E1 new game annual progress recovery stays reachable after publish at ${width}px`,async({page},testInfo)=>{
+  test.setTimeout(60_000);await page.setViewportSize({width,height:844});await page.goto('/');
+  await page.evaluate(async()=>{
+   const {initialWorld}=await import('/baseball-manager/scripts/annual-played/path.js');
+   const {saveGame}=await import('/baseball-manager/src/engine/saveload.js');
+   if(!(await saveGame(initialWorld(20261129))).ok)throw Error('recovery start save failed');
+  });
+  await page.goto('/baseball-manager/e2e/fixtures/phase1d/index.html');await expect(page.locator('.topbar')).toBeVisible();
+  await page.evaluate(()=>{
+   const get=Storage.prototype.getItem,set=Storage.prototype.setItem,revision=window.__phase1dRevision;
+   window.__phase1dWrites=0;window.__phase1dInterrupted=false;
+   Storage.prototype.setItem=function(k,v){if(k==='baseball_manager_v1')window.__phase1dWrites++;return set.call(this,k,v);};
+   Storage.prototype.getItem=function(k){if(k==='baseball_manager_v1'&&!window.__phase1dInterrupted&&window.__phase1dRevision>revision){window.__phase1dInterrupted=true;throw Error('intentional annual ack read failure');}return get.call(this,k);};
+  });
+  await startSingle(page,width<768);await page.getByRole('button',{name:/オートシムモード/}).click();
+  const recover=page.getByRole('button',{name:'保存済みの試合を復旧',exact:true});
+  await expect(recover).toBeVisible({timeout:30_000});
+  await expect(page.getByRole('alert')).toContainText('試合は正式保存済み');
+  expect(await page.evaluate(()=>window.__phase1dWrites)).toBe(1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.screenshot({path:testInfo.outputPath(`annual-recovery-${width}.png`),fullPage:true});
+  await recover.click();await expect(page.locator('.topbar')).toContainText('第2戦',{timeout:15_000});
+  expect(await page.evaluate(()=>window.__phase1dWrites)).toBe(1);
+  const saved=await page.evaluate(async()=>{const {loadGame}=await import('/baseball-manager/src/engine/saveload.js');const w=await loadGame();return {day:w.gameDay,results:Object.keys(w.gameResultsMap),revision:w.contractEconomy.revision};});
+  expect(saved.day).toBe(2);expect(saved.results).toHaveLength(1);
+  await page.reload();await expect(page.locator('.topbar')).toContainText('第2戦');
+ });
 }

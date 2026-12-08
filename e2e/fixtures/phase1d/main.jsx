@@ -12,6 +12,8 @@ import '../../../src/styles.css';
 
 function Harness() {
   const gs = useGameState(), sf = useSeasonFlow(gs), os = useOffseason(gs);
+  // Read-only fault-test observation; no production gate or state injection.
+  window.__phase1dRevision = gs.contractEconomy?.revision;
   const [ready, setReady] = useState(false), [error, setError] = useState(null);
   useEffect(() => {
     let alive = true;
