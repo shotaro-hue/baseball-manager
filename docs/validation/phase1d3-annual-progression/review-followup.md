@@ -1,0 +1,35 @@
+# PR #580 — B〜D追加検証
+
+比較元は `a3b91bf72b437af831996be5b19f18019c1bdde8`。mainは `667290f53a9f8e06a488c66777827eb45aa56783`。2026-12-09にユーザーが課題Aを「仕様は保留し、B〜Dのみ進める」と回答したため、通常公式戦の不成立結果は追加しない。安全停止とDraftを維持する。
+
+## 調査と修正
+
+- **B:** `playoffTeam`の固定情報は球団ID/リーグ/最終勝敗等で、選手名簿は含まれない。実名簿の引退・成長・選手移動・CPU契約整理で1,047→1,032→982人に変化しても、正式保存とcold load後のPS計画・日本一履歴の一致を確認した。この時点で懸念された誤拒否は再現せず、保存構造やPS再構築の製品コードは変更しない。全オフ・翌春までの実行結果はPR本文へ記録する。
+- **C:** 両リーグの連続延期、単日/まとめ/cold再開、CS初段→final→日本シリーズの依存、11/30→12/1の拒否を追加検証。既存の暦上限は維持し、拒否理由を「12/1以降のPS開催・延期は未対応、編成確認、進行未確定・正式セーブ保持」と明記する。新たな12月PS・PS不戦勝制度は導入しない。回復しても開催できない場合は停止する。
+- **D:** 手動編成の先発未登録＋無関係な二軍負傷、正常準備後のsimulator内RosterValidationErrorの2例で誤延期をRED再現。実試合と同じ合法修復・prepareを再利用し、判定コピーの負傷回復だけで両球団が成立する時に限り延期する。現在の編成が正常ならsimulator例外を再送出する。人/CPU/双方の恒常的な投手不足は休養可能と判定しない。
+
+判定コピーは採用しない。実データの負傷回復は既存の日付単位の処理だけが行い、選手・能力・契約・金銭を補填しない。schemaVersion 1 / DB5、公開OFF、旧dated/undated PS・legacy、Worker候補計算/CAS/+1revision/保存後採用/ack/recover/履歴chunkを維持する。
+
+12月を要する長期離脱では、利用可能な選手の合法な登録・守備・先発を見直し、それでも開催できなければ停止する。12月PSと12/1固定オフ市場開始の制度調整は未承認であり、日付だけずらして回避しない。
+
+## 再現と責務
+
+```sh
+npx vitest run src/engine/__tests__/annualPostseasonProgress.test.js src/engine/__tests__/postseasonCalendar.test.js src/hooks/useGameState.annualPostseason.test.js src/engine/__tests__/annualUnavailableBoundary.test.js --maxWorkers=1 --minWorkers=1
+npx vitest run src/components/playoffFlow.test.js src/engine/__tests__/playoff.test.js src/hooks/useSeasonFlow.protocol.test.js --maxWorkers=1 --minWorkers=1
+NODE_ENV=production node --max-old-space-size=6144 scripts/validate-phase1d3.mjs /tmp/phase1d3-review-lifecycle --lifecycle
+PHASE1D3_FIXTURES=/tmp/phase1d3-fixtures npm run test:e2e -- annual-formal-progression.spec.js --workers=1 --retries=0
+```
+
+`--lifecycle`は実名簿の全143round・PS・正式オフ開始に続き、既存reducerで引退/成長/ポスティング/CPU整理/37市場ターン/ドラフト/新人判断/翌春/新年度開始を実行する。各操作を既存CASで正式保存し、cold load後に確定PS計画と日本一履歴を照合して次の正式操作へ進む。raw年間CLIや名簿の直接補正による代替ではない。
+
+人間の引退accept・申請reject・未更改契約の満了・自動指名・受入可能な新人だけ予約する方針は検証専用。通常プレイヤーへ強制しない。人間更改を行わない方針の翌年度少人数編成からの開幕受入、複数年度バランス、実iPhoneは対象外。
+
+## 証拠と限界
+
+- DのRED2件→修正後11件成功。C追加を含むPS/暦/Hook保存失敗と復旧/A安全停止37件成功。追加の恒常不足3件と旧PS/画面/Worker境界61件も成功。日本シリーズ第8戦・双方負傷・cold再開の既存回帰を保持する。
+- 独立レビューの製品対象 `525fd3de1065e26afb38786da69267d064092de9`：確定P0〜P2指摘なし。診断の非採用・乱数消費なし・旧PS既定動作・既存暦上限を確認。以後の製品変更がある場合は追認する。
+- 過年度archiveのPS内容を直接再審査しない既存制約がある。今回の名簿変化による誤拒否とは別で、新たな過年度改変検知を実装済みとは主張しない。年度境界の既存旧plan一致審査は維持する。
+- 最終HEAD/必須CI/全工程到達結果/性能比較/ブラウザ結果は[PR #580](https://github.com/shotaro-hue/baseball-manager/pull/580)本文を正本とする。Nodeの計算・保存値とブラウザ・実iPhone値を混同しない。既存116件/新annual18件、ブラウザ、CI上限、assertion、retry条件は変更しない。
+
+raw world/DB/log/traceは `/tmp/phase1d3-review-*` と `test-results/`（Cloud一時ディスク存続期間）。上記コマンドで再生成可能。JSONだけを別DBへ移したarchive欠落状態を復元成功の証拠に数えない。

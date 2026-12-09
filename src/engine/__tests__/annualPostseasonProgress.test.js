@@ -7,6 +7,7 @@ import { produceAnnualGames, annualGameRequest, validateAnnualGameCandidate } fr
 import { economyClockFor } from '../economyCalendar';
 import { validateEconomySave } from '../economyPersistence';
 import { RosterValidationError } from '../rosterAutomation';
+import { inspectPlayoffInjuryRecovery } from '../playoffGame';
 const play=(w,count=1)=>produceAnnualGames({snapshot:w,request:annualGameRequest(w,count),archiveRunId:'ps-test'});
 let final,base;
 afterEach(()=>vi.restoreAllMocks());
@@ -75,6 +76,19 @@ it('does not relabel an unexpected simulator roster error as an injury postponem
  vi.spyOn(simulation,'quickSimGame').mockImplementation(()=>{throw error;});
  expect(()=>play(w)).toThrow(error);
  expect(w.offseasonPlan.playoff.cs1_se.games).toHaveLength(0);
+});
+
+it.each(['human','cpu','both'])('does not classify permanent %s pitcher shortages as recoverable because a fielder is injured',who=>{
+ const w=structuredClone(base),series=w.offseasonPlan.playoff.cs1_se,ids=series.teams.map(t=>t.id);
+ for(const t of w.teams.filter(t=>who==='both'?ids.includes(t.id):t.id===ids[who==='human'?0:1])) {
+  // Deliberately broken input to the read-only classifier; no candidate is adopted.
+  t.players=t.players.filter(p=>!p.isPitcher);t.farm=t.farm.filter(p=>!p.isPitcher);
+  t.farm[0].injuryDaysLeft=3;t.farm[0].injury='無関係な野手負傷';
+ }
+ const before=structuredClone(w);
+ expect(inspectPlayoffInjuryRecovery(series,w.teams,nextPlayoffFixture(series),{myId:ids[0],repairUser:true}))
+  .toEqual({unavailable:true,recoverable:false});
+ expect(w).toEqual(before);
 });
 
 it('resumes both leagues after consecutive postponements, keeping batch and cold-loaded single operations equal',()=>{

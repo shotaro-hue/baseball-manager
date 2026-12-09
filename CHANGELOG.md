@@ -2,6 +2,8 @@
 
 ## 2026-12-09 — Phase 1-D-3（通常不成立結果は仕様確認待ち）
 
+- PR #580追加修正：PSの延期を負傷回復で解消可能な編成不能に限定し、無関係な負傷による誤延期を防ぐ。既存12/1上限の停止理由を明確化。オフ以降のPS保存調査・連続延期回帰を追加。[再現・判断・限界](./docs/validation/phase1d3-annual-progression/review-followup.md)。通常不成立仕様はユーザー判断で保留。
+
 - 内部annualの既存AS/休養日、第143戦、日付順PS途中保存・再開、日本シリーズ終了から既存正式オフ開始を共通Worker/CASへ接続。公開OFF/schema1/DB5・legacyを維持。
 - AS省略、PS要求数/日付/履歴/先発順の改変を拒否。PS負傷による不能は同じ試合を休養延期し、通常公式戦の不成立結果は安全停止を維持。
 - [接続・検証・未完成範囲](./docs/validation/phase1d3-annual-progression/README.md)。
