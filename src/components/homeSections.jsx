@@ -34,7 +34,7 @@ export function HomeFixture({ myTeam, teams = [], schedule, gameDay, year, canSi
   const matchup = schedule ? getMyMatchup(schedule,gameDay,myTeam.id) : null;
   const opponent = teams.find(team=>team.id===matchup?.oppId);
   // Do not use the formatter's fallback date when there is no scheduled round.
-  const date = schedule?.[gameDay] ? gameDayToDate(gameDay,schedule) : null;
+  const date = schedule?.[gameDay] && !schedule[gameDay].isAllStar ? gameDayToDate(gameDay,schedule) : null;
   const unavailable = !canSim || !opponent || Boolean(batchProgress);
   const progress = regularSeasonProgress(myTeam);
   const reason = batchProgress ? '試合を進行中です。完了するまでお待ちください。' : simReason || (!canSim ? progress.valid && progress.remainingGames === 0 ? '通常シーズンは終了しています。' : '未実行の対戦日程を確認できません。' : !opponent ? '対戦相手を確認できません。' : null);

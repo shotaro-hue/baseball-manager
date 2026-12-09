@@ -1,0 +1,69 @@
+// Optional real-roster acceptance. Product producer and formal CAS; no raw game CLI.
+import { createServer } from 'vite';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { isDeepStrictEqual } from 'node:util';
+import { IDBFactory, IDBKeyRange } from 'fake-indexeddb';
+const out=process.argv[2]??'/tmp/phase1d3';await mkdir(out,{recursive:true});
+const rows=new Map();globalThis.localStorage={getItem:k=>rows.get(k)??null,setItem:(k,v)=>rows.set(k,String(v)),removeItem:k=>rows.delete(k)};
+globalThis.indexedDB=new IDBFactory();globalThis.IDBKeyRange=IDBKeyRange;
+const server=await createServer({configFile:false,server:{middlewareMode:true,hmr:false},appType:'custom',logLevel:'error'});
+try {
+ const {initialWorld}=await server.ssrLoadModule('/scripts/annual-played/path.js');
+ const {produceAnnualGames,annualGameRequest}=await server.ssrLoadModule('/src/engine/annualGameProgress.js');
+ const {saveGame,loadGame,commitEconomyCandidate}=await server.ssrLoadModule('/src/engine/saveload.js');
+ const {createBattedBallReceiptRun,readBattedBallReceipt}=await server.ssrLoadModule('/src/engine/battedBallReceipts.js');
+ const {openOffseasonRequest,reduceOpenOffseasonRequest}=await server.ssrLoadModule('/src/engine/annualOpenOffseason.js');
+ const {matchHistoryForSave}=await server.ssrLoadModule('/src/engine/matchHistory.js');
+ if(process.argv[3])throw Error('Generate from initial rosters; JSON-only imports omit archive DB resources.');
+ let w=initialWorld(20261129);const pendingRuns=[];
+ const timings=[],start=performance.now();let current={world:w,sessionToken:1,progressToken:1};
+ const commit=async(candidate)=>{
+  const b=current.world;
+  const r=await commitEconomyCandidate(candidate,{saveId:b.saveId,epoch:b.contractEconomy.epoch,baseRevision:b.contractEconomy.revision,
+   sessionToken:current.sessionToken,progressToken:current.progressToken},{readCurrent:()=>current,adopt:async(world,ack,canAdopt)=>{
+    if(!canAdopt())return false;current={...current,world,progressToken:current.progressToken+1};return true;
+   }},{dirtyScopes:['matchHistory','seasonHistory','mailbox','news']});
+  if(!r.ok)throw Error(JSON.stringify(r));
+  const cold=await loadGame();
+  for(const field of ['teams','contractEconomy','offseasonPlan','seasonHistory','farmCompetition'])if(!isDeepStrictEqual(cold[field],JSON.parse(JSON.stringify(candidate[field])))){await writeFile(`${out}/mismatch-expected-${field}.json`,JSON.stringify(candidate[field]));await writeFile(`${out}/mismatch-cold-${field}.json`,JSON.stringify(cold[field]));throw Error(`cold differs: ${field}`);};
+  if(!isDeepStrictEqual(matchHistoryForSave(cold),matchHistoryForSave(candidate)))throw Error('cold history differs');
+  if(cold.battedBallReceipt && (await readBattedBallReceipt(cold.battedBallReceipt)).status==='incomplete')throw Error('cold archive incomplete');
+  current={...current,world:cold};return cold;
+ };
+ async function play(count,persist=false,label='') {
+  const b=w,request=annualGameRequest(b,count),t=performance.now();
+  const run=createBattedBallReceiptRun({saveId:b.saveId,runId:`acceptance-${b.contractEconomy.revision}`,previousReceipt:b.battedBallReceipt??null});
+  const r=produceAnnualGames({snapshot:b,request,archiveRunId:run?.runId??'acceptance',onArchiveChunk:c=>run?.append(c)});
+  const computed=performance.now()-t;
+  r.nextState.battedBallReceipt=await run.seal(r.archiveRun);pendingRuns.push(run);
+  if(persist) {
+   w=await commit(r.nextState);for(const resource of pendingRuns.splice(0))resource.adopt();
+   await writeFile(`${out}/${label}.json`,JSON.stringify(w));
+   timings.push({label,computeMs:computed,saveColdMs:performance.now()-t-computed,bytes:Buffer.byteLength(JSON.stringify(w))});
+  } else {w=r.nextState;current={...current,world:w};}
+  console.log(`${label||'compute'}: round ${w.gameDay}, ${w.offseasonPlan?.playoff?.phase??''} ${(performance.now()-start).toFixed(0)}ms`);
+  return r;
+ }
+ const trigger=w.allStarTriggerDay;
+ while(w.gameDay<trigger)await play(Math.min(11,trigger-w.gameDay));
+ if(!(await saveGame(w)).ok)throw Error('initial boundary save failed');
+ w=await loadGame();current={...current,world:w};await writeFile(`${out}/before.json`,JSON.stringify(w));
+ if(w.gameDay<=trigger) {
+ const request=annualGameRequest(w,5),a=produceAnnualGames({snapshot:w,request,archiveRunId:'retry'}),b=produceAnnualGames({snapshot:w,request,archiveRunId:'retry'});
+ if(!isDeepStrictEqual(a,b))throw Error('retry differs');
+ await play(5,true,'after');await play(1,true,'next');
+ }
+ while(w.gameDay<143)await play(Math.min(11,143-w.gameDay));
+ // Persist the base before the final-round CAS; this is the real generated world.
+ if(!(await saveGame(w)).ok)throw Error('final boundary base save failed');
+ w=await loadGame();current={...current,world:w};await writeFile(`${out}/before-final.json`,JSON.stringify(w));
+ await play(1,true,'after-final');
+ await play(1,true,'ps-first');await play(5,true,'ps-mid');
+ while(!w.offseasonPlan.playoff.champion)await play(40,true,'ps-complete');
+ const reduced=reduceOpenOffseasonRequest(w,openOffseasonRequest(w));if(!reduced.ok)throw Error(reduced.error);
+ w=await commit(reduced.world);await writeFile(`${out}/offseason.json`,JSON.stringify(w));
+ const archive=await readBattedBallReceipt(w.battedBallReceipt);
+ const summary={archive,trigger,gameDay:w.gameDay,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,
+  seconds:(performance.now()-start)/1000,maxRSSKiB:process.resourceUsage().maxRSS,timings};
+ await writeFile(`${out}/summary.json`,JSON.stringify(summary,null,2));console.log(JSON.stringify(summary));
+} finally {await server.close();}

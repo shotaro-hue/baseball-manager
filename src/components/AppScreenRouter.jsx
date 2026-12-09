@@ -209,6 +209,7 @@ export default function AppScreenRouter({ app }) {
           gameDay={sf.gameResult.gameNo ?? gameDay - 1}
           onNext={() => setScreen(returnScreen)}
           nextLabel={returnLabel}
+          onViewAllStar={sf.gameResult.specialSchedule && gs.allStarDone ? () => setScreen('allstar') : undefined}
         />
       </DeferredScreenFrame>
     );
@@ -250,6 +251,7 @@ export default function AppScreenRouter({ app }) {
       <DeferredScreenFrame screen={screen}>
         <AllStarScreen
           year={year}
+          dates={gs.schedule?.filter(d => d?.isAllStar).map(d => `${year}-${String(d.date.month).padStart(2,'0')}-${String(d.date.day).padStart(2,'0')}`)}
           rosters={gs.allStarResult.rosters}
           gameResult={gs.allStarResult.gameResult}
           onEnd={() => setScreen('hub')}
@@ -264,6 +266,7 @@ export default function AppScreenRouter({ app }) {
         <ErrorBoundary onReset={() => setScreen('hub')}>
           <RetirePhaseScreen
             annualWorld={gs.contractEconomy?.mode === 'annual' ? gs : undefined}
+            onOpenOffseason={os.handleOpenAnnualOffseason}
             onPrepare={os.handlePrepareAnnualPosting}
             onYearEnd={os.handleYearEndRetirements}
             onGrowth={os.handleYearEndGrowth}

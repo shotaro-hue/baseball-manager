@@ -30,6 +30,7 @@ export default function BatchResultRoute({
       canViewDetail={result => Boolean(getGameResult(result))}
       returnGameNo={returning ? sf.gameResult.gameNo : undefined}
       initialVisibleCount={returning ? sf.gameResult._batchVisibleCount : undefined}
+      onViewAllStar={currentContext && sf.batchMeta?.specialSchedule && gs.allStarDone ? () => setScreen('allstar') : undefined}
       onEnd={() => { gs.setTab('dashboard'); setScreen('hub'); }}
       onReviewRoster={() => { gs.setTab('roster'); setScreen('hub'); }}
       onViewDetail={(result, visibleCount) => {

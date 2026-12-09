@@ -1,6 +1,6 @@
 import { parseContractDate } from './contractCalendar';
 import { SEASON_GAMES } from '../constants';
-import { postseasonClosingDate } from './playoff';
+import { postseasonClosingDate, validatePlayoffResults, nextPlayoffFixture } from './playoff';
 
 // A dated, completed snapshot is the only source for this native boundary.
 // gameDay is checked as a position, never converted into a civil date.
@@ -50,7 +50,7 @@ export function validateEconomyClock(world, previousWorld) {
     throw new Error('保存年度と契約時計が一致しません。');
   const expected = clock.phase === 'season' && world.gameDay === SEASON_GAMES + 1
     && world.contractEconomy.cycle?.stage === 'postseason'
-    ? { date: postseasonBoundaryDate(world), offseasonTurn: 0 }
+    ? { date: postseasonProgressDate(world), offseasonTurn: 0 }
     : economyClockFor({ ...clock, schedule: world.schedule, gameDay: world.gameDay });
   if (clock.date !== expected.date || clock.offseasonTurn !== expected.offseasonTurn) throw new Error('契約時計と実日程が一致しません。');
   if (previousWorld) {
@@ -60,4 +60,16 @@ export function validateEconomyClock(world, previousWorld) {
       throw new Error('契約時計を過去へ戻すことはできません。');
   }
   return true;
+}
+
+export function postseasonProgressDate(world) {
+  const p=world.offseasonPlan?.playoff;
+  if (p?.champion) return postseasonBoundaryDate(world);
+  if (world.gameDay!==SEASON_GAMES+1 || world.offseasonPlan?.stage!=='postseason'
+    || world.offseasonPlan.year!==world.year || world.offseasonPlan.myId!==world.myId
+    || p?.calendar?.progression!=='date'
+    || (!Array.isArray(world.teams)||!world.teams.length||world.teams.some(t=>![t.wins,t.losses,t.draws].every(n=>Number.isSafeInteger(n)&&n>=0)||t.wins+t.losses+t.draws!==SEASON_GAMES))
+    || !validatePlayoffResults(p,{year:world.year,schedule:world.schedule,teams:world.teams}))
+    throw Error('正式ポストシーズンの進行位置が一致しません。');
+  return nextPlayoffFixture(p[p.phase]).date;
 }

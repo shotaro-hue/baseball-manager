@@ -1,9 +1,9 @@
 import { quickSimGame } from './simulation';
 import { applyGameStatsFromLog } from './postGame';
-import { prepareTeamForGame, applyManagementPolicy, ROSTER_AUTOMATION_MODES } from './rosterAutomation';
+import { prepareTeamForGame, applyEmergencyRosterMaintenance, applyManagementPolicy, ROSTER_AUTOMATION_MODES } from './rosterAutomation';
 import { advancePlayoff, nextPlayoffFixture, recordSeriesGame } from './playoff';
 
-export function simulateNextPlayoffGame(playoff, teams, year, simulate = quickSimGame, { myId } = {}) {
+export function simulateNextPlayoffGame(playoff, teams, year, simulate = quickSimGame, { myId, repairUser = false } = {}) {
   const state = advancePlayoff(playoff, year);
   if (state.champion) return { playoff: state, teams, message: '全試合終了' };
   const key = state.phase, series = state[key], fixture = nextPlayoffFixture(series, year);
@@ -11,7 +11,7 @@ export function simulateNextPlayoffGame(playoff, teams, year, simulate = quickSi
   if (clubs.some(t => !t)) throw new Error('出場球団のデータが見つかりません');
   // CPU clubs can enter October with an injured regular-season assignment.
   // Use the existing CPU management; leave the user roster to the normal UI.
-  const ready = clubs.map(t => t.id === myId ? t : applyManagementPolicy(t, {
+  const ready = clubs.map(t => t.id === myId ? repairUser ? applyEmergencyRosterMaintenance(t) : t : applyManagementPolicy(t, {
     teams, includeRosterChanges: true, automationMode: ROSTER_AUTOMATION_MODES.FULL,
   }));
   const prepared = ready.map(t => prepareTeamForGame(t, fixture.useDh));

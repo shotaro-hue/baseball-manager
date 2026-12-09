@@ -443,6 +443,7 @@ export function useSeasonFlow(gs) {
         return;
       }
       if (!mountedRef.current || session !== gs.getProgressSessionToken()) return;
+      if (request.startGameDay === SEASON_GAMES+1) { setScreen('playoff'); return {ok:true,message:result.message?.replace('進行は正式保存後に確定します。','進行は正式保存済みです。')}; }
       if (single) { setGameResult(result.userGameResult); setScreen('result'); }
       else {
         setBatchResults(result.batchResults); setBatchMeta(result.batchMeta);
@@ -1317,7 +1318,7 @@ export function useSeasonFlow(gs) {
     gameMode, setGameMode,
     batchResults, setBatchResults,
     batchMeta, setBatchMeta, batchContext,
-    playoff, setPlayoff,
+    playoff, setPlayoff, advanceAnnualPostseason: count => runAnnualGames(count, false),
     batchProgress,
     handleStartGame,
     handleModeSelect,

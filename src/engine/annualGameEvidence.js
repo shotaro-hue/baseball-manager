@@ -1,10 +1,15 @@
+import { calcAllStarTriggerDay } from './scheduleGen';
+import { SEASON_PARAMS, getDefaultParams } from '../data/scheduleParams';
 // Logical corruption checksum, as with the existing spring finance proof.
 // Bind the engine's completed player statistics to the formal candidate. This
 // is not an authorization signature and never replaces postGame regression.
 export function annualGameStatsProof(world) {
   const rows=world.teams.flatMap(t=>[...t.players,...t.farm].map(p=>[p.id,p.stats??{}]))
     .sort((a,b)=>JSON.stringify(a[0])<JSON.stringify(b[0])?-1:JSON.stringify(a[0])>JSON.stringify(b[0])?1:0);
-  const json=JSON.stringify(rows,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)
+  return annualGameEvidenceProof(rows);
+}
+export function annualGameEvidenceProof(value) {
+  const json=JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)
     ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
   const words=[2166136261,3335557771,1234567891,2246822519];
   for(let i=0;i<json.length;i++)for(let j=0;j<words.length;j++)words[j]=Math.imul(words[j]^json.charCodeAt(i),16777619+j*2)>>>0;
@@ -22,7 +27,7 @@ export function inspectAnnualGameReceipts(world) {
     const prev=lastBySeason.get(r.season);
     if(r.version!==1 || !Number.isInteger(r.season) || r.season<1 || r.season>world.year
       || !Number.isInteger(r.startGameDay) || r.startGameDay<1 || !Number.isInteger(r.nextGameDay)
-      || r.nextGameDay<=r.startGameDay || r.nextGameDay>143
+      || r.nextGameDay<=r.startGameDay || r.nextGameDay>144
       || r.id!==JSON.stringify(['annual-games',r.season,r.startGameDay,r.nextGameDay]) || seen.has(r.id)
       || !Number.isSafeInteger(r.baseRevision) || r.baseRevision<0 || r.revision!==r.baseRevision+1 || r.revision>e.revision
       || prev && (r.startGameDay!==prev.nextGameDay || r.baseRevision<prev.revision)
@@ -37,6 +42,11 @@ export function inspectAnnualGameReceipts(world) {
     for(const trade of r.cpuTrades) if(!Number.isInteger(trade.day) || trade.day<r.startGameDay || trade.day>=r.nextGameDay
       || !e.engine.transactions.some(t=>t.id===trade.id)) fail();
     if(r.season===world.year) {
+      const trigger = calcAllStarTriggerDay(world.schedule, (SEASON_PARAMS[world.year] ?? getDefaultParams(world.year)).allStarSkipDates);
+      if (r.startGameDay <= trigger && r.nextGameDay > trigger && !r.specialSchedule) fail();
+      if (r.specialSchedule && (r.specialSchedule.kind !== 'all-star'
+        || JSON.stringify(r.specialSchedule) !== JSON.stringify(annualSpecialScheduleEvidence(world))
+        || r.specialSchedule.dates.some(d => !r.dates.includes(d)))) fail();
       if(r.nextGameDay>world.gameDay || r.revision===e.revision && r.statsProof!==annualGameStatsProof(world))fail();
       for(let day=r.startGameDay;day<r.nextGameDay;day++) for(const pair of world.schedule?.[day]?.matchups??[]) {
         const a=world.allTeamResultsMap?.[pair.homeId]?.[day],b=world.allTeamResultsMap?.[pair.awayId]?.[day];
@@ -54,5 +64,39 @@ export function inspectAnnualGameReceipts(world) {
       }
     }
     seen.add(r.id);lastBySeason.set(r.season,r);
+  }
+}
+
+// schedule[144/145] are dated exhibitions, never official round positions.
+export function annualSpecialScheduleEvidence(world) {
+  const entries = world.schedule.filter(d => d?.isAllStar);
+  const result = world.allStarResult;
+  if (entries.length !== 2 || entries.some((d,i) => d.allStarGame !== i+1)
+    || !world.allStarDone || !result?.rosters?.ce?.length || !result?.rosters?.pa?.length
+    || [result.gameResult?.game1, result.gameResult?.game2].some(g => !g
+      || ![g.score?.ce,g.score?.pa].every(n => Number.isSafeInteger(n) && n >= 0)))
+    throw Error('正式オールスターの日程・選出・結果を確認できません。');
+  const selected=[...result.rosters.ce,...result.rosters.pa];
+  if(new Set(selected.map(p=>p.id)).size!==selected.length || result.rosters.ce.some(p=>p.allStarLeague!=='セ') || result.rosters.pa.some(p=>p.allStarLeague!=='パ'))
+    throw Error('正式オールスターの選出が重複しています。');
+  const dates = entries.map(d => `${world.year}-${String(d.date.month).padStart(2,'0')}-${String(d.date.day).padStart(2,'0')}`);
+  dates.forEach(d => parseContractDate(d));
+  if (dates[0] >= dates[1] || dates[1] >= world.contractEconomy.clock.date)
+    throw Error('正式オールスターの日付と次の公式戦が一致しません。');
+  return { kind: 'all-star', dates, resultProof: annualGameEvidenceProof(result) };
+}
+export function validateAnnualSpecialSchedule(base, next) {
+  const trigger = calcAllStarTriggerDay(base.schedule, (SEASON_PARAMS[base.year] ?? getDefaultParams(base.year)).allStarSkipDates);
+  const crossed = base.gameDay <= trigger && next.gameDay > trigger;
+  if (Boolean(next.allStarDone) !== (Boolean(base.allStarDone) || crossed))
+    throw Error('正式オールスターの進行位置と結果が一致しません。');
+  const selected = new Set(!base.allStarDone && next.allStarDone
+    ? [...next.allStarResult.rosters.ce,...next.allStarResult.rosters.pa].map(p=>p.id) : []);
+  const previous = new Map(base.teams.flatMap(t=>[...t.players,...t.farm]).map(p=>[p.id,p]));
+  if ((base.allStarDone || !next.allStarDone) && (Boolean(base.allStarDone)!==Boolean(next.allStarDone) || JSON.stringify(base.allStarResult ?? null) !== JSON.stringify(next.allStarResult ?? null)))
+    throw Error('保存済みオールスター結果が変更されています。');
+  for (const t of next.teams) for (const p of [...t.players,...t.farm]) {
+    if ((p.allStarSelections ?? 0) !== (previous.get(p.id)?.allStarSelections ?? 0) + Number(selected.has(p.id)))
+      throw Error('オールスターの選出回数が一致しません。');
   }
 }
