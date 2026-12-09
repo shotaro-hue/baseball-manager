@@ -1,10 +1,14 @@
-import { beforeAll, expect, it } from 'vitest';
+import * as simulation from '../simulation';
+import * as playerRules from '../player';
+import { nextPlayoffFixture } from '../playoff';
+import { beforeAll, afterEach, expect, it, vi } from 'vitest';
 import { initialWorld } from '../../../scripts/annual-played/path';
 import { produceAnnualGames, annualGameRequest, validateAnnualGameCandidate } from '../annualGameProgress';
 import { economyClockFor } from '../economyCalendar';
 import { validateEconomySave } from '../economyPersistence';
 const play=(w,count=1)=>produceAnnualGames({snapshot:w,request:annualGameRequest(w,count),archiveRunId:'ps-test'});
 let final,base;
+afterEach(()=>vi.restoreAllMocks());
 beforeAll(()=>{
  final=initialWorld(20261129);final.gameDay=143;final.allStarDone=true;
  final.teams.forEach(t=>{t.wins=142;t.losses=0;t.draws=0;});
@@ -78,4 +82,31 @@ it('completes the league-wide postseason when the human club did not qualify',()
  const r=play(w,40);expect(r.nextState.offseasonPlan.playoff.champion).toBeTruthy();
  expect(r.nextState.offseasonPlan.playoff.champion.id).not.toBe(w.myId);
  expect(r.nextState.teams.map(t=>[t.id,t.wins,t.losses,t.draws])).toEqual(w.teams.map(t=>[t.id,t.wins,t.losses,t.draws]));
+});
+
+it('rests both injured Japan Series clubs before game eight without recording a draw, cold-loads and retries the same fixture',()=>{
+ const tick=playerRules.tickInjuries;let injectArrays=0;
+ vi.spyOn(playerRules,'tickInjuries').mockImplementation(players=>{
+  if(injectArrays>0){injectArrays--;return players.map(p=>({...p,injury:'第8戦休養検証',injuryDaysLeft:2}));}
+  return tick(players);
+ });
+ vi.spyOn(simulation,'quickSimGame').mockImplementation((a,b,fixture)=>{
+  const japan=a.league!==b.league;
+  if(japan&&fixture.number===7)injectArrays=base.teams.length*2;
+  return {score:{my:japan&&fixture.number<=7?0:1,opp:0},log:[],inningSummary:[]};
+ });
+ // Four CS first games + six final games + seven Japan Series draws.
+ const opening=play(base,17).nextState;
+ expect(opening.offseasonPlan.playoff.phase).toBe('jpSeries');
+ expect(opening.offseasonPlan.playoff.jpSeries.games).toHaveLength(7);
+ expect(nextPlayoffFixture(opening.offseasonPlan.playoff.jpSeries).maxInnings).toBeNull();
+ const rest=play(opening),cold=JSON.parse(JSON.stringify(rest.nextState));
+ expect(rest.postseasonProgress.completed).toBe(0);expect(cold.offseasonPlan.playoff.jpSeries.games).toHaveLength(7);
+ expect(cold.offseasonPlan.playoff.jpSeries.delayDays[8]).toBe(1);
+ expect(validateEconomySave(cold)).toBe('annual');
+ const healed=play(cold).nextState,resumed=play(healed);
+ expect(resumed.postseasonProgress.completed).toBe(1);
+ expect(resumed.nextState.offseasonPlan.playoff.jpSeries.games).toHaveLength(8);
+ expect(resumed.nextState.offseasonPlan.playoff.jpSeries.games[7].scores).toEqual([1,0]);
+ expect(resumed.nextState.teams.map(t=>[t.wins,t.losses,t.draws,t.clubFinance])).toEqual(base.teams.map(t=>[t.wins,t.losses,t.draws,t.clubFinance]));
 });
