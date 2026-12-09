@@ -3,7 +3,7 @@ import { annualGameRequest, advanceAnnualGameDates } from './annualGameProgress'
 import { annualGameEvidenceProof } from './annualGameEvidence';
 import { validateEconomySave } from './economyPersistence';
 import { advancePlayoff, encodePlayoff, nextPlayoffFixture, PLAYOFF_ORDER, initPlayoff, recordSeriesGame, validatePlayoffResults } from './playoff';
-import { simulateNextPlayoffGame } from './playoffGame';
+import { simulateNextPlayoffGame, inspectPlayoffInjuryRecovery } from './playoffGame';
 import { postseasonProgressDate } from './economyCalendar';
 import { tickInjuries } from './player';
 import { economyRandomContext } from './economyRandom';
@@ -49,9 +49,10 @@ export function produceAnnualPostseason({snapshot,request,onProgress,onArchiveCh
       completed++;
     } catch(error) {
       if(error.name!=='RosterValidationError') throw error;
-      const clubs=world.teams.filter(t=>series.teams.some(s=>s.id===t.id));
-      if(!clubs.some(t=>[...t.players,...t.farm].some(p=>(p.injuryDaysLeft??0)>0)))
-        fail('合法な編成でもポストシーズンを開催できません。編成を確認してください。正式セーブを保持しています。');
+      const recovery=inspectPlayoffInjuryRecovery(series,world.teams,fixture,{myId:world.myId,repairUser:true});
+      if(!recovery.unavailable) throw error;
+      if(!recovery.recoverable)
+        fail('休養だけではポストシーズンを開催できません。登録・守備位置・先発の編成を確認してください。正式セーブを保持しています。');
       kind='rest';
       const delayDays={...series.delayDays,[fixture.number]:(series.delayDays?.[fixture.number]??0)+1};
       next={teams:world.teams,playoff:advancePlayoff({...p,[p.phase]:{...series,delayDays}}),message:'負傷による試合不成立のため休養し、同じ試合を再検査します。'};

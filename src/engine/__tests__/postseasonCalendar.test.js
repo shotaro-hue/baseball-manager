@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { TEAM_DEFS, SEASON_GAMES } from '../../constants';
 import { generateSeasonSchedule } from '../scheduleGen';
 import * as playoff from '../playoff';
-import { validatePlayoffCalendar } from '../postseasonCalendar';
+import { validatePlayoffCalendar, playoffGameDate } from '../postseasonCalendar';
 
 const year = 2026;
 const teams = TEAM_DEFS.map((t, i) => ({ ...t, wins: 90 - i % 6 * 4, losses: 50 + i % 6 * 4, draws: 3 }));
@@ -15,6 +15,35 @@ function finish(p, score = { my: 1, opp: 0 }) {
   }
   return p;
 }
+
+it('moves later stages behind both delayed leagues without moving a completed series or reusing a fixture',()=>{
+ let p=playoff.initPlayoff(teams,{year,schedule,chronological:true});
+ p.cs1_se.delayDays={1:8};p.cs1_pa.delayDays={1:10};p=playoff.advancePlayoff(p);
+ const dates=[];
+ while(!p.champion) {
+  const key=p.phase,s=p[key],f=playoff.nextPlayoffFixture(s);
+  if(key.startsWith('cs2')&&!s.games.length&&!s.delayDays) {
+   p=playoff.advancePlayoff({...p,[key]:{...s,delayDays:{1:8}}});continue;
+  }
+  dates.push(f.date);
+  p=playoff.advancePlayoff({...p,[key]:playoff.recordSeriesGame(s,{score:{my:1,opp:0}},f)});
+  p=JSON.parse(JSON.stringify(playoff.encodePlayoff(p)));
+  expect(validatePlayoffCalendar(p,{year,schedule})).toBe(true);
+ }
+ expect(dates).toEqual([...dates].sort());
+ for(const league of ['se','pa']) {
+  expect(p[`cs2_${league}`].startDate>p[`cs1_${league}`].games.at(-1).date).toBe(true);
+  expect(p.jpSeries.startDate>p[`cs2_${league}`].games.at(-1).date).toBe(true);
+ }
+ for(const key of playoff.PLAYOFF_ORDER)expect(new Set(p[key].games.map(g=>g.date)).size).toBe(p[key].games.length);
+});
+
+it('permits November 30 but refuses a December 1 postponement with an actionable stop reason',()=>{
+ const s={...playoff.createSeries(teams[0],teams[6],'japan'),startDate:'2026-11-30'};
+ expect(playoffGameDate(s,1)).toBe('2026-11-30');
+ expect(()=>playoffGameDate({...s,delayDays:{1:1}},1)).toThrow(/12月1日.*編成.*正式セーブ/);
+ expect(s.games).toHaveLength(0);
+});
 
 describe('dated postseason from real official schedule', () => {
   it('anchors on official 143 instead of the trailing July All-Star entries', () => {

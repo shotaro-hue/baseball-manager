@@ -6,6 +6,7 @@ import { initialWorld } from '../../../scripts/annual-played/path';
 import { produceAnnualGames, annualGameRequest, validateAnnualGameCandidate } from '../annualGameProgress';
 import { economyClockFor } from '../economyCalendar';
 import { validateEconomySave } from '../economyPersistence';
+import { RosterValidationError } from '../rosterAutomation';
 const play=(w,count=1)=>produceAnnualGames({snapshot:w,request:annualGameRequest(w,count),archiveRunId:'ps-test'});
 let final,base;
 afterEach(()=>vi.restoreAllMocks());
@@ -55,6 +56,77 @@ it('rests both unavailable clubs without a draw, score or series-game increment,
  for(let i=0;i<5 && !r.postseasonProgress.completed;i++)r=play(r.nextState);
  expect(r.postseasonProgress.completed).toBe(1);
  expect(r.nextState.teams.every(t=>t.wins+t.losses+t.draws===143)).toBe(true);
+});
+
+it('does not postpone a manual registration problem because an unrelated player is injured',()=>{
+ const w=structuredClone(base),id=w.offseasonPlan.playoff.cs1_se.teams[0].id;
+ w.myId=id;w.offseasonPlan.myId=id;
+ w.gameResultsMap=Object.fromEntries(Object.entries(w.allTeamResultsMap[id]).map(([day,g])=>[day,{...g,isHome:g.homeId===id}]));
+ const t=w.teams.find(t=>t.id===id);t.rosterAutomationMode='manual';t.rotation=[];
+ t.farm[0].injuryDaysLeft=3;t.farm[0].injury='無関係な負傷';
+ const before=structuredClone(w);
+ expect(()=>play(w)).toThrow(/編成/);
+ expect(w).toEqual(before);
+});
+
+it('does not relabel an unexpected simulator roster error as an injury postponement',()=>{
+ const w=structuredClone(base);w.teams.forEach(t=>{t.farm[0].injuryDaysLeft=3;t.farm[0].injury='控えの負傷';});
+ const error=new RosterValidationError({valid:false,errors:['unexpected simulator error'],warnings:[]});
+ vi.spyOn(simulation,'quickSimGame').mockImplementation(()=>{throw error;});
+ expect(()=>play(w)).toThrow(error);
+ expect(w.offseasonPlan.playoff.cs1_se.games).toHaveLength(0);
+});
+
+it('resumes both leagues after consecutive postponements, keeping batch and cold-loaded single operations equal',()=>{
+ vi.spyOn(simulation,'quickSimGame').mockReturnValue({score:{my:1,opp:0},log:[],inningSummary:[]});
+ const w=structuredClone(base);
+ w.teams.forEach(t=>[...t.players,...t.farm].forEach(p=>{p.injuryDaysLeft=3;p.injury='連続延期';}));
+ const batch=play(w,10).nextState;let single=w,lastDate=w.contractEconomy.clock.date;
+ for(let i=0;i<10;i++) {
+  single=JSON.parse(JSON.stringify(play(single).nextState));
+  expect(validateEconomySave(single)).toBe('annual');
+  expect(single.contractEconomy.clock.date>=lastDate).toBe(true);lastDate=single.contractEconomy.clock.date;
+ }
+ expect(batch.offseasonPlan.playoff).toEqual(single.offseasonPlan.playoff);
+ expect(batch.teams).toEqual(single.teams);
+ expect(batch.contractEconomy.clock).toEqual(single.contractEconomy.clock);
+ const p=single.offseasonPlan.playoff;
+ for(const league of ['se','pa']) {
+  expect(p[`cs1_${league}`].delayDays[1]).toBe(3);
+  expect(p[`cs1_${league}`].games).toHaveLength(2);
+  expect(p[`cs2_${league}`].startDate>p[`cs1_${league}`].games.at(-1).date).toBe(true);
+ }
+});
+
+it('stops at the November calendar limit without consuming an unavailable fixture or damaging its saved base',()=>{
+ const late=structuredClone(final);late.schedule[143].date={month:10,day:31};
+ late.contractEconomy.clock=economyClockFor({season:2026,phase:'season',schedule:late.schedule,gameDay:143});
+ const lateBase=play(late).nextState;
+ const tick=playerRules.tickInjuries;let injectArrays=0;
+ vi.spyOn(playerRules,'tickInjuries').mockImplementation(players=>{
+  if(injectArrays>0){injectArrays--;return players.map(p=>({...p,injury:'長期離脱',injuryDaysLeft:150}));}
+  return tick(players);
+ });
+ vi.spyOn(simulation,'quickSimGame').mockImplementation((a,b,fixture)=>{
+  const japan=a.league!==b.league;
+  if(japan&&fixture.number===7)injectArrays=base.teams.length*2;
+  return {score:{my:japan&&fixture.number<=7?0:1,opp:0},log:[],inningSummary:[]};
+ });
+ let w=play(lateBase,17).nextState;
+ expect(w.offseasonPlan.playoff.jpSeries.games).toHaveLength(7);
+ // Move in bounded, saved operations; the first step needing December is refused.
+ for(let i=0;i<10;i++) {
+  const before=structuredClone(w);
+  try {w=JSON.parse(JSON.stringify(play(w).nextState));}
+  catch(error) {
+   expect(error.message).toMatch(/12月1日/);expect(w).toEqual(before);
+   expect(w.contractEconomy.clock.date).toBe('2026-11-30');
+   expect(w.offseasonPlan.playoff.jpSeries.games).toHaveLength(7);
+   expect(validateEconomySave(w)).toBe('annual');
+   expect(()=>play(w,40)).toThrow(/12月1日/);return;
+  }
+ }
+ throw Error('unbounded postponement');
 });
 
 it('rejects a batch relabeled as a single-game result even if completed is forged',()=>{

@@ -25,7 +25,8 @@ function calendarYear(calendar) {
 
 function beforeOffseason(date, year) {
   const parsed = parseContractDate(date);
-  if (parsed.year !== year || parsed.month >= 12) fail();
+  if (parsed.year !== year || parsed.month >= 12)
+    throw new Error('12月1日以降のポストシーズン開催・延期は未対応です。編成を確認してください。進行を確定せず、正式セーブを保持しています。');
   return date;
 }
 

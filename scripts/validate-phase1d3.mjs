@@ -14,15 +14,15 @@ try {
  const {createBattedBallReceiptRun,readBattedBallReceipt}=await server.ssrLoadModule('/src/engine/battedBallReceipts.js');
  const {openOffseasonRequest,reduceOpenOffseasonRequest}=await server.ssrLoadModule('/src/engine/annualOpenOffseason.js');
  const {matchHistoryForSave}=await server.ssrLoadModule('/src/engine/matchHistory.js');
- if(process.argv[3])throw Error('Generate from initial rosters; JSON-only imports omit archive DB resources.');
+ if(process.argv[3] && process.argv[3]!=='--lifecycle')throw Error('Generate from initial rosters; JSON-only imports omit archive DB resources.');
  let w=initialWorld(20261129);const pendingRuns=[];
  const timings=[],start=performance.now();let current={world:w,sessionToken:1,progressToken:1};
- const commit=async(candidate)=>{
+ const commit=async(candidate,resources={})=>{
   const b=current.world;
   const r=await commitEconomyCandidate(candidate,{saveId:b.saveId,epoch:b.contractEconomy.epoch,baseRevision:b.contractEconomy.revision,
    sessionToken:current.sessionToken,progressToken:current.progressToken},{readCurrent:()=>current,adopt:async(world,ack,canAdopt)=>{
     if(!canAdopt())return false;current={...current,world,progressToken:current.progressToken+1};return true;
-   }},{dirtyScopes:['matchHistory','seasonHistory','mailbox','news']});
+   }},{dirtyScopes:['matchHistory','seasonHistory','mailbox','news'],...resources});
   if(!r.ok)throw Error(JSON.stringify(r));
   const cold=await loadGame();
   for(const field of ['teams','contractEconomy','offseasonPlan','seasonHistory','farmCompetition'])if(!isDeepStrictEqual(cold[field],JSON.parse(JSON.stringify(candidate[field])))){await writeFile(`${out}/mismatch-expected-${field}.json`,JSON.stringify(candidate[field]));await writeFile(`${out}/mismatch-cold-${field}.json`,JSON.stringify(cold[field]));throw Error(`cold differs: ${field}`);};
@@ -62,8 +62,13 @@ try {
  while(!w.offseasonPlan.playoff.champion)await play(40,true,'ps-complete');
  const reduced=reduceOpenOffseasonRequest(w,openOffseasonRequest(w));if(!reduced.ok)throw Error(reduced.error);
  w=await commit(reduced.world);await writeFile(`${out}/offseason.json`,JSON.stringify(w));
+ let lifecycle;
+ if(process.argv[3]==='--lifecycle') {
+  const {validateLifecycle}=await import('./phase1d3-lifecycle.mjs');
+  ({world:w,report:lifecycle}=await validateLifecycle({server,world:w,commit,out}));
+ }
  const archive=await readBattedBallReceipt(w.battedBallReceipt);
  const summary={archive,trigger,gameDay:w.gameDay,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,
-  seconds:(performance.now()-start)/1000,maxRSSKiB:process.resourceUsage().maxRSS,timings};
+  seconds:(performance.now()-start)/1000,maxRSSKiB:process.resourceUsage().maxRSS,timings,...(lifecycle?{lifecycle}:{})};
  await writeFile(`${out}/summary.json`,JSON.stringify(summary,null,2));console.log(JSON.stringify(summary));
 } finally {await server.close();}
