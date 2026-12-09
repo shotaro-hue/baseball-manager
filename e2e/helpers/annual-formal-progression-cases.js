@@ -4,6 +4,7 @@ import { promisify } from 'node:util';
 import { readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { PRESS_CONFERENCE_INTERVAL } from '../../src/constants';
 import { startSingle,openBatch } from './progression';
 
 export function registerAnnualFormalProgressionCases() {
@@ -17,6 +18,9 @@ export function registerAnnualFormalProgressionCases() {
   });
   async function boot(page,label) {
    const body=await readFile(join(fixtures,`${label}.json`),'utf8');
+   const input=JSON.parse(body);
+   const needsInterview=Boolean(input.pressEvent)||(input.gameDay>1&&input.gameDay<=143
+    &&input.contractEconomy.clock.phase==='season'&&input.gameDay-(input.lastPressDay??0)>=PRESS_CONFERENCE_INTERVAL);
    await page.route('**/phase1d3-fixture.json',route=>route.fulfill({contentType:'application/json',body}));
    await page.goto('/');
    await page.evaluate(async()=>{
@@ -26,10 +30,11 @@ export function registerAnnualFormalProgressionCases() {
    });
    await page.goto('/baseball-manager/e2e/fixtures/phase1d/index.html');
    await expect(page.locator('.topbar')).toBeVisible();
-   await answerInterview(page);
+   await answerInterview(page,needsInterview);
   }
-  async function answerInterview(page) {
+  async function answerInterview(page,required=false) {
    const dialog=page.getByRole('dialog',{name:'記者会見',exact:true});
+   if(required)await expect(dialog).toBeVisible();
    if(await dialog.isVisible()) {
     // Explicit validation policy: answer through the normal screen, never clear state.
     await dialog.getByRole('button',{name:/冷静分析|バランス/}).click();
