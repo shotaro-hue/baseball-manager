@@ -2,6 +2,7 @@ import { beforeAll, expect, it } from 'vitest';
 import { initialWorld } from '../../../scripts/annual-played/path';
 import { annualGameRequest, produceAnnualGames, validateAnnualGameCandidate } from '../annualGameProgress';
 import { economyClockFor } from '../economyCalendar';
+import { annualGameEvidenceProof } from '../annualGameEvidence';
 import { validateEconomySave } from '../economyPersistence';
 let base, result, request;
 beforeAll(()=>{
@@ -35,4 +36,10 @@ it('rejects an omitted event, altered results, selection counts and removed save
   if(!r.nextState.allStarResult || r.nextState.allStarResult.gameResult.game1.score.ce!==result.nextState.allStarResult.gameResult.game1.score.ce)
    expect(()=>validateEconomySave(r.nextState)).toThrow();
  }
+});
+
+it('rejects a nonexistent selection even if its result checksum is recomputed',()=>{
+ const r=structuredClone(result);r.nextState.allStarResult.rosters.ce[0].id='ghost';
+ r.nextState.contractEconomy.cycle.transitionReceipts.at(-1).specialSchedule.resultProof=annualGameEvidenceProof(r.nextState.allStarResult);
+ expect(()=>validateAnnualGameCandidate(base,request,r)).toThrow();
 });

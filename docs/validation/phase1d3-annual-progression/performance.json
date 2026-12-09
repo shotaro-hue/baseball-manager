@@ -1,0 +1,51 @@
+{
+  "archive": {
+    "status": "legacy_unverified",
+    "recordCount": 15655,
+    "eventCount": 49077
+  },
+  "trigger": 93,
+  "gameDay": 144,
+  "phase": "offseason",
+  "stage": "offseason-open",
+  "seconds": 188.15073863799998,
+  "maxRSSKiB": 2048460,
+  "timings": [
+    {
+      "label": "after",
+      "computeMs": 2020.4761230000004,
+      "saveColdMs": 11867.533984000002,
+      "bytes": 25149826
+    },
+    {
+      "label": "next",
+      "computeMs": 1919.0472569999984,
+      "saveColdMs": 11261.454922999998,
+      "bytes": 25261806
+    },
+    {
+      "label": "after-final",
+      "computeMs": 2126.53529,
+      "saveColdMs": 10234.611510999996,
+      "bytes": 29838367
+    },
+    {
+      "label": "ps-first",
+      "computeMs": 1365.9883220000193,
+      "saveColdMs": 11377.228421999986,
+      "bytes": 29891334
+    },
+    {
+      "label": "ps-mid",
+      "computeMs": 1419.6966930000053,
+      "saveColdMs": 12019.155679999996,
+      "bytes": 29975080
+    },
+    {
+      "label": "ps-complete",
+      "computeMs": 2954.262161999999,
+      "saveColdMs": 9899.833891999995,
+      "bytes": 30019690
+    }
+  ]
+}

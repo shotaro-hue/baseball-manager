@@ -77,7 +77,7 @@ export function annualSpecialScheduleEvidence(world) {
       || ![g.score?.ce,g.score?.pa].every(n => Number.isSafeInteger(n) && n >= 0)))
     throw Error('正式オールスターの日程・選出・結果を確認できません。');
   const selected=[...result.rosters.ce,...result.rosters.pa];
-  if(new Set(selected.map(p=>p.id)).size!==selected.length || result.rosters.ce.some(p=>p.allStarLeague!=='セ') || result.rosters.pa.some(p=>p.allStarLeague!=='パ'))
+  if(result.rosters.ce.length!==29 || result.rosters.pa.length!==29 || [result.gameResult.game1.mvp,result.gameResult.game2.mvp].some(p=>p&&!selected.some(s=>s.id===p.id)) || new Set(selected.map(p=>p.id)).size!==selected.length || result.rosters.ce.some(p=>p.allStarLeague!=='セ') || result.rosters.pa.some(p=>p.allStarLeague!=='パ'))
     throw Error('正式オールスターの選出が重複しています。');
   const dates = entries.map(d => `${world.year}-${String(d.date.month).padStart(2,'0')}-${String(d.date.day).padStart(2,'0')}`);
   dates.forEach(d => parseContractDate(d));
@@ -93,6 +93,7 @@ export function validateAnnualSpecialSchedule(base, next) {
   const selected = new Set(!base.allStarDone && next.allStarDone
     ? [...next.allStarResult.rosters.ce,...next.allStarResult.rosters.pa].map(p=>p.id) : []);
   const previous = new Map(base.teams.flatMap(t=>[...t.players,...t.farm]).map(p=>[p.id,p]));
+  if([...selected].some(id=>!previous.has(id)))throw Error('オールスターの選出に所属しない選手が含まれています。');
   if ((base.allStarDone || !next.allStarDone) && (Boolean(base.allStarDone)!==Boolean(next.allStarDone) || JSON.stringify(base.allStarResult ?? null) !== JSON.stringify(next.allStarResult ?? null)))
     throw Error('保存済みオールスター結果が変更されています。');
   for (const t of next.teams) for (const p of [...t.players,...t.farm]) {
