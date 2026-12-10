@@ -40,6 +40,14 @@ it('formally saves an in-progress series and cold-loads it',async()=>{
  act(()=>expect(gs.hydrateSavedWorld(first,{sessionToken:gs.getProgressSessionToken(),progressToken:gs.getProgressToken()})).toBe(true));
  expect(gs.offseasonPlan).toEqual(first.offseasonPlan);
 });
+it.each(['休養だけでは開催できません。編成を確認してください。','12月1日以降の開催・延期は未対応です。'])('keeps the calculation stop reason without claiming a storage failure: %s',async message=>{
+ const raw=rows.get('baseball_manager_v1');
+ expect(await commit(async()=>{throw Error(message);})).toMatchObject({ok:false,reason:'economy_command_invalid',error:message});
+ expect(rows.get('baseball_manager_v1')).toBe(raw);
+ expect(gs.saveResult?.ok).not.toBe(false);
+ expect(gs.offseasonPlan.playoff.cs1_se.games).toHaveLength(0);
+ expect((await loadGame()).offseasonPlan).toEqual(base.offseasonPlan);
+});
 it('continues the next operation from a saved and cold-loaded series',async()=>{
  const first=await loadGame();expect(first.offseasonPlan.playoff.cs1_se.games).toHaveLength(1);
  expect((await commit()).ok).toBe(true);const next=await loadGame();

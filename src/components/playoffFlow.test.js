@@ -103,3 +103,13 @@ it('uses the formal annual callback without publishing a legacy team or playoff 
  expect(advance).toHaveBeenCalledWith(1);expect(setTeams).not.toHaveBeenCalled();expect(setPlayoff).not.toHaveBeenCalled();
  expect(text(view.root.findByProps({role:'status'}))).toContain('正式保存済み');
 });
+
+it('keeps the formal refusal reason and roster action visible on the unchanged series',async()=>{
+ const message='休養だけでは開催できません。編成を確認してください。',onRoster=vi.fn();
+ const advance=vi.fn(async()=>({ok:false,message})),p=initPlayoff(teams);
+ act(()=>{view=create(React.createElement(PlayoffScreen,{playoff:p,teams,myId:0,year:2026,onAdvance:advance,onRoster}));});
+ await act(async()=>button(view,'次の1試合を進める').props.onClick());
+ expect(text(view.root.findByProps({role:'status'}))).toContain(message);
+ act(()=>button(view,'編成を見直す').props.onClick());expect(onRoster).toHaveBeenCalledTimes(1);
+ expect(p.cs1_se.games).toHaveLength(0);
+});

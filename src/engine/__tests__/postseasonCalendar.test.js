@@ -45,6 +45,12 @@ it('permits November 30 but refuses a December 1 postponement with an actionable
  expect(s.games).toHaveLength(0);
 });
 
+it.each([{1:1_000_000},{1:Number.MAX_SAFE_INTEGER},{1:Number.MAX_SAFE_INTEGER,2:Number.MAX_SAFE_INTEGER}])('rejects enormous/overflowed postponements before iterating dates: %j',delayDays=>{
+ const s={...playoff.createSeries(teams[0],teams[6],'japan'),startDate:'2026-10-15',delayDays};
+ expect(()=>playoffGameDate(s,2)).toThrow(/12月1日/);
+ expect(s.games).toHaveLength(0);
+});
+
 describe('dated postseason from real official schedule', () => {
   it('anchors on official 143 instead of the trailing July All-Star entries', () => {
     const p = start();

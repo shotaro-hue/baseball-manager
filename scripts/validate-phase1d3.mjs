@@ -1,6 +1,7 @@
 // Optional real-roster acceptance. Product producer and formal CAS; no raw game CLI.
 import { createServer } from 'vite';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, rename } from 'node:fs/promises';
+import { serialize, deserialize } from 'node:v8';
 import { isDeepStrictEqual } from 'node:util';
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb';
 const out=process.argv[2]??'/tmp/phase1d3';await mkdir(out,{recursive:true});
@@ -14,8 +15,20 @@ try {
  const {createBattedBallReceiptRun,readBattedBallReceipt}=await server.ssrLoadModule('/src/engine/battedBallReceipts.js');
  const {openOffseasonRequest,reduceOpenOffseasonRequest}=await server.ssrLoadModule('/src/engine/annualOpenOffseason.js');
  const {matchHistoryForSave}=await server.ssrLoadModule('/src/engine/matchHistory.js');
+ const {openBaseballManagerDb}=await server.ssrLoadModule('/src/engine/baseballManagerDb.js');
  if(process.argv[3] && process.argv[3]!=='--lifecycle')throw Error('Generate from initial rosters; JSON-only imports omit archive DB resources.');
- let w=initialWorld(20261129);const pendingRuns=[];
+ let resume;
+ if(process.env.PHASE1D3_RESUME_STORAGE) {
+  const dump=deserialize(await readFile(process.env.PHASE1D3_RESUME_STORAGE)),db=await openBaseballManagerDb();
+  for(const [name,s] of Object.entries(dump.stores))await new Promise((resolve,reject)=>{
+   const tx=db.transaction(name,'readwrite'),store=tx.objectStore(name);
+   s.values.forEach((v,i)=>store.keyPath?store.put(v):store.put(v,s.keys[i]));
+   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+  });
+  db.close();for(const [k,v] of dump.storage)rows.set(k,v);resume=dump.lifecycle;
+ }
+ let w=resume?await loadGame():initialWorld(20261129);if(!w)throw Error('checkpoint cold load failed');
+ const pendingRuns=[];
  const timings=[],start=performance.now();let current={world:w,sessionToken:1,progressToken:1};
  const commit=async(candidate,resources={})=>{
   const b=current.world;
@@ -29,6 +42,14 @@ try {
   if(!isDeepStrictEqual(matchHistoryForSave(cold),matchHistoryForSave(candidate)))throw Error('cold history differs');
   if(cold.battedBallReceipt && (await readBattedBallReceipt(cold.battedBallReceipt)).status==='incomplete')throw Error('cold archive incomplete');
   current={...current,world:cold};return cold;
+ };
+ const checkpoint=async(lifecycle)=>{
+  const db=await openBaseballManagerDb(),dump={storage:[...rows],stores:{},lifecycle};
+  for(const name of db.objectStoreNames)dump.stores[name]=await new Promise((resolve,reject)=>{
+   const tx=db.transaction(name,'readonly'),s=tx.objectStore(name),values=s.getAll(),keys=s.getAllKeys();
+   tx.oncomplete=()=>resolve({keys:keys.result,values:values.result});tx.onerror=()=>reject(tx.error);
+  });
+  db.close();await writeFile(`${out}/checkpoint.tmp`,serialize(dump));await rename(`${out}/checkpoint.tmp`,`${out}/checkpoint.bin`);
  };
  async function play(count,persist=false,label='') {
   const b=w,request=annualGameRequest(b,count),t=performance.now();
@@ -45,6 +66,7 @@ try {
   return r;
  }
  const trigger=w.allStarTriggerDay;
+ if(!resume) {
  while(w.gameDay<trigger)await play(Math.min(11,trigger-w.gameDay));
  if(!(await saveGame(w)).ok)throw Error('initial boundary save failed');
  w=await loadGame();current={...current,world:w};await writeFile(`${out}/before.json`,JSON.stringify(w));
@@ -62,10 +84,11 @@ try {
  while(!w.offseasonPlan.playoff.champion)await play(40,true,'ps-complete');
  const reduced=reduceOpenOffseasonRequest(w,openOffseasonRequest(w));if(!reduced.ok)throw Error(reduced.error);
  w=await commit(reduced.world);await writeFile(`${out}/offseason.json`,JSON.stringify(w));
+ }
  let lifecycle;
  if(process.argv[3]==='--lifecycle') {
   const {validateLifecycle}=await import('./phase1d3-lifecycle.mjs');
-  ({world:w,report:lifecycle}=await validateLifecycle({server,world:w,commit,out}));
+  ({world:w,report:lifecycle}=await validateLifecycle({server,world:w,commit,out,checkpoint,resume}));
  }
  const archive=await readBattedBallReceipt(w.battedBallReceipt);
  const summary={archive,trigger,gameDay:w.gameDay,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,

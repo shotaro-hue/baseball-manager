@@ -170,6 +170,15 @@ it('does not claim a boundary result was saved when formal publication fails', a
  expect(h.commit).toHaveBeenCalledTimes(1);
 });
 
+it('keeps a refused PS calculation on the series screen with its reason and no saved-result claim',async()=>{
+ const message='休養だけでは開催できません。編成を確認してください。';
+ const commit=vi.fn(async()=>({ok:false,reason:'economy_command_invalid',error:message}));
+ const h=setup({...initialWorld(20261129),gameDay:144,commitAnnualGameRequest:commit});
+ let r;await act(async()=>{r=await api.advanceAnnualPostseason(1);});
+ expect(r).toEqual({ok:false,message});expect(h.gs.setScreen).not.toHaveBeenCalled();
+ expect(h.gs.notify).toHaveBeenCalledWith(message,'warn');expect(workers).toHaveLength(0);
+});
+
 it('calculates the formerly blocked special boundary through the formal Worker', () => {
  const world=initialWorld(20261129);world.gameDay=world.allStarTriggerDay-1;
  world.teams.forEach(t=>{t.wins=world.gameDay-1;t.losses=0;t.draws=0;});

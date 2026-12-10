@@ -4,6 +4,7 @@ import { economyClockFor } from './economyCalendar';
 
 const STAGES = { cs1_se: 'first', cs1_pa: 'first', cs2_se: 'final', cs2_pa: 'final', jpSeries: 'japan' };
 const fail = () => { throw new Error('ポストシーズンの日付・保存履歴を確認してください。'); };
+const offseasonLimit = () => { throw new Error('12月1日以降のポストシーズン開催・延期は未対応です。編成を確認してください。進行を確定せず、正式セーブを保持しています。'); };
 
 // A civil calendar policy, independent of simulation order, timezone and RNG.
 export function plusPostseasonDays(date, count) {
@@ -25,8 +26,7 @@ function calendarYear(calendar) {
 
 function beforeOffseason(date, year) {
   const parsed = parseContractDate(date);
-  if (parsed.year !== year || parsed.month >= 12)
-    throw new Error('12月1日以降のポストシーズン開催・延期は未対応です。編成を確認してください。進行を確定せず、正式セーブを保持しています。');
+  if (parsed.year !== year || parsed.month >= 12) offseasonLimit();
   return date;
 }
 
@@ -46,8 +46,11 @@ export function playoffGameDate(series, number) {
   const restDays = series.kind === 'japan' ? [2, 5, 8].filter(n => number > n).length : 0;
   const delays = Object.entries(series.delayDays ?? {});
   if (delays.some(([n,d]) => !/^[1-9]\d*$/.test(n) || Number(n)>limit || !Number.isSafeInteger(d) || d<1)) fail();
-  return beforeOffseason(plusPostseasonDays(series.startDate, number - 1 + restDays
-    + delays.filter(([n])=>Number(n)<=number).reduce((sum,[,d])=>sum+d,0)), year);
+  const offset = number - 1 + restDays + delays.filter(([n])=>Number(n)<=number).reduce((sum,[,d])=>sum+d,0);
+  // Every playable date is before December in this same year. Reject enormous
+  // corrupt delays before civil-day iteration, including overflow of their sum.
+  if (!Number.isSafeInteger(offset) || offset > 366) offseasonLimit();
+  return beforeOffseason(plusPostseasonDays(series.startDate, offset), year);
 }
 
 export function createPostseasonCalendar({ year, schedule }) {
