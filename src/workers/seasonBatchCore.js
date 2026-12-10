@@ -234,7 +234,7 @@ function tryCpuForeignFaInBatch(teamsArr, currentGameDay, pool, snapshot) {
   };
 }
 
-function applyAllStarSelections(baseTeams, rosters) {
+export function applyAllStarSelections(baseTeams, rosters) {
   const pickedIds = new Set([...(rosters?.ce || []), ...(rosters?.pa || [])].map((player) => player.id));
   return baseTeams.map((team) => ({
     ...team,
@@ -246,7 +246,7 @@ function applyAllStarSelections(baseTeams, rosters) {
   }));
 }
 
-function buildAllStarNewsItems(asResult, dayLabel, year) {
+export function buildAllStarNewsItems(asResult, dayLabel, year) {
   if (!asResult) return [];
   return [
     {
@@ -500,6 +500,7 @@ export function simulateSeasonBatch({
   snapshot,
   count,
   autoManageMyTeam = false,
+  processAllStar = true,
   onProgress,
   onArchiveChunk,
   archiveRunId,
@@ -743,7 +744,7 @@ export function simulateSeasonBatch({
     const tradeMail = economyMode === 'annual' ? null : tryGenerateCpuOfferInBatch(newTeams, newDay, pendingTradeCountBase + batchTradeMails.length, state);
     if (tradeMail) batchTradeMails.push(tradeMail);
 
-    if (!allStarDoneLocal && newDay === state.allStarTriggerDay) {
+    if (processAllStar && !allStarDoneLocal && newDay === state.allStarTriggerDay) {
       const rosters = selectAllStars(newTeams);
       const gameResult = runAllStarGame(rosters, state.year);
       newTeams = applyAllStarSelections(newTeams, rosters);

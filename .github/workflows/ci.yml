@@ -40,6 +40,10 @@ jobs:
         suite:
           # CI #470 hit the 30-minute job cap after 132/132 and 131/132 successes.
           # Split the same management cases; keep assertions, workers and timeouts.
+          # New formal annual boundaries have their own workload; all previous
+          # suites, assertions, browser coverage and time budgets remain intact.
+          - name: annual-formal-progression
+            files: annual-formal-progression.spec.js
           - name: annual-and-extended
             files: annual-journey.spec.js batch-100.spec.js batch.spec.js contract-renewal.spec.js game.spec.js hub.spec.js tactical-actions.spec.js title.spec.js ui-foundation.spec.js
           - name: initialization-and-progression

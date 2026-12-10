@@ -78,6 +78,7 @@ export function BatchResultScreen({
   batchMeta,
   myTeam,
   onEnd,
+  onViewAllStar,
   onReviewRoster,
   onViewDetail,
   isBatchProcessing: isBatchProcessingProp,
@@ -152,7 +153,8 @@ export function BatchResultScreen({
     : saveResult?.ok === true ? 'success' : 'neutral';
   return <main className="app batch-result" data-ds="batch-shell"><div className="batch-container">
     <header className="batch-heading"><p>{myTeam?.name || myTeam?.short || '自球団'}</p>
-      <h1>{summary.totalGames}試合の結果</h1><p>結果を振り返り、次の試合に向けて編成を見直す。</p></header>
+      <h1>{summary.totalGames}試合の結果</h1>
+      {batchMeta?.specialSchedule && <p>オールスター {batchMeta.specialSchedule.dates.join("・")} と休養日を通過。次は通常公式戦です。</p>}<p>結果を振り返り、次の試合に向けて編成を見直す。</p></header>
     <section className="batch-summary" aria-label="まとめシムの概要">
       <p>第{summary.startGameNo ?? '—'}〜第{summary.endGameNo ?? '—'}戦 / この期間の結果</p>
       <strong>{summary.wins}勝 {summary.losses}敗 {summary.draws}分</strong>
@@ -163,7 +165,8 @@ export function BatchResultScreen({
       {isBatchProcessing && <StateLabel tone="processing">結果を整理中...</StateLabel>}
       <p>結果の集計と保存は別の処理です。保存・再試行はホームで確認できます。</p></div>
     <div className="batch-actions">{onReviewRoster && <Button onClick={onReviewRoster}>編成を見直す</Button>}
-      <Button variant="secondary" onClick={onEnd}>ホームへ戻る</Button></div>
+      <Button variant="secondary" onClick={onEnd}>ホームへ戻る</Button>
+      {onViewAllStar && <Button variant="secondary" onClick={onViewAllStar}>オールスター結果を見る</Button>}</div>
     {tired.length > 0 && <p className="batch-warning">現在の一軍に疲労・負傷のある選手が{tired.length}人。編成で状態を確認してください。</p>}
     <div className="batch-grid">
       <Section title="試合別の結果" className="batch-results">

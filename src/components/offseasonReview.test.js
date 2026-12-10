@@ -112,3 +112,12 @@ it('release helper prunes roster references and preserves budget, farm and histo
   expect(released.players.map(p => p.id)).toEqual([1]); expect(released.lineup).toEqual([1]); expect(released.rotation).toEqual([]);
   expect(released.budget).toBe(10000); expect(released.farm).toHaveLength(1); expect(released.popularity).toBe(45); expect(released.history[0]).toMatchObject({ id: 0, exitYear: 2026, exitReason: '戦力外' });
 });
+it('offers the formal opening operation before annual retirement and growth',async()=>{
+ const w=offseasonPostingWorld();w.contractEconomy.clock.phase='season';
+ const open=vi.fn(async()=>true);
+ const ui=setup(RetirePhaseScreen,{...w,annualWorld:w,onOpenOffseason:open});
+ expect(text(ui.view.root)).toContain('日本シリーズが終了しました');
+ await act(async()=>ui.button('閉幕と翌年度予算を保存してオフを開始').props.onClick());
+ expect(open).toHaveBeenCalledTimes(1);
+ expect(ui.button('引退予約を確定して希望を確認する').props.disabled).toBe(true);
+});

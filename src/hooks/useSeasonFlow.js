@@ -436,13 +436,18 @@ export function useSeasonFlow(gs) {
         return { ...result, archiveResource: archiveRun };
       }, session);
       if (!saved.ok) {
-        if (mountedRef.current && session === gs.getProgressSessionToken()) setScreen('hub');
-        notify(saved.reason === 'economy_adoption_required'
+        const message = saved.reason === 'economy_adoption_required'
           ? '試合は保存済みです。保存の復旧操作または再読込で再開してください。再計算は行いません。'
-          : saved.error ?? '正式試合を保存できませんでした。元の確定状態を保持しています。', 'warn');
-        return;
+          : saved.error ?? '正式試合を保存できませんでした。元の確定状態を保持しています。';
+        // A pre-publication PS refusal belongs on the existing series screen,
+        // where its reason and the roster action remain visible after the toast.
+        const stopped = request.startGameDay === SEASON_GAMES+1 && saved.reason === 'economy_command_invalid';
+        if (mountedRef.current && session === gs.getProgressSessionToken() && !stopped) setScreen('hub');
+        notify(message, 'warn');
+        return {ok:false,message};
       }
       if (!mountedRef.current || session !== gs.getProgressSessionToken()) return;
+      if (request.startGameDay === SEASON_GAMES+1) { setScreen('playoff'); return {ok:true,message:result.message?.replace('進行は正式保存後に確定します。','進行は正式保存済みです。')}; }
       if (single) { setGameResult(result.userGameResult); setScreen('result'); }
       else {
         setBatchResults(result.batchResults); setBatchMeta(result.batchMeta);
@@ -1317,7 +1322,7 @@ export function useSeasonFlow(gs) {
     gameMode, setGameMode,
     batchResults, setBatchResults,
     batchMeta, setBatchMeta, batchContext,
-    playoff, setPlayoff,
+    playoff, setPlayoff, advanceAnnualPostseason: count => runAnnualGames(count, false),
     batchProgress,
     handleStartGame,
     handleModeSelect,

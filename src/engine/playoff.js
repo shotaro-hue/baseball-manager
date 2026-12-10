@@ -1,5 +1,5 @@
 import { rankLeague, teamWinRate } from './standings';
-import { createPostseasonCalendar, playoffGameDate, postseasonStartDate, validatePlayoffCalendar } from './postseasonCalendar';
+import { createPostseasonCalendar, playoffGameDate, postseasonStartDate, postseasonSeriesStartDate, validatePlayoffCalendar } from './postseasonCalendar';
 
 export const PLAYOFF_ORDER = ['cs1_se', 'cs1_pa', 'cs2_se', 'cs2_pa', 'jpSeries'];
 // Freeze season records; never duplicate full player logs in saves.
@@ -22,9 +22,9 @@ export function createSeries(top, challenger, kind, year = 2026) {
   };
 }
 
-export function initPlayoff(teams, { year = 2026, schedule, ...context } = {}) {
+export function initPlayoff(teams, { year = 2026, schedule, chronological = false, ...context } = {}) {
   const se = rankLeague(teams, 'セ', context), pa = rankLeague(teams, 'パ', context);
-  const calendar = schedule === undefined ? null : createPostseasonCalendar({ year, schedule });
+  const calendar = schedule === undefined ? null : { ...createPostseasonCalendar({ year, schedule }), ...(chronological ? { progression: 'date' } : {}) };
   const datedSeries = (top, challenger) => ({ ...createSeries(top, challenger, 'first', year),
     ...(calendar ? { startDate: postseasonStartDate(calendar, 'first') } : {}) });
   return {
@@ -79,6 +79,17 @@ export function advancePlayoff(playoff, year = playoff.year ?? 2026) {
   const next = { ...playoff, year };
   const makeSeries = (top, challenger, kind) => ({ ...createSeries(top, challenger, kind, year),
     ...(next.calendar ? { startDate: postseasonStartDate(next.calendar, kind) } : {}) });
+  if (next.calendar?.progression === 'date') {
+    for (const [key,top,previous] of [['cs2_se',next.se1,'cs1_se'],['cs2_pa',next.pa1,'cs1_pa']]) {
+      const p=next[previous];
+      if (!next[key] && p.done) next[key]={ ...createSeries(top,p.teams[p.winner],'final',year),startDate:postseasonSeriesStartDate(next,key) };
+    }
+    if (!next.jpSeries && next.cs2_se?.done && next.cs2_pa?.done) next.jpSeries={
+      ...createSeries(next.cs2_se.teams[next.cs2_se.winner],next.cs2_pa.teams[next.cs2_pa.winner],'japan',year),
+      startDate:postseasonSeriesStartDate(next,'jpSeries') };
+    const active=PLAYOFF_ORDER.filter(k=>next[k]&&!next[k].done).sort((a,b)=>nextPlayoffFixture(next[a]).date.localeCompare(nextPlayoffFixture(next[b]).date));
+    return active.length ? { ...next,phase:active[0] } : { ...next,phase:'champion',champion:next.jpSeries.teams[next.jpSeries.winner] };
+  }
   for (const key of PLAYOFF_ORDER) {
     if (key === 'cs2_se' && !next[key] && next.cs1_se?.done)
       next[key] = makeSeries(next.se1, next.cs1_se.teams[next.cs1_se.winner], 'final');
@@ -125,7 +136,7 @@ export function validatePlayoffResults(playoff, context = {}) {
     const series = playoff[key];
     if (!series) continue;
     if (!Array.isArray(series.teams) || series.teams.length !== 2) fail();
-    let replay = { ...createSeries(...series.teams, series.kind, playoff.year), startDate: series.startDate };
+    let replay = { ...createSeries(...series.teams, series.kind, playoff.year), startDate: series.startDate, ...(series.delayDays ? {delayDays:series.delayDays} : {}) };
     for (const game of series.games) {
       if (replay.done || !Array.isArray(game.scores) || game.scores.length !== 2
         || game.scores.some(n => !Number.isSafeInteger(n) || n < 0)) fail();

@@ -772,7 +772,11 @@ export function useGameState() {
     if (!Number.isSafeInteger(sessionToken) || typeof calculate !== 'function')
       return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });
     return commitEconomyOperation(request, async (base, command) => {
-      const candidate = await calculate(base, command);
+      let candidate;
+      try { candidate = await calculate(base, command); }
+      // No publication was attempted. Keep domain/Worker stop reasons visible
+      // without turning a roster/calendar refusal into a storage failure.
+      catch (error) { return { ok: false, error: error?.message || '試合候補を計算できませんでした。正式セーブを保持しています。' }; }
       try { const { validateAnnualGameCandidate } = await import('../engine/annualGameProgress'); validateAnnualGameCandidate(base, command, candidate); }
       catch (error) { await candidate?.archiveResource?.discard(); throw error; }
       return { ok: true, world: candidate.nextState, replayed: false, archiveRun: candidate.archiveResource,

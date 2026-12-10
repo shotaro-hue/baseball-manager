@@ -208,7 +208,7 @@ function buildResultScreenDetails(gsResult, myTeam, oppTeam, teams = []) {
   };
 }
 
-export function ResultScreen({ gsResult, myTeam, oppTeam, teams = [], gameDay, onNext, nextLabel = 'ハブに戻る', isPostGameProcessing: isPostGameProcessingProp }) {
+export function ResultScreen({ gsResult, myTeam, oppTeam, teams = [], gameDay, onNext, nextLabel = 'ハブに戻る', onViewAllStar, isPostGameProcessing: isPostGameProcessingProp }) {
   const safeResult = useMemo(() => normalizeResult(gsResult), [gsResult]);
   const safeMyTeam = useMemo(() => normalizeTeam(myTeam, { ...UNKNOWN_TEAM, name: '自チーム', short: 'MY', emoji: '🏟️', color: 'var(--gold)' }), [myTeam]);
   // Result payloads retain the pre-game opponent snapshot. AVG is explicitly
@@ -408,6 +408,7 @@ export function ResultScreen({ gsResult, myTeam, oppTeam, teams = [], gameDay, o
         {isPostGameProcessing && <div className="result-processing">
           <StateLabel tone="processing">試合詳細を整理中...</StateLabel><span>戻る操作は先に行えます</span>
         </div>}
+        {onViewAllStar && <Button onClick={onViewAllStar}>オールスター結果を見る</Button>}
         <Button className="result-return" onClick={onNext}>{nextLabel}</Button>
       </div>
     </main>

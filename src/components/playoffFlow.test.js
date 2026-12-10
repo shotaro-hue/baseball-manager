@@ -96,3 +96,20 @@ it('records the championship, mail and trust change only once on a double tap', 
   expect(screen).toHaveBeenCalledWith('retire_phase');
   expect(setPlan.mock.calls[0][0]({ stage: 'postseason' })).toMatchObject({ resumeScreen: 'retire_phase' });
 });
+it('uses the formal annual callback without publishing a legacy team or playoff update', async()=>{
+ const advance=vi.fn(async()=>({ok:true,message:'進行は正式保存済みです。'})),setTeams=vi.fn(),setPlayoff=vi.fn();
+ act(()=>{view=create(React.createElement(PlayoffScreen,{playoff:initPlayoff(teams),teams,myId:0,year:2026,onAdvance:advance,setTeams,setPlayoff}));});
+ await act(async()=>button(view,'次の1試合を進める').props.onClick());
+ expect(advance).toHaveBeenCalledWith(1);expect(setTeams).not.toHaveBeenCalled();expect(setPlayoff).not.toHaveBeenCalled();
+ expect(text(view.root.findByProps({role:'status'}))).toContain('正式保存済み');
+});
+
+it('keeps the formal refusal reason and roster action visible on the unchanged series',async()=>{
+ const message='休養だけでは開催できません。編成を確認してください。',onRoster=vi.fn();
+ const advance=vi.fn(async()=>({ok:false,message})),p=initPlayoff(teams);
+ act(()=>{view=create(React.createElement(PlayoffScreen,{playoff:p,teams,myId:0,year:2026,onAdvance:advance,onRoster}));});
+ await act(async()=>button(view,'次の1試合を進める').props.onClick());
+ expect(text(view.root.findByProps({role:'status'}))).toContain(message);
+ act(()=>button(view,'編成を見直す').props.onClick());expect(onRoster).toHaveBeenCalledTimes(1);
+ expect(p.cs1_se.games).toHaveLength(0);
+});

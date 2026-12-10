@@ -159,6 +159,8 @@ export default function HubShell({ state, flows, app }) {
             </button>
           )}
           <HubHeader
+            annualClock={gs.contractEconomy?.mode === 'annual' ? gs.contractEconomy.clock : undefined}
+            postseason={gs.contractEconomy?.cycle?.stage === 'postseason'}
             myTeam={myTeam}
             year={year}
             gameDay={gameDay}

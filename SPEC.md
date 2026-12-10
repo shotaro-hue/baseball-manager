@@ -1,5 +1,11 @@
 # Baseball Manager 2025 — 仕様書
 
+> PR #580追加確認: PSの延期は同じ合法編成処理で負傷回復だけにより開催可能になる場合に限る。無関係な負傷と登録不備・恒常不足・システム例外を区別する。12/1以降の未対応境界では理由を示して正式セーブを保持する。[調査・検証](./docs/validation/phase1d3-annual-progression/review-followup.md)。通常不成立の仕様Aはユーザー判断で保留。
+
+> OB年度別成績: 退団時スナップショットのレギュラー/PS成績は記録済みの退団年へ結合し、年度変更後の現在年へ重複追加しない。有効な退団年のない旧データは従来の表示年を使用する。球歴・保存形式は変更しない。
+
+> Phase 1-D-3: 内部annualのAS/休養日→最終公式戦→日付順CS/日本シリーズの途中保存・再開→正式オフ開始を共通Worker/CASへ接続。新annualのPS計画だけ日付順を使用し旧PS順序は維持。通常公式戦の不成立スコア・双方不能・収支は未定義のため確認待ち、安全停止を維持し工程全体の完成とはしない。[仕様判断・接続・検証](./docs/validation/phase1d3-annual-progression/README.md)。
+
 > Phase 1-D-2: 内部annualの通常自動/単日/まとめは共通producerから全球団/二軍/収支/日次回答/CPU間正式tradeを候補化し、既存barrier/CAS保存成功後だけ採用する。7/31と8/1は既存更改・獲得resolverを日付順に共有。特別日程/最終公式戦前・戦術・全委任は未接続として停止する。schema1/DB5・一般公開OFF。[接続・受入・限界](./docs/validation/phase1d-formal-games/README.md)。
 
 

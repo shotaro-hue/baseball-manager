@@ -64,17 +64,22 @@ import { renewalRequest, reduceRenewalRequest } from '../renewalDecisions';
 it('aggregates only completed games when the safe schedule ceiling stops a season request', () => {
   vi.spyOn(playerRules, 'checkForInjuries').mockReturnValue([]);
   vi.spyOn(scheduleRules, 'calcAllStarTriggerDay').mockReturnValue(4);
-  const r = play(world, 143);
-  expect(r.gameProgress).toEqual({ requestedCount: 143, executableCount: 2, completedCount: 2, stopReason: 'all-star' });
+  const w = structuredClone(world);
+  w.schedule[4].date = { month: 7, day: 13 };
+  w.schedule[5].date = { month: 7, day: 18 };
+  const r = play(w, 143);
+  expect(r.gameProgress).toEqual({ requestedCount: 143, executableCount: 4, completedCount: 4, stopReason: 'all-star' });
   expect(r.stoppedAtBoundary).toBe(true);
-  expect(r.batchResults.map(g => g.gameNo)).toEqual([1, 2]);
-  const a = play(world, 1), b = play(a.nextState, 1);
+  expect(r.batchResults.map(g => g.gameNo)).toEqual([1, 2, 3, 4]);
+  const a = play(w, 2), b = play(a.nextState, 2);
+  expect(r.nextState.allStarDone).toBe(true);
+  expect(r.batchMeta.specialSchedule.dates).toEqual(['2026-07-15','2026-07-16']);
   expect(r.batchMeta.injuries).toEqual([...a.batchMeta.injuries, ...b.batchMeta.injuries]);
   expect(r.batchMeta.cpuHighlights).toEqual([...a.batchMeta.cpuHighlights, ...b.batchMeta.cpuHighlights].slice(0, 8));
   expect(r.nextState.teams).toEqual(b.nextState.teams);
 });
 
-it('stops before the final regular game and reports the distinct unconnected boundary', () => {
+it('executes the final regular game and saves a dated postseason plan', () => {
   // Synthetic progress fixture isolates the final-round boundary; real-roster
   // opening/candidate and save equivalence are covered separately above.
   const w = structuredClone(world);
@@ -83,9 +88,10 @@ it('stops before the final regular game and reports the distinct unconnected bou
   delete w.farmCompetition; delete w.farmCompetitionVersion;
   w.contractEconomy.clock = economyClockFor({ season: w.year, phase: 'season', schedule: w.schedule, gameDay: w.gameDay });
   const r = play(w, 5);
-  expect(r.gameProgress).toEqual({ requestedCount: 5, executableCount: 2, completedCount: 2, stopReason: 'final-regular-game' });
-  expect(r.nextState.gameDay).toBe(143);
-  expect(r.nextState.gameResultsMap[143]).toBeUndefined();
+  expect(r.gameProgress).toEqual({ requestedCount: 5, executableCount: 3, completedCount: 3, stopReason: 'regular-season-complete' });
+  expect(r.nextState.gameDay).toBe(144);
+  expect(r.nextState.gameResultsMap[143]).toBeTruthy();
+  expect(r.nextState.offseasonPlan.playoff.calendar.progression).toBe('date');
 });
 
 it('stops on a delivered contract reply, preserving only the completed period', () => {

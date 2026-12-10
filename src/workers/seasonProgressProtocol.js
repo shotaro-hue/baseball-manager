@@ -26,7 +26,7 @@ function inspectProtocol(protocol) {
     || (protocol.economyMode === 'annual' ? !validId(protocol.epoch) : protocol.epoch !== null)
     || !counter(protocol.baseRevision) || !counter(protocol.sessionToken)
     || !Number.isSafeInteger(protocol.year) || protocol.year < 1 || protocol.year > 9999
-    || !Number.isSafeInteger(protocol.startGameDay) || protocol.startGameDay < 1 || protocol.startGameDay > SEASON_GAMES
+    || !Number.isSafeInteger(protocol.startGameDay) || protocol.startGameDay < 1 || protocol.startGameDay > SEASON_GAMES + (protocol.economyMode === 'annual' ? 1 : 0)
     || !(validId(protocol.myId) || counter(protocol.myId)))
     throw new Error('試合進行の識別情報を確認できません。画面を戻してやり直してください。');
 }
