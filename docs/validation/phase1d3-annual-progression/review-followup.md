@@ -9,6 +9,7 @@
 - 極大delayDaysは従来もyear=10000の年月日審査で有限拒否されるが、約291万回の不要な同期ループを先行した（独立Node測定259ms）。無限停止の再現とは扱わない。同年度11月末までという既存境界を必ず越えるoffset（366日超/合計の安全整数超過）をループ前に拒否し、正常な許容日程を変えない。
 - **D:** 手動編成の先発未登録＋無関係な二軍負傷、正常準備後のsimulator内RosterValidationErrorの2例で誤延期をRED再現。実試合と同じ合法修復・prepareを再利用し、判定コピーの負傷回復だけで両球団が成立する時に限り延期する。現在の編成が正常ならsimulator例外を再送出する。人/CPU/双方の恒常的な投手不足は休養可能と判定しない。
 - 実画面でWorkerの編成不能理由が共通catchにより失われ「保存失敗」になることもRED再現した。annual試合のcalculate例外だけを既存のreducer不受理へ戻し、書込前の拒否を保存失敗と混同しない。PS画面に理由と既存の「編成を見直す」を残す。書込失敗・publish後の復旧経路は変更しない。
+- **Bの追加画面確認:** PS出場105人の元成績を2027年の正式cold loadで照合した。104人は2026年のcareer generation、ポスティング退団の1人は既存の球団historyに同じ成績を保持する。在籍/FAに残る選手をhistoryで代替せず、所属球団・退団年・PS全compact項目を厳密照合した。履歴喪失ではなかったため保存構造は追加しない。一方、OB画面が退団時snapshotを現在年で成績表へ渡す既存P2を再現した。2026年退団・2027年表示ではPS行が2027年へ誤帰属し、2026年球歴が既にある場合は重複行/通算となる。表示だけ退団年を使用し、年が未設定/不正な旧データの従来fallbackは維持する。
 
 判定コピーは採用しない。実データの負傷回復は既存の日付単位の処理だけが行い、選手・能力・契約・金銭を補填しない。schemaVersion 1 / DB5、公開OFF、旧dated/undated PS・legacy、Worker候補計算/CAS/+1revision/保存後採用/ack/recover/履歴chunkを維持する。
 
@@ -36,6 +37,7 @@ PHASE1D3_FIXTURES=/tmp/phase1d3-fixtures npm run test:e2e -- annual-formal-progr
 
 - DのRED2件→修正後11件成功。C追加を含むPS/暦/Hook保存失敗と復旧/A安全停止37件成功。追加の恒常不足3件と旧PS/画面/Worker境界61件も成功。日本シリーズ第8戦・双方負傷・cold再開の既存回帰を保持する。
 - 計算停止理由のHook RED2件を追加し、修正後Hook/暦26件成功。Chromium390pxで休養保存→cold load→次の休養の日付回復1回、編成不能拒否→正本不変→cold loadを確認。検証用負傷/登録不備を実名簿PSセーブに注入する異常系であり、通常名簿の受入と区別する。
+- OBの実部品回帰はRED2件/旧fallback成功3件→修正後5件成功。保存済み当年球歴あり/なしを両方確認し、既存CareerTableの投球/打撃両表を使用する。Chromiumの正式2027年セーブから「成績→記録・球団史→OB→吉村→ポスト」で修正前の2027年重複を再現し、360/390/1440pxの前後画像・正本不変・保存/coldを確認する。画像とreportは `/tmp/phase1d3-review-year-ui/`、回帰は `npx vitest run src/components/alumniCareerYear.test.js`。最終結果はPRへ記録する。
 - 独立レビューの製品対象 `525fd3de1065e26afb38786da69267d064092de9`：確定P0〜P2指摘なし。診断の非採用・乱数消費なし・旧PS既定動作・既存暦上限を確認。以後の製品変更がある場合は追認する。
 - 過年度archiveのPS内容を直接再審査しない既存制約がある。今回の名簿変化による誤拒否とは別で、新たな過年度改変検知を実装済みとは主張しない。年度境界の既存旧plan一致審査は維持する。
 - 最終HEAD/必須CI/全工程到達結果/性能比較/ブラウザ結果は[PR #580](https://github.com/shotaro-hue/baseball-manager/pull/580)本文を正本とする。Nodeの計算・保存値とブラウザ・実iPhone値を混同しない。既存116件/新annual18件、ブラウザ、CI上限、assertion、retry条件は変更しない。
