@@ -16,6 +16,9 @@ try {
  const {openOffseasonRequest,reduceOpenOffseasonRequest}=await server.ssrLoadModule('/src/engine/annualOpenOffseason.js');
  const {matchHistoryForSave}=await server.ssrLoadModule('/src/engine/matchHistory.js');
  const {openBaseballManagerDb}=await server.ssrLoadModule('/src/engine/baseballManagerDb.js');
+ const {readCareerGeneration}=await server.ssrLoadModule('/src/engine/saveGenerations.js');
+ const {createEmptyCareerLogSummary,getCareerEntryKey}=await server.ssrLoadModule('/src/engine/careerStats.js');
+ const {canonicalNewValidationPlayers}=await import('./phase1d3-lifecycle.mjs');
  if(process.argv[3] && process.argv[3]!=='--lifecycle')throw Error('Generate from initial rosters; JSON-only imports omit archive DB resources.');
  let resume;
  if(process.env.PHASE1D3_RESUME_STORAGE) {
@@ -38,7 +41,21 @@ try {
    }},{dirtyScopes:['matchHistory','seasonHistory','mailbox','news'],...resources});
   if(!r.ok)throw Error(JSON.stringify(r));
   const cold=await loadGame();
-  for(const field of ['teams','contractEconomy','offseasonPlan','seasonHistory','farmCompetition'])if(!isDeepStrictEqual(cold[field],JSON.parse(JSON.stringify(candidate[field])))){await writeFile(`${out}/mismatch-expected-${field}.json`,JSON.stringify(candidate[field]));await writeFile(`${out}/mismatch-cold-${field}.json`,JSON.stringify(cold[field]));throw Error(`cold differs: ${field}`);};
+  const previousIds=new Set([...b.teams.flatMap(t=>[...t.players,...t.farm]),...b.faPool].map(p=>p.id));
+  for(const field of ['teams','faPool','contractEconomy','offseasonPlan','seasonHistory','farmCompetition']) {
+   let expected=JSON.parse(JSON.stringify(candidate[field]));
+   if(field==='teams'&&candidate.year===b.year+1)expected=expected.map(t=>({...t,
+    players:canonicalNewValidationPlayers(t.players,previousIds,createEmptyCareerLogSummary()),
+    farm:canonicalNewValidationPlayers(t.farm,previousIds,createEmptyCareerLogSummary())}));
+   if(!isDeepStrictEqual(cold[field],expected)){await writeFile(`${out}/mismatch-expected-${field}.json`,JSON.stringify(expected));await writeFile(`${out}/mismatch-cold-${field}.json`,JSON.stringify(cold[field]));throw Error(`cold differs: ${field}`);}
+  }
+  if(resources.careerEntries?.length) {
+   const careers=new Map((await readCareerGeneration(cold)).players);
+   for(const {playerId,careerEntry} of resources.careerEntries) {
+    const actual=careers.get(playerId)?.find(e=>getCareerEntryKey(e)===getCareerEntryKey(careerEntry));
+    if(!isDeepStrictEqual(actual,careerEntry))throw Error(`cold career differs: ${playerId}`);
+   }
+  }
   if(!isDeepStrictEqual(matchHistoryForSave(cold),matchHistoryForSave(candidate)))throw Error('cold history differs');
   if(cold.battedBallReceipt && (await readBattedBallReceipt(cold.battedBallReceipt)).status==='incomplete')throw Error('cold archive incomplete');
   current={...current,world:cold};return cold;

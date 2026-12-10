@@ -2,6 +2,16 @@
 // Explicit validation-only GM policy; never rewrites players, money or receipts.
 import { writeFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
+
+// The existing save writer materializes empty career fields for fresh owned
+// players. Only that absent -> empty representation is canonicalized; never
+// erase a previous player's history or any supplied career/statistic value.
+export function canonicalNewValidationPlayers(players,previousIds,emptySummary) {
+ const fields=['careerLog','recentCareerLog','careerLogSummary','trimmedCareerLogSummary'];
+ return players.map(p=>!previousIds.has(p.id)&&fields.every(k=>p[k]===undefined)
+  ? {...p,careerLog:[],recentCareerLog:[],careerLogSummary:{...emptySummary},trimmedCareerLogSummary:{...emptySummary}}:p);
+}
+
 export async function validateLifecycle({server,world,commit,out,checkpoint,resume}) {
  const load=path=>server.ssrLoadModule(`/src/engine/${path}.js`);
  const {nextOffseason}=await server.ssrLoadModule('/scripts/annual-played/path.js');
