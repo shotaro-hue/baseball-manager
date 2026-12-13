@@ -9,7 +9,10 @@ export function regularSeasonProgress(team, scheduledGames = SEASON_GAMES) {
   if (!team || !isCount(scheduledGames) || scheduledGames === 0) return invalid;
   const draws = team.draws === undefined ? 0 : team.draws;
   if (![team.wins, team.losses, draws].every(isCount)) return invalid;
-  const playedGames = team.wins + team.losses + draws;
+  const noContests = team.noContests === undefined ? 0 : team.noContests;
+  if (!isCount(noContests)) return invalid;
+  // Historical API name: consumed scheduled rounds include explicit no-contests.
+  const playedGames = team.wins + team.losses + draws + noContests;
   return { valid: playedGames <= scheduledGames, playedGames,
     remainingGames: Math.max(0, scheduledGames - playedGames) };
 }

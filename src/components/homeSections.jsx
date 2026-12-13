@@ -9,6 +9,8 @@ import HubSimPanel from './hub/HubSimPanel';
 
 const orderedResults = results => [...results].sort((a,b) => (b.gameNo ?? 0)-(a.gameNo ?? 0));
 function Outcome({ result }) {
+  if(result.outcome==='no-contest')return <StateLabel tone="neutral" role="img" aria-label="双方不成立">消</StateLabel>;
+  if(result.outcome==='forfeit')return <StateLabel tone={result.won?'success':'danger'} role="img" aria-label={result.won?'不戦勝':'不戦敗'}>{result.won?'不戦勝':'不戦敗'}</StateLabel>;
   return <StateLabel tone={result.drew ? 'neutral' : result.won ? 'success' : 'danger'} role="img" aria-label={result.drew ? '引分' : result.won ? '勝利' : '敗戦'}>{result.drew ? '分' : result.won ? '勝' : '敗'}</StateLabel>;
 }
 
@@ -69,7 +71,7 @@ export function HomeResults({ recentResults = [], onTabSwitch }) {
   return <Section className="home-results" title="直近の結果">
     {orderedResults(recentResults).slice(0,3).map((result,index)=><button className="home-row" key={result.gameNo ?? index} onClick={()=>onTabSwitch('schedule')}>
       <Outcome result={result}/><span>{result.oppTeam?.short || result.oppTeam?.name || result.oppName || '試合結果'}</span>
-      <strong>{result.score ? `${result.score.my} − ${result.score.opp}` : result.myScore != null ? `${result.myScore} − ${result.oppScore}` : result.drew ? '引分' : result.won ? '勝利' : '敗戦'}</strong><CaretRight size={18}/>
+      <strong>{result.outcome==='no-contest'?'— − —':result.score ? `${result.score.my} − ${result.score.opp}` : result.myScore != null ? `${result.myScore} − ${result.oppScore}` : result.drew ? '引分' : result.won ? '勝利' : '敗戦'}</strong><CaretRight size={18}/>
     </button>)}
     {!recentResults.length && <p className="home-caption">まだ試合がありません</p>}
     <button className="home-link" onClick={()=>onTabSwitch('schedule')}>日程・結果をすべて見る<CaretRight size={18}/></button>

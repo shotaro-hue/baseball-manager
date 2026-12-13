@@ -68,7 +68,7 @@ export function DashboardOverview({
   const winPct = myTeam.wins + myTeam.losses > 0 ? (myTeam.wins / (myTeam.wins + myTeam.losses)).toFixed(3).replace(/^0/, '') : '.000';
   const runDiff = (myTeam.rf ?? 0) - (myTeam.ra ?? 0);
   const recentWins = recentResults.filter(r => r.won).length;
-  const recentLosses = recentResults.filter(r => !r.won && !r.drew).length;
+  const recentLosses = recentResults.filter(r => !r.won && !r.drew && r.outcome!=='no-contest').length;
   const rpg = Number((myTeam.rf ?? 0) / Math.max(1, myTeam.wins + myTeam.losses)) || 0;
   const rapg = Number((myTeam.ra ?? 0) / Math.max(1, myTeam.wins + myTeam.losses)) || 0;
 

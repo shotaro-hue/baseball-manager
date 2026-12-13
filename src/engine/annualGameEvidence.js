@@ -1,3 +1,4 @@
+import {validateRegularResult,outcomeFields} from './unavailableFixture';
 import { calcAllStarTriggerDay } from './scheduleGen';
 import { SEASON_PARAMS, getDefaultParams } from '../data/scheduleParams';
 // Logical corruption checksum, as with the existing spring finance proof.
@@ -16,12 +17,28 @@ export function annualGameEvidenceProof(value) {
   return words.map(n=>n.toString(16).padStart(8,'0')).join('');
 }
 
+export function annualUnplayedProof(world,start,end) {
+  const rows=[];
+  for(let day=start;day<end;day++)for(const pair of world.schedule[day]?.matchups??[]) {
+    const r=world.allTeamResultsMap?.[pair.homeId]?.[day];
+    if(r?.outcome)rows.push([day,pair.homeId,pair.awayId,r.myScore,r.oppScore,outcomeFields(r)]);
+  }
+  return rows.length?annualGameEvidenceProof(rows):undefined;
+}
+
 import { parseContractDate } from './contractCalendar';
 
 // Read-only persisted evidence. No scheduling, simulation, repair or RNG here.
 // Old annual saves have no such receipts and retain their existing validation.
 export function inspectAnnualGameReceipts(world) {
   const e=world.contractEconomy, seen=new Set(), lastBySeason=new Map();
+  for(const t of world.teams) {
+    const rows=Object.values(world.allTeamResultsMap?.[t.id]??{});
+    if(t.noContests!==undefined&&(!Number.isSafeInteger(t.noContests)||t.noContests<0))throw Error('双方不成立の日程消化数が不正です。');
+    if((t.noContests??0)!==rows.filter(r=>r.outcome==='no-contest').length)throw Error('双方不成立の日程消化数が一致しません。');
+    if(t.clubFinance&&(t.clubFinance.unplayedRounds?.some(day=>!world.allTeamResultsMap?.[t.id]?.[day]?.outcome)
+      ||rows.some(r=>r.outcome)&&rows.filter(r=>r.outcome).length!==(t.clubFinance.unplayedRounds?.length??0)))throw Error('未開催の収支計上日程が一致しません。');
+  }
   for(const r of e.cycle.transitionReceipts.filter(r=>r.kind==='annual-games')) {
     const fail=()=>{throw Error('正式試合の進行receipt・保存済み結果が一致しません。');};
     const prev=lastBySeason.get(r.season);
@@ -42,6 +59,7 @@ export function inspectAnnualGameReceipts(world) {
     for(const trade of r.cpuTrades) if(!Number.isInteger(trade.day) || trade.day<r.startGameDay || trade.day>=r.nextGameDay
       || !e.engine.transactions.some(t=>t.id===trade.id)) fail();
     if(r.season===world.year) {
+      if(r.unplayedProof!==annualUnplayedProof(world,r.startGameDay,r.nextGameDay))fail();
       const trigger = calcAllStarTriggerDay(world.schedule, (SEASON_PARAMS[world.year] ?? getDefaultParams(world.year)).allStarSkipDates);
       if (r.startGameDay <= trigger && r.nextGameDay > trigger && !r.specialSchedule) fail();
       if (r.specialSchedule && (r.specialSchedule.kind !== 'all-star'
@@ -50,16 +68,14 @@ export function inspectAnnualGameReceipts(world) {
       if(r.nextGameDay>world.gameDay || r.revision===e.revision && r.statsProof!==annualGameStatsProof(world))fail();
       for(let day=r.startGameDay;day<r.nextGameDay;day++) for(const pair of world.schedule?.[day]?.matchups??[]) {
         const a=world.allTeamResultsMap?.[pair.homeId]?.[day],b=world.allTeamResultsMap?.[pair.awayId]?.[day];
-        if(!a || !b || a.myScore!==b.oppScore || a.oppScore!==b.myScore
-          || a.won!==(a.myScore>a.oppScore) || b.won!==(b.myScore>b.oppScore)
-          || a.drew!==(a.myScore===a.oppScore) || b.drew!==a.drew)fail();
+        validateRegularResult(a,b,pair);
         for(const id of [pair.homeId,pair.awayId]) {
           const t=world.teams.find(t=>t.id===id);
           if(t?.clubFinance && !t.clubFinance.postedRounds.includes(day))fail();
         }
         if([pair.homeId,pair.awayId].includes(world.myId)) {
           const g=world.gameResultsMap?.[day],score=pair.homeId===world.myId?a:b;
-          if(!g || g.myScore!==score.myScore || g.oppScore!==score.oppScore || g.won!==score.won || g.drew!==score.drew)fail();
+          if(!g || g.myScore!==score.myScore || g.oppScore!==score.oppScore || g.won!==score.won || g.drew!==score.drew||JSON.stringify(outcomeFields(g))!==JSON.stringify(outcomeFields(score))||score.outcome&&((g.log??[]).length||(g.inningSummary??[]).length))fail();
         }
       }
     }

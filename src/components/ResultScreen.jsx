@@ -1,3 +1,4 @@
+import { UnplayedResultNotice } from './UnplayedResultNotice';
 import '../mobile-flow.css';
 import './result-screen.css';
 import { Button, StateLabel, DataTableFrame } from './design-system/primitives';
@@ -208,7 +209,7 @@ function buildResultScreenDetails(gsResult, myTeam, oppTeam, teams = []) {
   };
 }
 
-export function ResultScreen({ gsResult, myTeam, oppTeam, teams = [], gameDay, onNext, nextLabel = 'ハブに戻る', onViewAllStar, isPostGameProcessing: isPostGameProcessingProp }) {
+function PlayedResultScreen({ gsResult, myTeam, oppTeam, teams = [], gameDay, onNext, nextLabel = 'ハブに戻る', onViewAllStar, isPostGameProcessing: isPostGameProcessingProp }) {
   const safeResult = useMemo(() => normalizeResult(gsResult), [gsResult]);
   const safeMyTeam = useMemo(() => normalizeTeam(myTeam, { ...UNKNOWN_TEAM, name: '自チーム', short: 'MY', emoji: '🏟️', color: 'var(--gold)' }), [myTeam]);
   // Result payloads retain the pre-game opponent snapshot. AVG is explicitly
@@ -413,4 +414,18 @@ export function ResultScreen({ gsResult, myTeam, oppTeam, teams = [], gameDay, o
       </div>
     </main>
   );
+}
+
+export function ResultScreen(props) {
+  const {gsResult,myTeam,oppTeam,teams=[],onNext,onViewAllStar,nextLabel='ハブに戻る'}=props;
+  if(!gsResult?.outcome)return <PlayedResultScreen {...props}/>;
+  return <main className="app calm-detail detail-result result-screen" data-ds="result-shell"><div className="result-container">
+    <header className="result-heading"><h1>試合結果</h1></header>
+    <section className="result-summary" aria-label="試合の概要"><div className="result-scoreline">
+      <strong title={myTeam?.name}>{myTeam?.short??myTeam?.name}</strong><div className="result-score">{gsResult.score.my??'—'}<span>–</span>{gsResult.score.opp??'—'}</div><strong title={oppTeam?.name}>{oppTeam?.short??oppTeam?.name}</strong>
+    </div></section>
+    <UnplayedResultNotice result={gsResult} teams={teams.length?teams:[myTeam,oppTeam].filter(Boolean)}/>
+    <Button className="result-return" onClick={onNext}>{nextLabel}</Button>
+    {onViewAllStar&&<Button variant="secondary" onClick={onViewAllStar}>オールスター結果を見る</Button>}
+  </div></main>;
 }

@@ -4,7 +4,7 @@ import { createPostseasonCalendar, playoffGameDate, postseasonStartDate, postsea
 export const PLAYOFF_ORDER = ['cs1_se', 'cs1_pa', 'cs2_se', 'cs2_pa', 'jpSeries'];
 // Freeze season records; never duplicate full player logs in saves.
 export function playoffTeam(team) {
-  return Object.fromEntries(['id', 'name', 'short', 'emoji', 'color', 'league', 'wins', 'losses', 'draws', 'dhEnabled']
+  return Object.fromEntries(['id', 'name', 'short', 'emoji', 'color', 'league', 'wins', 'losses', 'draws', 'noContests', 'dhEnabled']
     .map(key => [key, team[key]]));
 }
 export function createSeries(top, challenger, kind, year = 2026) {
@@ -127,7 +127,7 @@ export function encodePlayoff(playoff) {
 export function validatePlayoffResults(playoff, context = {}) {
   if (!validatePlayoffCalendar(playoff, context)) return false;
   const fail = () => { throw new Error('ポストシーズンの確定結果が保存履歴と一致しません。'); };
-  const sameTeam = (a, b) => a && b && ['id', 'league', 'wins', 'losses', 'draws'].every(field => a[field] === b[field]);
+  const sameTeam = (a, b) => a && b && ['id', 'league', 'wins', 'losses', 'draws'].every(field => a[field] === b[field]) && (a.noContests??0)===(b.noContests??0);
   const entrants = [playoff.se1, ...(playoff.cs1_se?.teams ?? []), playoff.pa1, ...(playoff.cs1_pa?.teams ?? [])];
   if (entrants.length !== 6 || new Set(entrants.map(t => t?.id)).size !== 6
     || entrants.some((t, i) => !t || t.id == null || t.league !== (i < 3 ? 'セ' : 'パ')

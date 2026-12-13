@@ -127,7 +127,7 @@ export function validateAnnualPostseasonCandidate(base,request,result) {
     if(!same(w[field],base[field])) fail('保存済み公式戦・特別日程の結果が変更されています。');
   for(const t of base.teams) {
     const n=w.teams.find(n=>n.id===t.id);
-    if(!n || ['wins','losses','draws','rf','ra','clubFinance','revenueThisSeason','budget'].some(k=>!same(t[k],n[k])))
+    if(!n || ['wins','losses','draws','noContests','rf','ra','clubFinance','revenueThisSeason','budget'].some(k=>!same(t[k],n[k])))
       fail('ポストシーズンで公式戦順位・収支が変更されています。');
     const expectedTrust=w.offseasonPlan.playoff.champion ? clamp((t.ownerTrust??50)+calcOwnerTrustDelta(w.myId,t,w.offseasonPlan.playoff),0,100) : (t.ownerTrust??50);
     if((n.ownerTrust??50)!==(t.id===w.myId?expectedTrust:(t.ownerTrust??50)))fail('ポストシーズンのオーナー評価が一致しません。');

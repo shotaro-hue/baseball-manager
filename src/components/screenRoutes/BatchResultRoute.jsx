@@ -1,3 +1,4 @@
+import { outcomeFields } from '../../engine/unavailableFixture';
 import { useCallback, useMemo } from 'react';
 
 export default function BatchResultRoute({
@@ -38,6 +39,7 @@ export default function BatchResultRoute({
         if (!detail) return;
         sf.setGameResult({
           score: { my: detail.myScore, opp: detail.oppScore },
+          ...outcomeFields(detail),
           log: detail.log || [],
           inningSummary: detail.inningSummary || [],
           oppTeam: detail.oppTeam || result.oppTeam,

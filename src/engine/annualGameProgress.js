@@ -1,9 +1,10 @@
+import {validateRegularResult,prepareAnnualFixture,outcomeFields} from './unavailableFixture';
 import { selectAllStars, runAllStarGame } from './allstar';
 import { tickInjuries } from './player';
 import { initPlayoff, encodePlayoff, nextPlayoffFixture } from './playoff';
 import { standingsContext } from './standings';
 import { produceAnnualPostseason, validateAnnualPostseasonCandidate, annualPostseasonCount } from './annualPostseasonProgress';
-import { annualGameStatsProof, annualSpecialScheduleEvidence, validateAnnualSpecialSchedule } from './annualGameEvidence';
+import { annualGameStatsProof, annualUnplayedProof, annualSpecialScheduleEvidence, validateAnnualSpecialSchedule } from './annualGameEvidence';
 import { applyClubGameFinance } from './clubFinance';
 import { applyPopularityDelta } from './fanSentiment';
 import { calcAllStarTriggerDay } from './scheduleGen';
@@ -21,7 +22,7 @@ import { mergeMatchResultPatch } from './matchHistory';
 import { simulateSeasonBatch, MAX_CPU_HIGHLIGHTS, applyAllStarSelections, buildAllStarNewsItems } from '../workers/seasonBatchCore';
 import { createBattedBallRunEmitter } from './battedBallRun';
 import { generateCpuCpuTrade, evaluateFrontOfficePlan } from './trade';
-import { applyManagementPolicy, ROSTER_AUTOMATION_MODES, validateTeamRoster } from './rosterAutomation';
+import { applyEmergencyRosterMaintenance, applyManagementPolicy, ROSTER_AUTOMATION_MODES, validateTeamRoster } from './rosterAutomation';
 import { selectFarmUsage } from './farmSelectors';
 import { SEASON_GAMES, TRADE_DEADLINE_CPU_CPU_PROB } from '../constants';
 import { withRandomContext, rngf } from '../utils';
@@ -204,7 +205,8 @@ export function produceAnnualGames({ snapshot, request, onProgress, onArchiveChu
       && d.resolvedClock.date > snapshot.contractEconomy.clock.date)) { decisionBoundary = true; break; }
   }
   const specialSchedule = !snapshot.allStarDone && world.allStarDone ? annualSpecialScheduleEvidence(world) : null;
-  const receipt = { ...(specialSchedule ? { specialSchedule } : {}), id: JSON.stringify(['annual-games',snapshot.year,snapshot.gameDay,world.gameDay]), kind: 'annual-games',
+  const unplayedProof=annualUnplayedProof(world,snapshot.gameDay,world.gameDay);
+  const receipt = { ...(unplayedProof?{unplayedProof}:{}), ...(specialSchedule ? { specialSchedule } : {}), id: JSON.stringify(['annual-games',snapshot.year,snapshot.gameDay,world.gameDay]), kind: 'annual-games',
     version: 1, season: world.year, startGameDay: snapshot.gameDay, nextGameDay: world.gameDay,
     baseRevision, revision: baseRevision+1, dates, cpuTrades, statsProof: annualGameStatsProof(world) };
   world = { ...world, saveRevision: (snapshot.saveRevision ?? 0)+1, contractEconomy: { ...world.contractEconomy,
@@ -222,7 +224,7 @@ export function produceAnnualGames({ snapshot, request, onProgress, onArchiveChu
   validateAnnualGameCandidate(snapshot, request, result);
   return result;
 }
-function record(w) { const t=w.teams.find(t=>t.id===w.myId);return {w:t.wins,l:t.losses,d:t.draws}; }
+function record(w) { const t=w.teams.find(t=>t.id===w.myId);return {w:t.wins,l:t.losses,d:t.draws,...(t.noContests?{noContests:t.noContests}:{})}; }
 export function validateAnnualGameCandidate(base, request, result) {
   if (base.gameDay===SEASON_GAMES+1) return validateAnnualPostseasonCandidate(base,request,result);
   const count = inspectRequest(base, request), w = result?.nextState;
@@ -245,6 +247,7 @@ export function validateAnnualGameCandidate(base, request, result) {
     || receipt.kind !== 'annual-games' || receipt.version !== 1 || receipt.season !== w.year
     || receipt.baseRevision !== base.contractEconomy.revision || receipt.revision !== w.contractEconomy.revision
     || receipt.statsProof !== annualGameStatsProof(w)
+    || receipt.unplayedProof !== annualUnplayedProof(w,base.gameDay,w.gameDay)
     || !same(receipt.specialSchedule ?? null, !base.allStarDone && w.allStarDone ? annualSpecialScheduleEvidence(w) : null)
     || receipt.startGameDay !== base.gameDay || receipt.nextGameDay !== w.gameDay || !same(receipt.dates,dates))
     fail('正式試合の進行receipt・日次処理が一致しません。');
@@ -252,7 +255,7 @@ export function validateAnnualGameCandidate(base, request, result) {
     fail('保存済みの試合履歴が変更されています。');
   for (const t of base.teams) {
     const next = w.teams.find(x=>x.id===t.id);
-    if (!next || next.wins+next.losses+next.draws-t.wins-t.losses-t.draws !== n) fail('全球団の試合数が一致しません。');
+    if (!next || regularSeasonProgress(next).playedGames-regularSeasonProgress(t).playedGames !== n) fail('全球団の試合数が一致しません。');
     if (!same(Object.fromEntries(Object.keys(base.allTeamResultsMap?.[t.id] ?? {}).map(k=>[k,w.allTeamResultsMap?.[t.id]?.[k]])), base.allTeamResultsMap?.[t.id] ?? {}))
       fail('保存済みの全球団履歴が変更されています。');
     let expected = { ...t };
@@ -261,22 +264,30 @@ export function validateAnnualGameCandidate(base, request, result) {
       if(pairs.length!==1) fail('全球団の日程を確認できません。');
       const pair=pairs[0], home=pair.homeId===t.id, oppId=home?pair.awayId:pair.homeId;
       const score=w.allTeamResultsMap?.[t.id]?.[day], other=w.allTeamResultsMap?.[oppId]?.[day];
-      if(!score || !other || ![score.myScore,score.oppScore].every(x=>Number.isSafeInteger(x)&&x>=0)
-        || score.homeId!==pair.homeId || score.awayId!==pair.awayId || score.oppId!==oppId
-        || score.myScore!==other.oppScore || score.oppScore!==other.myScore
-        || score.won!==(score.myScore>score.oppScore) || score.drew!==(score.myScore===score.oppScore))
-        fail('正式試合の両球団スコアが一致しません。');
+      const {noContest,unplayed}=validateRegularResult(score,other,pair);
+      if(unplayed&&home&&day===base.gameDay) {
+        const source=advanceAnnualGameDates(structuredClone(base),economyClockFor({season:base.year,phase:'season',schedule:base.schedule,gameDay:day}),day).world;
+        const ready=[pair.homeId,pair.awayId].map(id=>{
+          const club=source.teams.find(t=>t.id===id);
+          return id===base.myId?applyEmergencyRosterMaintenance(club):applyManagementPolicy(club,{teams:source.teams,gameDay:day,includeRosterChanges:true,automationMode:ROSTER_AUTOMATION_MODES.FULL,farmUsage:selectFarmUsage(source.farmCompetition)});
+        });
+        const actual=prepareAnnualFixture(ready[0],ready[1],!!ready[0].dhEnabled).result;
+        if(!actual||!same(outcomeFields(actual),outcomeFields(score))||actual.score.my!==score.myScore||actual.score.opp!==score.oppScore)fail('編成診断と不成立結果が一致しません。');
+      }
+      if(score.homeId!==pair.homeId||score.awayId!==pair.awayId||score.oppId!==oppId)fail('正式試合の対戦球団が一致しません。');
       if(t.id===base.myId) {
         const g=w.gameResultsMap?.[day];
-        if(!g || g.myScore!==score.myScore || g.oppScore!==score.oppScore || g.won!==score.won || g.drew!==score.drew || g.isHome!==home)
+        if(!g || g.myScore!==score.myScore || g.oppScore!==score.oppScore || g.won!==score.won || g.drew!==score.drew || g.isHome!==home || !same(outcomeFields(g),outcomeFields(score)) || unplayed && ((g.log??[]).length || (g.inningSummary??[]).length))
           fail('自球団の試合履歴と公式結果が一致しません。');
       }
-      const finance=expected.clubFinance ? applyClubGameFinance(expected,{year:w.year,gameDay:day,isHomeTeam:home}) : expected;
-      expected={...finance, wins:expected.wins+Number(score.won), losses:expected.losses+Number(!score.won&&!score.drew),
-        draws:expected.draws+Number(score.drew),rf:(expected.rf??0)+score.myScore,ra:(expected.ra??0)+score.oppScore,
-        ...applyPopularityDelta(expected,score.won,score.drew)};
+      const finance=expected.clubFinance ? applyClubGameFinance(expected,{year:w.year,gameDay:day,isHomeTeam:home,played:!unplayed}) : expected;
+      const sentiment=applyPopularityDelta(expected,score.won,score.drew);
+      expected={...finance, wins:expected.wins+Number(score.won), losses:expected.losses+Number(!noContest&&!score.won&&!score.drew),
+        draws:expected.draws+Number(score.drew),rf:(expected.rf??0)+(score.myScore??0),ra:(expected.ra??0)+(score.oppScore??0),
+        ...(noContest?{noContests:(expected.noContests??0)+1}:{}),
+        ...(!unplayed?sentiment:!noContest?{winStreak:sentiment.winStreak,loseStreak:sentiment.loseStreak}:{})};
     }
-    if(['wins','losses','draws','rf','ra'].some(k=>next[k]!==expected[k])
+    if(['wins','losses','draws','rf','ra'].some(k=>next[k]!==expected[k]) || (next.noContests??0)!==(expected.noContests??0)
       || !same(next.clubFinance,expected.clubFinance) || next.revenueThisSeason!==expected.revenueThisSeason)
       fail('正式試合の勝敗・得失点・収支が結果と一致しません。');
   }

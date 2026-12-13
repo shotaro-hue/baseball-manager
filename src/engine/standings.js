@@ -7,7 +7,7 @@ export function rankLeague(teams, league, { gameResultsMap = {}, previousStandin
   const warnings = new Set();
   const clubs = teams.filter(t => t.league === league);
   const records = new Map(clubs.map(team => {
-    const rows = Object.values(gameResultsMap[team.id] || {}).filter(r => r.oppId != null
+    const rows = Object.values(gameResultsMap[team.id] || {}).filter(r => r.outcome !== 'no-contest' && r.oppId != null
       && teams.some(t => t.id === r.oppId) && Number.isFinite(r.myScore) && Number.isFinite(r.oppScore));
     const wins = rows.filter(r => r.myScore > r.oppScore).length;
     const losses = rows.filter(r => r.myScore < r.oppScore).length;

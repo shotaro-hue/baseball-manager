@@ -660,6 +660,12 @@ export function useSeasonFlow(gs) {
       if(!opp) return;
   
       const useDh = isHome ? !!myTeam.dhEnabled : !!opp.dhEnabled;
+      if(gs.contractEconomy?.mode==='annual') {
+        // The formal producer owns legal repair and the approved unplayed
+        // result. A UI precheck must not prevent that same single-day path.
+        setCurrentOpp(opp);setCurrentGameTeams({my:myTeam,opp,useDh,isHome});
+        setPregameError(null);setScreen('mode_select');return;
+      }
       const neededBatters = useDh ? 9 : 8;
       const activeCount = myTeam.players.filter(p => !p.isIkusei).length;
       if (activeCount > MAX_ROSTER) {

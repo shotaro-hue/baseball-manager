@@ -1,5 +1,6 @@
 import { parseContractDate } from './contractCalendar';
 import { SEASON_GAMES } from '../constants';
+import { regularSeasonProgress } from './seasonProgress';
 import { postseasonClosingDate, validatePlayoffResults, nextPlayoffFixture } from './playoff';
 
 // A dated, completed snapshot is the only source for this native boundary.
@@ -9,13 +10,12 @@ export function postseasonBoundaryDate(world) {
   if (world.gameDay !== SEASON_GAMES + 1 || plan?.stage !== 'postseason'
     || plan.year !== world.year || plan.myId !== world.myId || !plan.playoff
     || !Array.isArray(world.teams) || !world.teams.length
-    || world.teams.some(t => ![t.wins, t.losses, t.draws].every(n => Number.isSafeInteger(n) && n >= 0)
-      || t.wins + t.losses + t.draws !== SEASON_GAMES))
+    || world.teams.some(t => !regularSeasonProgress(t).valid || regularSeasonProgress(t).playedGames !== SEASON_GAMES))
     throw new Error('閉幕した年度の公式戦成績・保存済みポストシーズンが必要です。');
   const date = postseasonClosingDate(plan.playoff, { year: world.year, schedule: world.schedule, teams: world.teams });
   const p = plan.playoff, entrants = [p.se1, ...(p.cs1_se?.teams ?? []), p.pa1, ...(p.cs1_pa?.teams ?? [])];
   if (!date || entrants.some(t => !world.teams.some(club => club.id === t.id
-    && ['league', 'wins', 'losses', 'draws'].every(k => club[k] === t[k]))))
+    && ['league', 'wins', 'losses', 'draws'].every(k => club[k] === t[k]) && (club.noContests??0)===(t.noContests??0))))
     throw new Error('閉幕日と凍結した公式戦成績が一致しません。');
   return date;
 }
@@ -68,7 +68,7 @@ export function postseasonProgressDate(world) {
   if (world.gameDay!==SEASON_GAMES+1 || world.offseasonPlan?.stage!=='postseason'
     || world.offseasonPlan.year!==world.year || world.offseasonPlan.myId!==world.myId
     || p?.calendar?.progression!=='date'
-    || (!Array.isArray(world.teams)||!world.teams.length||world.teams.some(t=>![t.wins,t.losses,t.draws].every(n=>Number.isSafeInteger(n)&&n>=0)||t.wins+t.losses+t.draws!==SEASON_GAMES))
+    || (!Array.isArray(world.teams)||!world.teams.length||world.teams.some(t=>!regularSeasonProgress(t).valid||regularSeasonProgress(t).playedGames!==SEASON_GAMES))
     || !validatePlayoffResults(p,{year:world.year,schedule:world.schedule,teams:world.teams}))
     throw Error('正式ポストシーズンの進行位置が一致しません。');
   return nextPlayoffFixture(p[p.phase]).date;

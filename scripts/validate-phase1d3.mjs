@@ -7,12 +7,12 @@ import { IDBFactory, IDBKeyRange } from 'fake-indexeddb';
 const out=process.argv[2]??'/tmp/phase1d3';await mkdir(out,{recursive:true});
 const rows=new Map();globalThis.localStorage={getItem:k=>rows.get(k)??null,setItem:(k,v)=>rows.set(k,String(v)),removeItem:k=>rows.delete(k)};
 globalThis.indexedDB=new IDBFactory();globalThis.IDBKeyRange=IDBKeyRange;
-const server=await createServer({configFile:false,server:{middlewareMode:true,hmr:false},appType:'custom',logLevel:'error'});
+const server=await createServer({configFile:false,cacheDir:`${out}/vite-cache`,server:{middlewareMode:true,hmr:false},appType:'custom',logLevel:'error'});
 try {
  const {initialWorld}=await server.ssrLoadModule('/scripts/annual-played/path.js');
  const {produceAnnualGames,annualGameRequest}=await server.ssrLoadModule('/src/engine/annualGameProgress.js');
  const {saveGame,loadGame,commitEconomyCandidate}=await server.ssrLoadModule('/src/engine/saveload.js');
- const {createBattedBallReceiptRun,readBattedBallReceipt}=await server.ssrLoadModule('/src/engine/battedBallReceipts.js');
+ const {createBattedBallReceiptRun,readBattedBallReceipt,flushBattedBallReceipts}=await server.ssrLoadModule('/src/engine/battedBallReceipts.js');
  const {openOffseasonRequest,reduceOpenOffseasonRequest}=await server.ssrLoadModule('/src/engine/annualOpenOffseason.js');
  const {matchHistoryForSave}=await server.ssrLoadModule('/src/engine/matchHistory.js');
  const {openBaseballManagerDb}=await server.ssrLoadModule('/src/engine/baseballManagerDb.js');
@@ -33,14 +33,17 @@ try {
  let w=resume?await loadGame():initialWorld(20261129);if(!w)throw Error('checkpoint cold load failed');
  const pendingRuns=[];
  const timings=[],start=performance.now();let current={world:w,sessionToken:1,progressToken:1};
- const commit=async(candidate,resources={})=>{
+ const commit=async(candidate,resources={}, {inspectArchive=true,coldLoad=true}={})=>{
   const b=current.world;
   const r=await commitEconomyCandidate(candidate,{saveId:b.saveId,epoch:b.contractEconomy.epoch,baseRevision:b.contractEconomy.revision,
    sessionToken:current.sessionToken,progressToken:current.progressToken},{readCurrent:()=>current,adopt:async(world,ack,canAdopt)=>{
     if(!canAdopt())return false;current={...current,world,progressToken:current.progressToken+1};return true;
    }},{dirtyScopes:['matchHistory','seasonHistory','mailbox','news'],...resources});
   if(!r.ok)throw Error(JSON.stringify(r));
-  const cold=await loadGame();
+  // CAS adoption already reads the published root and strictly hydrates its
+  // DB resources. Contract-only acceptance may compare that exact readback;
+  // spring/start/games and independent process resumes still explicitly load.
+  const cold=coldLoad?await loadGame():current.world;
   const previousIds=new Set([...b.teams.flatMap(t=>[...t.players,...t.farm]),...b.faPool].map(p=>p.id));
   for(const field of ['teams','faPool','contractEconomy','offseasonPlan','seasonHistory','farmCompetition']) {
    let expected=JSON.parse(JSON.stringify(candidate[field]));
@@ -57,7 +60,8 @@ try {
    }
   }
   if(!isDeepStrictEqual(matchHistoryForSave(cold),matchHistoryForSave(candidate)))throw Error('cold history differs');
-  if(cold.battedBallReceipt && (await readBattedBallReceipt(cold.battedBallReceipt)).status==='incomplete')throw Error('cold archive incomplete');
+  if(!inspectArchive&&(!isDeepStrictEqual(candidate.battedBallReceipt,b.battedBallReceipt)||!isDeepStrictEqual(cold.battedBallReceipt,b.battedBallReceipt)))throw Error('contract-only archive reference changed');
+  if(inspectArchive&&cold.battedBallReceipt && (await readBattedBallReceipt(cold.battedBallReceipt)).status==='incomplete')throw Error('cold archive incomplete');
   current={...current,world:cold};return cold;
  };
  const checkpoint=async(lifecycle)=>{
@@ -76,6 +80,9 @@ try {
   r.nextState.battedBallReceipt=await run.seal(r.archiveRun);pendingRuns.push(run);
   if(persist) {
    w=await commit(r.nextState);for(const resource of pendingRuns.splice(0))resource.adopt();
+   // Browser workers leave the main event loop free for archive projection.
+   // This SSR CLI must finish those same jobs before its next synchronous span.
+   if(!(await flushBattedBallReceipts(w.battedBallReceipt)).ok)throw Error('archive projection did not finish');
    await writeFile(`${out}/${label}.json`,JSON.stringify(w));
    timings.push({label,computeMs:computed,saveColdMs:performance.now()-t-computed,bytes:Buffer.byteLength(JSON.stringify(w))});
   } else {w=r.nextState;current={...current,world:w};}
@@ -106,6 +113,10 @@ try {
  if(process.argv[3]==='--lifecycle') {
   const {validateLifecycle}=await import('./phase1d3-lifecycle.mjs');
   ({world:w,report:lifecycle}=await validateLifecycle({server,world:w,commit,out,checkpoint,resume}));
+ }
+ if(process.env.PHASE1D3_HEALTHY_OPENING==='1'&&w.year>2026&&process.env.PHASE1D3_STOP_AFTER!=='season-start') {
+  const {validateHealthyOpening}=await import('./phase1d3-healthy-opening.mjs');
+  await validateHealthyOpening({server,getWorld:()=>w,play,out,report:lifecycle,checkpoint});
  }
  const archive=await readBattedBallReceipt(w.battedBallReceipt);
  const summary={archive,trigger,gameDay:w.gameDay,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,

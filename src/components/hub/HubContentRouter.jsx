@@ -1,3 +1,4 @@
+import { outcomeFields } from '../../engine/unavailableFixture';
 import { draftCapacityContext } from '../../engine/rosterCapacity';
 import { regularSeasonRequest } from '../../engine/seasonProgress';
 import { Suspense, lazy } from 'react';
@@ -253,6 +254,7 @@ export default function HubContentRouter({ app, tab, onTabChange, onOpen = onTab
           if (!result) return;
           sf.setGameResult({
             score: { my: result.myScore, opp: result.oppScore },
+            ...outcomeFields(result),
             log: result.log || [],
             inningSummary: result.inningSummary || [],
             oppTeam: result.oppTeam,

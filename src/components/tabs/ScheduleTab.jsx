@@ -202,7 +202,7 @@ function GridCell({ cell, year, teamMap, isToday, isSelected, onSelect, onResult
 
   const hasResult = !!result;
   const resultColor = result
-    ? result.drew ? 'var(--ds-muted)' : result.won ? 'var(--ds-success)' : 'var(--ds-danger)'
+    ? result.outcome==='no-contest' || result.drew ? 'var(--ds-muted)' : result.won ? 'var(--ds-success)' : 'var(--ds-danger)'
     : null;
 
   return (
@@ -246,7 +246,7 @@ function GridCell({ cell, year, teamMap, isToday, isSelected, onSelect, onResult
             textAlign: 'center',
           }}
         >
-          {result.drew ? '△' : result.won ? '○' : '●'}{result.myScore}-{result.oppScore}
+          {result.outcome==='no-contest'?'消':result.drew ? '△' : result.won ? '○' : '●'}{result.myScore??'—'}-{result.oppScore??'—'}{result.outcome==='forfeit'?' 不戦':''}
         </button>
       )}
     </div>
@@ -313,7 +313,7 @@ export function ScheduleTab({ schedule, gameDay, myTeam, teams, year, gameResult
     const results = Object.values(viewResultsMap);
     const w = results.filter(r => r.won).length;
     const d = results.filter(r => r.drew).length;
-    const l = results.filter(r => !r.won && !r.drew).length;
+    const l = results.filter(r => !r.won && !r.drew && r.outcome!=='no-contest').length;
     return { w, d, l };
   }, [isPast, viewResultsMap]);
 
