@@ -47,9 +47,14 @@ export async function validateLifecycle({server,world,commit,out,checkpoint,resu
   report.boundaries.push({label,year:w.year,revision:w.contractEconomy.revision,verification:!healthy||['spring','season-start'].includes(label)?'cold-load':'cas-readback',saveColdMs:performance.now()-started,players:w.teams.reduce((n,t)=>n+t.players.length+t.farm.length,0),bytes:Buffer.byteLength(JSON.stringify(w))});
   console.log(`lifecycle:${label}: ${w.year} revision ${w.contractEconomy.revision}`);
   await writeFile(`${out}/lifecycle-progress.json`,JSON.stringify(report,null,2));
-  await saveCheckpoint();
+  // Checkpoint is restart transport, not the formal persistence assertion above.
+  // Exporting all unchanged archive stores for every offer repeats costly transport work.
+  // Healthy runs retain every CAS/readback comparison, and export at most five
+  // operations apart; named stop/stage boundaries always remain resumable.
+  if(!healthy||!/^(renewal-offer:|market-turn-|human-expiry:)/.test(label)
+    ||report.boundaries.length%5===0||process.env.PHASE1D3_STOP_AFTER===label)await saveCheckpoint();
  }
- await saveCheckpoint();
+ if(!healthy||!resume)await saveCheckpoint();
  for(const stage of ['retired','demands','posted','cpu-contracts-and-market',...Array.from({length:37},(_,i)=>`market-turn-${i+1}`)]) {
   if(done(stage))continue;
   if(healthy&&stage==='posted') {

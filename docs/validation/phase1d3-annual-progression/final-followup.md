@@ -66,3 +66,27 @@ NODE_ENV=production PHASE1D3_HEALTHY_OPENING=1 PHASE1D3_RESUME_STORAGE=/tmp/phas
 - 新未開催ブラウザケースのローカル実行では単日NC/不戦結果・正式保存を確認したが、5日程まとめのCAS採用後、打球archive flush待ちで30秒の画面待ちを超える場合がある。初期fixtureの誤った結果推定を訂正し、双方不能と自球団のみ不能を明示したfixtureで、2日目も未開催・3日目に実開催復帰するassertionを追加した。成功扱いにはしない。
 - 新6件の全体ケース枠は6日程/複数coldを含む180秒（既存18件の90/120秒、各進行30秒、retry0は維持）。新しい必須ジョブを分け、旧ジョブの30分枠へ追加負荷を入れない。Unit25分・全E2Eジョブ30分を維持する。
 - この具体的なローカル期限超過の比較のため、E継続と並行してDraftブランチでCIを実行する。最終HEADは別途全必須CIと照合する。
+
+### da726b53でのCI追加6件・画面
+
+- run49093989663 / `e2e-annual-unplayed-progression` はChromium/WebKit×360/390/1440pxの6件全成功、retry0、旅程全体14.6〜23.8秒（suite 2.1分）。各進行30秒内で単日→正式保存/cold→5日程まとめを通過し、2日目の未開催・3日目の実開催復帰を確認。ローカルの期限超過をCI成功で隠さず環境差として併記する。
+- CI artifact `progression-e2e-annual-unplayed-progression-report`、id16667627477、SHA256 `cf77253f12a59198f6dda06a7718b4b596c04b65f8b96f493d59242257d2cd8c`、保持期限2026-12-27。GitHub runのArtifactsから取得できる。全6ケースの前後PNG18枚を含む。
+- `/tmp/phase1d3-ci-unplayed-da726b53/`へ取得し、360px WebKitの双方不成立、390px Chromiumの0–9不戦敗、1440px Chromiumのまとめ（2勝2敗0分＋双方不成立1日程）を目視確認。理由/未開催の注記/戻る操作が表示され、横溢れ検査も6ケース成功。実iPhone検証ではない。
+
+### 正常進行の比較性能
+
+`NODE_ENV=production node --max-old-space-size=4096 scripts/benchmark-phase1d3-opening.mjs /tmp/phase1d3-reviewed-base /tmp/phase1d3-a-normal-benchmark.json`。Node v24.22.3 / Vite SSR、実名簿seed20261129、各3sample、warmupなし・旧版先・同一processで両版を保持。全sampleのnextStateが436a935bと完全一致した。1日程中央値2370→2319ms、5日程6378→7618ms（+19.4%、約1240ms）、maxRSS 1,341,720KiB（両contextを含む）。因果差を断定できる実機比較ではなく、CAS/ブラウザ時間でもない。
+
+独立レビューで通常prepare回数・試合再計算・CAS回数は増えていないこと、追加の実編成診断は未開催初日だけ、通常の追加検査は最大858試合に限られることを確認。現差分に確定P2の性能回帰とは判断していない。最終CI所要時間・上限と別途照合する。
+
+### Eの再開用transportの集約
+
+revision51の正式checkpointを保全し、healthy専用で更改提示・市場ターン・満了操作のlossless全DB出力を最大5操作間隔へ集約した。各操作のnative reducer・CAS・publish後のstrict hydrate/readback・全正本/試合履歴/careerEntries比較は維持する。指定STOP_AFTER・その他stage・春/開始/試合では必ずexportし、完了をawaitしてatomic renameする。既定モードは毎操作exportを維持する。再開時はcheckpoint内DB/root/reportだけを採用し、その先のJSON progressを使わない。失われた未収録操作は同じ正式操作として再実行する。独立レビューでも、保存確認を削らない再起動用transportの集約でありQA緩和には当たらないと確認した。全CAS確認数とcheckpoint出力回数は区別する。
+
+### 中間CIで検出した通常時の財務文言
+
+run49093989663のposting-and-financeで既存6ケースが失敗した。通常開催でも説明文を一律「消化日程」へ変更したため、既存finance E2Eが検査する「実施2試合の実績」がなくなったことが原因。財務数値・保存計算の不一致ではない。既存テストのassertを変更せず、未開催を含む場合だけ新文言、通常/旧セーブは従来文言を維持するようFinanceTabを修正した。新しい通常/未開催の2回帰を含む表示5件は成功（/tmp/phase1d3-finance-label-fix.log）。独立レビューでも局所修正・テスト維持を確認。最終HEADで既存6件を含む全CIを確認するまで完了扱いしない。
+
+中間CI全体の結論はfailure。Unitは既存FinanceTab文言1件のみ失敗（5,499成功、既定の2skipは変更なし）、E2Eは財務文言6件のみ失敗し、集約ゲートもfailureとなった。他14ジョブは成功。PS Hook6件・PS engine16件・新不成立12件も同CIで成功。Unitの全実行は1,246.04秒で25分内。FinanceTab修正後、既存17件と新表示5件の計22件が成功（/tmp/phase1d3-finance-existing-fix.log）。この中間CIを最終HEADの全成功とは扱わない。
+
+新しい未開催画面は旧HEADでは結果自体が未対応のため、旧画面との同一結果の比較は不適用。artifactのbeforeは操作前ホーム、afterは正式結果である。通常画面の互換は既存UI回帰と、財務通常文言の復元で確認する。
