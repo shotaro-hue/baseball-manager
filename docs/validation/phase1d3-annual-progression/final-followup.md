@@ -90,3 +90,21 @@ run49093989663のposting-and-financeで既存6ケースが失敗した。通常�
 中間CI全体の結論はfailure。Unitは既存FinanceTab文言1件のみ失敗（5,499成功、既定の2skipは変更なし）、E2Eは財務文言6件のみ失敗し、集約ゲートもfailureとなった。他14ジョブは成功。PS Hook6件・PS engine16件・新不成立12件も同CIで成功。Unitの全実行は1,246.04秒で25分内。FinanceTab修正後、既存17件と新表示5件の計22件が成功（/tmp/phase1d3-finance-existing-fix.log）。この中間CIを最終HEADの全成功とは扱わない。
 
 新しい未開催画面は旧HEADでは結果自体が未対応のため、旧画面との同一結果の比較は不適用。artifactのbeforeは操作前ホーム、afterは正式結果である。通常画面の互換は既存UI回帰と、財務通常文言の復元で確認する。
+
+### Eの途中停止計画
+
+CPU契約は954対象を既存の台帳/留保審査で処理し、revision71で正式保存を通過。市場1/2もrevision72/73で通過した。短時間CPU計測とread-onlyの残対象数確認により、処理の有限な進捗を確認した。ゲームstateは編集していない。
+
+当初予定した市場turn4での別process再開は、native CPU市場の内容キーによるno-bidメモを維持するため省略し、同じprocessの停止先だけをseason-startへ変更した。全正式CAS・全正本比較・定期atomic checkpoint、春/年度開始/各試合の明示cold、開幕検証の別process再開を維持する。独立レビューも任意の中間再開計画の変更でありQA緩和ではないと確認した。turn4の別process検証は実施扱いにしない。
+
+### Eの長時間回答区間と環境再起動
+
+独立した短時間CPU計測では、market-turn-3の業務sampleは更改回答の `resolveRenewalReplies → reduceEconomyCommand → applyAnnualTransaction` 配下で、台帳/留保の反復審査が主だった。入口のdue配列を各1回処理する有限の経路で、失敗accept時のcancel fallbackも1回に限られる。無限ループ/データ破壊は確認していない。通常GMも同じ同期reducerを使うが、Nodeのみでブラウザの操作不能時間や新Aによる回帰を断定しない。性能観測として残し、独立レビューも現証拠ではP2確定とは判断していない。profileは `/tmp/phase1d3-market-independent.cpuprofile`（当環境存続期間）。
+
+環境再起動で実行processが終了したため、保全された全DB checkpoint revision71を別processで正式cold loadし再開した。未収録だった市場1/2だけを正式再実行した（採用経路のboundaryは重複計数しない）。新環境の同じturn1/2のCAS/readbackは24.8/20.8秒、旧環境では103.1/74.4秒であり環境差も大きい。46更改提示・CPU954対象整理やB〜Dの長時間検証はやり直していない。再開はSTOP_AFTER=season-startで、旧任意計画のturn4再起動は実施扱いにしない。
+
+市場終了後・handoff・春・年度開始では、nativeなatomic checkpointをそのまま別名へ保全する。再検証のためのlossless transportのコピーであり、ゲームstateを編集しない。
+
+新6ケースには結果からホームへ戻る実操作も追加した。単日の戻るボタンはfocus→Enterで実行し、まとめ結果からの戻る操作、cold後の正本一致、予期しないpageerrorがないことも確認する。既存18ケースの本体・assertion・期限・retryは変更しない。この強化後のブラウザ実行結果は最終HEADのCIで確認する。
+
+Playwrightの登録一覧でも、既存18＋新6＝24ケース（両ブラウザ）を確認した（`playwright test annual-unplayed-progression.spec.js annual-formal-progression.spec.js --list`、/tmp/phase1d3-final-case-list.log）。登録確認は実行成功とは区別する。

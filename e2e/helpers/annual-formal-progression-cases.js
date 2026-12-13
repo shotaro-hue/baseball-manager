@@ -57,6 +57,7 @@ export function registerAnnualFormalProgressionCases({unplayedOnly=false}={}) {
    test(`E1 new game annual unplayed result saves cold-loads and continues at ${width}px`,async({page},info)=>{
     // New six-round journey; each progression wait remains 30s.
     test.setTimeout(180_000);await page.setViewportSize({width,height:844});
+    const pageErrors=[];page.on('pageerror',error=>pageErrors.push(error.message));
     const both=width!==390;await boot(page,both?'unavailable':'unavailable-human');
     const before=await saved(page);expect(before.day).toBe(1);expect(before.farm).toBe(1);
     expect(before.records.every(r=>r[1]+r[2]+r[3]===0&&r[4]===0)).toBe(true);
@@ -72,6 +73,9 @@ export function registerAnnualFormalProgressionCases({unplayedOnly=false}={}) {
     expect(result.noContests).toBe(both?1:0);expect(result.record).toBe(both?0:1);
     await page.screenshot({path:info.outputPath(`unplayed-${width}.png`),fullPage:true});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    const returnButton=page.getByRole('button',{name:'ホームに戻る',exact:true});
+    await returnButton.focus();await expect(returnButton).toBeFocused();await returnButton.press('Enter');
+    await expect(page.locator('.topbar')).toBeVisible();
     await page.reload();await expect(page.locator('.topbar')).toBeVisible();expect(await saved(page)).toEqual(after);
     const panel=await openBatch(page,width<768);await panel.getByLabel('まとめて進める試合数').selectOption('5');
     await panel.getByRole('button',{name:'まとめてシム',exact:true}).click();
@@ -83,6 +87,9 @@ export function registerAnnualFormalProgressionCases({unplayedOnly=false}={}) {
     await expect(page.locator('.batch-result')).toContainText(both?'双方不成立 1日程':'不戦');
     await page.screenshot({path:info.outputPath(`unplayed-batch-${width}.png`),fullPage:true});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await page.getByRole('button',{name:'ホームへ戻る',exact:true}).click();
+    await expect(page.locator('.topbar')).toBeVisible();
+    expect(pageErrors).toEqual([]);
    });
    } else {
    test(`E1 new game annual formal All-Star saves cold-loads and returns at ${width}px`,async({page},info)=>{
