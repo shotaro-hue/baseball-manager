@@ -82,3 +82,6 @@ Phase 1-F: 1-E完了後、正式annualの年間通し・保存復元・性能/�
 - スタッフ接続のNode比較は`node scripts/benchmark-phase1e.mjs /tmp/baseball-manager-before /tmp/phase1e-2219.json.preseason --staff`。同じ正式採用後world、1warmup+3sample・交互順。main 172.06/258.19/146.53ms（中央値172.06）、変更後146.05/132.81/141.83ms（中央値141.83）、準備418.12/458.66/445.08ms（中央値445.08）、両context maxRSS523088KiB。並行処理のあるNode観測で性能改善とは判定しない。実機/ブラウザ/CAS書込値ではない。
 
 - d469dc91の凍結単独runは270.45秒で143日程・PS・CAS/coldを通過。PS終了時の全DB checkpoint（needsOpen）を別名保存し、JSON単体ではなく全store/rootを保全したところで検証processを意図的に停止した。以降は別processで正式open-offseasonから再開する。needsOpen再開で健全開幕比較元のoffseason.jsonも記録する補修を追加（製品コード不変）。ログ`/tmp/phase1e-stable.log`、transport `/tmp/phase1e-stable/postseason-checkpoint.bin`。
+
+- 16e60d5dのCIはUnit/他E2Eが成功した一方、save-integrityの旧制度表示比較6件でAnnualCoachPanelのepoch参照エラーを検出。gsの派生coachManagementだけで表示を選んだためで、Routerを正式mode==='annual'のときだけ新パネルへ接続する形へ修正。既存assert・fixtureを変更せず、Chromiumの対象3幅を再実行して3件成功（46.4秒）。WebKitを含む全件は最終HEADのCIで確認する。
+- 不正球場レベルをUIが「最高レベル」または「予算不足」と誤表示するケースを4件REDで確認し、値を補正せず投資不可理由を示す形へ修正。財務表示の既存回帰を含む33件が成功。

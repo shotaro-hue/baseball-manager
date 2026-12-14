@@ -148,7 +148,7 @@ export default function HubContentRouter({ app, tab, onTabChange, onOpen = onTab
           gameDay={gameDay}
         />
 
-        {gs.coachManagement ? <AnnualCoachPanel gs={gs} /> : <>
+        {gs.contractEconomy?.mode === 'annual' && gs.coachManagement ? <AnnualCoachPanel gs={gs} /> : <>
         <div className="card">
           <div className="card-h">コーチ</div>
           <div

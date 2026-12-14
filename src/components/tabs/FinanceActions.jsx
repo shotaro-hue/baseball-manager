@@ -108,7 +108,7 @@ export function FinanceActions({ team, schedule, model, onTicketPriceChange, onS
     <section className="finance-action" aria-label="球場投資">
       <h3 ref={stadiumTitle} tabIndex={-1}>球場投資</h3>
       {investmentStatus && <p role="status" className="finance-note">{investmentStatus}</p>}
-      {investment.max ? <p>球場は最高レベル（Lv3）です。</p> : <>
+      {investment.invalid ? <p className="finance-warning" role="status">球場レベルが不正なため投資できません。保存データの値を確認してください。</p> : investment.max ? <p>球場は最高レベル（Lv3）です。</p> : <>
         <p>現在 Lv{investment.level} → <strong>改修後 Lv{investment.level + 1}</strong></p>
         <dl className="finance-rows">
           <div><dt>改修費</dt><dd>{moneyText(investment.cost)}</dd></div>
