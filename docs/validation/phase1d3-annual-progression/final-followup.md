@@ -104,6 +104,8 @@ run49182527586では新不成立6件が全成功（2.9分）、通常財務・�
 
 修正後のローカルWebKitでは元のhub-navigation 390pxが成功（45.7秒）、QA-D1の元の360px旅程が成功（2.1分）、新位置安定ケースも成功（13.3秒）。ログは `/tmp/pr580-hub-webkit-green2.log`、`/tmp/pr580-draft-layout-green2.log`。失敗時の既存条件・元旅程を維持し、起動環境だけを補った。これらを新最終HEADの全CI成功の代用にはしない。
 
+ec5a71fdの新位置安定ケースはChromium/WebKit×360/390/1440px全6件が成功（1.5分、各12.5〜16.1秒）。`/tmp/pr580-draft-layout-all.log` とrunnerの `.last-run.json` は6成功・failedTestsなし。旧26件＋新6件の収録32件も確認した。list reporterでは成功添付のbodyがraw出力に残らないため、前後PNGと実測JSONをtestInfo.outputPathにも明示出力する。assert・実行条件は不変で、CIの既存test-results artifactに保持する。
+
 新しい未開催画面は旧HEADでは結果自体が未対応のため、旧画面との同一結果の比較は不適用。artifactのbeforeは操作前ホーム、afterは正式結果である。通常画面の互換は既存UI回帰と、財務通常文言の復元で確認する。
 
 ### Eの途中停止計画

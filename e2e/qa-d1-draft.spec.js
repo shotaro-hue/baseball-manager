@@ -243,7 +243,7 @@ test('generated draft save completion keeps candidate return in place',async({pa
   await waitSaveIdle(page);
   const status=page.locator('.draft-save-bar [role="status"]');
   await expect(status).toHaveText('保存済み');
-  await testInfo.attach('before-save-action',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+  await testInfo.attach('before-save-action',{body:await page.screenshot({path:testInfo.outputPath('before-save-action.png'),fullPage:true}),contentType:'image/png'});
   await status.evaluate(node=>{
     window.__qaSaveLayout=[];
     const record=()=>{
@@ -257,8 +257,9 @@ test('generated draft save completion keeps candidate return in place',async({pa
   await page.getByRole('button',{name:'比較に追加',exact:true}).click();
   await waitSaveIdle(page);
   await expect(status).toHaveText('保存済み');
-  await testInfo.attach('after-save-completion',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+  await testInfo.attach('after-save-completion',{body:await page.screenshot({path:testInfo.outputPath('after-save-completion.png'),fullPage:true}),contentType:'image/png'});
   const positions=await page.evaluate(()=>window.__qaSaveLayout);
+  writeFileSync(testInfo.outputPath('save-completion-layout.json'),JSON.stringify(positions,null,2));
   await testInfo.attach('save-completion-layout',{body:JSON.stringify(positions,null,2),contentType:'application/json'});
   expect(positions.some(p=>p.status==='変更あり・保存待ち')).toBe(true);
   expect(positions.at(-1).status).toBe('保存済み');
