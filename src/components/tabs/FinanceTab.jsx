@@ -1,3 +1,4 @@
+import { quoteAnnualSpendingPlan } from '../../engine/annualSpending';
 import React, { useMemo } from 'react';
 import { Button, DataTableFrame, MetricBand, Section } from '../design-system/primitives';
 import { contractPayroll, contractSalaryStatus } from '../../engine/contractPayroll';
@@ -15,8 +16,11 @@ function LedgerTable({ label, rows }) {
     <tbody>{rows.map(([label, actual, annual]) => <tr key={label}><th scope="row">{label}</th><td data-number>{moneyText(actual)}</td><td data-number>{rangeText(remainder(annual, actual))}</td><td data-number>{rangeText(annual)}</td></tr>)}</tbody>
   </table></DataTableFrame>;
 }
-export function FinanceTab({ team, onStadiumUpgrade, onTicketPriceChange, schedule, onNavigate }) {
+export function FinanceTab({ team, onStadiumUpgrade, onTicketPriceChange, schedule, onNavigate, economy }) {
   const model = useMemo(() => financeView(team, schedule), [team, schedule]);
+  const formalRows = useMemo(() => economy?.mode === 'annual'
+    ? quoteAnnualSpendingPlan({ ...economy.engine.spending, staffContracts: economy.staffContracts }).filter(r => r.teamId === team.id) : null,
+    [economy, team.id]);
   const payroll = contractPayroll(team), f = model.forecast;
   const hasUnplayed = (team.clubFinance?.unplayedRounds?.length ?? 0) > 0;
   const coachPayroll = Array.isArray(team.coaches) && team.coaches.every(coach => contractSalaryStatus(coach?.salary) === 'recorded')
@@ -33,10 +37,18 @@ export function FinanceTab({ team, onStadiumUpgrade, onTicketPriceChange, schedu
       metric('契約年俸総額 / 年', payrollText(payroll.total)),
     ]} />
     <p className="finance-note">編成予算は現金残高ではありません。契約年俸を残枠から再び差し引く必要はありません。</p>
+    {formalRows && <Section title="正式な年度支出">
+      <p className="finance-note">契約・留保・スタッフ年俸・投資を年度別に審査します。現金の収支とは別です。</p>
+      <DataTableFrame label="年度別の正式予算"><table><caption>年度別の正式予算</caption>
+        <thead><tr>{['年度','承認枠','選手給与・保証','契約留保・編成計画','コーチ年俸','一時支出','残枠'].map(x => <th key={x} scope="col">{x}</th>)}</tr></thead>
+        <tbody>{formalRows.map(r => <tr key={r.season}><th scope="row">{r.season}</th>
+          {[r.approvedManYen,r.salaryManYen+r.guaranteeManYen,r.reservedManYen+r.renewalPlanReserveManYen+r.minimumRosterReserveManYen,r.staffManYen,r.oneOffManYen,r.remainingManYen].map((n,i) => <td data-number key={i}>{moneyText(n)}</td>)}</tr>)}</tbody>
+      </table></DataTableFrame>
+    </Section>}
     {model.status === 'invalid' && <p className="finance-error" role="alert">収支を算出できません。{model.error}</p>}
     {model.status === 'legacy' && <p className="finance-warning" role="status">旧モデルの収入を表示しています。翌年度から新しい収支モデルへ切り替わります。運営費と運営差額は算出不可です。</p>}
     <Section title="経営アクション">
-      <FinanceActions key={`${team.id}:${team.clubFinance?.year ?? 'legacy'}`} team={team} schedule={schedule} model={model} onTicketPriceChange={onTicketPriceChange} onStadiumUpgrade={onStadiumUpgrade} />
+      <FinanceActions operationKey={economy?.revision} key={`${team.id}:${team.clubFinance?.year ?? 'legacy'}`} team={team} schedule={schedule} model={model} onTicketPriceChange={onTicketPriceChange} onStadiumUpgrade={onStadiumUpgrade} />
     </Section>
     <Section title="売上・運営費の内訳" aria-label="運営費と編成予算">
       {f ? <>

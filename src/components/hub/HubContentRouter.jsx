@@ -422,6 +422,7 @@ export default function HubContentRouter({ app, tab, onTabChange, onOpen = onTab
       <DeferredHubTab label="Loading finance...">
         <FinanceTab
           team={myTeam}
+          economy={gs.contractEconomy}
           onStadiumUpgrade={gs.handleStadiumUpgrade}
           onTicketPriceChange={gs.handleSetTicketPrice}
           gameDay={gameDay}

@@ -42,6 +42,8 @@ jobs:
           # Split the same management cases; keep assertions, workers and timeouts.
           # New formal annual boundaries have their own workload; all previous
           # suites, assertions, browser coverage and time budgets remain intact.
+          - name: annual-management-costs
+            files: annual-management-costs.spec.js
           - name: annual-unplayed-progression
             files: annual-unplayed-progression.spec.js
           - name: annual-formal-progression

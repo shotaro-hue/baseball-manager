@@ -12,9 +12,13 @@ function CompareTable({ label, rows, beforeLabel = '現在', afterLabel = '変�
     </table>
   </DataTableFrame>;
 }
-export function FinanceActions({ team, schedule, model, onTicketPriceChange, onStadiumUpgrade }) {
+export function FinanceActions({ team, schedule, model, onTicketPriceChange, onStadiumUpgrade, operationKey }) {
   const initial = String(model.quote?.avgTicketPrice ?? ''), priceId = useId();
   const [draft, setDraft] = useState(initial), [priceConfirm, setPriceConfirm] = useState(false), [stadiumConfirm, setStadiumConfirm] = useState(false);
+  const [investing, setInvesting] = useState(false);
+  const [investmentStatus, setInvestmentStatus] = useState(null);
+  const confirmedOperation = useRef(null), latestOperation = useRef(operationKey);
+  latestOperation.current = operationKey;
   const dirty = useRef(false), priceSent = useRef(false), stadiumSent = useRef(false);
   const priceButton = useRef(null), stadiumButton = useRef(null), priceHeading = useRef(null), stadiumHeading = useRef(null);
   const priceInput = useRef(null), stadiumTitle = useRef(null);
@@ -54,10 +58,26 @@ export function FinanceActions({ team, schedule, model, onTicketPriceChange, onS
     dirty.current = false;
     closePrice('input');
   };
-  const commitStadium = () => {
+  const commitStadium = async () => {
     if (!stadiumConfirm || !investment.affordable || model.status === 'invalid' || stadiumSent.current) return;
+    if (confirmedOperation.current !== latestOperation.current) {
+      setInvestmentStatus('状態が変更されています。投資内容を確認し直してください。');
+      closeStadium(); return;
+    }
     stadiumSent.current = true;
-    onStadiumUpgrade?.();
+    setInvesting(true);
+    setInvestmentStatus('投資を保存しています…');
+    try {
+      const result = await onStadiumUpgrade?.();
+      if (result?.ok === false) {
+        setInvestmentStatus(result.error || '投資を保存できませんでした。保存状態を確認して再試行してください。');
+        stadiumSent.current = false;
+      } else setInvestmentStatus(null);
+    } catch {
+      setInvestmentStatus('投資を保存できませんでした。再試行してください。');
+      stadiumSent.current = false;
+    }
+    setInvesting(false);
     closeStadium('heading');
   };
   return <div className="finance-actions">
@@ -87,6 +107,7 @@ export function FinanceActions({ team, schedule, model, onTicketPriceChange, onS
     </section>
     <section className="finance-action" aria-label="球場投資">
       <h3 ref={stadiumTitle} tabIndex={-1}>球場投資</h3>
+      {investmentStatus && <p role="status" className="finance-note">{investmentStatus}</p>}
       {investment.max ? <p>球場は最高レベル（Lv3）です。</p> : <>
         <p>現在 Lv{investment.level} → <strong>改修後 Lv{investment.level + 1}</strong></p>
         <dl className="finance-rows">
@@ -112,8 +133,8 @@ export function FinanceActions({ team, schedule, model, onTicketPriceChange, onS
         {stadiumConfirm ? <div className="finance-confirm" role="region" aria-label="球場投資の確認">
           <h4 ref={stadiumHeading} tabIndex={-1}>球場投資の確認</h4>
           <p>Lv{investment.level + 1}に改修：{moneyText(investment.cost)}。確定後の編成予算 {moneyText(investment.budgetAfter)}。</p>
-          <div className="finance-buttons"><Button onClick={commitStadium} disabled={!investment.affordable || model.status === 'invalid' || !onStadiumUpgrade}>この内容で投資を確定</Button><Button variant="secondary" onClick={() => closeStadium()}>投資の確認を閉じる</Button></div>
-        </div> : <div ref={stadiumButton}><Button disabled={!investment.affordable || model.status === 'invalid' || !onStadiumUpgrade} onClick={() => { stadiumSent.current = false; setStadiumConfirm(true); }}>投資内容を確認</Button></div>}
+          <div className="finance-buttons"><Button onClick={commitStadium} disabled={investing || !investment.affordable || model.status === 'invalid' || !onStadiumUpgrade}>この内容で投資を確定</Button><Button variant="secondary" onClick={() => closeStadium()}>投資の確認を閉じる</Button></div>
+        </div> : <div ref={stadiumButton}><Button disabled={investing || !investment.affordable || model.status === 'invalid' || !onStadiumUpgrade} onClick={() => { stadiumSent.current = false; confirmedOperation.current = operationKey; setStadiumConfirm(true); }}>投資内容を確認</Button></div>}
       </>}
     </section>
   </div>;

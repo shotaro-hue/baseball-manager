@@ -1,3 +1,4 @@
+import { stadiumInvestmentRequest, reduceStadiumInvestment } from '../engine/annualClubCosts';
 import { reduceSpringTransitionRequestAsync, reduceStartAnnualSeasonRequest } from '../engine/annualSpring';
 import { reduceAnnualDraftRequestAsync } from '../engine/annualDraft';
 import { reduceCompensationRequest } from '../engine/annualFaCompensation';
@@ -1554,7 +1555,12 @@ export function useGameState() {
     });
   }, [pressEvent, upd, myId, notify, gameDay]);
 
+  const clubCostSession = getProgressSessionToken();
   const handleStadiumUpgrade = useCallback(()=>{
+    if (clubCostSession !== getProgressSessionToken()) return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });
+    if (gameState.contractEconomy?.mode === 'annual')
+      return commitEconomyOperation(stadiumInvestmentRequest(gameState), reduceStadiumInvestment, clubCostSession);
+    try { if (contractEconomyMode(rosterCommandRef.current) !== 'legacy') return false; } catch { return false; }
     if (economyCommitRef.current) return false;
     const current = rosterCommandRef.current;
     if (!current || current.myId !== myId) return;
@@ -1566,7 +1572,7 @@ export function useGameState() {
     if(!Number.isFinite(cost) || !Number.isFinite(team.budget) || team.budget<cost){notify("予算不足","warn");return;}
     commitRosterCommand(current,{...team,budget:team.budget-cost,stadiumLevel:lvl+1});
     notify(`球場をLv${lvl+1}にアップグレード！チケット収入 UP`,"ok");
-  },[myId,notify]);
+  },[myId,notify,gameState,clubCostSession,getProgressSessionToken,commitEconomyOperation]);
 
   const handleSetTicketPrice = useCallback((nextPrice)=>{
     if (economyCommitRef.current) return false;
