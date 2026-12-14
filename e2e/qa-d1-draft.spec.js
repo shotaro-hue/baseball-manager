@@ -235,6 +235,40 @@ test('generated draft browser journey, persistence and candidate return',async({
   evidence(`browser-${testInfo.project.name}`,{browser:testInfo.project.name,browserVersion:page.context().browser().version(),candidateCount:info.pool.length,teamCount:12,activeCpuDraftTeams:1,fixture:'160 production-generated prospects; controlled roster capacity: own64, rival69, other10clubs70. Full12CPU draft measurements are separate.',transitions,allocation:{pitcher:70,batter:30},scoutPoints:4,saveReloadStable:true,listReturn:{farId,scrollBefore,pendingScroll},dimensions:{list:listDimensions,detail:detailDimensions,results:dimensions},errors,durationMs:Date.now()-started,hardware:'Playwright browser emulation; no iPhone hardware validation'});
 });
 
+test('generated draft save completion keeps candidate return in place',async({page},testInfo)=>{
+  await seedGenerated(page,'draft_lottery',{duel:true});
+  await page.locator('.draft-candidate-open').first().click();
+  const back=page.getByRole('button',{name:'候補一覧に戻る',exact:true});
+  await expect(back).toBeVisible();
+  await waitSaveIdle(page);
+  const status=page.locator('.draft-save-bar [role="status"]');
+  await expect(status).toHaveText('保存済み');
+  await testInfo.attach('before-save-action',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+  await status.evaluate(node=>{
+    window.__qaSaveLayout=[];
+    const record=()=>{
+      const bar=node.closest('.draft-save-bar');
+      const back=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='候補一覧に戻る');
+      window.__qaSaveLayout.push({status:node.textContent,height:bar.getBoundingClientRect().height,returnTop:back.getBoundingClientRect().top+scrollY});
+    };
+    record();
+    new MutationObserver(record).observe(node,{childList:true,subtree:true,characterData:true});
+  });
+  await page.getByRole('button',{name:'比較に追加',exact:true}).click();
+  await waitSaveIdle(page);
+  await expect(status).toHaveText('保存済み');
+  await testInfo.attach('after-save-completion',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+  const positions=await page.evaluate(()=>window.__qaSaveLayout);
+  await testInfo.attach('save-completion-layout',{body:JSON.stringify(positions,null,2),contentType:'application/json'});
+  expect(positions.some(p=>p.status==='変更あり・保存待ち')).toBe(true);
+  expect(positions.at(-1).status).toBe('保存済み');
+  for(const key of ['height','returnTop'])expect(Math.max(...positions.map(p=>p[key]))-Math.min(...positions.map(p=>p[key])),key).toBeLessThanOrEqual(2);
+  await back.click();
+  await expect(page.locator('.draft-candidate-list')).toBeVisible();
+  await page.locator('.draft-candidate-open').first().click();
+  await expect(back).toBeVisible();
+});
+
 test('generated draft scroll and repeated public ranking measurement',async({page},testInfo)=>{
   await instrument(page);const info=await seedGenerated(page,'draft_lottery');
   await expect(page.locator('.draft-candidate-open')).toHaveCount(160);

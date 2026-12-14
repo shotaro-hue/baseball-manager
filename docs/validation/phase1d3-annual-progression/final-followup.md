@@ -34,7 +34,7 @@ schemaVersion 1 / DB5、旧annual/legacyの未記録値、一般annual公開OFF�
 
 `PHASE1D3_HEALTHY_OPENING=1`は検証専用の明示GM方針。既存複数年選手と守備位置別の層を確保した支配下50人を維持し、要求年俸で1年更改を提示する。返答は既存市場ターンで処理し、翌年雇用がない選手だけ正式満了。既存ドラフト/新人契約判断・春builderを使用する。自球団・CPUに直接の人数/契約/資金補正は行わない。製品の自動GM機能にはしない。
 
-全12球団の編成/両DHモード/雇用台帳、過年度PS計画/日本一/個人成績を照合し、共通annual producer→正式CAS→cold loadで2027年初戦・次戦が成功した。実行源は4b4e33df（製品コード/正式検証runnerは以後変更なし）。[小型結果](./healthy-opening-report.json) / [境界・hash・保存証跡](./healthy-opening-evidence.json)。
+全12球団の編成/両DHモード/雇用台帳、過年度PS計画/日本一/個人成績を照合し、共通annual producer→正式CAS→cold loadで2027年初戦・次戦が成功した。実行源は4b4e33df（annualエンジン/Hook・正式検証runnerは以後変更なし。追加差分は下記の保存表示の位置ずれ修正）。[小型結果](./healthy-opening-report.json) / [境界・hash・保存証跡](./healthy-opening-evidence.json)。
 
 ```sh
 NODE_ENV=production PHASE1D3_STOP_AFTER=demands node --max-old-space-size=4096 scripts/validate-phase1d3.mjs /tmp/phase1d3-healthy-reproduce --lifecycle
@@ -90,6 +90,19 @@ revision51の正式checkpointを保全し、healthy専用で更改提示・市�
 run49093989663のposting-and-financeで既存6ケースが失敗した。通常開催でも説明文を一律「消化日程」へ変更したため、既存finance E2Eが検査する「実施2試合の実績」がなくなったことが原因。財務数値・保存計算の不一致ではない。既存テストのassertを変更せず、未開催を含む場合だけ新文言、通常/旧セーブは従来文言を維持するようFinanceTabを修正した。新しい通常/未開催の2回帰を含む表示5件は成功（/tmp/phase1d3-finance-label-fix.log）。独立レビューでも局所修正・テスト維持を確認。最終HEADで既存6件を含む全CIを確認するまで完了扱いしない。
 
 中間CI全体の結論はfailure。Unitは既存FinanceTab文言1件のみ失敗（5,499成功、既定の2skipは変更なし）、E2Eは財務文言6件のみ失敗し、集約ゲートもfailureとなった。他14ジョブは成功。PS Hook6件・PS engine16件・新不成立12件も同CIで成功。Unitの全実行は1,246.04秒で25分内。FinanceTab修正後、既存17件と新表示5件の計22件が成功（/tmp/phase1d3-finance-existing-fix.log）。この中間CIを最終HEADの全成功とは扱わない。
+
+### bfd75e79の受入CIで検出した保存表示の位置ずれ
+
+run49182527586では新不成立6件が全成功（2.9分）、通常財務・既存annual18件・全Unitも成功したが、既存WebKitの以下2件が失敗した。終了時は14ジョブ成功、以下2ジョブと集約ゲートが失敗。最終合格とは扱わず、traceで具体的な操作阻害を確認して修正した。
+
+- hub-navigationの390px：保存成功の一時通知がクリック中に消え、補強のFAボタンが上へ動いた。入力は(155.49,436.98)、元box y414.98。既存financeと同じ成功文言・保存確認済み条件をmanagement/reinforcementにも適用し、重複通知を常時ヘッダーへ集約。保存未確認・失敗・獲得結果は維持する。追加10 Unitは4正例/6負例で、修正前4失敗→修正後全37件成功。既存財務17件・不成立表示5件も成功。
+- QA-D1の360px：dirty→保存済みの文言短縮で保存barが約33px縮み、候補一覧へ戻るクリックが外れた。最長9全角文字の幅をstatusへ予約するCSSだけを追加。新E2Eは正式な比較追加でdirty/保存済みの両方を観測し、bar高さと戻るボタンの文書内位置の差2px以内、実際の一覧復帰・再選択を検査する。修正前Chromium360pxで33.59375pxの変動による失敗を再現した。既存旅程のassert・期限・retryは変更しない。
+
+追加Unitは合計27件、新不成立E2E6件に加えてQA-D1の位置安定6件（両ブラウザ×3幅）を追加。旧進行116件・annual18件・QA-D1既存26件を維持する。2つの修正は表示だけで、年次正本/保存/契約処理に差分はなく、Eの長時間保存検証は再実行しない。独立レビューでも原因に限定した変更とテスト条件の維持を確認した。修正HEADの関連ブラウザ結果・最終17チェックはPR #580に記録する。
+
+失敗artifactはhub id16705009179（SHA256 `3aed56a30b987462822284375c018cc411a981043d175058dfe4b26500fac370`）、QA-D1 id16705611019（SHA256 `9b274e3d259c21d7704060462a4f0b1d805f7196be4b611264c15413caa9b6b3`）、いずれもrun49182527586のArtifactsから2026-12-28まで取得可能。rawは `/tmp/pr580-final-hub-failure/`、`/tmp/pr580-final-draft-failure/`、REDログ `/tmp/pr580-hub-toast-red.log`、`/tmp/pr580-draft-layout-red.log`（Cloud一時ディスク存続期間）。ローカルWebKitの最初の再実行は不足host libraryで起動前失敗となり成功に数えない。同一公式bundleの/tmp内へ既存Debian補助依存を追加したローカル補助条件と、CIの通常browser/dependency検証は区別する。
+
+修正後のローカルWebKitでは元のhub-navigation 390pxが成功（45.7秒）、QA-D1の元の360px旅程が成功（2.1分）、新位置安定ケースも成功（13.3秒）。ログは `/tmp/pr580-hub-webkit-green2.log`、`/tmp/pr580-draft-layout-green2.log`。失敗時の既存条件・元旅程を維持し、起動環境だけを補った。これらを新最終HEADの全CI成功の代用にはしない。
 
 新しい未開催画面は旧HEADでは結果自体が未対応のため、旧画面との同一結果の比較は不適用。artifactのbeforeは操作前ホーム、afterは正式結果である。通常画面の互換は既存UI回帰と、財務通常文言の復元で確認する。
 

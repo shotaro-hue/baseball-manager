@@ -117,6 +117,22 @@ it.each(['💾 セーブしました', '💾 オートセーブ'])('keeps confir
   expect(view.root.findAll(n => typeof n.type === 'string' && n.props.className === 'notif nok')).toHaveLength(0);
   expect(text(view.root.findByProps({ 'data-ds': 'home-header' }))).toContain('保存済み');
 });
+it.each(['management', 'reinforcement'].flatMap(tab => ['💾 セーブしました', '💾 オートセーブ'].map(msg => [tab, msg])))('keeps confirmed save feedback in the header without shifting navigation on %s: %s', (initialTab, msg) => {
+  mount({ initialTab, notif: { type: 'ok', msg }, saveResult: { ok: true } });
+  expect(view.root.findAll(n => typeof n.type === 'string' && n.props.className === 'notif nok')).toHaveLength(0);
+  expect(text(view.root.findByProps({ 'data-ds': 'home-header' }))).toContain('保存済み');
+  click('補強');
+  click('FA');
+  expect(view.root.findByProps({ 'data-hub-route': 'fa' }).props.hidden).toBe(false);
+});
+it.each(['management', 'reinforcement'].flatMap(tab => [
+  [tab, { type: 'ok', msg: '💾 セーブしました' }, null],
+  [tab, { type: 'warn', msg: '保存失敗' }, { ok: false }],
+  [tab, { type: 'ok', msg: '獲得が成立しました' }, { ok: true }],
+]))('retains unconfirmed saves, warnings and acquisition results on %s: %s', (initialTab, notif, saveResult) => {
+  mount({ initialTab, notif, saveResult });
+  expect(view.root.find(n => typeof n.type === 'string' && n.props.className?.startsWith('notif ')).children).toContain(notif.msg);
+});
 it.each([
   [{ type: 'ok', msg: '💾 セーブしました' }, null],
   [{ type: 'warn', msg: '保存失敗' }, { ok: false }],
