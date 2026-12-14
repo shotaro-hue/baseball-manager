@@ -114,7 +114,7 @@ try {
  }
  if(resume?.needsOpen) {
   const reduced=reduceOpenOffseasonRequest(w,openOffseasonRequest(w));if(!reduced.ok)throw Error(reduced.error);
-  w=await commit(reduced.world);resume={...resume,needsOpen:false};
+  w=await commit(reduced.world);await writeFile(`${out}/offseason.json`,JSON.stringify(w));resume={...resume,needsOpen:false};
  }
  let lifecycle;
  if(process.argv[3]==='--lifecycle') {

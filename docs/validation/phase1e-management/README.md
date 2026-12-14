@@ -80,3 +80,5 @@ Phase 1-F: 1-E完了後、正式annualの年間通し・保存復元・性能/�
 - 実データ年度検証の初回は実装途中の変更混在を避けるためAS付近で中止。凍結16e60d5dの再実行は第143戦・日本シリーズ終了・各CAS/coldを通過後、同時実行中の重い検証を含む8GiB環境のOOMによりexit137。全年度成功には数えない。ログは`/tmp/phase1e-annual.log`と`/tmp/phase1e-annual-final.log`。初回のJSONをDB資源なしで正式resumeへ流用しない。
 - 再実行は重い処理を並行させず、管理検証に限ってPS終了時点の全DB checkpointを保存する。中断時はneedsOpen付きの保存済み世界から正式open-offseasonを再実行する。ここまでの受入状態は進行中。
 - スタッフ接続のNode比較は`node scripts/benchmark-phase1e.mjs /tmp/baseball-manager-before /tmp/phase1e-2219.json.preseason --staff`。同じ正式採用後world、1warmup+3sample・交互順。main 172.06/258.19/146.53ms（中央値172.06）、変更後146.05/132.81/141.83ms（中央値141.83）、準備418.12/458.66/445.08ms（中央値445.08）、両context maxRSS523088KiB。並行処理のあるNode観測で性能改善とは判定しない。実機/ブラウザ/CAS書込値ではない。
+
+- d469dc91の凍結単独runは270.45秒で143日程・PS・CAS/coldを通過。PS終了時の全DB checkpoint（needsOpen）を別名保存し、JSON単体ではなく全store/rootを保全したところで検証processを意図的に停止した。以降は別processで正式open-offseasonから再開する。needsOpen再開で健全開幕比較元のoffseason.jsonも記録する補修を追加（製品コード不変）。ログ`/tmp/phase1e-stable.log`、transport `/tmp/phase1e-stable/postseason-checkpoint.bin`。
