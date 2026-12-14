@@ -107,7 +107,8 @@ export function reduceStaffRequest(world, request) {
 export function staffView(world) {
   const e=world.contractEconomy, season=staffSeason(world), issue=staffChangeIssue(world);
   const contracts=e.staffContracts.filter(c=>isAnnualCoachContract(c)&&c.teamId===world.myId);
-  return {season,issue,contracts:contracts.filter(c=>c.season===season),
+  const team=world.teams.find(t=>t.id===world.myId);
+  return {season,issue,unverifiedCoaches:(team?.coaches??[]).filter(c=>!contracts.some(n=>n.id===c.staffContractId&&n.season===world.year&&!n.endedBy)),contracts:contracts.filter(c=>c.season===season),
     expiring:contracts.filter(c=>c.season===season-1&&!c.endedBy&&!contracts.some(n=>n.renewedFrom===c.id)),
     row:quoteAnnualSpendingPlan({...e.engine.spending,staffContracts:e.staffContracts}).find(r=>r.teamId===world.myId&&r.season===season)};
 }

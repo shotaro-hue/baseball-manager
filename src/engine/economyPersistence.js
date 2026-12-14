@@ -78,6 +78,14 @@ function preservesEconomyHistory(before, after) {
   for (const r of nextTransitions.slice(oldTransitions.length)) if (r?.kind === 'open-offseason'
     && (before.clock.phase !== 'season' || before.cycle.stage !== 'postseason'
       || before.clock.date !== r.closingDate || r.baseRevision !== before.revision)) return false;
+  const nextStaff = new Map(after.staffContracts.map(c=>[JSON.stringify([String(c.id),c.season]),c]));
+  for(const old of before.staffContracts) {
+    const next=nextStaff.get(JSON.stringify([String(old.id),old.season]));
+    if(!next)return false;
+    const {endedBy,...fields}=next;
+    const comparable=old.kind==='specialist-coach'&&!old.endedBy&&endedBy?fields:next;
+    if(canonical(old)!==canonical(comparable))return false;
+  }
   const oldIncome = before.incomeReceipts, nextIncome = after.incomeReceipts;
   if (!Array.isArray(oldIncome) || !Array.isArray(nextIncome) || nextIncome.length < oldIncome.length
     || !oldIncome.every((row, i) => canonical(row) === canonical(nextIncome[i]))) return false;

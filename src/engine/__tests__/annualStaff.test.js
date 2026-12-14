@@ -27,7 +27,7 @@ it('hires with one annual cost, formal budget and active projection; replays onc
 it('fires without refund, permits a replacement and retains both annual salaries',()=>{
  const w=run(fixture()).world,c=w.contractEconomy.staffContracts[0];
  const fired=run(w,'fire-coach',{role:c.role,grade:c.coach.grade,sourceId:c.id});expect(fired.ok,fired.error).toBe(true);
- expect(fired.world.teams[0].coaches).toEqual([]);expect(cost(fired.world).staffManYen).toBe(800);
+ expect(economyOverwriteIssue(w,fired.world)).toBe(null);expect(fired.world.teams[0].coaches).toEqual([]);expect(cost(fired.world).staffManYen).toBe(800);
  expect(run(fired.world,'fire-coach',{role:c.role,grade:1,sourceId:c.id}).ok).toBe(false);
  const replacement=run(fired.world,'hire-coach',{role:c.role,grade:4});expect(replacement.ok,replacement.error).toBe(true);
  expect(cost(replacement.world).staffManYen).toBe(3800);expect(replacement.world.teams[0].coaches).toHaveLength(1);
@@ -98,4 +98,9 @@ it('keeps identifiers bounded through 20 annual renewals rather than embedding e
   expect(source.length).toBeLessThan(256);expect(w.contractEconomy.engine.transactions.at(-1).signature.length).toBeLessThan(1500);
  }
  expect(w.contractEconomy.staffContracts).toHaveLength(21);expect(validateEconomySave(w)).toBe('annual');
+});
+it('does not let a later save erase an existing unconverted CPU staff expense',()=>{
+ let w=fixture();w.contractEconomy.staffContracts=[{id:'cpu-legacy-cost',teamId:1,role:'batting',season:2026,annualSalaryManYen:800}];w=fromAnnualState(w,toAnnualState(w));
+ let next=structuredClone(w);next.contractEconomy.revision++;next.contractEconomy.staffContracts=[];next=fromAnnualState(next,toAnnualState(next));
+ expect(economyOverwriteIssue(w,next)).toBe('economy_history_conflict');
 });

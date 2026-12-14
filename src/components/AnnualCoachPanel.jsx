@@ -1,5 +1,5 @@
 import './AnnualCoachPanel.css';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { COACH_DEFS, COACH_GRADES } from '../constants';
 import { COACH_ANNUAL_SALARIES } from '../engine/coachPolicy';
 import { fmtSal } from '../utils';
@@ -7,7 +7,8 @@ import { Button } from './design-system/primitives';
 
 export function AnnualCoachPanel({ gs }) {
   const m=gs.coachManagement, [confirmation,setConfirmation]=useState(null), [status,setStatus]=useState(null), [busy,setBusy]=useState(false);
-  const sent=useRef(false), heading=useRef(null);
+  const sent=useRef(false), heading=useRef(null), confirmationHeading=useRef(null);
+  useEffect(()=>{if(confirmation)confirmationHeading.current?.focus();},[confirmation]);
   const identity=JSON.stringify([gs.saveId,gs.contractEconomy.epoch,gs.contractEconomy.revision,gs.getProgressSessionToken()]);
   const latest=useRef(identity);latest.current=identity;
   const choose=(kind,payload,label,cost) => {sent.current=false;setStatus(null);setConfirmation({kind,payload,label,cost,identity,commit:gs.manageCoach});};
@@ -29,6 +30,9 @@ export function AnnualCoachPanel({ gs }) {
     <p>正式予算の残枠 {m.row?fmtSal(m.row.remainingManYen):'未確認'}。契約した年俸は解任しても返金されません。</p>
     {m.issue&&<p role="status">{m.issue}</p>}
     {status&&<p role="status">{status}</p>}
+    {(m.unverifiedCoaches??[]).length>0&&<div><h3>旧コーチ（契約未確認・変更保留）</h3>
+      {m.unverifiedCoaches.map((c,i)=><p key={i}>{c.typeName??c.type}　{c.name??'氏名未記録'}　旧保存給与 {Number.isFinite(c.salary)?fmtSal(c.salary):'未記録'}</p>)}
+    </div>}
     <h3>{m.season}年度の契約</h3>
     {m.contracts.length===0&&<p>この年度の正式コーチ契約はありません。</p>}
     {m.contracts.map(c=><div className="card2" key={c.id}>
@@ -48,10 +52,10 @@ export function AnnualCoachPanel({ gs }) {
           {hired?'同職種を雇用済み':!affordable?'正式予算不足':'採用内容を確認'}</Button></div>;
     }))}</div></details>
     {confirmation&&<div className="finance-confirm" role="region" aria-label="コーチ契約の確認">
-      <h3>{confirmation.label}</h3><p>{m.season}年度の追加支出 {fmtSal(confirmation.cost)}。確定後の正式残枠 {m.row?fmtSal(m.row.remainingManYen-confirmation.cost):'未確認'}。</p>
+      <h3 ref={confirmationHeading} tabIndex={-1}>{confirmation.label}</h3><p>{m.season}年度の追加支出 {fmtSal(confirmation.cost)}。確定後の正式残枠 {m.row?fmtSal(m.row.remainingManYen-confirmation.cost):'未確認'}。</p>
       {confirmation.kind==='fire-coach'&&<p>この契約年度の年俸は確定済みのため、解任しても残枠は増えません。</p>}
       <Button disabled={busy||Boolean(m.issue)} onClick={commit}>この内容でコーチ契約を確定</Button>
-      <Button variant="secondary" disabled={busy} onClick={()=>setConfirmation(null)}>コーチの確認を閉じる</Button>
+      <Button variant="secondary" disabled={busy} onClick={()=>{setConfirmation(null);heading.current?.focus();}}>コーチの確認を閉じる</Button>
     </div>}
   </section>;
 }

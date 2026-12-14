@@ -108,8 +108,13 @@ try {
  await play(1,true,'after-final');
  await play(1,true,'ps-first');await play(5,true,'ps-mid');
  while(!w.offseasonPlan.playoff.champion)await play(40,true,'ps-complete');
+ if(management)await checkpoint({needsOpen:true,oldYear:w.year,playoff:w.offseasonPlan.playoff,championships:w.seasonHistory.championships});
  const reduced=reduceOpenOffseasonRequest(w,openOffseasonRequest(w));if(!reduced.ok)throw Error(reduced.error);
  w=await commit(reduced.world);await writeFile(`${out}/offseason.json`,JSON.stringify(w));
+ }
+ if(resume?.needsOpen) {
+  const reduced=reduceOpenOffseasonRequest(w,openOffseasonRequest(w));if(!reduced.ok)throw Error(reduced.error);
+  w=await commit(reduced.world);resume={...resume,needsOpen:false};
  }
  let lifecycle;
  if(process.argv[3]==='--lifecycle') {

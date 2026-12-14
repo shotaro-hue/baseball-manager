@@ -70,3 +70,13 @@ Phase 1-F: 1-E完了後、正式annualの年間通し・保存復元・性能/�
 - 3幅の最終球場E2Eは3件成功（約1分30秒）。新年度表の金額折返しを画像で確認したため、既存DataTableFrameの局所スクロールへ修正。360/390はフォーカス・右移動・残枠列までの横スクロールを追加確認し、本文横溢れなし。最終画像を差し替えた。
 - `node scripts/benchmark-phase1e.mjs /tmp/baseball-manager-before /tmp/phase1e-2307.json`。baselineはmain bbc40c14の独立checkout、入力は`node scripts/phase1e-fixtures.mjs /tmp/phase1e-2307.json`で生成可能。seed20261129/myId=1、同じ投資後world、各1warmup+3sample・交互順。
 - Nodeの保存用world検証時間はmain 86.52 / 106.25 / 79.22ms（中央値86.52）、変更後74.92 / 206.84 / 62.33ms（中央値74.92）。投資候補の準備266.38 / 242.99 / 268.04ms（中央値266.38）。両SSR contextを含むmaxRSS 459712KiB。少数sampleで揺らぎがあるため性能改善とは判定しない。CAS/IndexedDB書込・ブラウザ応答・実iPhoneの測定ではない。通常試合に新しいシミュレーション計算やCASを追加していない。
+
+## 保存・再開・最終画面の追加確認
+
+- 既存unconverted CPUスタッフ費をrevision増加後の保存で削除できることをREDで確認。保存履歴の(id,season)照合で全額保全し、nativeの証明済み解任だけendedBy追加を許す形へ修正。新ガード下の実データHook採用→冷読込→解任→冷読込を独立確認した。
+- 管理検証のdemands親保存直後/子1件保存後の中断から、未実行の子だけ再開できるよう既存runnerの任意onStage経路を修正。requestは保存済みreceiptから復元する。子0/1/2件済みの3回帰が成功。springのread-only管理検査も、spring保存済みの再開で実行する。通常runner既定は維持。
+- 最終近傍24件成功（スタッフ14・UI3・再開3・既存runner4）。旧保存/Hook/保存処理97件も成功（実データHook6、旧移行83、saveload6、UI2）。
+- コーチの実ブラウザ3幅は各採用→保存再開→解任と年俸保持を成功確認。画像で旧dark cardと文字色の衝突を発見し、パネル内だけDS v2の白背景へ修正。背景色の回帰assertを加えた最終3件も成功（1分42秒）。main同条件3枚と変更後9枚をscreenshotsへ保持。
+- 実データ年度検証の初回は実装途中の変更混在を避けるためAS付近で中止。凍結16e60d5dの再実行は第143戦・日本シリーズ終了・各CAS/coldを通過後、同時実行中の重い検証を含む8GiB環境のOOMによりexit137。全年度成功には数えない。ログは`/tmp/phase1e-annual.log`と`/tmp/phase1e-annual-final.log`。初回のJSONをDB資源なしで正式resumeへ流用しない。
+- 再実行は重い処理を並行させず、管理検証に限ってPS終了時点の全DB checkpointを保存する。中断時はneedsOpen付きの保存済み世界から正式open-offseasonを再実行する。ここまでの受入状態は進行中。
+- スタッフ接続のNode比較は`node scripts/benchmark-phase1e.mjs /tmp/baseball-manager-before /tmp/phase1e-2219.json.preseason --staff`。同じ正式採用後world、1warmup+3sample・交互順。main 172.06/258.19/146.53ms（中央値172.06）、変更後146.05/132.81/141.83ms（中央値141.83）、準備418.12/458.66/445.08ms（中央値445.08）、両context maxRSS523088KiB。並行処理のあるNode観測で性能改善とは判定しない。実機/ブラウザ/CAS書込値ではない。

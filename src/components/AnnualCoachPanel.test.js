@@ -24,3 +24,10 @@ it('holds duplicate clicks, displays failure and allows a fresh retry',async()=>
  act(()=>button('採用内容を確認').props.onClick());await act(async()=>button('この内容でコーチ契約を確定').props.onClick());
  expect(gs.manageCoach).toHaveBeenCalledTimes(2);expect(text(view.root)).toContain('コーチ契約を保存しました');
 });
+it('requires an explicit renewal and sends the prior contract identity for the target year',async()=>{
+ const gs=setup();gs.coachManagement={...gs.coachManagement,season:2027,expiring:[{id:'prior-contract',role:'batting',coach:{typeName:'打撃コーチ',name:'前年コーチ',grade:2}}]};
+ act(()=>view.update(React.createElement(AnnualCoachPanel,{gs})));
+ expect(gs.manageCoach).not.toHaveBeenCalled();act(()=>button('更新内容を確認').props.onClick());
+ expect(text(view.root)).toContain('1,200万円');await act(async()=>button('この内容でコーチ契約を確定').props.onClick());
+ expect(gs.manageCoach).toHaveBeenCalledWith('renew-coach',{role:'batting',grade:2,sourceId:'prior-contract'});
+});

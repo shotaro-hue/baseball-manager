@@ -79,6 +79,7 @@ for(const width of [360,390,1440]) test(`finance annual coach hire dismiss forma
  await boot(page,true);const before=await saved(page);
  await mainNavigation(page,width<1024).getByRole('button',{name:/^編成/}).click();
  const panel=page.getByRole('region',{name:'正式コーチ契約',exact:true});await expect(panel).toBeVisible();
+ await expect(panel).toHaveCSS('background-color','rgb(255, 255, 255)');
  await panel.locator('summary').filter({hasText:'コーチを雇う'}).click();
  const option=panel.locator('.card2').filter({hasText:'打撃コーチ Lv1'});
  await expect(option).toContainText('800万円');

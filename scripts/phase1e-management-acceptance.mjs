@@ -1,5 +1,5 @@
 // Optional management scenarios on the existing real-roster, official annual/CAS runner.
-import { writeFile, readFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { isDeepStrictEqual as equal } from 'node:util';
 const assert=(ok,message)=>{if(!ok)throw Error(`phase1e:${message}`);};
 const load=(server,name)=>server.ssrLoadModule(`/src/engine/${name}.js`);
@@ -26,18 +26,22 @@ export async function initialize({server,world,out}) {
  const{economyClockFor}=await load(server,'economyCalendar');
  return {...w,contractEconomy:{...w.contractEconomy,clock:economyClockFor({season:w.year,phase:'season',schedule:w.schedule,gameDay:1}),cycle:{...w.contractEconomy.cycle,stage:'playing'}}};
 }
-export async function onStage({server,world,stage,publish,out}) {
+export async function onStage({server,world,stage,publish,out,done=()=>false,season=world.year}) {
  const{staffRequest,reduceStaffRequest}=await load(server,'annualStaff');let w=world;
- if(stage==='retired') {
+ if(stage==='retired'&&!done('demands')) {
   const failed=reduceStaffRequest(w,staffRequest(w,'hire-coach',{role:'mental',grade:1}));
   assert(!failed.ok&&failed.world===w&&failed.error.includes('成長'),'growth ordering guard');
  }
  if(stage==='demands') {
   const before=JSON.stringify(w.contractEconomy.engine.transactions.find(t=>t.yearEndGrowth)?.yearEndGrowth.context.coaches);
   const batting=w.contractEconomy.staffContracts.find(c=>c.role==='batting');
-  const request=staffRequest(w,'renew-coach',{role:'batting',grade:1,sourceId:batting.id});
-  w=await publish('staff-renew-batting',reduceStaffRequest(w,request));
-  w=await publish('staff-hire-mental',reduceStaffRequest(w,staffRequest(w,'hire-coach',{role:'mental',grade:1})));
+  let request=w.contractEconomy.engine.transactions.find(t=>t.clubStaff?.request.kind==='renew-coach'&&t.clubStaff.request.season===season&&t.clubStaff.request.teamId===w.myId&&t.clubStaff.request.role==='batting')?.clubStaff.request;
+  if(!done('staff-renew-batting')) {
+    request=staffRequest(w,'renew-coach',{role:'batting',grade:1,sourceId:batting.id});
+    w=await publish('staff-renew-batting',reduceStaffRequest(w,request));
+  }
+  assert(request,'missing persisted renewal request');
+  if(!done('staff-hire-mental'))w=await publish('staff-hire-mental',reduceStaffRequest(w,staffRequest(w,'hire-coach',{role:'mental',grade:1})));
   assert(JSON.stringify(w.contractEconomy.engine.transactions.find(t=>t.yearEndGrowth)?.yearEndGrowth.context.coaches)===before,'future staff changed old growth');
   await writeFile(`${out}/management-renew-request.json`,JSON.stringify(request));
  }
@@ -45,7 +49,7 @@ export async function onStage({server,world,stage,publish,out}) {
   assert(w.year===2027&&my(w).stadiumLevel===1,'spring year and stadium');
   assert(equal(my(w).coaches.map(c=>c.type).sort(),['batting','mental']),'explicit renewal / nonrenewed defense effects');
   const row=(await financial(server,w)).find(r=>r.season===2027);assert(row.staffManYen===1600,'no duplicate spring salary');
-  const request=JSON.parse(await readFile(`${out}/management-renew-request.json`,'utf8'));
+  const request=w.contractEconomy.engine.transactions.find(t=>t.clubStaff?.request.kind==='renew-coach'&&t.clubStaff.request.season===season&&t.clubStaff.request.teamId===w.myId&&t.clubStaff.request.role==='batting')?.clubStaff.request;
   const replay=reduceStaffRequest(w,request);assert(replay.ok&&replay.replayed&&replay.world===w,'renewal after spring replay');
   await writeFile(`${out}/management-spring.json`,JSON.stringify({year:w.year,contracts:w.contractEconomy.staffContracts,coaches:my(w).coaches,budget:await financial(server,w),level:my(w).stadiumLevel},null,2));
  }
