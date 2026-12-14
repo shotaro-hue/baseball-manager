@@ -47,7 +47,7 @@ transaction履歴へ操作・費用年度・購入時priceBookを保持し、冷
 - `annualSpending.test.js`55件、`contractEconomy.test.js`79件、`FinanceActions.test.js`11件と球場7件: 計152件成功。
 - 球場8件、FinanceActions11件、実データHook/CAS4件: 計23件成功。Hookは実名簿seed20261129・myId=1、保存/二重操作/残枠/冷読込/再保存/書込失敗/再試行/ack復旧/旧callbackを確認。Node/react-test-renderer/fake-indexeddbでありブラウザ操作と区別。
 - 球場9件、既存spring9件、clubFinance36件、通常試合財務11件: 計65件成功。springは既存境界fixtureによる正式reducer・再試行であり、実データ年度完走の代替ではない。
-- 新規実データE2Eは3幅の既存画面操作・確認取消・書込失敗・元状態保持・再試行・Enter確定・保存/再開・横溢れ・pageerrorを対象。初回は360成功、390/1440は5秒の新規assert待ち中にCAS処理中で失敗。新規ケースに既存annual同様の30秒の保存完了待ちを設定して再検証中。既存テスト/CI上限/リトライは変更しない。
+- 新規実データE2Eは3幅の既存画面操作・確認取消・書込失敗・元状態保持・再試行・Enter確定・保存/再開・横溢れ・pageerrorを対象。初回は360成功、390/1440は5秒の新規assert待ち中にCAS処理中で失敗。新規ケースに既存annual同様の30秒の保存完了待ちを設定して再検証し、Chromiumの3幅すべて成功（約1分42秒）。既存テスト/CI上限/リトライは変更しない。
 - 実iPhone未検証。WebKitはCIへ登録し、実機と区別する。
 
 ## 残工程と次工程
@@ -57,3 +57,5 @@ Phase 1-E: コーチ年額/更新方式の決定、正式hire/fire/renew、当�
 Phase 1-D: 戦術/全委任の全面接続、人向けCPU新規提案は本件対象外。PS延期上限時の新決着規則も追加しない。#580の全年度・特殊日程受入は無根拠に全面再実行しない。
 
 Phase 1-F: 1-E完了後、正式annualの年間通し・保存復元・性能/実機を既存ROADMAPの受入条件で確認する。一般公開は別途開発者承認までOFFを維持する。
+
+変更前mainと同じseed20261129/myId=1の財務画面を3幅で撮影。`screenshots/main-finance-*.png`と`finance-before-*.png`が同一データでのUI変更前後、`finance-after-*.png`が投資保存後。正式表はDataTableFrame内で局所スクロールし、ページ横溢れはなし。実iPhoneや全キーボード巡回を実施扱いにしない。
