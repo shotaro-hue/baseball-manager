@@ -157,7 +157,7 @@ function* springTransitionSteps(original, request) {
     const active=new Set(original.teams.flatMap(club=>club.players.map(p=>p.id)));
     const annualStarted=performance.now();
     let nextTeams=state.teams.map(t=>{
-      return {...startClubFinance(t,nextYear),wins:0,losses:0,draws:0,rf:0,ra:0,rotIdx:0,winStreak:0,loseStreak:0,
+      return {...startClubFinance(t,nextYear),wins:0,losses:0,draws:0,...(t.noContests!==undefined?{noContests:0}:{}),rf:0,ra:0,rotIdx:0,winStreak:0,loseStreak:0,
         players:t.players.map(p=>annualPlayer(p,active.has(p.id))),farm:t.farm.map(p=>annualPlayer(p,active.has(p.id))),
         managementMeta:{...t.managementMeta,lastRosterDay:0,lastLineupDay:0}};
     });
@@ -180,7 +180,7 @@ function* springTransitionSteps(original, request) {
     const nextFaPool=[...state.faPool.map(p=>annualPlayer(p,false)),...generateForeignFaPool(rng(FOREIGN_FA_COUNT_MIN,FOREIGN_FA_COUNT_MAX,foreignRandom),nextYear,foreignRandom)];
     const standings=original.seasonHistory?.standingsHistory??[];
     const rank=league=>rankLeague(original.teams,league,standingsContext(original.seasonHistory,original.allTeamResultsMap,year)).teams
-      .map(t=>Object.fromEntries(['id','name','emoji','wins','losses','draws','rf','ra'].filter(k=>t[k]!==undefined).map(k=>[k,t[k]])));
+      .map(t=>Object.fromEntries(['id','name','emoji','wins','losses','draws','noContests','rf','ra'].filter(k=>t[k]!==undefined).map(k=>[k,t[k]])));
     const standingsHistory=standings.some(r=>r.year===year)?standings:[...standings,{year,central:rank('セ'),pacific:rank('パ')}];
     const clubFinances=recordedSpringFinances(original);
     const receipt={id,kind,version:1,financeArchiveVersion:1,financeProof:springFinanceProof(clubFinances),draftProof:annualDraftProof(original),season:year,nextSeason:nextYear,baseRevision:e.revision,revision:e.revision+1,

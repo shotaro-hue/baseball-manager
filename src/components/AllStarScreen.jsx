@@ -25,7 +25,7 @@ function SelectionTable({ players }) {
   );
 }
 
-export function AllStarScreen({ year, rosters, gameResult, onEnd }) {
+export function AllStarScreen({ year, rosters, gameResult, dates, onEnd }) {
   const ceFan = (rosters?.ce || []).filter(p => p.allStarSource === 'fan');
   const paFan = (rosters?.pa || []).filter(p => p.allStarSource === 'fan');
   const ceMgr = (rosters?.ce || []).filter(p => p.allStarSource === 'manager');
@@ -34,6 +34,7 @@ export function AllStarScreen({ year, rosters, gameResult, onEnd }) {
   return (
     <div className="app">
       <div style={{ maxWidth: 760, margin: '0 auto', padding: '20px 14px' }}>
+        {dates?.length > 0 && <p>{dates.join("・")}／通常公式戦の成績とは別集計</p>}
         <div style={{ fontSize: 11, color: '#64748b', letterSpacing: '.15em' }}>SPECIAL EVENT</div>
         <div style={{ fontSize: 24, fontWeight: 700, color: '#f5c842', marginBottom: 12 }}>{year}年 プロ野球オールスターゲーム</div>
 

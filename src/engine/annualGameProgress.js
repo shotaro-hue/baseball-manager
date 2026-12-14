@@ -1,4 +1,10 @@
-import { annualGameStatsProof } from './annualGameEvidence';
+import {validateRegularResult,prepareAnnualFixture,outcomeFields} from './unavailableFixture';
+import { selectAllStars, runAllStarGame } from './allstar';
+import { tickInjuries } from './player';
+import { initPlayoff, encodePlayoff, nextPlayoffFixture } from './playoff';
+import { standingsContext } from './standings';
+import { produceAnnualPostseason, validateAnnualPostseasonCandidate, annualPostseasonCount } from './annualPostseasonProgress';
+import { annualGameStatsProof, annualUnplayedProof, annualSpecialScheduleEvidence, validateAnnualSpecialSchedule } from './annualGameEvidence';
 import { applyClubGameFinance } from './clubFinance';
 import { applyPopularityDelta } from './fanSentiment';
 import { calcAllStarTriggerDay } from './scheduleGen';
@@ -13,10 +19,10 @@ import { economyClockFor } from './economyCalendar';
 import { economyRandomContext } from './economyRandom';
 import { regularSeasonRequest, regularSeasonProgress } from './seasonProgress';
 import { mergeMatchResultPatch } from './matchHistory';
-import { simulateSeasonBatch, MAX_CPU_HIGHLIGHTS } from '../workers/seasonBatchCore';
+import { simulateSeasonBatch, MAX_CPU_HIGHLIGHTS, applyAllStarSelections, buildAllStarNewsItems } from '../workers/seasonBatchCore';
 import { createBattedBallRunEmitter } from './battedBallRun';
 import { generateCpuCpuTrade, evaluateFrontOfficePlan } from './trade';
-import { applyManagementPolicy, ROSTER_AUTOMATION_MODES, validateTeamRoster } from './rosterAutomation';
+import { applyEmergencyRosterMaintenance, applyManagementPolicy, ROSTER_AUTOMATION_MODES, validateTeamRoster } from './rosterAutomation';
 import { selectFarmUsage } from './farmSelectors';
 import { SEASON_GAMES, TRADE_DEADLINE_CPU_CPU_PROB } from '../constants';
 import { withRandomContext, rngf } from '../utils';
@@ -25,8 +31,8 @@ const fail = message => { throw Error(message); };
 const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
 export function annualGameStopMessage(reason) {
   return {
-    'all-star': '新契約制度のオールスター等の特別日程は未接続のため、手前で停止しました。',
-    'final-regular-game': '新契約制度の最終公式戦以降は未接続のため、最終公式戦の手前で停止しました。',
+    'all-star': 'オールスター2試合と休養日を通過しました。結果を確認して通常公式戦を続けられます。',
+    'regular-season-complete': '全143試合が終了しました。最終順位を保存し、ポストシーズンへ進めます。',
     decision: '契約回答が届いたため、判断待ちで停止しました。',
   }[reason];
 }
@@ -36,6 +42,7 @@ export function annualGameRequest(world, count) {
 }
 export function annualGameCount(world, count) {
   if (contractEconomyMode(world) !== 'annual') fail('正式annual試合のworldが必要です。');
+  if (world.gameDay === SEASON_GAMES+1) return annualPostseasonCount(world,count);
   const r = regularSeasonRequest(world, count);
   if (!r.count) fail(r.reason);
   if (world.teams.some(t => { const p = regularSeasonProgress(t); return !p.valid || p.playedGames !== world.gameDay - 1; }))
@@ -44,12 +51,14 @@ export function annualGameCount(world, count) {
   if (!['playing','new-season'].includes(e.cycle.stage) || e.clock.phase === 'offseason'
     || world.offseasonPlan || (e.clock.phase === 'preseason' && !e.cycle.transitionReceipts.some(t => t.kind === 'annual-season-start' && t.season === world.year)))
     fail('正式なシーズン開始を保存してから試合へ進んでください。');
-  // Never let the raw batch run a special event or produce an undated day144.
+  // Complete the existing All-Star event atomically, then stop for review.
+  // Final-round publication includes the dated postseason opening plan.
   const trigger = calcAllStarTriggerDay(world.schedule, (SEASON_PARAMS[world.year] ?? getDefaultParams(world.year)).allStarSkipDates);
   if (!Number.isInteger(trigger)) fail('特別日程の境界を確認できません。');
-  const end = Math.min(SEASON_GAMES, !world.allStarDone ? trigger - 1 : SEASON_GAMES);
+  if (!world.allStarDone && world.gameDay > trigger) fail('未実行の特別日程と公式戦の進行位置が一致しません。');
+  const end = Math.min(SEASON_GAMES+1, !world.allStarDone ? trigger + 1 : SEASON_GAMES+1);
   const safe = Math.min(r.count, end - world.gameDay);
-  if (safe <= 0) fail(annualGameStopMessage(end === SEASON_GAMES ? 'final-regular-game' : 'all-star'));
+  if (safe <= 0) fail('未実行の正式日程を確認できません。');
   return safe;
 }
 function inspectRequest(world, request) {
@@ -66,7 +75,7 @@ function nextDate(date) {
 
 // Only unpublished domain state visits non-game dates. The persistent world
 // still has the exact scheduled clock; no validator or save exception is added.
-export function advanceAnnualGameDates(world, targetClock, targetGameDay) {
+export function advanceAnnualGameDates(world, targetClock, targetGameDay, finishWorld = w => w, onDate) {
   let state = toAnnualState(world), next = world;
   if (targetClock.date < state.date || targetClock.season !== state.season) fail('日次時計を過去へ戻せません。');
   const apply = (source, command) => {
@@ -81,6 +90,7 @@ export function advanceAnnualGameDates(world, targetClock, targetGameDay) {
   const dates = [];
   for (let date = state.date; date <= targetClock.date; date = nextDate(date)) {
     dates.push(date);
+    if (date > world.contractEconomy.clock.date) next = onDate?.(next,date) ?? next;
     const clock = { ...targetClock, date };
     state = { ...state, date, phase: clock.phase };
     next = { ...next, contractEconomy: { ...next.contractEconomy, clock } };
@@ -91,6 +101,8 @@ export function advanceAnnualGameDates(world, targetClock, targetGameDay) {
     spending: { ...next.contractEconomy.engine.spending, staffContracts: next.contractEconomy.staffContracts },
     date: targetClock.date, phase: targetClock.phase, gameDay: targetGameDay };
   next = { ...next, gameDay: targetGameDay, contractEconomy: { ...next.contractEconomy, clock: targetClock } };
+  next = finishWorld(next);
+  state.teams = next.teams;
   next = fromAnnualState(next, state);
   return { world: next, dates };
 }
@@ -118,8 +130,11 @@ export function applyAnnualCpuTrade(world, trade, operationId) {
 
 export function produceAnnualGames({ snapshot, request, onProgress, onArchiveChunk, archiveRunId, isCancelled }) {
   validateEconomySave(snapshot);
+  if (snapshot.gameDay === SEASON_GAMES+1) return produceAnnualPostseason({ snapshot, request, onProgress, onArchiveChunk, archiveRunId, isCancelled });
   const count = inspectRequest(snapshot, request), baseRevision = snapshot.contractEconomy.revision;
   let world = structuredClone(snapshot);
+  // Hydrated saves need not retain this derived UI hint. Never trust a stale hint.
+  world.allStarTriggerDay = calcAllStarTriggerDay(world.schedule, (SEASON_PARAMS[world.year] ?? getDefaultParams(world.year)).allStarSkipDates);
   const archive = createBattedBallRunEmitter(onArchiveChunk, { runId: archiveRunId });
   const results = [], dates = [], cpuTrades = [];
   let firstMeta, lastMeta, userGameResult, decisionBoundary = false;
@@ -136,7 +151,7 @@ export function produceAnnualGames({ snapshot, request, onProgress, onArchiveChu
     if (isCancelled?.()) fail('正式試合の計算を破棄しました。');
     const day = world.gameDay;
     withRandomContext(context(day), () => {
-      const r = simulateSeasonBatch({ snapshot: world, count: 1, autoManageMyTeam: false,
+      const r = simulateSeasonBatch({ snapshot: world, count: 1, autoManageMyTeam: false, processAllStar: false,
         archiveRunId, isCancelled, onArchiveChunk: chunk => archive.add(chunk.records) });
       results.push(...r.batchResults); firstMeta ??= r.batchMeta; lastMeta = r.batchMeta;
       injuries.push(...r.batchMeta.injuries);
@@ -160,18 +175,38 @@ export function produceAnnualGames({ snapshot, request, onProgress, onArchiveChu
           if (admitted.ok) { world = admitted.world; cpuTrades.push({ day, id: world.contractEconomy.engine.transactions.at(-1).id }); }
         }
       }
+      // Retain the existing order: finish all official games and CPU transactions,
+      // then select/run the exhibitions before visiting the next official date.
+      if (!world.allStarDone && day===world.allStarTriggerDay) {
+        const rosters=selectAllStars(world.teams),gameResult=runAllStarGame(rosters,world.year);
+        const specialDates=world.schedule.filter(d=>d?.isAllStar);
+        const news=buildAllStarNewsItems(gameResult,day,world.year).map((n,i)=>({...n,
+          id:JSON.stringify(['annual-allstar-news',world.year,i]),
+          dateLabel:`${world.year}年${specialDates[i].date.month}月${specialDates[i].date.day}日`,
+          timestamp:Date.parse(`${world.year}-${String(specialDates[i].date.month).padStart(2,'0')}-${String(specialDates[i].date.day).padStart(2,'0')}T00:00:00Z`)}));
+        world={...world,teams:applyAllStarSelections(world.teams,rosters),allStarDone:true,allStarResult:{rosters,gameResult},news:[...news,...world.news].slice(0,50)};
+      }
     });
     // Domain subtransactions stay unpublished; one player operation is one CAS.
     world = { ...world, contractEconomy: { ...world.contractEconomy, revision: baseRevision } };
-    const clock = economyClockFor({ season: world.year, phase: 'season', schedule: world.schedule, gameDay: day+1 });
-    advanced = advanceAnnualGameDates(world, clock, day+1);
+    let plan;
+    if (day === SEASON_GAMES) {
+      const playoff = initPlayoff(world.teams,{year:world.year,schedule:world.schedule,chronological:true,
+        ...standingsContext(world.seasonHistory,world.allTeamResultsMap,world.year)});
+      plan={version:1,year:world.year,myId:world.myId,stage:'postseason',resumeScreen:'playoff',playoff:encodePlayoff(playoff)};
+    }
+    const clock = plan ? {...world.contractEconomy.clock,date:nextPlayoffFixture(plan.playoff[plan.playoff.phase]).date}
+      : economyClockFor({ season: world.year, phase: 'season', schedule: world.schedule, gameDay: day+1 });
+    advanced = advanceAnnualGameDates(world, clock, day+1, w=>plan ? {...w,offseasonPlan:plan,contractEconomy:{...w.contractEconomy,cycle:{...w.contractEconomy.cycle,stage:'postseason'}}} : w, plan ? w=>({...w,teams:w.teams.map(t=>({...t,players:tickInjuries(t.players),farm:tickInjuries(t.farm)}))}) : undefined);
     world = advanced.world; dates.push(...advanced.dates.slice(1));
     onProgress?.({ current: index+1, total: count, phase: '正式試合候補', avgMsPerGame: 0, etaSec: 0 });
     // A delivered human reply is a review boundary; never choose a new offer.
     if (world.contractEconomy.decisions.some(d => d.teamId === world.myId && d.resolvedClock
       && d.resolvedClock.date > snapshot.contractEconomy.clock.date)) { decisionBoundary = true; break; }
   }
-  const receipt = { id: JSON.stringify(['annual-games',snapshot.year,snapshot.gameDay,world.gameDay]), kind: 'annual-games',
+  const specialSchedule = !snapshot.allStarDone && world.allStarDone ? annualSpecialScheduleEvidence(world) : null;
+  const unplayedProof=annualUnplayedProof(world,snapshot.gameDay,world.gameDay);
+  const receipt = { ...(unplayedProof?{unplayedProof}:{}), ...(specialSchedule ? { specialSchedule } : {}), id: JSON.stringify(['annual-games',snapshot.year,snapshot.gameDay,world.gameDay]), kind: 'annual-games',
     version: 1, season: world.year, startGameDay: snapshot.gameDay, nextGameDay: world.gameDay,
     baseRevision, revision: baseRevision+1, dates, cpuTrades, statsProof: annualGameStatsProof(world) };
   world = { ...world, saveRevision: (snapshot.saveRevision ?? 0)+1, contractEconomy: { ...world.contractEconomy,
@@ -180,23 +215,29 @@ export function produceAnnualGames({ snapshot, request, onProgress, onArchiveChu
   // validateAnnualGameCandidate below includes the full final save inspection.
   const completedCount = world.gameDay - snapshot.gameDay;
   const stopReason = decisionBoundary ? 'decision' : completedCount < request.count
-    ? world.gameDay === SEASON_GAMES ? 'final-regular-game' : 'all-star' : null;
+    ? world.gameDay === SEASON_GAMES+1 ? 'regular-season-complete' : 'all-star' : null;
   const result = { nextState: world, archiveRun: archive.finish(), batchResults: results,
-    userGameResult,
-    batchMeta: { ...lastMeta, beforeRank: firstMeta.beforeRank, beforeRecord: record(snapshot), afterRecord: record(world), injuries, cpuHighlights },
+    userGameResult: { ...userGameResult, ...(specialSchedule ? { specialSchedule } : {}) },
+    batchMeta: { ...lastMeta, beforeRank: firstMeta.beforeRank, beforeRecord: record(snapshot), afterRecord: record(world), injuries, cpuHighlights, ...(specialSchedule ? { specialSchedule } : {}) },
     gameProgress: { requestedCount: request.count, executableCount: count, completedCount, stopReason },
     stoppedAtBoundary: completedCount < request.count };
   validateAnnualGameCandidate(snapshot, request, result);
   return result;
 }
-function record(w) { const t=w.teams.find(t=>t.id===w.myId);return {w:t.wins,l:t.losses,d:t.draws}; }
+function record(w) { const t=w.teams.find(t=>t.id===w.myId);return {w:t.wins,l:t.losses,d:t.draws,...(t.noContests?{noContests:t.noContests}:{})}; }
 export function validateAnnualGameCandidate(base, request, result) {
+  if (base.gameDay===SEASON_GAMES+1) return validateAnnualPostseasonCandidate(base,request,result);
   const count = inspectRequest(base, request), w = result?.nextState;
   if (!w || w.saveId !== base.saveId || w.year !== base.year || w.myId !== base.myId
     || w.contractEconomy?.epoch !== base.contractEconomy.epoch || w.contractEconomy.revision !== base.contractEconomy.revision+1
     || !Number.isInteger(w.gameDay) || w.gameDay <= base.gameDay || w.gameDay > base.gameDay+count
     || !same(w.schedule,base.schedule)) fail('正式試合候補の識別・進行位置が一致しません。');
   validateEconomySave(w);
+  validateAnnualSpecialSchedule(base, w);
+  if(w.gameDay===SEASON_GAMES+1) {
+    const expected=encodePlayoff(initPlayoff(w.teams,{year:w.year,schedule:w.schedule,chronological:true,...standingsContext(w.seasonHistory,w.allTeamResultsMap,w.year)}));
+    if(w.contractEconomy.cycle.stage!=='postseason'||w.offseasonPlan?.resumeScreen!=='playoff'||!same(w.offseasonPlan.playoff,expected)) fail('最終公式戦のポストシーズン引継ぎが一致しません。');
+  }
   const n = w.gameDay-base.gameDay;
   const priorReceipts = base.contractEconomy.cycle.transitionReceipts, receipts = w.contractEconomy.cycle.transitionReceipts;
   const receipt = receipts.at(-1), dates = [];
@@ -206,13 +247,15 @@ export function validateAnnualGameCandidate(base, request, result) {
     || receipt.kind !== 'annual-games' || receipt.version !== 1 || receipt.season !== w.year
     || receipt.baseRevision !== base.contractEconomy.revision || receipt.revision !== w.contractEconomy.revision
     || receipt.statsProof !== annualGameStatsProof(w)
+    || receipt.unplayedProof !== annualUnplayedProof(w,base.gameDay,w.gameDay)
+    || !same(receipt.specialSchedule ?? null, !base.allStarDone && w.allStarDone ? annualSpecialScheduleEvidence(w) : null)
     || receipt.startGameDay !== base.gameDay || receipt.nextGameDay !== w.gameDay || !same(receipt.dates,dates))
     fail('正式試合の進行receipt・日次処理が一致しません。');
   if (!same(w.gameResultsMap && Object.fromEntries(Object.keys(base.gameResultsMap ?? {}).map(k=>[k,w.gameResultsMap[k]])), base.gameResultsMap ?? {}))
     fail('保存済みの試合履歴が変更されています。');
   for (const t of base.teams) {
     const next = w.teams.find(x=>x.id===t.id);
-    if (!next || next.wins+next.losses+next.draws-t.wins-t.losses-t.draws !== n) fail('全球団の試合数が一致しません。');
+    if (!next || regularSeasonProgress(next).playedGames-regularSeasonProgress(t).playedGames !== n) fail('全球団の試合数が一致しません。');
     if (!same(Object.fromEntries(Object.keys(base.allTeamResultsMap?.[t.id] ?? {}).map(k=>[k,w.allTeamResultsMap?.[t.id]?.[k]])), base.allTeamResultsMap?.[t.id] ?? {}))
       fail('保存済みの全球団履歴が変更されています。');
     let expected = { ...t };
@@ -221,22 +264,30 @@ export function validateAnnualGameCandidate(base, request, result) {
       if(pairs.length!==1) fail('全球団の日程を確認できません。');
       const pair=pairs[0], home=pair.homeId===t.id, oppId=home?pair.awayId:pair.homeId;
       const score=w.allTeamResultsMap?.[t.id]?.[day], other=w.allTeamResultsMap?.[oppId]?.[day];
-      if(!score || !other || ![score.myScore,score.oppScore].every(x=>Number.isSafeInteger(x)&&x>=0)
-        || score.homeId!==pair.homeId || score.awayId!==pair.awayId || score.oppId!==oppId
-        || score.myScore!==other.oppScore || score.oppScore!==other.myScore
-        || score.won!==(score.myScore>score.oppScore) || score.drew!==(score.myScore===score.oppScore))
-        fail('正式試合の両球団スコアが一致しません。');
+      const {noContest,unplayed}=validateRegularResult(score,other,pair);
+      if(unplayed&&home&&day===base.gameDay) {
+        const source=advanceAnnualGameDates(structuredClone(base),economyClockFor({season:base.year,phase:'season',schedule:base.schedule,gameDay:day}),day).world;
+        const ready=[pair.homeId,pair.awayId].map(id=>{
+          const club=source.teams.find(t=>t.id===id);
+          return id===base.myId?applyEmergencyRosterMaintenance(club):applyManagementPolicy(club,{teams:source.teams,gameDay:day,includeRosterChanges:true,automationMode:ROSTER_AUTOMATION_MODES.FULL,farmUsage:selectFarmUsage(source.farmCompetition)});
+        });
+        const actual=prepareAnnualFixture(ready[0],ready[1],!!ready[0].dhEnabled).result;
+        if(!actual||!same(outcomeFields(actual),outcomeFields(score))||actual.score.my!==score.myScore||actual.score.opp!==score.oppScore)fail('編成診断と不成立結果が一致しません。');
+      }
+      if(score.homeId!==pair.homeId||score.awayId!==pair.awayId||score.oppId!==oppId)fail('正式試合の対戦球団が一致しません。');
       if(t.id===base.myId) {
         const g=w.gameResultsMap?.[day];
-        if(!g || g.myScore!==score.myScore || g.oppScore!==score.oppScore || g.won!==score.won || g.drew!==score.drew || g.isHome!==home)
+        if(!g || g.myScore!==score.myScore || g.oppScore!==score.oppScore || g.won!==score.won || g.drew!==score.drew || g.isHome!==home || !same(outcomeFields(g),outcomeFields(score)) || unplayed && ((g.log??[]).length || (g.inningSummary??[]).length))
           fail('自球団の試合履歴と公式結果が一致しません。');
       }
-      const finance=expected.clubFinance ? applyClubGameFinance(expected,{year:w.year,gameDay:day,isHomeTeam:home}) : expected;
-      expected={...finance, wins:expected.wins+Number(score.won), losses:expected.losses+Number(!score.won&&!score.drew),
-        draws:expected.draws+Number(score.drew),rf:(expected.rf??0)+score.myScore,ra:(expected.ra??0)+score.oppScore,
-        ...applyPopularityDelta(expected,score.won,score.drew)};
+      const finance=expected.clubFinance ? applyClubGameFinance(expected,{year:w.year,gameDay:day,isHomeTeam:home,played:!unplayed}) : expected;
+      const sentiment=applyPopularityDelta(expected,score.won,score.drew);
+      expected={...finance, wins:expected.wins+Number(score.won), losses:expected.losses+Number(!noContest&&!score.won&&!score.drew),
+        draws:expected.draws+Number(score.drew),rf:(expected.rf??0)+(score.myScore??0),ra:(expected.ra??0)+(score.oppScore??0),
+        ...(noContest?{noContests:(expected.noContests??0)+1}:{}),
+        ...(!unplayed?sentiment:!noContest?{winStreak:sentiment.winStreak,loseStreak:sentiment.loseStreak}:{})};
     }
-    if(['wins','losses','draws','rf','ra'].some(k=>next[k]!==expected[k])
+    if(['wins','losses','draws','rf','ra'].some(k=>next[k]!==expected[k]) || (next.noContests??0)!==(expected.noContests??0)
       || !same(next.clubFinance,expected.clubFinance) || next.revenueThisSeason!==expected.revenueThisSeason)
       fail('正式試合の勝敗・得失点・収支が結果と一致しません。');
   }

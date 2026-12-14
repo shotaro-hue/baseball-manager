@@ -22,6 +22,8 @@ export function validateClubFinance(f) {
     || !Array.isArray(f.postedRounds) || f.postedRounds.length !== f.homeGames + f.awayGames
     || new Set(f.postedRounds).size !== f.postedRounds.length
     || !f.postedRounds.every(n => Number.isInteger(n) && n >= 1 && n <= SEASON_GAMES)
+    || f.unplayedRounds !== undefined && (!Array.isArray(f.unplayedRounds)
+      || new Set(f.unplayedRounds).size !== f.unplayedRounds.length || !f.unplayedRounds.every(n=>f.postedRounds.includes(n)))
     || !INCOME_KEYS.every(key => money(f.income?.[key])) || !COST_KEYS.every(key => money(f.costs?.[key]))
     || !['sponsor', 'broadcast', 'membership', 'fixedCost'].every(key => money(f.annual?.[key]))
     || f.operatingSurplus !== sum(f.income) - sum(f.costs)) fail();
@@ -71,19 +73,25 @@ export function calcClubGameFinance(team, isHomeTeam, index) {
   return { income, costs, revenue, operatingCosts, operatingSurplus: revenue - operatingCosts, attendance, avgTicketPrice };
 }
 
-export function applyClubGameFinance(team, { year, gameDay, isHomeTeam }) {
+export function applyClubGameFinance(team, { year, gameDay, isHomeTeam, played = true }) {
   const f = team.clubFinance;
   validateClubFinance(f);
   if (!f || year !== f.year || !Number.isInteger(gameDay) || gameDay < 1 || gameDay > SEASON_GAMES
-    || typeof isHomeTeam !== 'boolean') fail();
+    || typeof isHomeTeam !== 'boolean' || typeof played !== 'boolean') fail();
   if (f.postedRounds.includes(gameDay)) return team;
   const q = calcClubGameFinance(team, isHomeTeam, f.postedRounds.length + 1);
+  if (!played) {
+    for (const key of ['ticket','food','merch']) q.income[key] = 0;
+    for (const key of ['matchday','goods']) q.costs[key] = 0;
+    q.operatingSurplus = sum(q.income) - sum(q.costs);
+  }
   const income = Object.fromEntries(INCOME_KEYS.map(key => [key, f.income[key] + q.income[key]]));
   const costs = Object.fromEntries(COST_KEYS.map(key => [key, f.costs[key] + q.costs[key]]));
   return { ...team, budget: team.budget + q.operatingSurplus, revenueThisSeason: sum(income),
     clubFinance: { ...f, income, costs, operatingSurplus: sum(income) - sum(costs),
       homeGames: f.homeGames + Number(isHomeTeam), awayGames: f.awayGames + Number(!isHomeTeam),
-      postedRounds: [...f.postedRounds, gameDay] } };
+      postedRounds: [...f.postedRounds, gameDay],
+      ...(!played ? {unplayedRounds:[...(f.unplayedRounds??[]),gameDay]} : {}) } };
 }
 
 export function forecastClubFinance(team, schedule) {

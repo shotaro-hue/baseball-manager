@@ -112,7 +112,7 @@ export function StandingsTab({ teams, myId, onTeamClick, rankingContext }) {
               </thead>
               <tbody>
                 {sorted.map((t, i) => {
-                  const g = t.wins + t.losses + t.draws;
+                  const g = t.wins + t.losses + t.draws + (t.noContests??0);
                   const gb = i === 0 ? "—" : (((top.wins - t.wins) + (t.losses - top.losses)) / 2).toFixed(1);
                   const isMe = t.id === myId;
                   const rankCls = i === 0 ? "rank-1" : i === 1 ? "rank-2" : i === 2 ? "rank-3" : "rank-low";
@@ -135,7 +135,7 @@ export function StandingsTab({ teams, myId, onTeamClick, rankingContext }) {
                           <span style={{ fontWeight: isMe ? 700 : 500, color: isMe ? "#805700" : undefined }}>{t.name}{isMe && " ★"}</span>
                         </button>
                       </td>
-                      <td className="mono">{g}</td>
+                      <td className="mono">{g}{t.noContests>0&&<small>（不成立{t.noContests}）</small>}</td>
                       <td className="mono" style={{ color: "#14714b" }}>{t.wins}</td>
                       <td className="mono" style={{ color: "#b42332" }}>{t.losses}</td>
                       <td className="mono" style={{ fontSize: i < 3 ? 14 : 12, fontWeight: i < 3 ? 700 : 400, color: i < 3 ? "var(--gold)" : undefined }}>{winPct}</td>

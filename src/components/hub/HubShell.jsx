@@ -54,7 +54,7 @@ export default function HubShell({ state, flows, app }) {
   // the restored row or a pressed control without automatic scroll anchoring.
   const redundantAutoSave = notif?.type === 'ok' && gs.saveResult?.ok === true
     && ((['contract', 'trade', 'scout', 'fa', 'mailbox', 'news', 'alumni'].includes(tab) && notif.msg === '💾 オートセーブ')
-      || (tab === 'finance' && ['💾 オートセーブ', '💾 セーブしました'].includes(notif.msg)));
+      || (['finance', 'management', 'reinforcement'].includes(tab) && ['💾 オートセーブ', '💾 セーブしました'].includes(notif.msg)));
   const mailbox = postingMailbox(gs, gs.getMailboxBySelector?.() ?? gs.mailbox);
   const notifications = notificationSummary({ mailbox,
     news: gs.getNewsBySelector?.() ?? gs.news, gameDay, unreadCount: gs.getUnreadMailboxCount?.(gameDay) });
@@ -159,6 +159,8 @@ export default function HubShell({ state, flows, app }) {
             </button>
           )}
           <HubHeader
+            annualClock={gs.contractEconomy?.mode === 'annual' ? gs.contractEconomy.clock : undefined}
+            postseason={gs.contractEconomy?.cycle?.stage === 'postseason'}
             myTeam={myTeam}
             year={year}
             gameDay={gameDay}

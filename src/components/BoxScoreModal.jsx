@@ -1,4 +1,5 @@
 import { useResultDialog } from './useResultDialog';
+import { UnplayedResultNotice } from './UnplayedResultNotice';
 import { fmtIP } from '../utils';
 import { Button, DataTableFrame, StateLabel } from './design-system/primitives';
 import './match-history.css';
@@ -46,14 +47,15 @@ export function BoxScoreModal({ result, myTeamName, oppTeamName, teamId, dayNo, 
   const oppPitching = result.oppPitching ?? (isMyHome ? result.awayPitching : result.homePitching);
   const homeTeamName = isMyHome ? myTeamName : oppTeamName;
   const awayTeamName = isMyHome ? oppTeamName : myTeamName;
-  const outcome = drew ? '引き分け' : won === true ? '勝利' : won === false ? '敗北' : '勝敗未確認';
-  const tone = drew || won == null ? 'neutral' : won ? 'success' : 'danger';
+  const outcome = result.outcome==='no-contest' ? '双方不成立' : result.outcome==='forfeit' ? won?'不戦勝':'不戦敗' : drew ? '引き分け' : won === true ? '勝利' : won === false ? '敗北' : '勝敗未確認';
+  const tone = result.outcome==='no-contest' || drew || won == null ? 'neutral' : won ? 'success' : 'danger';
   const hasBoxScore = [myBatting, oppBatting, myPitching, oppPitching].some(rows => rows?.length > 0);
   return <div className="history-score-overlay" onClick={onClose}>
     <div ref={dialogRef} data-ds="history" className="history-score-dialog" role="dialog" aria-modal="true" aria-label={label} onClick={e => e.stopPropagation()}>
       <header className="history-score-header"><div><p className="history-context">{year != null && `${year}年`}{date ? `${date.month}月${date.day}日 · ` : '日付未記録 · '}第{dayNo}戦{isMyHome != null && ` · ${isMyHome ? 'ホーム' : 'ビジター'}`}</p><h1>{label}</h1></div><Button variant="secondary" aria-label={`${label}を閉じる`} onClick={onClose}>閉じる</Button></header>
       <div className="history-score-band"><p>{myTeamName}の視点</p><div className="history-score-clubs"><strong>{myTeamName}<span>{recorded(myScore)}</span></strong><span aria-hidden="true">−</span><strong>{oppTeamName}<span>{recorded(oppScore)}</span></strong></div><StateLabel tone={tone} role="note">{outcome}</StateLabel></div>
-      <p className="history-record-note">この試合の保存記録。— は未記録、イニングの − はホーム側の攻撃未実施。0は記録された値です。</p>
+      <UnplayedResultNotice result={result}/>
+      {!result.outcome&&<p className="history-record-note">この試合の保存記録。— は未記録、イニングの − はホーム側の攻撃未実施。0は記録された値です。</p>}
       <InningScoreTable inningScores={inningScores} homeTeamName={homeTeamName} awayTeamName={awayTeamName} homeTotal={isMyHome ? myScore : oppScore} awayTotal={isMyHome ? oppScore : myScore}/>
       {!inningScores?.length && <p className="history-record-note">イニング別スコアは未記録です。</p>}
       {hasBoxScore ? <div className="history-score-tables"><BattingTable batting={myBatting} teamName={myTeamName}/><BattingTable batting={oppBatting} teamName={oppTeamName}/><PitchingTable pitching={myPitching} teamName={myTeamName}/><PitchingTable pitching={oppPitching} teamName={oppTeamName}/></div> : <p className="history-empty">詳細成績データなし。この保存記録には選手別成績がありません。</p>}

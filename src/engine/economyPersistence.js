@@ -1,3 +1,4 @@
+import { inspectAnnualPostseasonReceipts } from './annualPostseasonProgress';
 import { inspectAnnualGameReceipts } from './annualGameEvidence';
 import { validateSpringYearChange } from './annualSpring';
 import { validateAnnualDraftEvidence } from './annualDraftEvidence';
@@ -31,6 +32,7 @@ export function validateEconomySave(world) {
     validateRookieContracts(world);
     validateAnnualDraftEvidence(world);
     inspectAnnualGameReceipts(world);
+    inspectAnnualPostseasonReceipts(world);
     // The legacy writer may normalize/mint save IDs. Annual identities must
     // survive serialization exactly (including their receipt references).
     if (typeof world.saveId !== 'string' || !world.saveId.trim()

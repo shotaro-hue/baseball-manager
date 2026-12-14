@@ -68,3 +68,17 @@ it('annual saves without a club ledger also keep the formally projected spending
   expect(next.revenueThisSeason).toBeGreaterThan(0);
   expect(next.wins).toBe(team.wins + 1);
 });
+
+it.each([false,true])('updates unplayed W/L streaks without changing popularity (win=%s)',won=>{
+ const pre=beforeGame(0,{winStreak:5,loseStreak:0,popularity:50});
+ const unplayed={outcome:'forfeit',score:{my:won?9:0,opp:won?0:9},log:[]};
+ const after=applyRegularSeasonTeamUpdate(pre,unplayed,{isFirstTeam:true,isHomeTeam:true,gameDay:1,year:2026,economyMode:'annual'},rules).team;
+ expect(after.popularity).toBe(50);expect(after.winStreak).toBe(won?6:0);expect(after.loseStreak).toBe(won?0:1);
+ const next=applyRegularSeasonTeamUpdate(after,result,{isFirstTeam:true,isHomeTeam:true,gameDay:2,year:2026,economyMode:'annual'},rules).team;
+ expect(next.winStreak).toBe(won?7:1);
+});
+it('preserves streaks for a no-contest with no win, loss or draw',()=>{
+ const pre=beforeGame(0,{winStreak:5,loseStreak:0,popularity:50});
+ const after=applyRegularSeasonTeamUpdate(pre,{outcome:'no-contest',score:{my:null,opp:null},log:[]},{isFirstTeam:true,isHomeTeam:true,gameDay:1,year:2026,economyMode:'annual'},rules).team;
+ expect(after).toMatchObject({wins:pre.wins,losses:pre.losses,draws:pre.draws,winStreak:5,loseStreak:0,popularity:50,noContests:1});
+});

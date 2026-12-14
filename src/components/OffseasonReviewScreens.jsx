@@ -48,7 +48,7 @@ export function RetirePhaseScreen(props) {
   return props.annualWorld?.contractEconomy?.mode === 'annual'
     ? <AnnualRetirementPostingScreen {...props} /> : <LegacyRetirePhaseScreen {...props} />;
 }
-function AnnualRetirementPostingScreen({ annualWorld: world, onPrepare, onYearEnd, onGrowth, onRecover, onOpenInbox, ...props }) {
+function AnnualRetirementPostingScreen({ annualWorld: world, onPrepare, onYearEnd, onGrowth, onRecover, onOpenInbox, onOpenOffseason, ...props }) {
   const { year, teams } = props, e = world.contractEconomy, ts = e.engine.transactions;
   const saved = ts.some(t => t.id === offseasonPostingId(year));
   const yearEnd = ts.find(t => t.id === yearEndRetirementsId(year))?.yearEndRetirements;
@@ -64,6 +64,7 @@ function AnnualRetirementPostingScreen({ annualWorld: world, onPrepare, onYearEn
   const wrongOrder = pending.length > 0 && ts.some(t => t.generatedPostingRequests?.season === year || t.annualPostingPhase?.season === year);
   const dated = e.clock.phase === 'offseason' && e.clock.date === `${String(year).padStart(4, '0')}-12-01`;
   const [review, setReview] = useState(false), close = useCallback(() => setReview(false), []);
+  const openingAdvance = useAdvance(onOpenOffseason);
   const yearEndAdvance = useAdvance(async () => { const ok = await onYearEnd(choices); if (ok) setReview(false); return ok; });
   const postingAdvance = useAdvance(async () => { const ok = await onPrepare(); if (ok) setReview(false); return ok; });
   const growthAdvance = useAdvance(async () => { const ok = await onGrowth(); if (ok) setReview(false); return ok; });
@@ -73,7 +74,7 @@ function AnnualRetirementPostingScreen({ annualWorld: world, onPrepare, onYearEn
     const result = await onRecover(); if (result?.ok) setReview(false); return result?.ok === true;
   });
   const recovery = world.isEconomyRecoveryPending || world.saveResult?.reason === 'economy_adoption_required';
-  const busy = yearEndAdvance.busy || growthAdvance.busy || postingAdvance.busy || recover.busy || world.saveQueueState?.isSaving;
+  const busy = openingAdvance.busy || yearEndAdvance.busy || growthAdvance.busy || postingAdvance.busy || recover.busy || world.saveQueueState?.isSaving;
   const recoveryButton = useRef(null);
   useEffect(() => { if (recovery && !busy) recoveryButton.current?.focus(); }, [recovery, busy]);
   const unanswered = candidates.some(r => !choices.some(d => d.playerId === r.playerId));
@@ -125,7 +126,9 @@ function AnnualRetirementPostingScreen({ annualWorld: world, onPrepare, onYearEn
     })}</ul> : <p>保存済みの引退予約はありません。</p>}
     <p>当年成績を引退選手の記録に残します。残存契約の保証と欠員補充費用は年度予算へ反映します。</p>
     {wrongOrder && <p role="alert">希望確認後に未確定の引退予約が残っています。保存履歴の順序を確認してください。</p>}
-    {!dated && <p role="alert">12月1日の年度時計が必要です。閉幕からオフ開始への接続は未完了です。</p>}
+    {!dated && <section aria-label="オフシーズン開始"><p>日本シリーズが終了しました。閉幕と翌年度予算を保存し、12月1日のオフシーズンを開始します。</p>
+      {openingAdvance.failure && <p role="alert">{openingAdvance.failure}</p>}
+      <button className="review-primary" disabled={busy || recovery} onClick={() => openingAdvance.run()}>閉幕と翌年度予算を保存してオフを開始</button></section>}
     {recovery ? <>
       <p role="alert">結果は保存済みですが、画面への反映を確認できませんでした。保存済みの結果を復旧してください。</p>
       {recover.failure && <p role="alert">{recover.failure}</p>}

@@ -1,3 +1,4 @@
+import { prepareAnnualFixture, outcomeFields, resultDrew, isNoContest, unavailableReason } from '../engine/unavailableFixture';
 import { contractEconomyMode } from '../engine/contractEconomy';
 import { rankLeague, standingsContext } from '../engine/standings';
 import { mergeTeamResultMaps } from '../engine/matchHistory';
@@ -234,7 +235,7 @@ function tryCpuForeignFaInBatch(teamsArr, currentGameDay, pool, snapshot) {
   };
 }
 
-function applyAllStarSelections(baseTeams, rosters) {
+export function applyAllStarSelections(baseTeams, rosters) {
   const pickedIds = new Set([...(rosters?.ce || []), ...(rosters?.pa || [])].map((player) => player.id));
   return baseTeams.map((team) => ({
     ...team,
@@ -246,7 +247,7 @@ function applyAllStarSelections(baseTeams, rosters) {
   }));
 }
 
-function buildAllStarNewsItems(asResult, dayLabel, year) {
+export function buildAllStarNewsItems(asResult, dayLabel, year) {
   if (!asResult) return [];
   return [
     {
@@ -273,6 +274,7 @@ function makeCompactBoxScoreRecord({ homeId, awayId, dayNo, cr, bs, homeName, aw
     dayNo,
     gameResult: {
       won: cr.won,
+      ...outcomeFields(cr),
       score: {
         my: cr.score.my,
         opp: cr.score.opp,
@@ -288,8 +290,9 @@ function makeCompactBoxScoreRecord({ homeId, awayId, dayNo, cr, bs, homeName, aw
   };
 }
 
-function makeTeamResultSummary({ won, drew, myScore, oppScore, oppName, oppId, homeId, awayId }) {
+function makeTeamResultSummary({ won, drew, myScore, oppScore, oppName, oppId, homeId, awayId, outcome, unavailable }) {
   return {
+    ...outcomeFields({outcome,unavailable}),
     won,
     drew,
     myScore,
@@ -304,7 +307,8 @@ function makeTeamResultSummary({ won, drew, myScore, oppScore, oppName, oppId, h
 function buildRecentResult(gameResult) {
   return {
     won: gameResult.won,
-    drew: gameResult.score.my === gameResult.score.opp,
+    drew: resultDrew(gameResult),
+    ...outcomeFields(gameResult),
     oppName: gameResult.oppTeam?.name || '',
     myScore: gameResult.score.my,
     oppScore: gameResult.score.opp,
@@ -316,7 +320,8 @@ function buildBatchResultSummary(gameResult) {
   return {
     gameNo: gameResult.gameNo,
     won: gameResult.won,
-    drew: gameResult.score.my === gameResult.score.opp,
+    drew: resultDrew(gameResult),
+    ...outcomeFields(gameResult),
     score: {
       my: gameResult.score.my,
       opp: gameResult.score.opp,
@@ -389,10 +394,11 @@ function buildBatchGameResult(sim, won, oppTeam, gameNo, isHome) {
   const compactLog = (sim?.log || []).map(compactBatchLogEntry).filter(Boolean);
   return {
     score: {
-      my: Number(sim?.score?.my) || 0,
-      opp: Number(sim?.score?.opp) || 0,
+      my: isNoContest(sim) ? null : Number(sim?.score?.my) || 0,
+      opp: isNoContest(sim) ? null : Number(sim?.score?.opp) || 0,
     },
     won: Boolean(won),
+    ...outcomeFields(sim),
     log: compactLog,
     inningSummary: (sim?.inningSummary || []).map((inning) => ({
       inning: Number(inning?.inning) || 0,
@@ -410,7 +416,8 @@ function buildGameResultsMapPatch(gameResults) {
   gameResults.forEach((result) => {
     patch[result.gameNo] = {
       won: result.won,
-      drew: result.score.my === result.score.opp,
+      drew: resultDrew(result),
+      ...outcomeFields(result),
       isHome: result.isHome !== false,
       oppName: result.oppTeam?.name || '',
       myScore: result.score.my,
@@ -425,10 +432,11 @@ function buildGameResultsMapPatch(gameResults) {
 
 function appendAllTeamResult(patches, box) {
   const hWon = box.gameResult.won;
-  const drew = box.gameResult.score.my === box.gameResult.score.opp;
+  const drew = resultDrew(box.gameResult);
   if (!patches[box.homeId]) patches[box.homeId] = {};
   patches[box.homeId][box.dayNo] = makeTeamResultSummary({
     won: hWon,
+    ...outcomeFields(box.gameResult),
     drew,
     myScore: box.gameResult.score.my,
     oppScore: box.gameResult.score.opp,
@@ -439,7 +447,8 @@ function appendAllTeamResult(patches, box) {
   });
   if (!patches[box.awayId]) patches[box.awayId] = {};
   patches[box.awayId][box.dayNo] = makeTeamResultSummary({
-    won: !hWon && !drew,
+    won: !isNoContest(box.gameResult) && !hWon && !drew,
+    ...outcomeFields(box.gameResult),
     drew,
     myScore: box.gameResult.score.opp,
     oppScore: box.gameResult.score.my,
@@ -500,6 +509,7 @@ export function simulateSeasonBatch({
   snapshot,
   count,
   autoManageMyTeam = false,
+  processAllStar = true,
   onProgress,
   onArchiveChunk,
   archiveRunId,
@@ -602,13 +612,14 @@ export function simulateSeasonBatch({
       const useDh = !!homeTeam.dhEnabled;
       const homePlayersSnap = [...homeTeam.players];
       const awayPlayersSnap = [...awayTeam.players];
-      const sim = quickSimGame(
-        applyDhToTeam(homeTeam, useDh),
-        applyDhToTeam(awayTeam, useDh),
+      const prepared = economyMode === 'annual' ? prepareAnnualFixture(homeTeam,awayTeam,useDh) : null;
+      const sim = prepared?.result ?? quickSimGame(
+        prepared?.teams[0] ?? applyDhToTeam(homeTeam, useDh),
+        prepared?.teams[1] ?? applyDhToTeam(awayTeam, useDh),
         { compactLogs: true },
       );
-      archiveGame(sim.log, newDay, homeTeam, awayTeam);
-      const box = computeBoxScore(sim.log || [], sim.inningSummary || [], homePlayersSnap, awayPlayersSnap, sim.score.my, sim.score.opp);
+      if(!sim.outcome) archiveGame(sim.log, newDay, homeTeam, awayTeam);
+      const box = sim.outcome ? null : computeBoxScore(sim.log || [], sim.inningSummary || [], homePlayersSnap, awayPlayersSnap, sim.score.my, sim.score.opp);
       const boxRecord = makeCompactBoxScoreRecord({
         homeId: homeTeam.id,
         awayId: awayTeam.id,
@@ -624,10 +635,10 @@ export function simulateSeasonBatch({
         batchBoxScores.splice(0, batchBoxScores.length - MAX_BATCH_BOX_SCORE_KEEP);
       }
 
-      const drew = sim.score.my === sim.score.opp;
+      const drew = resultDrew(sim);
       const homeWon = sim.won;
       const margin = Math.abs(sim.score.my - sim.score.opp);
-      if (!drew && (margin >= 4 || margin <= 1) && cpuHighlights.length < MAX_CPU_HIGHLIGHTS) {
+      if (!sim.outcome && !drew && (margin >= 4 || margin <= 1) && cpuHighlights.length < MAX_CPU_HIGHLIGHTS) {
         cpuHighlights.push({
           homeTeam: { short: homeTeam.short, emoji: homeTeam.emoji, color: homeTeam.color },
           awayTeam: { short: awayTeam.short, emoji: awayTeam.emoji, color: awayTeam.color },
@@ -660,17 +671,18 @@ export function simulateSeasonBatch({
     const myTeam = teamMap.get(state.myId);
     if (scheduleMatchup && opp && myTeam) {
       const useDh = scheduleMatchup.isHome ? !!myTeam.dhEnabled : !!opp.dhEnabled;
-      const sim = quickSimGame(
-        applyDhToTeam(myTeam, useDh),
-        applyDhToTeam(opp, useDh),
+      const prepared = economyMode === 'annual' ? prepareAnnualFixture(myTeam,opp,useDh) : null;
+      const sim = prepared?.result ?? quickSimGame(
+        prepared?.teams[0] ?? applyDhToTeam(myTeam, useDh),
+        prepared?.teams[1] ?? applyDhToTeam(opp, useDh),
         { isMyHome: scheduleMatchup.isHome, compactLogs: true },
       );
-      archiveGame(sim.log, newDay, myTeam, opp);
+      if(!sim.outcome) archiveGame(sim.log, newDay, myTeam, opp);
       const homePerspectiveSim = scheduleMatchup.isHome
         ? sim
         : {
             ...sim,
-            won: sim.score.opp > sim.score.my,
+            won: !isNoContest(sim) && sim.score.opp > sim.score.my,
             score: { my: sim.score.opp, opp: sim.score.my },
           };
       const boxRecord = makeCompactBoxScoreRecord({
@@ -688,7 +700,7 @@ export function simulateSeasonBatch({
         batchBoxScores.splice(0, batchBoxScores.length - MAX_BATCH_BOX_SCORE_KEEP);
       }
 
-      const won = sim.score.my > sim.score.opp;
+      const won = !isNoContest(sim) && sim.score.my > sim.score.opp;
       const myUpdate = applyRegularSeasonTeamUpdate(myTeam, sim, { isFirstTeam: true, isHomeTeam: scheduleMatchup.isHome, gameDay: newDay, year: state.year, economyMode }, playerRules);
       myUpdate.injuries.forEach(injury => {
         const player = myUpdate.team.players.find(p => p.id === injury.id);
@@ -700,6 +712,8 @@ export function simulateSeasonBatch({
 
       results.push(buildBatchGameResult(sim, won, opp, newDay, scheduleMatchup.isHome));
 
+      if(sim.outcome) batchNewsItems.push({type:'game',headline:sim.outcome==='no-contest'?'双方不成立で日程消化':won?'不戦勝':'不戦敗',source:'公式記録',dateLabel:`${state.year}年 ${newDay}日目`,body:unavailableReason(sim,newTeams)});
+      else {
       const templates = won ? NEWS_TEMPLATES_WIN : NEWS_TEMPLATES_LOSE;
       const scoreString = `${sim.score.my}-${sim.score.opp}`;
       const myTeamName = newTeams.find((team) => team.id === state.myId)?.name || '自チーム';
@@ -729,6 +743,7 @@ export function simulateSeasonBatch({
           options,
         });
       }
+      }
     }
 
     if(farmProgress) {
@@ -743,7 +758,7 @@ export function simulateSeasonBatch({
     const tradeMail = economyMode === 'annual' ? null : tryGenerateCpuOfferInBatch(newTeams, newDay, pendingTradeCountBase + batchTradeMails.length, state);
     if (tradeMail) batchTradeMails.push(tradeMail);
 
-    if (!allStarDoneLocal && newDay === state.allStarTriggerDay) {
+    if (processAllStar && !allStarDoneLocal && newDay === state.allStarTriggerDay) {
       const rosters = selectAllStars(newTeams);
       const gameResult = runAllStarGame(rosters, state.year);
       newTeams = applyAllStarSelections(newTeams, rosters);

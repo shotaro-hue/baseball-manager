@@ -4,9 +4,10 @@ import { economyClockFor } from './economyCalendar';
 
 const STAGES = { cs1_se: 'first', cs1_pa: 'first', cs2_se: 'final', cs2_pa: 'final', jpSeries: 'japan' };
 const fail = () => { throw new Error('ポストシーズンの日付・保存履歴を確認してください。'); };
+const offseasonLimit = () => { throw new Error('12月1日以降のポストシーズン開催・延期は未対応です。編成を確認してください。進行を確定せず、正式セーブを保持しています。'); };
 
 // A civil calendar policy, independent of simulation order, timezone and RNG.
-function plusDays(date, count) {
+export function plusPostseasonDays(date, count) {
   let { year, month, day, days } = parseContractDate(date);
   for (let n = 0; n < count; n++) {
     if (++day > days) {
@@ -25,7 +26,7 @@ function calendarYear(calendar) {
 
 function beforeOffseason(date, year) {
   const parsed = parseContractDate(date);
-  if (parsed.year !== year || parsed.month >= 12) fail();
+  if (parsed.year !== year || parsed.month >= 12) offseasonLimit();
   return date;
 }
 
@@ -33,7 +34,7 @@ export function postseasonStartDate(calendar, kind) {
   const year = calendarYear(calendar);
   const offset = { first: 2, final: 6, japan: year >= 2026 ? 14 : 13 }[kind];
   if (offset == null) fail();
-  return beforeOffseason(plusDays(calendar.regularSeasonEndDate, offset), year);
+  return beforeOffseason(plusPostseasonDays(calendar.regularSeasonEndDate, offset), year);
 }
 
 export function playoffGameDate(series, number) {
@@ -43,7 +44,13 @@ export function playoffGameDate(series, number) {
   if (series.year !== year) fail();
   // Existing venues change after games 2, 5 and 8. Seven draws + seven decisive games can require 14 games.
   const restDays = series.kind === 'japan' ? [2, 5, 8].filter(n => number > n).length : 0;
-  return beforeOffseason(plusDays(series.startDate, number - 1 + restDays), year);
+  const delays = Object.entries(series.delayDays ?? {});
+  if (delays.some(([n,d]) => !/^[1-9]\d*$/.test(n) || Number(n)>limit || !Number.isSafeInteger(d) || d<1)) fail();
+  const offset = number - 1 + restDays + delays.filter(([n])=>Number(n)<=number).reduce((sum,[,d])=>sum+d,0);
+  // Every playable date is before December in this same year. Reject enormous
+  // corrupt delays before civil-day iteration, including overflow of their sum.
+  if (!Number.isSafeInteger(offset) || offset > 366) offseasonLimit();
+  return beforeOffseason(plusPostseasonDays(series.startDate, offset), year);
 }
 
 export function createPostseasonCalendar({ year, schedule }) {
@@ -68,9 +75,19 @@ export function validatePlayoffCalendar(playoff, context = {}) {
   for (const [key, kind] of Object.entries(STAGES)) {
     const series = playoff[key];
     if (!series) continue;
-    if (series.kind !== kind || series.year !== year || series.startDate !== postseasonStartDate(playoff.calendar, kind)
+    if (series.kind !== kind || series.year !== year || series.startDate !== postseasonSeriesStartDate(playoff, key)
       || !Array.isArray(series.games)) fail();
     series.games.forEach((game, i) => { if (game.date !== playoffGameDate(series, i + 1)) fail(); });
   }
   return true;
+}
+
+// New formal plans execute simultaneous leagues in civil-date order. Historical
+// plans retain the original fixed stage starts and sequential controls.
+export function postseasonSeriesStartDate(playoff, key) {
+  const planned = postseasonStartDate(playoff.calendar, STAGES[key]);
+  if (playoff.calendar.progression !== 'date') return planned;
+  const dependencies = { cs2_se:['cs1_se'], cs2_pa:['cs1_pa'], jpSeries:['cs2_se','cs2_pa'] }[key] ?? [];
+  const ends = dependencies.map(k=>playoff[k]?.games?.at(-1)?.date).filter(Boolean);
+  return ends.reduce((date,end)=>{const next=plusPostseasonDays(end,2);return next>date?next:date;},planned);
 }

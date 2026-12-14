@@ -118,7 +118,7 @@ it('rechecks annual session after history seal and never publishes the stale can
 
 it.each([
  ['all-star', 5, /オールスター/],
- ['final-regular-game', 5, /最終公式戦/],
+ ['regular-season-complete', 5, /全143試合/],
  ['decision', 5, /契約回答.*判断/],
  [null, 5, null],
 ])('preserves the annual requested count and notifies %s only after saving', async (stopReason, requestedCount, message) => {
@@ -127,7 +127,7 @@ it.each([
   world.gameDay=world.allStarTriggerDay-3;
   world.teams.forEach(t=>{t.wins=world.gameDay-1;t.losses=0;t.draws=0;});
  }
- if(stopReason==='final-regular-game') {
+ if(stopReason==='regular-season-complete') {
   world.allStarDone=true;world.gameDay=141;
   world.teams.forEach(t=>{t.wins=140;t.losses=0;t.draws=0;});
  }
@@ -137,7 +137,7 @@ it.each([
  expect(h.commit.mock.calls[0][0].count).toBe(requestedCount);
  expect(worker.message.payload.count).toBe(requestedCount);
  expect(h.gs.notify).not.toHaveBeenCalled();
- const completedCount=stopReason ? 2 : 5;
+ const completedCount=stopReason==='regular-season-complete' ? 3 : stopReason ? 2 : 5;
  await act(async()=>send(worker,'DONE',{result:{...result(h),stoppedAtBoundary:!!stopReason,
   gameProgress:{requestedCount,executableCount:stopReason==='decision'?5:completedCount,completedCount,stopReason}}}));
  expect(h.gs.setScreen).toHaveBeenCalledWith('batch_result');
@@ -146,16 +146,12 @@ it.each([
   expect(h.gs.notify).toHaveBeenCalledWith(expect.stringContaining('正式保存済み'),'warn');
  } else expect(h.gs.notify).not.toHaveBeenCalled();
 });
-it.each(['all-star','final-regular-game'])('does not calculate or save at the zero-game %s boundary', async reason=>{
- const world=initialWorld(20261129);
- world.allStarDone=reason==='final-regular-game';
- world.gameDay=world.allStarDone?143:world.allStarTriggerDay-1;
- world.teams.forEach(t=>{t.wins=world.gameDay-1;t.losses=0;t.draws=0;});
- const h=annualHarness(world);
- act(()=>api.handleBatchSim(5));
+it('rejects a final-round request with inconsistent saved progress before calculation',()=>{
+ const world=initialWorld(20261129);world.allStarDone=true;world.gameDay=143;
+ world.teams.forEach(t=>{t.wins=141;t.losses=0;t.draws=0;});
+ const h=annualHarness(world);act(()=>api.handleBatchSim(5));
  expect(h.commit).not.toHaveBeenCalled();expect(workers).toHaveLength(0);
- expect(h.gs.notify).toHaveBeenCalledWith(expect.stringMatching(reason==='all-star'?/オールスター/:/最終公式戦/),'warn');
- expect(h.gs.notify.mock.calls[0][0]).not.toContain('保存済み');
+ expect(h.gs.notify).toHaveBeenCalledWith(expect.stringMatching(/進行位置/),'warn');
 });
 it('preserves the season request while the annual engine retains its safe ceiling',()=>{
  const h=annualHarness();act(()=>api.handleSeasonSim());
@@ -172,4 +168,20 @@ it('does not claim a boundary result was saved when formal publication fails', a
  expect(h.gs.notify).toHaveBeenCalledWith('保存失敗テスト','warn');
  expect(h.gs.notify.mock.calls.some(([text])=>text.includes('正式保存済み'))).toBe(false);
  expect(h.commit).toHaveBeenCalledTimes(1);
+});
+
+it('keeps a refused PS calculation on the series screen with its reason and no saved-result claim',async()=>{
+ const message='休養だけでは開催できません。編成を確認してください。';
+ const commit=vi.fn(async()=>({ok:false,reason:'economy_command_invalid',error:message}));
+ const h=setup({...initialWorld(20261129),gameDay:144,commitAnnualGameRequest:commit});
+ let r;await act(async()=>{r=await api.advanceAnnualPostseason(1);});
+ expect(r).toEqual({ok:false,message});expect(h.gs.setScreen).not.toHaveBeenCalled();
+ expect(h.gs.notify).toHaveBeenCalledWith(message,'warn');expect(workers).toHaveLength(0);
+});
+
+it('calculates the formerly blocked special boundary through the formal Worker', () => {
+ const world=initialWorld(20261129);world.gameDay=world.allStarTriggerDay-1;
+ world.teams.forEach(t=>{t.wins=world.gameDay-1;t.losses=0;t.draws=0;});
+ const h=annualHarness(world);act(()=>api.handleBatchSim(5));
+ expect(h.commit).toHaveBeenCalledTimes(1);expect(workers.at(-1).message.payload.count).toBe(5);
 });

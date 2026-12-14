@@ -1042,7 +1042,12 @@ export function applyEmergencyRosterMaintenance(team, options = {}) {
   const incompleteAfterInjury = (team.players || []).some(
     player => !player.isPitcher && !isHealthy(player),
   ) && [false, true].some(useDh => validateLineup(team, useDh).errors.length > 0);
-  if (injuredToDemote.length === 0 && shortInjuriesInAssignment.length === 0 && !incompleteAfterInjury) {
+  // An unplayed round can persist a failed automatic injury repair. Recheck
+  // that repair after recovery instead of treating its empty assignments as
+  // a new manual choice. The explicit manual-mode return above still wins.
+  const failedAutomaticRepair = team.rosterMaintenance?.changed === true
+    && team.rosterMaintenance?.validation?.valid === false;
+  if (injuredToDemote.length === 0 && shortInjuriesInAssignment.length === 0 && !incompleteAfterInjury && !failedAutomaticRepair) {
     return {
       ...team,
       rosterAutomationMode: mode,
@@ -1132,6 +1137,21 @@ export function applyEmergencyRosterMaintenance(team, options = {}) {
     });
   }
 
+  if(failedAutomaticRepair&&!nextTeam.players.some(p=>p.isPitcher&&isEligibleActivePlayer(p))) {
+    const retained=new Set([...(nextTeam.lineupNoDh??[]),...(nextTeam.lineupDh??[])]);
+    const downs=nextTeam.players.length<MAX_ROSTER?[null]:nextTeam.players.filter(p=>!retained.has(p.id)||!isHealthy(p))
+      .sort((a,b)=>Number(isHealthy(a))-Number(isHealthy(b))||rosterRecScore(a,nextTeam,options)-rosterRecScore(b,nextTeam,options));
+    const pitchers=nextTeam.farm.filter(p=>p.isPitcher).slice().sort((a,b)=>starterScore(b)-starterScore(a));
+    let promoted=false;
+    for(const upPlayer of pitchers) {
+      for(const downPlayer of downs) {
+        if(!canAddToActiveRoster(upPlayer,nextTeam.players.filter(p=>p.id!==downPlayer?.id)))continue;
+        const rec={type:downPlayer?'swap':'promote',upPlayer,downPlayer,scoreDiff:0,reasons:['故障後の先発不足を補充']};
+        nextTeam=applyRosterRecs(nextTeam,[rec]);changes.push(rec);promoted=true;break;
+      }
+      if(promoted)break;
+    }
+  }
   let noDh = repairLineupPreservingOrder(nextTeam, false, options);
   let dh = repairLineupPreservingOrder(nextTeam, true, options);
   // Short injuries normally keep their registration. Only use farm players if

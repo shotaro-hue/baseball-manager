@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { UnplayedResultNotice } from './UnplayedResultNotice';
 import '../calm-ui.css';
 import '../mobile-flow.css';
 import './batch-result.css';
@@ -17,6 +18,7 @@ function buildBatchPerfHighlights(results, getGameResult) {
   let biggestLoss = null;
 
   for (const result of results || []) {
+    if(result.outcome)continue;
     const margin = hasScore(result) ? result.score.my - result.score.opp : null;
     if (margin > 0 && (!biggestWin || margin > biggestWin.margin)) {
       biggestWin = {
@@ -70,7 +72,7 @@ function buildBatchPerfHighlights(results, getGameResult) {
 
 const hasScore = result => typeof result?.score?.my === 'number' && Number.isFinite(result.score.my)
   && typeof result?.score?.opp === 'number' && Number.isFinite(result.score.opp);
-const outcome = result => !hasScore(result) ? '勝敗未確認'
+const outcome = result => result?.outcome==='no-contest' ? '不成立' : !hasScore(result) ? '勝敗未確認'
   : result.score.my === result.score.opp ? '分' : result.score.my > result.score.opp ? '勝' : '敗';
 
 export function BatchResultScreen({
@@ -78,6 +80,7 @@ export function BatchResultScreen({
   batchMeta,
   myTeam,
   onEnd,
+  onViewAllStar,
   onReviewRoster,
   onViewDetail,
   isBatchProcessing: isBatchProcessingProp,
@@ -96,7 +99,8 @@ export function BatchResultScreen({
     const draws = safeResults.filter(result => outcome(result) === '分').length;
     return {
       wins, losses, draws,
-      unknown: safeResults.length - wins - losses - draws,
+      noContests: safeResults.filter(r=>r.outcome==='no-contest').length,
+      unknown: safeResults.filter(r=>outcome(r)==='勝敗未確認').length,
       startGameNo: safeResults[0]?.gameNo,
       endGameNo: safeResults[safeResults.length - 1]?.gameNo,
       totalGames: safeResults.length,
@@ -152,10 +156,12 @@ export function BatchResultScreen({
     : saveResult?.ok === true ? 'success' : 'neutral';
   return <main className="app batch-result" data-ds="batch-shell"><div className="batch-container">
     <header className="batch-heading"><p>{myTeam?.name || myTeam?.short || '自球団'}</p>
-      <h1>{summary.totalGames}試合の結果</h1><p>結果を振り返り、次の試合に向けて編成を見直す。</p></header>
+      <h1>{summary.totalGames}{summary.noContests?'日程':'試合'}の結果</h1>
+      {batchMeta?.specialSchedule && <p>オールスター {batchMeta.specialSchedule.dates.join("・")} と休養日を通過。次は通常公式戦です。</p>}<p>結果を振り返り、次の試合に向けて編成を見直す。</p></header>
     <section className="batch-summary" aria-label="まとめシムの概要">
       <p>第{summary.startGameNo ?? '—'}〜第{summary.endGameNo ?? '—'}戦 / この期間の結果</p>
       <strong>{summary.wins}勝 {summary.losses}敗 {summary.draws}分</strong>
+      {summary.noContests>0&&<p>双方不成立 {summary.noContests}日程（勝敗なしで消化）</p>}
       {summary.unknown > 0 && <p>勝敗未確認 {summary.unknown}試合（戦績集計から除外）</p>}
       {batchMeta && <p>順位 {batchMeta.beforeRank ?? '—'}位 → {batchMeta.afterRank ?? '—'}位</p>}
     </section>
@@ -163,7 +169,8 @@ export function BatchResultScreen({
       {isBatchProcessing && <StateLabel tone="processing">結果を整理中...</StateLabel>}
       <p>結果の集計と保存は別の処理です。保存・再試行はホームで確認できます。</p></div>
     <div className="batch-actions">{onReviewRoster && <Button onClick={onReviewRoster}>編成を見直す</Button>}
-      <Button variant="secondary" onClick={onEnd}>ホームへ戻る</Button></div>
+      <Button variant="secondary" onClick={onEnd}>ホームへ戻る</Button>
+      {onViewAllStar && <Button variant="secondary" onClick={onViewAllStar}>オールスター結果を見る</Button>}</div>
     {tired.length > 0 && <p className="batch-warning">現在の一軍に疲労・負傷のある選手が{tired.length}人。編成で状態を確認してください。</p>}
     <div className="batch-grid">
       <Section title="試合別の結果" className="batch-results">
@@ -178,8 +185,9 @@ export function BatchResultScreen({
               onClick={() => onViewDetail?.(result, visibleCount)}>
               <span className="batch-opponent"><small>第{result.gameNo ?? '—'}戦</small><strong>{opponent}</strong></span>
               <span className="batch-score">{result.score?.my ?? '—'} − {result.score?.opp ?? '—'}</span>
-              <span className="batch-outcome">{outcome(result)}</span><span className="batch-detail-label">{available ? '詳細 →' : '詳細記録なし'}</span>
+              <span className="batch-outcome">{result.outcome==='forfeit'?'不戦':''}{outcome(result)}</span><span className="batch-detail-label">{available ? '詳細 →' : '詳細記録なし'}</span>
             </button>
+            <UnplayedResultNotice result={result} teams={[myTeam,result.oppTeam].filter(Boolean)}/>
           </li>;
         })}</ul>
         {!summary.totalGames && <p className="batch-note">試合結果はありません。</p>}

@@ -22,10 +22,14 @@ export default function PlayoffRoute({
       setTeams={gs.setTeams}
       myId={myId}
       year={year}
+      onAdvance={gs.contractEconomy?.mode === 'annual' ? sf.advanceAnnualPostseason : undefined}
+      recoveryPending={gs.saveResult?.reason === 'economy_adoption_required'}
+      onRecover={gs.recoverEconomyCommand}
       onSave={() => gs.handleSave()}
       onRoster={() => { gs.setTab('roster'); setScreen('hub'); }}
       onFinish={() => {
         if (finished.current || !sf.playoff?.champion) return;
+        if (gs.contractEconomy?.mode === 'annual') { setScreen('retire_phase'); return; }
         finished.current = true;
         const playoff = sf.playoff;
         if (playoff?.champion) {

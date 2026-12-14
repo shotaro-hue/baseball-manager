@@ -18,6 +18,7 @@ function LedgerTable({ label, rows }) {
 export function FinanceTab({ team, onStadiumUpgrade, onTicketPriceChange, schedule, onNavigate }) {
   const model = useMemo(() => financeView(team, schedule), [team, schedule]);
   const payroll = contractPayroll(team), f = model.forecast;
+  const hasUnplayed = (team.clubFinance?.unplayedRounds?.length ?? 0) > 0;
   const coachPayroll = Array.isArray(team.coaches) && team.coaches.every(coach => contractSalaryStatus(coach?.salary) === 'recorded')
     ? team.coaches.reduce((total, coach) => total + coach.salary, 0) : null;
   const annualAfterPayroll = f && payroll.total.missing === 0 && payroll.total.invalid === 0 && Number.isFinite(payroll.total.amount)
@@ -39,8 +40,8 @@ export function FinanceTab({ team, onStadiumUpgrade, onTicketPriceChange, schedu
     </Section>
     <Section title="売上・運営費の内訳" aria-label="運営費と編成予算">
       {f ? <>
-        <p className="finance-note">実施{f.gamesPlayed}試合の実績＋残り試合の予測。{f.completeSchedule ? '実際の日程を使用。' : '日程未確認のため主催試合数は概算。'}</p>
-        <p className="finance-note">主催{rangeText(f.homeGames, String)}試合。残り試合は現在の人気・成績・価格を固定した推定値です。</p>
+        <p className="finance-note">{hasUnplayed ? `消化${f.gamesPlayed}日程の計上実績` : `実施${f.gamesPlayed}試合の実績`}＋残り試合の予測。{f.completeSchedule ? '実際の日程を使用。' : '日程未確認のため主催試合数は概算。'}</p>
+        <p className="finance-note">主催{rangeText(f.homeGames, String)}{hasUnplayed ? '日程' : '試合'}。残り試合は現在の人気・成績・価格を固定した推定値です。</p>
         <LedgerTable label="今季の収支" rows={[
           ['売上合計', model.actual.revenue, f.revenue],
           ['運営費（選手給与を除く）', model.actual.operatingCosts, f.operatingCosts],

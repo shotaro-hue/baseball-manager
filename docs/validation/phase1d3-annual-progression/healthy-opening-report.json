@@ -1,0 +1,358 @@
+{
+  "boundaries": [
+    {
+      "label": "before-opening",
+      "year": 2027,
+      "gameDay": 1,
+      "revision": 153,
+      "roster": [
+        {
+          "teamId": 0,
+          "active": 28,
+          "farm": 31,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 143470,
+          "farmReady": true
+        },
+        {
+          "teamId": 1,
+          "active": 28,
+          "farm": 55,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 422567,
+          "farmReady": true
+        },
+        {
+          "teamId": 2,
+          "active": 28,
+          "farm": 54,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 223998,
+          "farmReady": true
+        },
+        {
+          "teamId": 3,
+          "active": 28,
+          "farm": 50,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 200146,
+          "farmReady": true
+        },
+        {
+          "teamId": 4,
+          "active": 28,
+          "farm": 75,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 392062,
+          "farmReady": true
+        },
+        {
+          "teamId": 5,
+          "active": 28,
+          "farm": 54,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 199957,
+          "farmReady": true
+        },
+        {
+          "teamId": 6,
+          "active": 28,
+          "farm": 92,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 354420,
+          "farmReady": true
+        },
+        {
+          "teamId": 7,
+          "active": 28,
+          "farm": 50,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 195136,
+          "farmReady": true
+        },
+        {
+          "teamId": 8,
+          "active": 28,
+          "farm": 72,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 973,
+          "farmReady": true
+        },
+        {
+          "teamId": 9,
+          "active": 28,
+          "farm": 62,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 164891,
+          "farmReady": true
+        },
+        {
+          "teamId": 10,
+          "active": 28,
+          "farm": 55,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 296189,
+          "farmReady": true
+        },
+        {
+          "teamId": 11,
+          "active": 28,
+          "farm": 68,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 289845,
+          "farmReady": true
+        }
+      ],
+      "careerCount": 684,
+      "departureCount": 15
+    },
+    {
+      "label": "first-game-cold",
+      "year": 2027,
+      "gameDay": 2,
+      "revision": 154,
+      "roster": [
+        {
+          "teamId": 0,
+          "active": 28,
+          "farm": 31,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 143470,
+          "farmReady": true
+        },
+        {
+          "teamId": 1,
+          "active": 28,
+          "farm": 55,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 422567,
+          "farmReady": true
+        },
+        {
+          "teamId": 2,
+          "active": 28,
+          "farm": 54,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 223998,
+          "farmReady": true
+        },
+        {
+          "teamId": 3,
+          "active": 28,
+          "farm": 50,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 200146,
+          "farmReady": true
+        },
+        {
+          "teamId": 4,
+          "active": 28,
+          "farm": 75,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 392062,
+          "farmReady": true
+        },
+        {
+          "teamId": 5,
+          "active": 28,
+          "farm": 54,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 199957,
+          "farmReady": true
+        },
+        {
+          "teamId": 6,
+          "active": 28,
+          "farm": 92,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 354420,
+          "farmReady": true
+        },
+        {
+          "teamId": 7,
+          "active": 28,
+          "farm": 50,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 195136,
+          "farmReady": true
+        },
+        {
+          "teamId": 8,
+          "active": 28,
+          "farm": 72,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 973,
+          "farmReady": true
+        },
+        {
+          "teamId": 9,
+          "active": 28,
+          "farm": 62,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 164891,
+          "farmReady": true
+        },
+        {
+          "teamId": 10,
+          "active": 28,
+          "farm": 55,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 296189,
+          "farmReady": true
+        },
+        {
+          "teamId": 11,
+          "active": 28,
+          "farm": 68,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 289845,
+          "farmReady": true
+        }
+      ],
+      "careerCount": 684,
+      "departureCount": 15
+    },
+    {
+      "label": "second-game-cold",
+      "year": 2027,
+      "gameDay": 3,
+      "revision": 155,
+      "roster": [
+        {
+          "teamId": 0,
+          "active": 28,
+          "farm": 31,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 143470,
+          "farmReady": true
+        },
+        {
+          "teamId": 1,
+          "active": 28,
+          "farm": 55,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 422567,
+          "farmReady": true
+        },
+        {
+          "teamId": 2,
+          "active": 28,
+          "farm": 54,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 223998,
+          "farmReady": true
+        },
+        {
+          "teamId": 3,
+          "active": 28,
+          "farm": 50,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 200146,
+          "farmReady": true
+        },
+        {
+          "teamId": 4,
+          "active": 28,
+          "farm": 75,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 392062,
+          "farmReady": true
+        },
+        {
+          "teamId": 5,
+          "active": 28,
+          "farm": 54,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 199957,
+          "farmReady": true
+        },
+        {
+          "teamId": 6,
+          "active": 28,
+          "farm": 92,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 354420,
+          "farmReady": true
+        },
+        {
+          "teamId": 7,
+          "active": 28,
+          "farm": 50,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 195136,
+          "farmReady": true
+        },
+        {
+          "teamId": 8,
+          "active": 28,
+          "farm": 72,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 973,
+          "farmReady": true
+        },
+        {
+          "teamId": 9,
+          "active": 28,
+          "farm": 62,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 164891,
+          "farmReady": true
+        },
+        {
+          "teamId": 10,
+          "active": 28,
+          "farm": 55,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 296189,
+          "farmReady": true
+        },
+        {
+          "teamId": 11,
+          "active": 28,
+          "farm": 68,
+          "catchers": 3,
+          "rotation": 6,
+          "budget": 289845,
+          "farmReady": true
+        }
+      ],
+      "careerCount": 684,
+      "departureCount": 15
+    }
+  ]
+}

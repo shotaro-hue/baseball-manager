@@ -1,3 +1,4 @@
+import { outcomeFields } from '../../engine/unavailableFixture';
 import { useCallback, useMemo } from 'react';
 
 export default function BatchResultRoute({
@@ -30,6 +31,7 @@ export default function BatchResultRoute({
       canViewDetail={result => Boolean(getGameResult(result))}
       returnGameNo={returning ? sf.gameResult.gameNo : undefined}
       initialVisibleCount={returning ? sf.gameResult._batchVisibleCount : undefined}
+      onViewAllStar={currentContext && sf.batchMeta?.specialSchedule && gs.allStarDone ? () => setScreen('allstar') : undefined}
       onEnd={() => { gs.setTab('dashboard'); setScreen('hub'); }}
       onReviewRoster={() => { gs.setTab('roster'); setScreen('hub'); }}
       onViewDetail={(result, visibleCount) => {
@@ -37,6 +39,7 @@ export default function BatchResultRoute({
         if (!detail) return;
         sf.setGameResult({
           score: { my: detail.myScore, opp: detail.oppScore },
+          ...outcomeFields(detail),
           log: detail.log || [],
           inningSummary: detail.inningSummary || [],
           oppTeam: detail.oppTeam || result.oppTeam,

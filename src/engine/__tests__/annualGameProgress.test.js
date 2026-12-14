@@ -50,7 +50,7 @@ it('visits off dates in order: July31 consent survives, August1 expires new acqu
  expect(validateEconomySave(r.world)).toBe('annual');
 });
 it('derives the special boundary from schedule, including after snapshot hydration drops the hint', () => {
- const w=freshWorld(), expected=w.allStarTriggerDay-2;
+ const w=freshWorld(), expected=w.allStarTriggerDay;
  delete w.allStarTriggerDay;
  expect(annualGameCount(w,143)).toBe(expected);
 });
