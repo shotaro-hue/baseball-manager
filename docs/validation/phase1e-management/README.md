@@ -59,3 +59,9 @@ Phase 1-D: 戦術/全委任の全面接続、人向けCPU新規提案は本件�
 Phase 1-F: 1-E完了後、正式annualの年間通し・保存復元・性能/実機を既存ROADMAPの受入条件で確認する。一般公開は別途開発者承認までOFFを維持する。
 
 変更前mainと同じseed20261129/myId=1の財務画面を3幅で撮影。`screenshots/main-finance-*.png`と`finance-before-*.png`が同一データでのUI変更前後、`finance-after-*.png`が投資保存後。正式表はDataTableFrame内で局所スクロールし、ページ横溢れはなし。実iPhoneや全キーボード巡回を実施扱いにしない。
+
+## 追加UI・性能観測
+
+- 3幅の最終球場E2Eは3件成功（約1分30秒）。新年度表の金額折返しを画像で確認したため、既存DataTableFrameの局所スクロールへ修正。360/390はフォーカス・右移動・残枠列までの横スクロールを追加確認し、本文横溢れなし。最終画像を差し替えた。
+- `node scripts/benchmark-phase1e.mjs /tmp/baseball-manager-before /tmp/phase1e-2307.json`。baselineはmain bbc40c14の独立checkout、入力は`node scripts/phase1e-fixtures.mjs /tmp/phase1e-2307.json`で生成可能。seed20261129/myId=1、同じ投資後world、各1warmup+3sample・交互順。
+- Nodeの保存用world検証時間はmain 86.52 / 106.25 / 79.22ms（中央値86.52）、変更後74.92 / 206.84 / 62.33ms（中央値74.92）。投資候補の準備266.38 / 242.99 / 268.04ms（中央値266.38）。両SSR contextを含むmaxRSS 459712KiB。少数sampleで揺らぎがあるため性能改善とは判定しない。CAS/IndexedDB書込・ブラウザ応答・実iPhoneの測定ではない。通常試合に新しいシミュレーション計算やCASを追加していない。

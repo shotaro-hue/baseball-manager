@@ -48,3 +48,7 @@
   .management-pending { grid-area: pending; }
   .management-routes { grid-area: routes; min-width: 0; }
 }
+
+/* Formal multi-year obligations stay readable inside the existing table scroller. */
+.finance-budget table { min-width: 840px; }
+.finance-budget td { white-space: nowrap; }

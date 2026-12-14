@@ -39,7 +39,7 @@ export function FinanceTab({ team, onStadiumUpgrade, onTicketPriceChange, schedu
     <p className="finance-note">編成予算は現金残高ではありません。契約年俸を残枠から再び差し引く必要はありません。</p>
     {formalRows && <Section title="正式な年度支出">
       <p className="finance-note">契約・留保・スタッフ年俸・投資を年度別に審査します。現金の収支とは別です。</p>
-      <DataTableFrame label="年度別の正式予算"><table><caption>年度別の正式予算</caption>
+      <DataTableFrame label="年度別の正式予算" className="finance-ledger finance-budget"><table><caption>年度別の正式予算</caption>
         <thead><tr>{['年度','承認枠','選手給与・保証','契約留保・編成計画','コーチ年俸','一時支出','残枠'].map(x => <th key={x} scope="col">{x}</th>)}</tr></thead>
         <tbody>{formalRows.map(r => <tr key={r.season}><th scope="row">{r.season}</th>
           {[r.approvedManYen,r.salaryManYen+r.guaranteeManYen,r.reservedManYen+r.renewalPlanReserveManYen+r.minimumRosterReserveManYen,r.staffManYen,r.oneOffManYen,r.remainingManYen].map((n,i) => <td data-number key={i}>{moneyText(n)}</td>)}</tr>)}</tbody>

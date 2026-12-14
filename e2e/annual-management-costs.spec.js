@@ -38,6 +38,14 @@ for (const width of [360,390,1440]) test(`finance annual stadium formal save fai
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await boot(page); const before=await saved(page); await finance(page,width);
   await expect(page.getByRole('table',{name:'年度別の正式予算'})).toBeVisible();
+  const tableFrame=page.getByRole('region',{name:'年度別の正式予算',exact:true});
+  if(width<840) {
+    await tableFrame.focus(); await tableFrame.press('ArrowRight');
+    expect(await tableFrame.evaluate(el=>el.scrollWidth>el.clientWidth)).toBe(true);
+    await tableFrame.evaluate(el=>{el.scrollLeft=el.scrollWidth;});
+    await expect(tableFrame.getByRole('columnheader',{name:'残枠',exact:true})).toBeInViewport();
+    await tableFrame.evaluate(el=>{el.scrollLeft=0;});
+  }
   await page.screenshot({path:info.outputPath(`finance-before-${width}.png`),fullPage:true});
   await page.getByRole('button',{name:'投資内容を確認',exact:true}).click();
   await page.getByRole('button',{name:'投資の確認を閉じる',exact:true}).click();
