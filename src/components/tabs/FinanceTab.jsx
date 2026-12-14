@@ -77,14 +77,16 @@ export function FinanceTab({ team, onStadiumUpgrade, onTicketPriceChange, schedu
     </Section>
     <Section title="契約・関連情報">
       <details><summary>契約年俸の内訳</summary><ContractPayroll team={team} onNavigate={onNavigate} /></details>
-      <details><summary>コーチ給与（参考）</summary>
+      {formalRows ? <details><summary>コーチ年俸（正式契約）</summary>
+        <p className="finance-note">{economy.engine.spending.budgetSeason}年度の確定年俸 {moneyText(formalRows.find(r=>r.season===economy.engine.spending.budgetSeason)?.staffManYen)}。解任済みの確定費用を含みます。支払済み現金ではなく、正式予算へ計上した年度契約額です。</p>
+      </details> : <details><summary>コーチ給与（参考）</summary>
         <dl className="finance-rows"><div><dt>コーチ給与合計（参考）</dt><dd>{team.coaches == null ? '— 未記録' : coachPayroll == null ? '— 算出不可' : moneyText(coachPayroll)}</dd></div></dl>
         <p className="finance-note">現在所属するコーチの参考額です。契約給与・支払済み額ではありません。コーチ給与は選手の契約年俸総額・参考収支には含みません。</p>
-      </details>
+      </details>}
       {onNavigate && <Button variant="secondary" onClick={() => onNavigate('contract')}>契約状況を確認</Button>}
       <details><summary>予測の前提・予算の仕組み</summary>
         <p className="finance-note">球団別の動員基準と推定値による簡易収支です。主催球団だけにチケット・飲食・物販と興行費を計上し、年間契約と固定費は全試合に配賦します。</p>
-        <p className="finance-note">売上から選手給与を含まない運営費を引いた差額を編成予算へ反映します。翌年度はオーナー配分と契約年俸から予算を再設定します。表示した契約年俸は支払済み額ではありません。</p>
+        <p className="finance-note">{formalRows ? '売上・運営差額は現金収支側の実績と予測です。正式予算の残枠へは試合ごとに加算せず、翌年度の承認額の根拠として使用します。' : '売上から選手給与を含まない運営費を引いた差額を編成予算へ反映します。翌年度はオーナー配分と契約年俸から予算を再設定します。'}表示した契約年俸は支払済み額ではありません。</p>
         <p className="finance-note">球場投資は既存10/25/50億円（新収支モデル）。未記録の過去年次収支は生成しません。</p>
       </details>
     </Section>

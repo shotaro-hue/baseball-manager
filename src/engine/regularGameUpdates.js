@@ -1,3 +1,4 @@
+import { activeCoaches } from './coachPolicy';
 import { rngf } from '../utils';
 import { INJURY_HISTORY_MAX } from '../constants';
 import { applyGameStatsFromLog, applyPostGameCondition } from './postGame';
@@ -41,7 +42,7 @@ export function applyRegularSeasonTeamUpdate(team, result, { isFirstTeam, isHome
       return {...accrueFaService(p,{year,gameDay}),daysOnActiveRoster:(p.daysOnActiveRoster??0)+(duplicate||p.育成||p.isIkusei?0:1)};
     });
     return {team:{...accounted,budget:economyMode==='annual'?team.budget:accounted.budget,
-      players:applyDefenseCoachRecovery(tickCooldowns(active),team.coaches),farm:tickCooldowns(playerRules.tickInjuries(team.farm??[])),
+      players:applyDefenseCoachRecovery(tickCooldowns(active),activeCoaches(team,year)),farm:tickCooldowns(playerRules.tickInjuries(team.farm??[])),
       wins:team.wins+Number(won),losses:team.losses+Number(!noContest&&!won),draws:team.draws??0,
       winStreak:streaks.winStreak,loseStreak:streaks.loseStreak,
       rf:(team.rf??0)+(forScore??0),ra:(team.ra??0)+(againstScore??0),
@@ -64,7 +65,7 @@ export function applyRegularSeasonTeamUpdate(team, result, { isFirstTeam, isHome
     const duplicate = p.eligibility?.fa.season.year === year && p.eligibility.fa.season.processedDays.includes(gameDay);
     return { ...credited, daysOnActiveRoster: (p.daysOnActiveRoster ?? 0) + (duplicate || p.育成 || p.isIkusei ? 0 : 1) };
   }));
-  players = applyDefenseCoachRecovery(players, team.coaches);
+  players = applyDefenseCoachRecovery(players, activeCoaches(team,year));
   const injuries = playerRules.checkForInjuries(players, year);
   const injuriesById = new Map(injuries.map(i => [i.id, i]));
   players = players.map(p => {

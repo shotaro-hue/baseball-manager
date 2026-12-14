@@ -1,3 +1,4 @@
+import { activeCoaches } from './coachPolicy';
 import { rng, rngf, clamp } from '../utils';
 import { PITCH_NORM, PITCH_HARD_CAP, FATIGUE_WARNING, FATIGUE_LIMIT, PHYSICS_BAT } from '../constants';
 import { reliefPitchBudget } from './reliefWorkload';
@@ -710,7 +711,7 @@ function initGameState(myTeam, oppTeam, options = {}) {
     teamMorale: myTeam.morale || 60,
     stadium: stadiumKey,
     leagueEnv: myTeam.leagueEnv || DEFAULT_LEAGUE_ENV,
-    coachBonuses: (()=>{ const c=myTeam.coaches||[]; return { running:c.filter(x=>x.type==='running').reduce((s,x)=>s+(x.bonus||0),0), pitching:c.filter(x=>x.type==='pitching').reduce((s,x)=>s+(x.bonus||0),0) }; })(),
+    coachBonuses: (()=>{ const c=activeCoaches(myTeam,myTeam.clubFinance?.year); return { running:c.filter(x=>x.type==='running').reduce((s,x)=>s+(x.bonus||0),0), pitching:c.filter(x=>x.type==='pitching').reduce((s,x)=>s+(x.bonus||0),0) }; })(),
     pitchingPolicy: myTeam.pitchingPolicy || 'normal',
     compactLogs: Boolean(options?.compactLogs),
     myPitchingPattern: myTeam.pitchingPattern ?? { closerId: null, setupId: null, seventhId: null, middleOrder: [] },

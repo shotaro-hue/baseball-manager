@@ -1,0 +1,9 @@
+.annual-coaches { min-width: 0; color: #162b3d; }
+.annual-coaches h2 { font-size: 20px; margin: 0 0 12px; }
+.annual-coaches h3 { font-size: 16px; margin: 16px 0 8px; }
+.annual-coaches p { font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; margin: 8px 0; }
+.annual-coaches .card2 { margin: 8px 0; min-width: 0; }
+.annual-coaches summary { cursor: pointer; min-height: 44px; padding: 12px 0; }
+.annual-coaches [aria-label="コーチ契約の確認"] { border: 1px solid #70889b; background: #e9f1fd; padding: 16px; margin-top: 16px; }
+.annual-coaches [data-ds="button"] { margin: 4px; }
+.annual-coaches h2:focus { outline: 3px solid #1766da; outline-offset: 3px; }

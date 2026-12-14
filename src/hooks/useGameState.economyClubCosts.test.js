@@ -86,3 +86,26 @@ it('rejects retained callbacks across legacy/annual hydration', async () => {
   const before = structuredClone(gs.teams);
   expect(await run(callback)).toMatchObject({ ok: false }); expect(gs.teams).toEqual(before);
 }, 60000);
+
+it('hires and fires real annual staff through CAS with prepaid salary retained and cold projections matching',async()=>{
+ await setup({...initialWorld(20261129,{preseason:true}),myId:1});
+ const hire=gs.hireCoach,before=gs.myTeam.budget;
+ const def={type:'batting'},grade={g:1};let duplicate;
+ expect(await run(()=>{const task=hire(def,grade);duplicate=hire(def,grade);return task;})).toMatchObject({ok:true});
+ expect(await duplicate).toMatchObject({ok:false,reason:'economy_commit_pending'});
+ expect(await run(()=>hire(def,grade))).toMatchObject({ok:true,replayed:true});
+ expect(gs.myTeam.coaches[0]).toMatchObject({salary:800,season:2026,bonus:1});
+ expect(await run(()=>gs.hireCoach(def,{g:4}))).toMatchObject({ok:false,error:expect.stringContaining('同じ職種')});
+ const cold=await loadGame();expect(cold.contractEconomy.staffContracts).toHaveLength(1);expect(cold.teams[1].budget).toBe(before-800);
+ expect(await run(()=>gs.fireCoach(0))).toMatchObject({ok:true});expect(gs.myTeam.coaches).toEqual([]);expect(gs.myTeam.budget).toBe(before-800);
+ const fired=await loadGame();expect(fired.contractEconomy.staffContracts[0].endedBy).toBeTruthy();expect(fired.teams[1].coaches).toEqual([]);
+},60000);
+it('keeps the source and saved root on staff write failure and retries with one contract',async()=>{
+ await setup({...initialWorld(20261129,{preseason:true}),myId:1});
+ const root=storage.get(primary),before=structuredClone(gs.teams),economy=structuredClone(gs.contractEconomy),write=localStorage.setItem;
+ localStorage.setItem=(k,v)=>{if(k===primary)throw Error('quota');write(k,v);};
+ expect(await run(()=>gs.hireCoach({type:'defense'},{g:2}))).toMatchObject({ok:false});
+ expect(storage.get(primary)).toBe(root);expect(gs.teams).toEqual(before);expect(gs.contractEconomy).toEqual(economy);
+ localStorage.setItem=write;expect(await run(()=>gs.hireCoach({type:'defense'},{g:2}))).toMatchObject({ok:true});
+ const cold=await loadGame();expect(cold.contractEconomy.staffContracts).toHaveLength(1);expect(cold.teams[1].coaches[0]).toMatchObject({type:'defense',salary:1200});
+},60000);

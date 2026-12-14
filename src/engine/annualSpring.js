@@ -1,3 +1,4 @@
+import { projectCoachTeams } from './coachPolicy';
 import { yieldToBrowser } from './yieldToBrowser';
 import { recordedSpringFinances, springFinanceProof } from './annualSpringEvidence';
 import { rankLeague, standingsContext } from './standings';
@@ -156,7 +157,7 @@ function* springTransitionSteps(original, request) {
     };
     const active=new Set(original.teams.flatMap(club=>club.players.map(p=>p.id)));
     const annualStarted=performance.now();
-    let nextTeams=state.teams.map(t=>{
+    let nextTeams=projectCoachTeams(state.teams,e.staffContracts,nextYear).map(t=>{
       return {...startClubFinance(t,nextYear),wins:0,losses:0,draws:0,...(t.noContests!==undefined?{noContests:0}:{}),rf:0,ra:0,rotIdx:0,winStreak:0,loseStreak:0,
         players:t.players.map(p=>annualPlayer(p,active.has(p.id))),farm:t.farm.map(p=>annualPlayer(p,active.has(p.id))),
         managementMeta:{...t.managementMeta,lastRosterDay:0,lastLineupDay:0}};

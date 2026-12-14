@@ -6,14 +6,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { mainNavigation } from './helpers/progression';
 
-let body;
+let body,preseasonBody;
 test.beforeAll(async () => {
   const file = join(tmpdir(), `phase1e-${process.pid}.json`);
-  await promisify(execFile)(process.execPath, ['scripts/phase1e-fixtures.mjs', file], { env: { ...process.env, NODE_ENV: 'production' } });
+  await promisify(execFile)(process.execPath, ['scripts/phase1e-fixtures.mjs', file,'--both'], { env: { ...process.env, NODE_ENV: 'production' } });
   body = await readFile(file, 'utf8');
+  preseasonBody = await readFile(file+'.preseason','utf8');
 });
-async function boot(page) {
-  await page.route('**/phase1e-fixture.json', r => r.fulfill({contentType:'application/json',body}));
+async function boot(page, preseason=false) {
+  await page.route('**/phase1e-fixture.json', r => r.fulfill({contentType:'application/json',body:preseason?preseasonBody:body}));
   await page.goto('/');
   await page.evaluate(async () => {
     const { saveGame } = await import('/baseball-manager/src/engine/saveload.js');
@@ -71,4 +72,33 @@ for (const width of [360,390,1440]) test(`finance annual stadium formal save fai
   await page.reload();await expect(page.locator('.topbar')).toBeVisible();expect(await saved(page)).toEqual(after);
   await finance(page,width);await expect(page.getByRole('table',{name:'年度別の正式予算'})).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+for(const width of [360,390,1440]) test(`finance annual coach hire dismiss formal cost and cold reload ${width}px`,async({page},info)=>{
+ test.setTimeout(120000);await page.setViewportSize({width,height:844});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await boot(page,true);const before=await saved(page);
+ await mainNavigation(page,width<1024).getByRole('button',{name:/^編成/}).click();
+ const panel=page.getByRole('region',{name:'正式コーチ契約',exact:true});await expect(panel).toBeVisible();
+ await panel.locator('summary').filter({hasText:'コーチを雇う'}).click();
+ const option=panel.locator('.card2').filter({hasText:'打撃コーチ Lv1'});
+ await expect(option).toContainText('800万円');
+ await page.screenshot({path:info.outputPath(`coach-before-${width}.png`),fullPage:true});
+ await option.getByRole('button',{name:'採用内容を確認',exact:true}).click();
+ await panel.getByRole('button',{name:'コーチの確認を閉じる',exact:true}).click();expect(await saved(page)).toEqual(before);
+ await option.getByRole('button',{name:'採用内容を確認',exact:true}).click();
+ const confirm=panel.getByRole('button',{name:'この内容でコーチ契約を確定',exact:true});await confirm.focus();await confirm.press('Enter');
+ await expect(panel).toContainText('コーチ契約を保存しました',{timeout:30000});await expect(panel).toContainText('当年度の効果が有効');
+ const hired=await saved(page);expect(hired.budget).toBe(before.budget-800);expect(hired.revision).toBe(before.revision+1);
+ await expect(panel.locator('.card2').filter({hasText:'打撃コーチ Lv4'}).getByRole('button')).toBeDisabled();
+ await page.screenshot({path:info.outputPath(`coach-hired-${width}.png`),fullPage:true});
+ await page.reload();await expect(page.locator('.topbar')).toBeVisible();expect(await saved(page)).toEqual(hired);
+ await mainNavigation(page,width<1024).getByRole('button',{name:/^編成/}).click();
+ await panel.getByRole('button',{name:'解任内容を確認',exact:true}).click();
+ await expect(panel.getByRole('region',{name:'コーチ契約の確認',exact:true})).toContainText('解任しても残枠は増えません');
+ await panel.getByRole('button',{name:'この内容でコーチ契約を確定',exact:true}).click();
+ await expect(panel).toContainText('解任済み',{timeout:30000});const fired=await saved(page);expect(fired.budget).toBe(hired.budget);
+ const staff=await page.evaluate(async()=>{const{loadGame}=await import('/baseball-manager/src/engine/saveload.js');const w=await loadGame(),t=w.teams.find(t=>t.id===w.myId);return{contracts:w.contractEconomy.staffContracts,coaches:t.coaches};});
+ expect(staff.contracts).toHaveLength(1);expect(staff.contracts[0].annualSalaryManYen).toBe(800);expect(staff.contracts[0].endedBy).toBeTruthy();expect(staff.coaches).toEqual([]);
+ await page.screenshot({path:info.outputPath(`coach-dismissed-${width}.png`),fullPage:true});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);expect(errors).toEqual([]);
 });

@@ -30,7 +30,9 @@ try {
   });
   db.close();for(const [k,v] of dump.storage)rows.set(k,v);resume=dump.lifecycle;
  }
- let w=resume?await loadGame():initialWorld(20261129);if(!w)throw Error('checkpoint cold load failed');
+ const management=process.env.PHASE1E_MANAGEMENT==='1'?await import('./phase1e-management-acceptance.mjs'):null;
+ let w=resume?await loadGame():initialWorld(20261129,{preseason:Boolean(management)});
+ if(management&&!resume)w=await management.initialize({server,world:w,out});if(!w)throw Error('checkpoint cold load failed');
  const pendingRuns=[];
  const timings=[],start=performance.now();let current={world:w,sessionToken:1,progressToken:1};
  const commit=async(candidate,resources={}, {inspectArchive=true,coldLoad=true}={})=>{
@@ -112,12 +114,13 @@ try {
  let lifecycle;
  if(process.argv[3]==='--lifecycle') {
   const {validateLifecycle}=await import('./phase1d3-lifecycle.mjs');
-  ({world:w,report:lifecycle}=await validateLifecycle({server,world:w,commit,out,checkpoint,resume}));
+  ({world:w,report:lifecycle}=await validateLifecycle({server,world:w,commit,out,checkpoint,resume,onStage:management?.onStage}));
  }
  if(process.env.PHASE1D3_HEALTHY_OPENING==='1'&&w.year>2026&&process.env.PHASE1D3_STOP_AFTER!=='season-start') {
   const {validateHealthyOpening}=await import('./phase1d3-healthy-opening.mjs');
   await validateHealthyOpening({server,getWorld:()=>w,play,out,report:lifecycle,checkpoint});
  }
+ if(management)await management.finish({server,world:w,out});
  const archive=await readBattedBallReceipt(w.battedBallReceipt);
  const summary={archive,trigger,gameDay:w.gameDay,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,
   seconds:(performance.now()-start)/1000,maxRSSKiB:process.resourceUsage().maxRSS,timings,...(lifecycle?{lifecycle}:{})};
