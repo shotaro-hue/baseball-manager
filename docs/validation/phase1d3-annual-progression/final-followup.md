@@ -2,9 +2,9 @@
 
 作業開始時: main `667290f53a9f8e06a488c66777827eb45aa56783`、PR HEAD / 外部レビュー済みHEAD `436a935bedd6141b98cfc66fa0f76ebc157733ef`。レビュー後の差分なし。AGENTS / ROADMAP / SPEC、1-D-3の既存検証記録、関連A1計画と現行の試合・順位・収支・保存審査を照合した。B〜Dの外部確認は再利用し、新たな具体的な問題のない範囲を再設計しない。
 
-## A — 2026-12-13承認済み仕様（実装・検証中）
+## A — 2026-12-13承認済み仕様
 
-依頼に従って現行の順位・消化数・財務・保存審査を調査し仕様案を提示。ユーザーの「承認する」を受けて実装開始。全検証・CI・Eが完了するまでDraftを維持する。
+依頼に従って現行の順位・消化数・財務・保存審査を調査し仕様案を提示。ユーザーの「承認する」を受けて実装した。Eの成功結果は下記。最終HEADの全必須CI・独立レビュー・Draft解除判定はPR #580に記録し、未達条件があればDraftを維持する。
 
 | 合法修復後の状態 | 公式結果 | 日程消化 | 順位への算入 |
 | --- | --- | --- | --- |
@@ -20,25 +20,27 @@
 ### 現行との接続方針
 
 - `seasonBatchCore`の既存合法編成修復後、`prepareTeamForGame`の構造化検証で両球団を判定。通常の例外やsimulator内部エラーをcatchして不戦へ変換しない。人/CPU、CPU対CPUの結果は同じ結果更新処理を使用する。
-- `seasonProgress`は現在、勝+敗+引分を日程消化としている。双方不成立数を任意追加・未記録は0として区別し、開始位置/143日程/PS入口・翌春reset・表示を一貫して扱う。スコア・理由・結果種別を既存の両球団結果mapへ保存し、別の永続正本は作らない。
-- `standings`は現在、数値スコアから引分も推定している。明示結果種別を検査し、双方不成立を勝敗/直接対決から除外しつつ履歴完全性と消化数を照合する。不戦9点はチーム得失点のみで、個人成績と切り離す。
+- 変更前の`seasonProgress`は勝+敗+引分を日程消化としていた。双方不成立数を任意追加・未記録は0として区別し、開始位置/143日程/PS入口・翌春reset・表示を一貫して扱う。スコア・理由・結果種別を既存の両球団結果mapへ保存し、別の永続正本は作らない。
+- 変更前の`standings`は数値スコアから引分も推定していた。明示結果種別を検査し、双方不成立を勝敗/直接対決から除外しつつ履歴完全性と消化数を照合する。不戦9点はチーム得失点のみで、個人成績と切り離す。
 - `regularGameUpdates` / `clubFinance`に未開催の狭い分岐を設け、通常開催の処理順・需要見積りを維持。`postedRounds`は固定額の配賦済み日程として一度記録する。未開催を実観客/興行の開催数と誤表示しない。
 - `annualGameProgress`候補審査と`annualGameEvidence`保存再開審査の、全試合数値スコア・勝敗和・通常興行収入という現行前提を結果種別ごとに検査する。既存Worker、chunk/seal、CAS、保存後採用、復旧経路を再利用する。
 - 正常開催、片側/双方不能、修復可能、システム例外、単日/まとめ、最終143日程→PS、未開催収支/個人成績不変、保存/cold/次操作、改変拒否を対で検証。既存116進行E2E・18annual E2E、Chromium/WebKitとCI期限は維持する。
 
-schemaVersion 1 / DB5、旧annual/legacyの未記録値、一般annual公開OFFを維持する。承認後に必要な任意フィールドだけを追加し、旧未記録値は0として扱う。
+schemaVersion 1 / DB5、旧annual/legacyの未記録値、一般annual公開OFFを維持する。必要な任意フィールドだけを追加し、旧未記録カウンタは0として扱う。旧API名playedGamesは維持し、明示NCを含む消化round数を返す。
 
 ## E — 健全な翌年度初戦
 
-前回の一時checkpointは今回の新環境に存在しない。既存`validate-phase1d3.mjs`で実名簿seed20261129から正式PS・オフ開始・引退/成長までのlossless checkpointを再生成する。B〜Dの異常系・140保存境界の全検証を再実行するものではない。
+前回の一時checkpointは今回の新環境に存在しない。既存`validate-phase1d3.mjs`で実名簿seed20261129から正式PS・オフ開始・引退/成長までのlossless checkpointを再生成した。B〜Dの異常系・140保存境界の全検証を再実行するものではない。
 
 `PHASE1D3_HEALTHY_OPENING=1`は検証専用の明示GM方針。既存複数年選手と守備位置別の層を確保した支配下50人を維持し、要求年俸で1年更改を提示する。返答は既存市場ターンで処理し、翌年雇用がない選手だけ正式満了。既存ドラフト/新人契約判断・春builderを使用する。自球団・CPUに直接の人数/契約/資金補正は行わない。製品の自動GM機能にはしない。
 
-全12球団の編成/両DHモード/雇用台帳、過年度PS計画/日本一/個人成績を照合し、共通annual producer→正式CAS→cold loadで2027年初戦・次戦を検証する。未実行・失敗は成功と記載しない。実行結果は完了後に追記する。
+全12球団の編成/両DHモード/雇用台帳、過年度PS計画/日本一/個人成績を照合し、共通annual producer→正式CAS→cold loadで2027年初戦・次戦が成功した。実行源は4b4e33df（製品コード/正式検証runnerは以後変更なし）。[小型結果](./healthy-opening-report.json) / [境界・hash・保存証跡](./healthy-opening-evidence.json)。
 
 ```sh
-NODE_ENV=production PHASE1D3_STOP_AFTER=demands node --max-old-space-size=4096 scripts/validate-phase1d3.mjs /tmp/phase1d3-healthy-opening --lifecycle
-NODE_ENV=production PHASE1D3_HEALTHY_OPENING=1 PHASE1D3_RESUME_STORAGE=/tmp/phase1d3-healthy-opening/checkpoint.bin node --max-old-space-size=4096 scripts/validate-phase1d3.mjs /tmp/phase1d3-healthy-opening --lifecycle
+NODE_ENV=production PHASE1D3_STOP_AFTER=demands node --max-old-space-size=4096 scripts/validate-phase1d3.mjs /tmp/phase1d3-healthy-reproduce --lifecycle
+NODE_ENV=production PHASE1D3_HEALTHY_OPENING=1 PHASE1D3_STOP_AFTER=season-start PHASE1D3_RESUME_STORAGE=/tmp/phase1d3-healthy-reproduce/checkpoint.bin node --max-old-space-size=4096 scripts/validate-phase1d3.mjs /tmp/phase1d3-healthy-reproduce --lifecycle
+cp /tmp/phase1d3-healthy-reproduce/checkpoint.bin /tmp/phase1d3-healthy-reproduce/season-start-checkpoint.bin
+env -u PHASE1D3_STOP_AFTER NODE_ENV=production PHASE1D3_HEALTHY_OPENING=1 PHASE1D3_RESUME_STORAGE=/tmp/phase1d3-healthy-reproduce/season-start-checkpoint.bin node --max-old-space-size=4096 scripts/validate-phase1d3.mjs /tmp/phase1d3-healthy-reproduce --lifecycle
 ```
 
 ### checkpoint再生成結果
@@ -57,7 +59,7 @@ NODE_ENV=production PHASE1D3_HEALTHY_OPENING=1 PHASE1D3_RESUME_STORAGE=/tmp/phas
 - 既存の関連66件（通常annual8、日程進行22、財務36）成功。元の通常不能3ケースは承認済み仕様に合わせて強化し、人/CPU/双方の不成立結果・消化数・財務・個人成績・元world保持を確認する。CPU対CPU、単日/まとめ、修復可能、simulator例外、最終不成立→PS、改変拒否を追加。初回の2失敗は合法降格後に一軍だけを見るfixtureの参照ミスで、所属全体から同一IDを検査する修正後に対象2件成功。
 - 独立レビューで不戦後のstreak残留による次戦人気の誤計算、展開DashboardのNC敗戦算入、AS境界の未開催画面のASボタン脱落を検出し修正。候補側のstreak再構築も一致させた。新しい表示3件とstreak3件の回帰を追加。表示1件の初回失敗は既存英語表示を日本語と仮定したassertion誤りで、実際の`Recent 0-0`を検査して成功。
 - 不成立を捏造した候補は初日の同じ合法修復/prepareと照合する。未開催スコア/理由は既存receiptのoptional checksumへ結び、両球団の対戦ID・勝敗区分・消化数・未開催財務日程も検査する。通常/旧receiptでは新proofを追加しない。
-- 既存annual E2E18件の本体を維持し、Chromium/WebKit×360/390/1440pxの新未開催保存・cold・続行6件を追加。ローカルは新ケースだけのfixtureを生成し、全143日程の重複生成を避ける。ブラウザ実行結果・最終HEAD/CIは未確定。追加6件は別必須matrixジョブに置き、旧18件の30分内の余裕と既存16チェックを維持する。新ジョブも既存集約ゲートの必須条件となり、合計17チェックを最終確認する。
+- 既存annual E2E18件の本体を維持し、Chromium/WebKit×360/390/1440pxの新未開催保存・cold・続行6件を追加。ローカルは新ケースだけのfixtureを生成し、全143日程の重複生成を避ける。初回CIの6件成功と、その後の操作強化を以下に記録する。最終HEADの実行結果はPR #580を参照。追加6件は別必須matrixジョブに置き、旧18件の30分内の余裕と既存16チェックを維持する。新ジョブも既存集約ゲートの必須条件となり、合計17チェックを最終確認する。
 
 ### 再開時のローカル検証
 
@@ -108,3 +110,44 @@ CPU契約は954対象を既存の台帳/留保審査で処理し、revision71で
 新6ケースには結果からホームへ戻る実操作も追加した。単日の戻るボタンはfocus→Enterで実行し、まとめ結果からの戻る操作、cold後の正本一致、予期しないpageerrorがないことも確認する。既存18ケースの本体・assertion・期限・retryは変更しない。この強化後のブラウザ実行結果は最終HEADのCIで確認する。
 
 Playwrightの登録一覧でも、既存18＋新6＝24ケース（両ブラウザ）を確認した（`playwright test annual-unplayed-progression.spec.js annual-formal-progression.spec.js --list`、/tmp/phase1d3-final-case-list.log）。登録確認は実行成功とは区別する。
+
+## E — 成功結果と保存証跡
+
+正式GM操作132境界（revision22〜153、重複なし）と、翌年度の正式試合2境界（154/155）が成功した。既存4人＋要求年俸の更改46人を維持し、市場37ターンで回答を処理。残るポスティング2件を正式拒否し、翌年度雇用のない27人だけ満了した。既存ドラフトと9人の新人判断を経て自球団59人、全12球団1,054人で2027年度を開始した。選手・能力・契約・資金の強制補填はない。
+
+開幕前の生データで全12球団が一軍28人・捕手3人・先発6人、DH両方式の合法編成と二軍readyを満たした。全所属選手の雇用は一意で、所属・年俸・台帳・予算が整合する。自球団の編成予算残枠は143,470万円（現金残高ではない）。初戦後/次戦後も既存の合法修復を診断コピーで確認し、そのコピーを採用していない。
+
+| 保存境界 | 年度 | 次日程 | revision | 自球団結果 | 実ログ |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 年度開始cold・別process復元 | 2027 | 1 | 153 | 未開催 | — |
+| 初戦CAS/cold | 2027 | 2 | 154 | 0–1の通常開催 | 93 |
+| 次戦CAS/cold | 2027 | 3 | 155 | 2–1の通常開催 | 75 |
+
+両日とも全12球団が通常開催し、不戦/双方不成立は0。二軍nextRoundも3へ進んだ。過年度の公式戦/PS出場699人は、684人の2026年career generationと、非在籍15人の同球団・同退団年historyのcompact成績が完全一致した。在籍/FA選手をhistoryで代替しない。旧PS計画・日本一配列・12球団143試合の年度順位も全境界で一致した。最終archiveは15,875レコード/49,801イベントを実読込し、初期factory由来の`legacy_unverified`は維持した。
+
+[境界全12球団の小型raw](./healthy-opening-report.json)、[操作数・保存先・全5store・6checkpointのbytes/SHA256](./healthy-opening-evidence.json)をGitに保存した。career_logsは旧storeのため0行で、684参加者の球歴はsave_chunksのcareer世代（signature/checksum）で照合済み。大きなroot/IDB/logは `/tmp/phase1d3-healthy-opening-v2/`（Cloud一時ディスク存続期間）に保全。`post-growth`、`market-complete`、`handoff`、`spring`、`season-start`、`after-second-game`各`-checkpoint.bin`はroot/全IDBを含むlossless transportで、JSON単体を正式復元に使用しない。環境存続中は該当パスから取得でき、消失後は上記コマンドで再生成する。
+
+正式ゲーム2境界の候補計算は10.13/9.00秒、seal/CAS/cold/archive検査・出力は21.06/19.84秒。別processの起動coldを除くspanは66.00秒、maxRSS 1,489,336KiB。市場以降のGM再開spanは3,221.30秒、maxRSS 3,554,520KiB（全DBと長いオフ処理を含む）。各processでリセットされる値であり、spanのRSSを加算せず、ブラウザ/Worker専有メモリや実iPhone値と扱わない。
+
+## 同じ2027年開幕データでの正常進行比較
+
+正式cold後の開幕JSONを**計算比較だけ**へ読み、436a935bと本実装を各countで1warmup＋3sample、前後順を交互、`--expose-gc`で比較した。正式保存検証のDB checkpointをJSONで代替するものではない。全sampleのnextStateが一致した。[raw](./healthy-opening-comparison.json)。
+
+| 候補計算中央値 | 436a935b | 本実装 | 観測差 |
+| --- | ---: | ---: | ---: |
+| 1日程 | 8,677ms | 9,048ms | +4.3% / +370ms |
+| 5日程 | 21,061ms | 21,763ms | +3.3% / +702ms |
+
+両contextを含むmaxRSSは1,985,292KiB。Node/少数sampleであり、CAS/ブラウザ/実機値ではない。前記の初年度・warmupなし+19.4%観測も保持し、測定条件を混同しない。通常試合のprepare/再計算/CAS回数は増やしていない。
+
+```sh
+NODE_ENV=production node --expose-gc --max-old-space-size=4096 scripts/benchmark-phase1d3-opening.mjs /tmp/phase1d3-reviewed-base /tmp/phase1d3-healthy-opening-benchmark.json /tmp/phase1d3-healthy-opening-v2/lifecycle-final.json
+```
+
+## 独立照合と最終ゲート
+
+独立レビューでAのstreak/回復/表示修正、Eの132GM境界、初戦/次戦、過年度699人（うちPS105人）、career世代のsignature/checksum、6checkpointのbytes/SHA256を照合した。追加の確定P0〜P2はない。正式ゲーム/GM runnerと製品コードは4b4e33df以後変更せず、追加benchmarkは読取専用計算のみである。
+
+最終文書更新を含むHEADの全必須CI・独立レビュー追認・Draft状態/マージ判定は[PR #580](https://github.com/shotaro-hue/baseball-manager/pull/580)を正本とする。旧16チェックを維持し追加1群を含む全17、既存116＋annual18＋未開催6、Unit25分/E2E30分、Chromium/WebKit、assert/timeout/retry/skip条件を確認してからDraftを解除する。中間runの成功を最終HEADへ流用しない。
+
+PS12/1上限時の最終ルール、戦術/全委任、人向けCPU新規提案、経営全面統合、複数年バランス、一般公開・実iPhoneは後続。大量更改のNode遅延は性能観測として残し、未測定のブラウザ時間を成功や確定P2と扱わない。main直接push・マージ・自動マージは行わない。

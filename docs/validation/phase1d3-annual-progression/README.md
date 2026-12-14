@@ -1,10 +1,10 @@
 # Phase 1-D-3 — 特殊日程・最終戦・PS・オフ開始
 
-PR #580の[追加レビューB〜D・原因判定・延期上限・オフ以降の検証](./review-followup.md)。課題Aは2026-12-13に仕様承認を受け実装・検証中。[A/E最終対応](./final-followup.md)を現状の正本とし、最終CI・健全な翌年度初戦が未確認の間はDraftを維持する。
+PR #580の[追加レビューB〜D・原因判定・延期上限・オフ以降の検証](./review-followup.md)。課題Aは2026-12-13の仕様承認後に実装し、課題Eも正式なGM操作から59人で翌年初戦/次戦の保存・cold再開を確認した。[A/E最終対応](./final-followup.md)を実装・受入記録の正本とし、最終HEADのCI・Draft解除/マージ判定は[PR #580](https://github.com/shotaro-hue/baseball-manager/pull/580)を参照する。
 
 起点mainは `667290f53a9f8e06a488c66777827eb45aa56783`（#579）。専用ブランチ `feat/phase1d3-annual-progression`。一般annual公開OFF、schemaVersion 1 / DB5、legacy、既存必須CIとブラウザ条件を維持。
 
-通常公式戦は、既存の合法修復後に片側不能なら不能側0–9、双方不能なら勝敗・引分・得失点なしの日程消化とする。未開催の個人成績/打球/人気/興行変動収支を加算せず、固定契約と必要支出・日次・二軍を維持する。双方不能は既存の143日程の審査へ接続し、通常の引分と区別する。選手・能力・契約・予算の強制補填はしない。仕様判断・関連テスト・実行中Eの根拠は[最終対応](./final-followup.md)。工程全体の完了・マージ可否は最終確認後に判定する。
+通常公式戦は、既存の合法修復後に片側不能なら不能側0–9、双方不能なら勝敗・引分・得失点なしの日程消化とする。未開催の個人成績/打球/人気/興行変動収支を加算せず、固定契約と必要支出・日次・二軍を維持する。双方不能は既存の143日程の審査へ接続し、通常の引分と区別する。選手・能力・契約・予算の強制補填はしない。仕様判断・関連テスト・E成功の根拠は[最終対応](./final-followup.md)。一般公開・通年実機受入の完了とは区別する。
 
 ## プレイヤーの操作と接続
 
@@ -40,11 +40,13 @@ node scripts/ci/verify-progression-e2e.mjs
 
 PS保存試験は書込失敗→元world保持→同一結果の再試行、publish/ack中断→既存復旧→root再書込なし、cold load→次の操作を検査する。手作りの境界fixtureによる単体/Hook検証と、全試合を共通producerで進めたブラウザ/任意CLIを区別する。
 
-結果・性能・最終HEAD/CI・独立レビュー追認は実行完了後に追記する。Node値とブラウザ/実iPhoneは別。実iPhone、複数年度、翌年度14人編成からの合法なGM操作による開幕は未検証・残課題。14人は以前のCLIが人間更改を行わなかった結果であり、すべての合法な通常操作で発生するとは断定しない。
+A/Eの結果・性能は最終対応記録、最終HEAD/CI・独立レビューはPR本文を参照。Node値とブラウザ/実iPhoneは別。旧14人は以前のCLIが人間更改を行わなかった結果であり、今回はPS完了checkpointから更改を行い59人で開幕した。既に14人となった翌春からの救済、複数年バランス・実iPhoneは検証していない。
 
-raw JSON、root/IDB、ローカルログ・traceは `/tmp/phase1d3-*` と `test-results/` に保存（Cloudタスクの一時ディスク存続期間）。Gitに巨大worldは含めない。CI artifactは既存14日保持、上記コマンドで再生成可能。外部JSONのarchive receiptだけを新しいIDBへ移す補助実行は履歴復元の成功証拠に数えない。正式受入は同一プロセスで履歴を生成・保存しcold loadする。
+raw JSON、root/IDB、ローカルログ・traceは `/tmp/phase1d3-*` と `test-results/` に保存（Cloudタスクの一時ディスク存続期間）。Gitに巨大worldは含めない。CI artifactは既存14日保持、上記コマンドで再生成可能。外部JSONのarchive receiptだけを新しいIDBへ移す補助実行は履歴復元の成功証拠に数えない。正式受入は生成したroot/全IDBを保持し、同一processのcold load、またはlossless全DB checkpointの別process復元を使用する。
 
-## 現在の検証結果
+## A承認前の接続検証（当時の記録）
+
+以下の通常不能の候補拒否は仕様保留時点の結果。承認後の不戦/双方不成立の受入と健全な翌年開幕は最終対応記録に分けている。
 
 - 実名簿seed20261129・共通producerの全143round/858試合→AS2試合→CS/日本シリーズ→正式open-offseason。最終戦前後・PS最初/途中/終了・オフ開始のCAS保存→cold loadでteams/契約全体/PS計画/年次履歴/二軍/試合履歴が一致。保存済み打球receiptを実読込し15,655レコード/49,077イベント。初期factoryのreceipt未設定に由来するcoverage `legacy_unverified`は保持し、完全coverageへ書き換えていない。全roundのchunkをこのプロセス内で生成し参照先を検査した。
 - Chromium390pxでAS→保存→cold load→次の公式戦、最終戦→PS1試合→cold load→残りPS→正式オフ開始が成功。PS終了後のcold再開も専用シナリオへ追加し、最終CIで全3幅/両ブラウザを確認する。最初の画面試験は未回答の会見に遮られ失敗。通常画面から回答するテスト方針を明示した。別の実会見に「冷静分析」がなかった失敗も保持し「バランス」に対応。timeout/retryの緩和はない。
@@ -53,7 +55,7 @@ raw JSON、root/IDB、ローカルログ・traceは `/tmp/phase1d3-*` と `test-
 - #579の既存進行E2Eは元の116=36+80件、欠落/重複0を維持。新annualテストは別の必須CI matrix群へ追加し、新18ケースを専用必須群へ分離し、全既存suite・assertion・30分上限・workers=1/retries=0・artifact14日保持を維持する。
 - build成功。最終HEADのCI結果・追加ブラウザ検証・独立追認はPR本文を正本とし、未完了を合格扱いにしない。
 
-## Node性能（ブラウザ・iPhoneとは別）
+## 初期接続時のNode性能（当時／ブラウザ・iPhoneとは別）
 
 Node v24.22.3、Vite SSR、fake-indexeddb、実名簿、同一プロセス。通年約188.15秒、累積最大RSS 2,048,460KiB（約1.95GiB）。Worker専有メモリの測定ではない。[小型raw](performance.json)。
 
@@ -76,17 +78,17 @@ ln -s "$PWD/node_modules" /tmp/baseball-phase1d3-baseline/node_modules
 NODE_ENV=production node scripts/benchmark-phase1d3-opening.mjs /tmp/baseball-phase1d3-baseline /tmp/phase1d3-opening-comparison.json
 ```
 
-## 独立レビュー
+## 初期接続時の独立レビュー（当時）
 
 AGENTS.mdに従い別コンテキストでレビュー。AS結果/証跡の省略による次操作停止、PS要求数の迂回、先発順改変、PS判断停止理由、PS全receipt削除のcold受理、annualに効かない中断ボタン、不出場球団の負の成績を再現して修正。対応する改変拒否回帰を追加。既存正規planの順序は維持し、新annualだけ日付順とする設計を独立確認した。製品コードSHA `67b4fca6`の正常PS候補と5種類の既知不正候補を独立に実行追認し、接続済み範囲に残る確定P0〜P2なし。以後の追加審査・最終HEAD追認はPR本文に記す。
 
-## 未完成・次工程
+## 後続工程
 
-通常公式戦の不戦結果/双方不能の仕様・実装・両ブラウザ受入は未達。安全停止を維持するため本PRをPhase1-D-3全体の完成として扱わない。推奨案への判断後、消化数・順位・収支・履歴・二軍・保存を共通結果処理へ接続する。戦術/全委任、人向けCPU新規提案、既存経営統合、健全な翌春初戦・複数年度・実iPhoneは元の残課題を維持する。
+通常不成立Aと健全な翌春初戦Eの実装受入は[最終対応](./final-followup.md)で確認した。最終HEADのCI・Draft解除/マージ判定はPR #580を正本とする。戦術/全委任、人向けCPU新規提案、既存経営全面統合、複数年バランス、実iPhone、一般公開、PS日程上限時の最終開催/不成立ルールは後続とする。
 
 AS/CPU取引の順序を修正後、通年実行を再生成して同じ保存境界・履歴読込を成功確認した。上表はこの最終実行の値。AS選出に存在しないIDを入れてchecksumを再計算する候補も拒否する。AS3件/PS Hook4件の最終関連7件が成功。PS cold再開と次操作のテスト責務は分け、各10秒の既存期限を維持した。
 
-### 最終追加検証
+### 初期接続時の追加検証（当時）
 
 - ローカルWebKit390pxのAS/最終戦・PS途中再開/PS完了cold再開・オフ開始は計3件成功。会見の遅延import後にmodalが現れる競合を再現し、保存データ上で会見予定があるときは表示を待って通常回答するテストへ修正。期限・retryは維持。ローカルだけ不足Debian依存を/tmp内の同一公式bundleへ追加しhost事前検査を省略した補助検証であり、CIの通常環境とは分ける。
 - [AS結果](browser/allstar-390.png) / [PS途中・保存済み](browser/ps-resume-390.png) / [正式オフ開始](browser/offseason-390.png)。長い球団名の折返しと横幅内の操作を目視確認。360px/1440pxの最終判定は必須CIの画像・操作結果へ委ねる。

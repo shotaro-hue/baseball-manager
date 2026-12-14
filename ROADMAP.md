@@ -51,9 +51,9 @@ V1.0は外部向け販売・公開サービス化を意味しない。新制度�
 
 年度進行は独立したエンジン処理へ寄せ、Hookは操作と保存成功後の画面反映を担当する。共通取引の入口を維持し、個別ルールを重複実装しない。性能計測を開始し、長期検証を妨げるボトルネックを先に解消する。
 
-**直近:** 1-Aは既存の補償取引を人/CPUの判断・保存・第37ターン後の操作へ接続（[範囲・検証](./docs/validation/phase1a-fa-compensation/README.md)）。1-Bの先行は不要。1-Bは正式ドラフト・新人契約判断・加入待ちまでを接続（[範囲・検証](./docs/validation/phase1b-annual-draft/README.md)）。1-Cは正式join・年次記録・新日程・二軍・年度保存と新シーズン開始を接続（[範囲・検証](./docs/validation/phase1c-annual-spring/README.md)）。通常試合/Worker・翌年度初戦の正式接続は1-D/1-Fへ残す。一般公開OFFを維持する。1-Dは第1分割のWorker境界に続き、[第2分割の通常annual自動/まとめ・日次due・CPU間正式取引・CAS保存/再開](./docs/validation/phase1d-formal-games/README.md)を統合。特殊日程前/最終公式戦前で停止し、戦術/不戦/PS・人向けCPU提案・健全な翌春初戦と通年受入は未完了。[Phase 1-D-3](./docs/validation/phase1d3-annual-progression/README.md)で特殊日程・最終公式戦・PS途中保存/再開・正式オフ開始を接続中。通常公式戦の不成立仕様は2026-12-13承認済み（片側0–9、双方は勝敗なし消化）。実装・関連検証と健全な翌春初戦の受入を進行中で、1-D-3全体の完了は最終確認待ち。
+**直近:** 1-Aは既存の補償取引を人/CPUの判断・保存・第37ターン後の操作へ接続（[範囲・検証](./docs/validation/phase1a-fa-compensation/README.md)）。1-Bの先行は不要。1-Bは正式ドラフト・新人契約判断・加入待ちまでを接続（[範囲・検証](./docs/validation/phase1b-annual-draft/README.md)）。1-Cは正式join・年次記録・新日程・二軍・年度保存と新シーズン開始を接続（[範囲・検証](./docs/validation/phase1c-annual-spring/README.md)）。1-C時点で残した通常試合/Worker・翌年度初戦の接続を1-Dで進める。一般公開OFFを維持する。1-Dは第1分割のWorker境界に続き、[第2分割の通常annual自動/まとめ・日次due・CPU間正式取引・CAS保存/再開](./docs/validation/phase1d-formal-games/README.md)を統合。第2分割時点では特殊日程前/最終公式戦前で停止していた。[Phase 1-D-3](./docs/validation/phase1d3-annual-progression/README.md)で特殊日程・最終公式戦・PS途中保存/再開・正式オフ開始を接続し、2026-12-13承認の通常不成立仕様（片側0–9、双方は勝敗なし消化）を実装した。正式な更改・回答・ドラフトから59人で翌年開幕し、初戦/次戦のCAS保存・cold再開を検証済み。戦術・人向けCPU提案・一般公開・通年実機受入は後続とする。
 
-Phase 1-D-3の追加レビューは[B〜Dの検証記録](./docs/validation/phase1d3-annual-progression/review-followup.md)を参照。通常公式戦の不成立結果Aは承認後に実装中。最終CIと健全な翌春初戦Eが未完了のためDraftを維持する。[A/E最終対応](./docs/validation/phase1d3-annual-progression/final-followup.md)を参照。延期原因の修正と保存検証を工程全体の完成とは扱わない。
+Phase 1-D-3の追加レビューは[B〜Dの検証記録](./docs/validation/phase1d3-annual-progression/review-followup.md)を参照。通常公式戦の不成立結果Aと健全な翌春初戦Eの実装受入結果を記録した。最終HEADの全必須CI・独立レビュー・Draft解除/マージ判定の正本は[PR #580](https://github.com/shotaro-hue/baseball-manager/pull/580)。未達条件があればDraftを維持する。[A/E最終対応](./docs/validation/phase1d3-annual-progression/final-followup.md)を参照。延期原因の修正と保存検証を工程全体の完成とは扱わない。
 
 ## 4. Phase 2 — 長期運営の安定化
 

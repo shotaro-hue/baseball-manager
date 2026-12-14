@@ -1,0 +1,120 @@
+{
+  "sourceCommit": "4b4e33dfe7b272b554a77edc04a6ce8c2bc6d2a9",
+  "reviewedBaseline": "436a935bedd6141b98cfc66fa0f76ebc157733ef",
+  "runtime": "v24.22.3",
+  "seed": 20261129,
+  "validation": "existing domain reducers, annual producer, sealed archive, formal CAS/readback, explicit cold load; no player or money supplementation",
+  "gm": {
+    "uniqueFormalBoundaries": 132,
+    "renewalOffers": 46,
+    "carriedPlayers": 4,
+    "marketTurns": 37,
+    "postingRejections": 2,
+    "expiries": 27,
+    "rookieDecisions": 9,
+    "retainedAtOpening": 50,
+    "joinedRookies": 9,
+    "humanOwned": 59,
+    "allClubsOwned": 1054
+  },
+  "games": [
+    {
+      "day": 1,
+      "year": 2027,
+      "myScore": 0,
+      "opponentScore": 1,
+      "logCount": 93,
+      "unplayedClubs": 0
+    },
+    {
+      "day": 2,
+      "year": 2027,
+      "myScore": 2,
+      "opponentScore": 1,
+      "logCount": 75,
+      "unplayedClubs": 0
+    }
+  ],
+  "final": {
+    "gameDay": 3,
+    "revision": 155,
+    "phase": "season",
+    "farmNextRound": 3,
+    "contractEconomySchemaVersion": 1,
+    "dbVersion": 5
+  },
+  "history": {
+    "participants": 699,
+    "careerGenerationPlayers": 684,
+    "departedHistoryPlayers": 15,
+    "psPlanPreserved": true,
+    "championshipsPreserved": true,
+    "regularStandingsVerifiedByRunner": true,
+    "allThreeBoundariesVerified": true,
+    "postseasonParticipantsIndependentlyVerified": 105
+  },
+  "archive": {
+    "status": "legacy_unverified",
+    "recordCount": 15875,
+    "eventCount": 49801
+  },
+  "gameTimings": [
+    {
+      "label": "healthy-first-game",
+      "computeMs": 10129.250354,
+      "saveColdMs": 21063.799074,
+      "bytes": 29850006
+    },
+    {
+      "label": "healthy-second-game",
+      "computeMs": 9004.729582,
+      "saveColdMs": 19840.393302999997,
+      "bytes": 30139283
+    }
+  ],
+  "gameSpan": {
+    "secondsExcludingStartupCold": 66.004692268,
+    "maxRSSKiB": 1489336
+  },
+  "gmResumeSpan": {
+    "secondsExcludingStartupCold": 3221.304202001,
+    "maxRSSKiB": 3554520,
+    "fromRevision": 71,
+    "toRevision": 153
+  },
+  "checkpointDirectory": "/tmp/phase1d3-healthy-opening-v2",
+  "checkpoints": {
+    "post-growth-checkpoint.bin": {
+      "bytes": 52499830,
+      "sha256": "079edd822439644b47a4ca67ad33970b723bca1e6fc350d97739dbfe857db405"
+    },
+    "market-complete-checkpoint.bin": {
+      "bytes": 61851085,
+      "sha256": "bb948641d429bba3db33499c06f03c044017741379727d7778ec5156255ad5e6"
+    },
+    "handoff-checkpoint.bin": {
+      "bytes": 62502503,
+      "sha256": "8a0125f0a81c810e4d62331273fff4390f1038b27c1373eecc80102af82c3b17"
+    },
+    "spring-checkpoint.bin": {
+      "bytes": 58018379,
+      "sha256": "8829c12498620b78fb693773767bd73a28e9c7386809199f21c2d9536144233f"
+    },
+    "season-start-checkpoint.bin": {
+      "bytes": 57988023,
+      "sha256": "35da8dae822b1833dd5cec38289b70e666e0902dd43a1fb59047def50bd682e0"
+    },
+    "after-second-game-checkpoint.bin": {
+      "bytes": 58759511,
+      "sha256": "2e67a45eca4e6532bda52f0b15cc81d59954d515a54f595edb5d22067fe2e01c"
+    }
+  },
+  "finalStoreRows": {
+    "batted_ball_aggregates": 621,
+    "batted_ball_batches": 15875,
+    "batted_ball_meta": 1,
+    "career_logs": 0,
+    "save_chunks": 227
+  },
+  "retention": "Raw DB, JSON and logs: this Cloud temporary disk lifetime. Reproduce with validate-phase1d3.mjs; JSON alone is not a formal resumable save."
+}
