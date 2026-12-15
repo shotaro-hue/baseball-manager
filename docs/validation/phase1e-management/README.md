@@ -85,3 +85,6 @@ Phase 1-F: 1-E完了後、正式annualの年間通し・保存復元・性能/�
 
 - 16e60d5dのCIはUnit/他E2Eが成功した一方、save-integrityの旧制度表示比較6件でAnnualCoachPanelのepoch参照エラーを検出。gsの派生coachManagementだけで表示を選んだためで、Routerを正式mode==='annual'のときだけ新パネルへ接続する形へ修正。既存assert・fixtureを変更せず、Chromiumの対象3幅を再実行して3件成功（46.4秒）。WebKitを含む全件は最終HEADのCIで確認する。
 - 不正球場レベルをUIが「最高レベル」または「予算不足」と誤表示するケースを4件REDで確認し、値を補正せず投資不可理由を示す形へ修正。財務表示の既存回帰を含む33件が成功。
+
+- HEAD `18970000` のCIはUnit/build・新しい経営操作のChromium/WebKit・保存互換を含む16ジョブ成功。既存WebKit年度進行の1件だけが次年度の試合モード待ちで失敗。artifact `16824397514` のtraceでは保存通知3500msの消去とクリックが重なり、scrollTop408→363、44pxのボタンが45px動いている（action619733.975ms→after619793.014ms）。試合開始エラーや例外はなくホームのまま。既存helperのpointer操作前に保存成功通知の消去を通常expectで確認する。試合/成績/保存assert・timeout・retryは維持。独立レビューもこの限定修正を妥当と確認。最終CI成功とはまだ扱わない。
+- `189700001fb701ce2fc1242808c2f0a36727f64f` の製品差分とd469以降の補修を別コンテキストで再レビューし、新たな確定P0〜P2なし。契約証跡、職種重複、解任確定費、旧給与履歴、球場CAS metadata、春の年度投影を静的追跡。重いテスト・最終年度完走・CIは別検証として区別する。

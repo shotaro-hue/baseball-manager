@@ -51,6 +51,10 @@ export async function runBatch(page, mobile, count = 5) {
   await expect(page.locator('.topbar')).toContainText(TEAM);
 }
 export async function startSingle(page, mobile) {
+  // The 3.5s save notice occupies a row above Home. Its removal can move
+  // this 44px button between pointer-down/up (WebKit trace: 45px shift).
+  // Wait for that known layout change before choosing click coordinates.
+  await expect(page.locator('.notif').filter({ hasText: '💾 セーブしました' })).toHaveCount(0);
   if (mobile) await page.locator('main.mobile-home').getByRole('button', { name: /1試合ずつ采配/ }).click();
   else await page.locator('.desktop-dashboard').getByRole('button', { name: '試合へ進む', exact: true }).click();
 }
