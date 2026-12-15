@@ -20,6 +20,8 @@ What changed?
 
 Why is this the right tradeoff for the simulator and its maintenance?
 
+<!-- For new features or major behavior changes: summarize the relevant source of truth and shared boundary, reuse/roadmap dependencies, alternatives and rework risk, and early representative validation (see ARCHITECTURE.md). Omit for small fixes/docs-only. -->
+
 ## Validation
 
 Follow [AGENTS.md](../AGENTS.md#検証--変更影響に応じた3段階運用). Use local checks for the affected scope and required CI for the exact PR HEAD; do not repeat the full suite locally by default. Docs-only changes need diff, consistency, and reference checks. Distinguish unit/save tests from actual gameplay verification; unperformed checks are not passes.
