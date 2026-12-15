@@ -1,0 +1,920 @@
+{
+  "baseMain": "bbc40c14a9b23989adb04a2226236d61db7a7fff",
+  "latestMain": "2ed9d39fd49510c39dc8d6fcbdd2f7363abe5cde",
+  "mainUpdate": "Documentation-only PR #582, no game or validation source changes",
+  "engineSource": "d469dc91084ccfdedfd143ae30c563946ff5ba80",
+  "annualProductSource": "189700001fb701ce2fc1242808c2f0a36727f64f",
+  "lastResumeSource": "189700001fb701ce2fc1242808c2f0a36727f64f",
+  "runtime": "v24.22.3",
+  "seed": 20261129,
+  "myId": 0,
+  "sourceTrees": {
+    "engine": "47ede2b5c724e452c31a9acfea760327f4033ee2",
+    "hooks": "710448c3c66a1abb356408dc278924d2eee3e336",
+    "verified": "git diff --exit-code d469dc91 HEAD -- src/engine src/hooks; runner files identical to 18970000"
+  },
+  "generation": "initialWorld(seed,{preseason:true}); native constructor and formal management reducers before first root; existing first-season clock selection; all later stages through official annual reducers/CAS/readback, with full-store process resumes",
+  "initial": {
+    "level": 1,
+    "contracts": [
+      {
+        "role": "batting",
+        "season": 2026,
+        "annualSalaryManYen": 800,
+        "ended": false,
+        "renewed": false
+      },
+      {
+        "role": "defense",
+        "season": 2026,
+        "annualSalaryManYen": 1200,
+        "ended": true,
+        "renewed": false
+      },
+      {
+        "role": "defense",
+        "season": 2026,
+        "annualSalaryManYen": 1800,
+        "ended": false,
+        "renewed": false
+      }
+    ],
+    "budget": [
+      {
+        "season": 2026,
+        "approvedManYen": 488752,
+        "salaryManYen": 368850,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 100000,
+        "reservedManYen": 0,
+        "staffManYen": 3800,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 0,
+        "remainingManYen": 16102
+      },
+      {
+        "season": 2027,
+        "approvedManYen": 488752,
+        "salaryManYen": 156400,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 25620,
+        "remainingManYen": 306732
+      },
+      {
+        "season": 2028,
+        "approvedManYen": 488752,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 461452
+      },
+      {
+        "season": 2029,
+        "approvedManYen": 488752,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 461452
+      },
+      {
+        "season": 2030,
+        "approvedManYen": 488752,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 461452
+      },
+      {
+        "season": 2031,
+        "approvedManYen": 488752,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 461452
+      },
+      {
+        "season": 2032,
+        "approvedManYen": 488752,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 461452
+      },
+      {
+        "season": 2033,
+        "approvedManYen": 488752,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 461452
+      }
+    ]
+  },
+  "spring": {
+    "year": 2027,
+    "level": 1,
+    "coaches": [
+      {
+        "role": "batting",
+        "grade": 1,
+        "season": 2027
+      },
+      {
+        "role": "mental",
+        "grade": 1,
+        "season": 2027
+      }
+    ],
+    "budget": [
+      {
+        "season": 2027,
+        "approvedManYen": 456916,
+        "salaryManYen": 312580,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 1600,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 2520,
+        "remainingManYen": 140216
+      },
+      {
+        "season": 2028,
+        "approvedManYen": 380456,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 353156
+      },
+      {
+        "season": 2029,
+        "approvedManYen": 380456,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 353156
+      },
+      {
+        "season": 2030,
+        "approvedManYen": 380456,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 353156
+      },
+      {
+        "season": 2031,
+        "approvedManYen": 380456,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 353156
+      },
+      {
+        "season": 2032,
+        "approvedManYen": 380456,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 353156
+      },
+      {
+        "season": 2033,
+        "approvedManYen": 380456,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 353156
+      },
+      {
+        "season": 2034,
+        "approvedManYen": 380456,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 353156
+      }
+    ]
+  },
+  "final": {
+    "year": 2027,
+    "gameDay": 3,
+    "revision": 164,
+    "level": 1,
+    "contracts": [
+      {
+        "role": "batting",
+        "season": 2026,
+        "annualSalaryManYen": 800,
+        "ended": false,
+        "renewed": false
+      },
+      {
+        "role": "defense",
+        "season": 2026,
+        "annualSalaryManYen": 1200,
+        "ended": true,
+        "renewed": false
+      },
+      {
+        "role": "defense",
+        "season": 2026,
+        "annualSalaryManYen": 1800,
+        "ended": false,
+        "renewed": false
+      },
+      {
+        "role": "batting",
+        "season": 2027,
+        "annualSalaryManYen": 800,
+        "ended": false,
+        "renewed": true
+      },
+      {
+        "role": "mental",
+        "season": 2027,
+        "annualSalaryManYen": 800,
+        "ended": false,
+        "renewed": false
+      }
+    ],
+    "coaches": [
+      {
+        "role": "batting",
+        "grade": 1,
+        "season": 2027
+      },
+      {
+        "role": "mental",
+        "grade": 1,
+        "season": 2027
+      }
+    ],
+    "budget": [
+      {
+        "season": 2027,
+        "approvedManYen": 456916,
+        "salaryManYen": 312580,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 1600,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 2520,
+        "remainingManYen": 140216
+      },
+      {
+        "season": 2028,
+        "approvedManYen": 380456,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 353156
+      },
+      {
+        "season": 2029,
+        "approvedManYen": 380456,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 353156
+      },
+      {
+        "season": 2030,
+        "approvedManYen": 380456,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 353156
+      },
+      {
+        "season": 2031,
+        "approvedManYen": 380456,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 353156
+      },
+      {
+        "season": 2032,
+        "approvedManYen": 380456,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 353156
+      },
+      {
+        "season": 2033,
+        "approvedManYen": 380456,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 353156
+      },
+      {
+        "season": 2034,
+        "approvedManYen": 380456,
+        "salaryManYen": 0,
+        "guaranteeManYen": 0,
+        "oneOffManYen": 0,
+        "reservedManYen": 0,
+        "staffManYen": 0,
+        "renewalPlanReserveManYen": 0,
+        "minimumRosterReserveManYen": 27300,
+        "remainingManYen": 353156
+      }
+    ],
+    "phase": "season",
+    "stage": "playing",
+    "schemaVersion": 1,
+    "dbVersion": 5
+  },
+  "gm": {
+    "uniqueBoundaries": 136,
+    "renewalOffers": 46,
+    "marketTurns": 37,
+    "staffChanges": [
+      {
+        "label": "staff-renew-batting",
+        "revision": 29
+      },
+      {
+        "label": "staff-hire-mental",
+        "revision": 30
+      }
+    ],
+    "policy": {
+      "retirement": "accept all human retirement candidates",
+      "posting": "reject pending human applications",
+      "renewal": "retain existing multi-year players and 50 controlled players (active first, then affordable depth); offer displayed demand for one year before market turns; explicitly expire only players without next-year employment",
+      "draft": "explicit automatic human nominations",
+      "rookies": "reserve if formally admissible, otherwise explicitly decline"
+    },
+    "humanOwned": 59
+  },
+  "healthyOpening": {
+    "boundaries": [
+      {
+        "label": "before-opening",
+        "year": 2027,
+        "gameDay": 1,
+        "revision": 162,
+        "roster": [
+          {
+            "teamId": 0,
+            "active": 28,
+            "farm": 31,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 140216,
+            "farmReady": true
+          },
+          {
+            "teamId": 1,
+            "active": 28,
+            "farm": 55,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 460492,
+            "farmReady": true
+          },
+          {
+            "teamId": 2,
+            "active": 28,
+            "farm": 54,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 251677,
+            "farmReady": true
+          },
+          {
+            "teamId": 3,
+            "active": 28,
+            "farm": 49,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 293855,
+            "farmReady": true
+          },
+          {
+            "teamId": 4,
+            "active": 28,
+            "farm": 76,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 301979,
+            "farmReady": true
+          },
+          {
+            "teamId": 5,
+            "active": 28,
+            "farm": 51,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 188669,
+            "farmReady": true
+          },
+          {
+            "teamId": 6,
+            "active": 28,
+            "farm": 93,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 281682,
+            "farmReady": true
+          },
+          {
+            "teamId": 7,
+            "active": 28,
+            "farm": 53,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 226999,
+            "farmReady": true
+          },
+          {
+            "teamId": 8,
+            "active": 28,
+            "farm": 74,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 37296,
+            "farmReady": true
+          },
+          {
+            "teamId": 9,
+            "active": 28,
+            "farm": 62,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 172562,
+            "farmReady": true
+          },
+          {
+            "teamId": 10,
+            "active": 28,
+            "farm": 57,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 276885,
+            "farmReady": true
+          },
+          {
+            "teamId": 11,
+            "active": 28,
+            "farm": 67,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 301688,
+            "farmReady": true
+          }
+        ],
+        "careerCount": 683,
+        "departureCount": 15
+      },
+      {
+        "label": "first-game-cold",
+        "year": 2027,
+        "gameDay": 2,
+        "revision": 163,
+        "roster": [
+          {
+            "teamId": 0,
+            "active": 28,
+            "farm": 31,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 140216,
+            "farmReady": true
+          },
+          {
+            "teamId": 1,
+            "active": 28,
+            "farm": 55,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 460492,
+            "farmReady": true
+          },
+          {
+            "teamId": 2,
+            "active": 28,
+            "farm": 54,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 251677,
+            "farmReady": true
+          },
+          {
+            "teamId": 3,
+            "active": 28,
+            "farm": 49,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 293855,
+            "farmReady": true
+          },
+          {
+            "teamId": 4,
+            "active": 28,
+            "farm": 76,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 301979,
+            "farmReady": true
+          },
+          {
+            "teamId": 5,
+            "active": 28,
+            "farm": 51,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 188669,
+            "farmReady": true
+          },
+          {
+            "teamId": 6,
+            "active": 28,
+            "farm": 93,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 281682,
+            "farmReady": true
+          },
+          {
+            "teamId": 7,
+            "active": 28,
+            "farm": 53,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 226999,
+            "farmReady": true
+          },
+          {
+            "teamId": 8,
+            "active": 28,
+            "farm": 74,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 37296,
+            "farmReady": true
+          },
+          {
+            "teamId": 9,
+            "active": 28,
+            "farm": 62,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 172562,
+            "farmReady": true
+          },
+          {
+            "teamId": 10,
+            "active": 28,
+            "farm": 57,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 276885,
+            "farmReady": true
+          },
+          {
+            "teamId": 11,
+            "active": 28,
+            "farm": 67,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 301688,
+            "farmReady": true
+          }
+        ],
+        "careerCount": 683,
+        "departureCount": 15
+      },
+      {
+        "label": "second-game-cold",
+        "year": 2027,
+        "gameDay": 3,
+        "revision": 164,
+        "roster": [
+          {
+            "teamId": 0,
+            "active": 28,
+            "farm": 31,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 140216,
+            "farmReady": true
+          },
+          {
+            "teamId": 1,
+            "active": 28,
+            "farm": 55,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 460492,
+            "farmReady": true
+          },
+          {
+            "teamId": 2,
+            "active": 28,
+            "farm": 54,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 251677,
+            "farmReady": true
+          },
+          {
+            "teamId": 3,
+            "active": 28,
+            "farm": 49,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 293855,
+            "farmReady": true
+          },
+          {
+            "teamId": 4,
+            "active": 28,
+            "farm": 76,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 301979,
+            "farmReady": true
+          },
+          {
+            "teamId": 5,
+            "active": 28,
+            "farm": 51,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 188669,
+            "farmReady": true
+          },
+          {
+            "teamId": 6,
+            "active": 28,
+            "farm": 93,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 281682,
+            "farmReady": true
+          },
+          {
+            "teamId": 7,
+            "active": 28,
+            "farm": 53,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 226999,
+            "farmReady": true
+          },
+          {
+            "teamId": 8,
+            "active": 28,
+            "farm": 74,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 37296,
+            "farmReady": true
+          },
+          {
+            "teamId": 9,
+            "active": 28,
+            "farm": 62,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 172562,
+            "farmReady": true
+          },
+          {
+            "teamId": 10,
+            "active": 28,
+            "farm": 57,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 276885,
+            "farmReady": true
+          },
+          {
+            "teamId": 11,
+            "active": 28,
+            "farm": 67,
+            "catchers": 3,
+            "rotation": 6,
+            "budget": 301688,
+            "farmReady": true
+          }
+        ],
+        "careerCount": 683,
+        "departureCount": 15
+      }
+    ]
+  },
+  "games": [
+    {
+      "year": 2027,
+      "day": 1,
+      "myScore": 0,
+      "oppScore": 1,
+      "logCount": 66,
+      "unplayedClubs": 0
+    },
+    {
+      "year": 2027,
+      "day": 2,
+      "myScore": 0,
+      "oppScore": 0,
+      "logCount": 95,
+      "unplayedClubs": 0
+    }
+  ],
+  "archive": {
+    "status": "legacy_unverified",
+    "recordCount": 15868,
+    "eventCount": 49850
+  },
+  "cpuSample": {
+    "path": "/tmp/phase1e-market-current.cpuprofile",
+    "bytes": 301562,
+    "sha256": "e1476ab3238e8d5b8deb94a25d698223569ec7d454f1510e3cca343fb81f0e66",
+    "seconds": 10.632182,
+    "samples": 8670,
+    "renewalReplyInclusiveSamples": 8308,
+    "annualTransactionInclusiveSamples": 6438,
+    "staffInspectionInclusiveSamples": 0,
+    "stadiumInspectionInclusiveSamples": 0,
+    "note": "One short live Node sample during renewal replies; not a whole-lifecycle or browser comparison. Retained for this Cloud temporary disk lifetime."
+  },
+  "lastResumeSpan": {
+    "seconds": 4730.529838349,
+    "maxRSSKiB": 3541084,
+    "gameTimings": [
+      {
+        "label": "healthy-first-game",
+        "computeMs": 9441.716257000342,
+        "saveColdMs": 33672.69520500023,
+        "bytes": 29730459
+      },
+      {
+        "label": "healthy-second-game",
+        "computeMs": 10181.213436999358,
+        "saveColdMs": 25554.207489000633,
+        "bytes": 30047861
+      }
+    ],
+    "note": "Does not include earlier process spans; saveCold includes formal CAS, readback, comparison and evidence output, not pure storage time."
+  },
+  "raw": {
+    "directory": "/tmp/phase1e-stable",
+    "retention": "This Cloud environment temporary disk lifetime only; retrieve by workspace file access before disposal. Binary checkpoints include all five DB stores and root.",
+    "files": {
+      "postseason-checkpoint.bin": {
+        "bytes": 41299054,
+        "sha256": "25b8d6c31c699bbb7ee6cdb196a81e0f09510fe13adf2543aa58b96eddd3523f"
+      },
+      "reconnect-checkpoint.bin": {
+        "bytes": 52838479,
+        "sha256": "15ecde732dc7b1c5c3584e7c8b00c045e88883726c17374f11258e8f41262626"
+      },
+      "post-renewal-checkpoint.bin": {
+        "bytes": 56750297,
+        "sha256": "ea0e6df6b63ffd20dace186308cc2d8a84f69ed63e476157cd84843c2cc5b963"
+      },
+      "market-replies-checkpoint.bin": {
+        "bytes": 61386063,
+        "sha256": "7999029f893e76642102f8580d397b8009f20f7515db87c1faf2acc4a059ae09"
+      },
+      "checkpoint.bin": {
+        "bytes": 53597788,
+        "sha256": "ef11ed1fe34dc1525d01a385529272bf6a0edfbd21292b676b4ac0ada7db95ab"
+      },
+      "offseason.json": {
+        "bytes": 29872925,
+        "sha256": "4b871e31659e1fa8b72a9af87ee481e66ed5f7a768a703ed4580af3874a4bc51"
+      },
+      "management-initial.json": {
+        "bytes": 4768,
+        "sha256": "b832023e5c6f77e4bcdf6075e964904b988f631a5910608c08b3621ab5fb8fab"
+      },
+      "management-spring.json": {
+        "bytes": 7360,
+        "sha256": "a1c7df88c95c3dad2f5e0c7763b081ff53babe6f2a2324cd565c5bbe4f75c9b3"
+      },
+      "management-final.json": {
+        "bytes": 7387,
+        "sha256": "1a3f44326d43aec7bf419a227a203061f113fc7b44799c08a5b459fb11851a63"
+      },
+      "healthy-opening-report.json": {
+        "bytes": 7650,
+        "sha256": "5ff8e5fe14195331f4fd1daadb7abf8bb580eedb3e050dcd41dcc397fb58253a"
+      },
+      "summary.json": {
+        "bytes": 49916,
+        "sha256": "34d6df5845ad34c6b3f3c6f79b1f372e9ba9834f7239afe95690f2ef5ea134fb"
+      }
+    }
+  },
+  "coldReopen": {
+    "source": "85c0bbd5 with UI/docs/CI worktree changes; annual engine/hook/runner unchanged",
+    "method": "Separate Node process restored all five DB stores and root; formal cold load, all-club employment/roster, prior career/PS/standings, old staff renewal replay and full archive read; no new command or game",
+    "year": 2027,
+    "day": 3,
+    "revision": 164,
+    "managementEqual": true,
+    "lifecycleBoundaryCount": 136,
+    "archive": {
+      "status": "legacy_unverified",
+      "recordCount": 15868,
+      "eventCount": 49850
+    },
+    "secondsExcludingStartup": 9.416920043,
+    "maxRSSKiB": 1047308,
+    "transport": {
+      "path": "/tmp/phase1e-stable/healthy-final-checkpoint.bin",
+      "bytes": 53597788,
+      "sha256": "ef11ed1fe34dc1525d01a385529272bf6a0edfbd21292b676b4ac0ada7db95ab"
+    },
+    "rawDirectory": "/tmp/phase1e-cold-reopen",
+    "retention": "This Cloud environment temporary disk lifetime"
+  }
+}

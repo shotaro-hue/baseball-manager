@@ -1,6 +1,6 @@
 # Baseball Manager — アーキテクチャと設計判断
 
-2026-12-15 / 照合基準 main `bbc40c14`（#580 マージ済み）。#581 は未マージのため別扱い。本書は実装先と責務を見つけるための索引・設計判断の原則であり、仕様や開発順序の新たな正本ではない。[ROADMAP.md](./ROADMAP.md)（目標・順序・受入）、[SPEC.md](./SPEC.md)（現行仕様）、[AGENTS.md](./AGENTS.md)（開発運用）を優先する。過去の詳細設計は参照資料とし、現行コードで照合する。
+2026-12-15 / 照合基準 main `2ed9d39f`（#580 / 文書#582 マージ済み）と#581の経営統合差分。本書は実装先と責務を見つけるための索引・設計判断の原則であり、仕様や開発順序の新たな正本ではない。[ROADMAP.md](./ROADMAP.md)（目標・順序・受入）、[SPEC.md](./SPEC.md)（現行仕様）、[AGENTS.md](./AGENTS.md)（開発運用）を優先する。過去の詳細設計は参照資料とし、現行コードで照合する。
 
 ## 1. 変更の起点と共通境界
 
@@ -24,6 +24,7 @@ flowchart TD
 | 操作・表示 | [App](./src/App.jsx)、[useGameState](./src/hooks/useGameState.js)、[useOffseason](./src/hooks/useOffseason.js)、[useSeasonFlow](./src/hooks/useSeasonFlow.js) | UIは入力・表示、Hookは操作制御。画面独自の取引ルールや永続正本を作らない |
 | 契約と取引 | [contractEconomy](./src/engine/contractEconomy.js) の toAnnualState/fromAnnualState・quote/reduce、[annualTransactions](./src/engine/annualTransactions.js) | 契約の正本は engine.spending.ledger（[contractLedger](./src/engine/contractLedger.js)）。給与・期間・効力日・保証は台帳から扱う |
 | 予算と収支 | [annualSpending](./src/engine/annualSpending.js)、[annualBudgetPolicy](./src/engine/annualBudgetPolicy.js)、[clubFinance](./src/engine/clubFinance.js) | 年度別支出許可と実際の収支を分離。annualの team.budget は残余力の投影であり、独立財布ではない |
+| コーチ・球場投資 | [annualStaff](./src/engine/annualStaff.js)、[coachPolicy](./src/engine/coachPolicy.js)、[annualClubCosts](./src/engine/annualClubCosts.js)、annualSpending | コーチ正本は既存contractEconomy.staffContracts、球場費は既存oneOffCosts。年度担当/費用/球場Lvを同じ正式候補で保存し、teams.coachesとbudgetへ投影。解任で確定年俸を消さず、旧未確認データは保留する |
 | 所属・登録枠 | world.teams / faPool、[rosterCapacity](./src/engine/rosterCapacity.js)、共通取引 | 現在の配置はteams、雇用・区分・効力日は契約台帳。加入待ちも含め共通審査し、両者を同じ候補で照合する |
 | ドラフト・市場 | [annualDraft](./src/engine/annualDraft.js)、[economyDecisions](./src/engine/economyDecisions.js)、[annualCpuMarket](./src/engine/annualCpuMarket.js)、[annualFaCompensation](./src/engine/annualFaCompensation.js) | ドラフト結果の正本はoffseasonPlan、契約回答はcontractEconomy.decisions等の正式記録。画面・通知・CPU用に別の確定台帳を設けない |
 | 年間進行 | [annualGameProgress](./src/engine/annualGameProgress.js)、[annualPostseasonProgress](./src/engine/annualPostseasonProgress.js)、[annualOpenOffseason](./src/engine/annualOpenOffseason.js)、[annualSpring](./src/engine/annualSpring.js) | clock/cycle・年度境界・receiptを利用。通常/まとめ/自動で処理の意味を揃え、成長・加入・成績保存を重複実行しない |
@@ -52,7 +53,7 @@ flowchart TD
 ## 3. 現在の構造的リスクと扱い
 
 - **二重経路:** annual/legacy併存が最も明確な移行コスト。#580で通常自動・まとめ・特殊日程・PSから翌年度初戦を内部接続したが、戦術/全委任・人向けCPU新規提案・一般有効化等は未完。移行・互換性を確認する前に旧経路を削除しない。
-- **経営操作:** #581は既存コーチ・球場投資を正式財務/保存へ統合する作業。main上で完了と扱わず、同じ変更を並行して実装しない。
+- **経営操作:** #581のコーチ・球場投資は既存正本/審査/CASへ統合する。旧スタッフ給与が未確認のannual保存は元情報を残して変更保留。新規CPU採用戦略や施設/能力追加は別工程であり、既存の年度支出・効果・保存境界を再利用する。
 - **変更集中:** useGameState/useOffseason/useSeasonFlow/annualTransactionsは複数の責務境界に接する。修正漏れや重複・性能悪化の具体的証拠があるときに該当範囲を改善する。ファイル行数だけで分割しない。
 - **長期・性能:** 翌年初戦の検証と10年連続運営/実iPhone/完全復元の受入は別。年度進行や保存の共通処理を変えるときは代表実データ経路・失敗・再開を確認し、性能のNode値を実機値とみなさない。
 

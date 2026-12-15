@@ -117,6 +117,19 @@ it.each(['💾 セーブしました', '💾 オートセーブ'])('keeps confir
   expect(view.root.findAll(n => typeof n.type === 'string' && n.props.className === 'notif nok')).toHaveLength(0);
   expect(text(view.root.findByProps({ 'data-ds': 'home-header' }))).toContain('保存済み');
 });
+it('keeps confirmed manual Home save feedback in the header without shifting the game button', () => {
+  mount({ initialTab: 'dashboard', notif: { type: 'ok', msg: '💾 セーブしました' }, saveResult: { ok: true } });
+  expect(view.root.findAll(n => typeof n.type === 'string' && n.props.className === 'notif nok')).toHaveLength(0);
+  expect(text(view.root.findByProps({ 'data-ds': 'home-header' }))).toContain('保存済み');
+});
+it.each([null, { ok: false }])('retains manual Home save feedback before confirmation: %s', saveResult => {
+  mount({ initialTab: 'dashboard', notif: { type: 'ok', msg: '💾 セーブしました' }, saveResult });
+  expect(text(view.root)).toContain('💾 セーブしました');
+});
+it.each([{ type: 'warn', msg: '保存失敗' }, { type: 'ok', msg: '獲得が成立しました' }])('retains nonredundant Home feedback: %s', notif => {
+  mount({ initialTab: 'dashboard', notif, saveResult: { ok: true } });
+  expect(view.root.find(n => typeof n.type === 'string' && n.props.className?.startsWith('notif ')).children).toContain(notif.msg);
+});
 it.each(['management', 'reinforcement'].flatMap(tab => ['💾 セーブしました', '💾 オートセーブ'].map(msg => [tab, msg])))('keeps confirmed save feedback in the header without shifting navigation on %s: %s', (initialTab, msg) => {
   mount({ initialTab, notif: { type: 'ok', msg }, saveResult: { ok: true } });
   expect(view.root.findAll(n => typeof n.type === 'string' && n.props.className === 'notif nok')).toHaveLength(0);

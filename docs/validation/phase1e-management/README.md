@@ -1,6 +1,8 @@
-# Phase 1-E 経営・正式財務統合（作業中）
+# Phase 1-E 経営・正式財務統合
 
 基準: main `bbc40c14a9b23989adb04a2226236d61db7a7fff`、PR #580マージ済み。専用branch `feat/phase1e-management-economy`。一般annual公開OFF・schemaVersion 1 / DB5を維持する。
+
+再開中にmainへ文書PR #582がマージされたため、最新`2ed9d39fd49510c39dc8d6fcbdd2f7363abe5cde`を取り込んだ。AGENTS/ARCHITECTURE/PRテンプレートのみの差分で、ゲーム/保存/検証コードは着手基準と同じ。新設索引の経営操作入口を今回の接続に合わせ、以下の既存正本・共通境界の判断を記す。
 
 ## 2026-12-14の仕様決定・コーチ実装
 
@@ -14,20 +16,22 @@
 
 コーチ追加の独立レビューでは、旧CPU契約の同ID/異年度照合、旧posting済み保存の成長例外、不明な契約参照を持つ旧コーチの保全、更新IDの指数増大のP2を再現して修正。スタッフ12件+UI2件、20年度の更新ID回帰1件を独立成功確認。20年度ケースは時計設定のドメイン回帰で、実データの20年完走ではない。
 
-追加ローカル検証: 契約/支出/成長/春/通常収支/既存runner185件成功、実データHook6件（うちスタッフCAS2件）を含む28件成功、最終スタッフ13件+UI2件成功。build成功。最終実データ年度通過・ブラウザ・最新HEADのCIは引き続き検証中。
+追加ローカル検証: 契約/支出/成長/春/通常収支/既存runner185件成功、実データHook6件（うちスタッフCAS2件）を含む28件成功、最終スタッフ13件+UI2件成功。build成功。この実装中の検証群と、以下の実データ年度受入・最終HEADのCIを区別する。
 
 ## 現行実装との照合
 
 | 責務 | 既存実装 / 今回の判断 |
 |---|---|
 | 正式支出 | `annualSpending`は選手給与・保証・留保・未更改計画・最低編成費・staffContracts・oneOffCostsを集計済み。新たな財務正本は不要 |
-| コーチ | `useGameState.hireCoach/fireCoach`は旧budget直接操作、grade違い同職種を許容。`staffContracts`は正本に存在するが操作未接続。Task 8の課題が残存 |
+| コーチ | mainの`useGameState.hireCoach/fireCoach`は旧budget直接操作、grade違い同職種を許容。`staffContracts`は正本に存在するが操作未接続だった。Task 8の課題を既存正本/専用reducerへ接続 |
 | コーチ効果 | `annualYearEndGrowth`はopen時の旧年度観測を保持。`regularGameUpdates`の守備回復と`simulation`の戦術はteams.coachesを使用。正式年度selectorへの接続が必要。成長式は変更しない |
 | CPUスタッフ | 新規チーム生成のcoachesは空。現行CPUに新規採用戦略は見当たらず、勝手に新戦略を追加しない |
 | 球場 | `stadiumUpgradeCosts`が新旧価格を所有、`clubFinance`が動員/価格/飲食/物販効果を所有。価格・収益式を維持 |
 | 年度切替 | `annualOpenOffseason`→期末判断→成長→正式オフ/予算→ドラフト→`annualSpring`の順を維持。春は球場を保持・収支レジャーをリセット |
 | 保存 | 共通`commitEconomyOperation`→`commitEconomyCandidate`→CAS→保存後採用/復旧を再利用。独自永続財布や独自保存処理を追加しない |
 | 旧セーブ | legacyの採用額・coaches・経路は保持。旧重複や未記録給与の補正/削除、移行強制を行わない |
+
+採用判断: 旧budget更新の局所延長では契約/保存の原子性が得られず、別の経営財布は正本を重複させる。既存の一般契約取引はスタッフ費の無断変更を禁止しているため、そのガードは残し、専用staff審査だけを小さく拡張した。個別reducerを既存共通CASへ渡す形なら、Phase 1-Fの年度・復元確認や将来の育成/施設でも成立条件と保存境界を再利用できる。未確定の施設/能力/CPU戦略は先行実装しない。早期の実名簿Hook保存で縮小root metadataの問題を独立再現し、既存保存形式に沿って補修した。
 
 ## 今回実装済みの球場経路
 
@@ -37,6 +41,20 @@ transaction履歴へ操作・費用年度・購入時priceBookを保持し、冷
 
 財務画面へ正式な年度別支出（承認枠、給与/保証、留保/編成計画、コーチ、投資等、残枠）を表示する。投資の保存中/失敗/状態変更を既存操作付近へ表示する。
 
+## 受入観点と検証の対応
+
+| 対象 | 正常系 | 拒否・障害系 / 根拠 |
+|---|---|---|
+| コーチ採用・解任 | 正式年度契約・残枠・効果投影、解任後も確定年俸を維持 | 別grade同職種、予算不足、不正入力、古いrevision、成長前操作で元worldを保持。`annualStaff.test.js` |
+| 球場 | 共通価格・oneOffCosts・Lv、既存動員/チケット/物販効果 | 最高/不正Lv、予算不足、重複再送、旧購入価格の翌春保全。`annualClubCosts.test.js`と既存clubFinance回帰 |
+| 正式保存 | 実名簿由来annualの採用→保存→解任、投資→再保存→cold | 書込失敗/元root保持/再試行、ack復旧、二重操作、旧callbackのセッション拒否。`useGameState.economyClubCosts.test.js`6件 |
+| 年度 | 成長後に翌年契約を保存、春に有効担当を切替 | 未更新担当の費用/効果0、春/更新の再実行で二重給与なし。ドメイン回帰と実データ年度runnerを区別して記録 |
+| 旧保存 | legacy経路・既存CPUスタッフ費・旧posting成長例外を維持 | 重複/未記録/孤立参照を自動補正せず保留、確定済み旧CPU費を後の保存で削除する迂回を拒否 |
+| 通常試合 | 既存成績/収支/回復、年度selector以外の式を維持 | 既存の通常/不成立/PS/保存CIを維持。#580の無関係な異常140境界は再実行しない |
+| UI | 360/390/1440pxのコーチ/財務から確認・確定・保存再開 | 取消、重複grade無効、保存障害・再試行、状態変更、局所スクロール/横溢れ/pageerror。Node単体・Chromium/WebKit・実iPhoneを区別 |
+
+新規E2Eのfixtureは`phase1e-fixtures.mjs`→既存`initialWorld`→実名簿/正式初期予算/annual constructorで生成する。テストだけの小型worldを実ゲーム受入の代用にしない。fixtureの保存とブラウザでの既存画面操作、実年度runnerでの契約/春/CASをそれぞれ確認する。
+
 ## 独立レビュー
 
 別コンテキストで現行差分・実データ入口・正式保存経路を照合。以下の2件を再現し修正後に独立確認した。
@@ -44,9 +62,9 @@ transaction履歴へ操作・費用年度・購入時priceBookを保持し、冷
 - P1: 保存rootキャッシュは世代形式でteamsを省略する。完全worldを前提にした新比較は2回目の保存を失敗させた。独立した`economySaveMetadata.stadiumLevels`を利用する形へ修正。実データmyId=1の保存→再保存→正式CAS→冷読込→再保存を独立実行。
 - P2: 過去の投資額を現在のclubFinance有無で解釈すると旧annualの翌春移行で価格が変わり拒否する。receiptに購入時priceBookを保持し、不変価格定義で検査。旧モデル投資→新財務初期化で修正前拒否/修正後成功を確認。
 
-現段階の球場差分に追加の確定P0〜P2はなし。最終HEAD・コーチ・正式実データ年度通過・全CIの独立レビューとは区別する。
+この初期の球場差分レビューで追加の確定P0〜P2はなし。後述のコーチ・年度受入・最終差分の独立確認とは区別する。
 
-## 検証（途中結果）
+## 実装中の検証記録
 
 - `npm run build`: 成功（既存chunk警告あり）。後続の最終CIがHEAD正本。
 - `annualSpending.test.js`55件、`contractEconomy.test.js`79件、`FinanceActions.test.js`11件と球場7件: 計152件成功。
@@ -55,13 +73,38 @@ transaction履歴へ操作・費用年度・購入時priceBookを保持し、冷
 - 新規実データE2Eは3幅の既存画面操作・確認取消・書込失敗・元状態保持・再試行・Enter確定・保存/再開・横溢れ・pageerrorを対象。初回は360成功、390/1440は5秒の新規assert待ち中にCAS処理中で失敗。新規ケースに既存annual同様の30秒の保存完了待ちを設定して再検証し、Chromiumの3幅すべて成功（約1分42秒）。既存テスト/CI上限/リトライは変更しない。
 - 実iPhone未検証。WebKitはCIへ登録し、実機と区別する。
 
+## 実データ年度受入
+
+実名簿seed20261129 / myId=0のnative annual worldを既存`initialWorld`から生成した。初年度の最初の保存前に正式reducerで採用・解任・再採用・球場投資を設定する（このsetupと、実データHook/ブラウザのCAS操作確認は別）。初年度clockの選択は既存constructorの通常定義と同じで、保存済みworldの時刻や資金・選手を巻き戻さない。
+
+- 初年度は打撃Lv1・守備Lv2採用→守備Lv2解任→守備Lv3採用。確定年俸800＋1200＋1800＝3800万円、activeは打撃/守備の2人、球場Lv1/投資10億円。143日程・PSを通過し、全store/rootのcheckpointを別processで正式cold読込してオフを続行した。
+- 成長前の翌年度操作は元worldのまま拒否。成長保存後に打撃Lv1の明示更新とメンタルLv1の新規採用を正式CAS/厳密readbackで保存し、旧年度の成長観測が変わらないことを確認。
+- 更改46提示、市場37ターン、申請4件判断、未更改27件満了、ドラフト/新人9件を既存の正式操作で進めた。136個の重複のないオフ境界を照合。人数・能力・資金の直接補填なし。
+- 春と年度開始を通過し、全12球団で一軍/二軍・両DH編成・雇用/給与を照合。2027年の初戦/次戦を実際にシミュレーションして正式CAS/cold再開し、day3/revision164まで成功。自球団は59人、2試合とも未開催球団0、log66/95件。
+- 当年度activeは打撃/メンタルだけで年俸1600万円。未更新守備の翌年度費/効果0、球場Lv1を保持、2027年投資費0（2026年の費用を再計上しない）。2027年の正式残枠は456916−312580−1600−2520＝140216万円。2028年以降の未契約スタッフ費0。旧年の確定費3800万円は履歴へ残る。
+- 過年度698人（career683＋退出履歴15）の成績、PS計画、日本一、順位表を3境界で照合。archiveは既存`legacy_unverified`を維持し、信頼済みへ偽装しない。
+
+[小型結果・全DB transportのbytes/hash](./annual-evidence.json)。エンジン/Hookはd469dc91と同一tree、最後の再開sourceは18970000。以後の差分はUI・CI・文書であり、年度runnerのソースも同じ。最後の再開計測区間は4730.53秒（startup coldと前processを含まない）、process maxRSS3541084KiB。初戦/次戦の計算9.44/10.18秒、seal/CAS/readback/cold/比較/証跡33.67/25.55秒、論理JSON29.73/30.05MB。純粋なIDB書込や実ブラウザ/実iPhone性能値ではない。既存台帳反復審査の長時間区間をPhase 1-Fの性能課題として残す。
+
+完了後の53,597,788byteの全DB/root checkpointを別名保全し、別Node processで再度正式cold読込した。年/day/revision164・管理JSON・136境界・全12球団編成/雇用・過年度成績/PS/順位・archiveが一致し、新しい取引/試合なし。旧年度の更新要求再送も同じworldを返し、追加費用なし。transport SHA256 `ef11ed1fe34dc1525d01a385529272bf6a0edfbd21292b676b4ac0ada7db95ab`。これは検証用全store復元であり、ユーザー向けportableバックアップ受入や実iPhoneでの復元とは区別する。
+
+rawは`/tmp/phase1e-stable/`と対応log、CPU profile（以下参照）に保持し、当Cloud環境の一時ディスク存続期間のみworkspace経由で取得可能。再開には全5store/rootを含むbinary checkpointを使い、JSON単体では代用しない。
+
+```sh
+NODE_ENV=production PHASE1E_MANAGEMENT=1 PHASE1D3_HEALTHY_OPENING=1 node --expose-gc --max-old-space-size=3072 scripts/validate-phase1d3.mjs /tmp/phase1e-reproduce --lifecycle
+# 中断後は同じ出力先の保存済みcheckpointを別processで正式読込する
+NODE_ENV=production PHASE1E_MANAGEMENT=1 PHASE1D3_HEALTHY_OPENING=1 PHASE1D3_RESUME_STORAGE=/tmp/phase1e-reproduce/checkpoint.bin node --expose-gc --max-old-space-size=3072 scripts/validate-phase1d3.mjs /tmp/phase1e-reproduce --lifecycle
+```
+
 ## 残工程と次工程
 
-Phase 1-E: コーチ年額/更新方式の決定、正式hire/fire/renew、当年確定債務と非更新年0、正式年度効果、CPU/旧移行、実データ年度境界、最終独立レビュー/必須CIが残る。
+Phase 1-Eの今回範囲: 正式hire/fire/renew、当年確定債務と非更新年0、年度効果、球場費/効果、CPUの既存費用保全と旧移行保留を接続し、実データ年度境界を通過。最新HEADの全19必須CIと最終マージ判断は[PR #581](https://github.com/shotaro-hue/baseball-manager/pull/581)を正本とする。旧契約が不明なannual保存の正式コーチ変更は元データを残して保留する。
 
 Phase 1-D: 戦術/全委任の全面接続、人向けCPU新規提案は本件対象外。PS延期上限時の新決着規則も追加しない。#580の全年度・特殊日程受入は無根拠に全面再実行しない。
 
-Phase 1-F: 1-E完了後、正式annualの年間通し・保存復元・性能/実機を既存ROADMAPの受入条件で確認する。一般公開は別途開発者承認までOFFを維持する。
+Phase 1-F: 本件の最終CI・レビューを満たした後、今回のNode/CAS通年と代表画面操作を統合したブラウザ年間通し、完全な保存復元、長期履歴下の応答性/実iPhoneを既存ROADMAPの条件で確認する。一般公開は別途開発者承認までOFFを維持する。
+
+旧[Task 8 / A1-2d](../../superpowers/plans/2026-10-30-gm01-a1-integration.md#task-8-a1-2d-コーチ球場投資)のファイル案は採用要件にしない。球場とスタッフを現在の責務に合わせて分け、既存`annualSpending`・`staffContracts`・共通CASを再利用した。成長式を変更せず、旧計画の`player.js`ではなく実際の成長観測/通常試合回復/試合初期化へ年度selectorを接続した。旧採用額の12分の1への自動変換は実装しない。既存スカウト直接獲得の廃止を戻さず、CPU採用戦略や長期価格校正は今回に含めない。
 
 変更前mainと同じseed20261129/myId=1の財務画面を3幅で撮影。`screenshots/main-finance-*.png`と`finance-before-*.png`が同一データでのUI変更前後、`finance-after-*.png`が投資保存後。正式表はDataTableFrame内で局所スクロールし、ページ横溢れはなし。実iPhoneや全キーボード巡回を実施扱いにしない。
 
@@ -88,3 +131,9 @@ Phase 1-F: 1-E完了後、正式annualの年間通し・保存復元・性能/�
 
 - HEAD `18970000` のCIはUnit/build・新しい経営操作のChromium/WebKit・保存互換を含む16ジョブ成功。既存WebKit年度進行の1件だけが次年度の試合モード待ちで失敗。artifact `16824397514` のtraceでは保存通知3500msの消去とクリックが重なり、scrollTop408→363、44pxのボタンが45px動いている（action619733.975ms→after619793.014ms）。試合開始エラーや例外はなくホームのまま。既存helperのpointer操作前に保存成功通知の消去を通常expectで確認する。試合/成績/保存assert・timeout・retryは維持。独立レビューもこの限定修正を妥当と確認。最終CI成功とはまだ扱わない。
 - `189700001fb701ce2fc1242808c2f0a36727f64f` の製品差分とd469以降の補修を別コンテキストで再レビューし、新たな確定P0〜P2なし。契約証跡、職種重複、解任確定費、旧給与履歴、球場CAS metadata、春の年度投影を静的追跡。重いテスト・最終年度完走・CIは別検証として区別する。
+- revision80からの更改回答区間を稼働中Node Inspectorで10.632秒だけCPU計測。8670サンプル中8308が既存`resolveRenewalReplies`配下、うち6438が`applyAnnualTransaction`配下。主な自己時間は`parseContractDate`/台帳`rowsFor`/`viewsFor`。`inspectAnnualStaff`/`inspectStadiumInvestments`はこの短い区間で0サンプル。#580で観測された台帳・留保反復審査と同じ経路であり、追加検査の全体負荷が0という主張や実ブラウザ性能値ではない。raw `/tmp/phase1e-market-current.cpuprofile`は当Cloud環境一時ディスクの存続期間のみ取得可能。ゲームstateを書き換えず、計測後クライアントを切断した。
+- Homeの実ユーザーにも同じpointer移動を起こさないため、確認済みの手動保存成功の重複行だけを既存ヘッダーへ集約する最小補修を追加。既存dashboardオートセーブ表示、未確認/失敗/他の操作通知は維持した。新しいmanual Home回帰を修正前REDで確認し、既存37＋新5の全42件がGREEN（`/tmp/phase1e-home-layout-green.log`）。独立静的レビューも追加の確定P0〜P2なし。ゲーム/保存/Hookの処理には変更なし。
+- Homeの3幅比較は同じ既存legacy新規保存fixtureを両版へ正式保存/読込し、通常の手動保存を実操作した。Chromiumの360/390/1440pxで、保存確認直後→実3500ms通知消去後のボタン位置がmainは各45px移動、補修後は各0px。ヘッダー保存済みは保持、横溢れ/pageerrorは全6件なし。実測とfixture hashは[home-layout.json](./home-layout.json)、前後6PNGは`screenshots/{main-home-saved,home-saved}-{360,390,1440}.png`。6枚を目視確認した。これは確認済み通知の消去境界の検査で、保存開始前を含む全font/レイアウト変更や実iPhoneを検証済みとしない。raw/log/一時測定scriptは`/tmp/phase1e-home-capture.log`と`/tmp/capture-phase1e-home.mjs`（当Cloud一時ディスク存続期間）。
+- `1ee35379` のCI run [49481769621](https://github.com/shotaro-hue/baseball-manager/actions/runs/49481769621) は16ジョブ成功（Unit/build、新経営Chromium/WebKit、元のWebKit年度進行を含む）。roster-settingsは依存/ブラウザsetupに16分13秒かかり、88件中82件成功・テスト失敗0で30分上限cancelled、集約ゲートはfailure。成功とは扱わない。30分を維持し、旧8ファイルを既存roster-settings3ファイルと新league-and-farm-records5ファイルへ分割する。`--list`で36＋52=88、交差0、元集合と完全一致（Chromium85/WebKit3）を確認。Unit25分・E2E30分・1worker・retries0・全matrix必須を維持。これは収録確認で実行成功ではない。[分割/元artifactの証跡](./ci-roster-partition.json)。最終HEADで全19ジョブを確認する。
+
+最終年度証跡は別コンテキストでraw11ファイルのbytes/hash、CPU profile、最終全5store transportを照合し、136境界・財務算式・2試合後/別process再開の一致を独立確認。エンジン/Hookのtree・runner同一性も確認し、追加の確定P0〜P2なし。最終HEADのCIは上記PRへ紐付ける。

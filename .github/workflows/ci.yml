@@ -63,7 +63,12 @@ jobs:
           - name: match-history
             files: match-history.spec.js result-season-average.spec.js draft.spec.js draft-decision.spec.js batch-results.spec.js
           - name: roster-settings
-            files: roster-settings.spec.js player-detail.spec.js eligibility-detail.spec.js first-team-stats.spec.js leaderboard.spec.js league-rankings.spec.js farm-rankings.spec.js farm-development.spec.js
+            # 82 of 88 cases passed with no failures before a 16-minute browser
+            # setup consumed the 30-minute cap. Preserve the complete case set
+            # and all deadlines; split the same files into two bounded jobs.
+            files: roster-settings.spec.js player-detail.spec.js eligibility-detail.spec.js
+          - name: league-and-farm-records
+            files: first-team-stats.spec.js leaderboard.spec.js league-rankings.spec.js farm-rankings.spec.js farm-development.spec.js
           - name: posting-and-finance
             files: posting.spec.js finance.spec.js trade.spec.js club-comparison.spec.js
           - name: management-ui
