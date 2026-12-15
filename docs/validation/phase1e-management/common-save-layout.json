@@ -1,0 +1,275 @@
+{
+  "baseline": "7fb06f4e manual save suppression limited to Home/FA/finance",
+  "current": "common confirmed manual save header except legacy Scout",
+  "method": "same fixture and normal manual save; actual pointer held over OB across real3500ms notice expiry; baseline4fail(current route records), fixed4pass(route alumni) plus original761px journey",
+  "ciArtifact": {
+    "run": 49548753477,
+    "id": 16884218115,
+    "bytes": 15163013,
+    "sha256": "89d2b5eed6ce49324a5c1f57d40885ca64799ca4a5a725598d360899b54fc5f1",
+    "retentionDays": 14
+  },
+  "measurements": [
+    {
+      "width": 761,
+      "baseline": {
+        "width": 761,
+        "project": "chromium",
+        "before": {
+          "x": 66,
+          "y": 361.1875,
+          "width": 45,
+          "height": 44
+        },
+        "after": {
+          "x": 66,
+          "y": 302.1875,
+          "width": 45,
+          "height": 44
+        },
+        "deltaY": -59
+      },
+      "current": {
+        "width": 761,
+        "project": "chromium",
+        "before": {
+          "x": 66,
+          "y": 302.1875,
+          "width": 45,
+          "height": 44
+        },
+        "after": {
+          "x": 66,
+          "y": 302.1875,
+          "width": 45,
+          "height": 44
+        },
+        "deltaY": 0
+      },
+      "beforePNG": "screenshots/records-save-before-761.png",
+      "afterPNG": "screenshots/records-save-after-761.png"
+    },
+    {
+      "width": 1440,
+      "baseline": {
+        "width": 1440,
+        "project": "chromium",
+        "before": {
+          "x": 326,
+          "y": 353.1875,
+          "width": 45,
+          "height": 44
+        },
+        "after": {
+          "x": 326,
+          "y": 294.1875,
+          "width": 45,
+          "height": 44
+        },
+        "deltaY": -59
+      },
+      "current": {
+        "width": 1440,
+        "project": "chromium",
+        "before": {
+          "x": 326,
+          "y": 294.1875,
+          "width": 45,
+          "height": 44
+        },
+        "after": {
+          "x": 326,
+          "y": 294.1875,
+          "width": 45,
+          "height": 44
+        },
+        "deltaY": 0
+      },
+      "beforePNG": "screenshots/records-save-before-1440.png",
+      "afterPNG": "screenshots/records-save-after-1440.png"
+    },
+    {
+      "width": 360,
+      "baseline": {
+        "width": 360,
+        "project": "chromium",
+        "before": {
+          "x": 74,
+          "y": 425.984375,
+          "width": 45,
+          "height": 44
+        },
+        "after": {
+          "x": 74,
+          "y": 366.984375,
+          "width": 45,
+          "height": 44
+        },
+        "deltaY": -59
+      },
+      "current": {
+        "width": 360,
+        "project": "chromium",
+        "before": {
+          "x": 74,
+          "y": 366.984375,
+          "width": 45,
+          "height": 44
+        },
+        "after": {
+          "x": 74,
+          "y": 366.984375,
+          "width": 45,
+          "height": 44
+        },
+        "deltaY": 0
+      },
+      "beforePNG": "screenshots/records-save-before-360.png",
+      "afterPNG": "screenshots/records-save-after-360.png"
+    },
+    {
+      "width": 390,
+      "baseline": {
+        "width": 390,
+        "project": "chromium",
+        "before": {
+          "x": 74,
+          "y": 425.984375,
+          "width": 45,
+          "height": 44
+        },
+        "after": {
+          "x": 74,
+          "y": 366.984375,
+          "width": 45,
+          "height": 44
+        },
+        "deltaY": -59
+      },
+      "current": {
+        "width": 390,
+        "project": "chromium",
+        "before": {
+          "x": 74,
+          "y": 366.984375,
+          "width": 45,
+          "height": 44
+        },
+        "after": {
+          "x": 74,
+          "y": 366.984375,
+          "width": 45,
+          "height": 44
+        },
+        "deltaY": 0
+      },
+      "beforePNG": "screenshots/records-save-before-390.png",
+      "afterPNG": "screenshots/records-save-after-390.png"
+    }
+  ],
+  "raw": "/tmp/phase1e-records-{red,green,webkit}",
+  "retention": "Cloud temporary disk lifetime; these measurements and before/after PNGs committed",
+  "scope": "browser operation, not physical iPhone",
+  "localWebKit": {
+    "method": "same official WebKit2370 WPE MiniBrowser with /tmp Debian host libraries and temporary launcher/config, as documented for FA",
+    "result": "5/5 passed (2.0m): original761px journey and4 records regressions",
+    "measurements": [
+      {
+        "width": 761,
+        "project": "mobile-webkit",
+        "before": {
+          "x": 66,
+          "y": 302.1875,
+          "width": 45.59375,
+          "height": 44
+        },
+        "after": {
+          "x": 66,
+          "y": 302.1875,
+          "width": 45.59375,
+          "height": 44
+        },
+        "deltaY": 0
+      },
+      {
+        "width": 1440,
+        "project": "mobile-webkit",
+        "before": {
+          "x": 326,
+          "y": 294.1875,
+          "width": 45.59375,
+          "height": 44
+        },
+        "after": {
+          "x": 326,
+          "y": 294.1875,
+          "width": 45.59375,
+          "height": 44
+        },
+        "deltaY": 0
+      },
+      {
+        "width": 360,
+        "project": "mobile-webkit",
+        "before": {
+          "x": 74,
+          "y": 366.984375,
+          "width": 45.59375,
+          "height": 44
+        },
+        "after": {
+          "x": 74,
+          "y": 366.984375,
+          "width": 45.59375,
+          "height": 44
+        },
+        "deltaY": 0
+      },
+      {
+        "width": 390,
+        "project": "mobile-webkit",
+        "before": {
+          "x": 74,
+          "y": 366.984375,
+          "width": 45.59375,
+          "height": 44
+        },
+        "after": {
+          "x": 74,
+          "y": 366.984375,
+          "width": 45.59375,
+          "height": 44
+        },
+        "deltaY": 0
+      }
+    ]
+  },
+  "diagnosticRead": {
+    "artifactId": 16884348854,
+    "bytes": 25003564,
+    "sha256": "bbc9db5f9ee9f5b44d97c106c028a4dcfbb6755837d319d41b0f8756e2ee409f",
+    "retentionDays": 14,
+    "firstRead": {
+      "start": 972427.429,
+      "end": 974816.992,
+      "played": 142,
+      "gameDay": 143,
+      "saveRevision": 4
+    },
+    "saveComplete": 975155.33,
+    "secondRead": {
+      "start": 976361.855,
+      "end": 978698.875,
+      "played": 143,
+      "gameDay": 144,
+      "saveRevision": 13,
+      "wins": 141,
+      "losses": 1,
+      "draws": 1,
+      "loadGamePerfMs": 103.8
+    },
+    "pollTimeoutMs": 5000,
+    "fix": "existing readSave({progressOnly:true}); same actual loadGame and played assertion; no timeout change",
+    "raw": "/tmp/phase1e-7fb-progress.zip and /tmp/phase1e-7fb-progress-trace"
+  }
+}

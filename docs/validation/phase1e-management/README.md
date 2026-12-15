@@ -161,3 +161,15 @@ traceでは保存済み成長の描画を84318.753msに確認し、直後のtest
 隣接offseason-growth-gateと同じ既存「受信箱へ」のenabled待ちを追加し、setScreen成功もassertする。保存ガード・全既存の成長/年俸/失敗/再開assert・30秒期限・retry0は維持。製品ソースは変更しない。失敗artifact16883505369（38,102,338bytes、SHA256 `d4316572ca7f82387d6ab19739e17108938349c010e6a08777748d1c763d7d5b`）はrunリンクから取得可能（14日保持）、ローカル`/tmp/phase1e-management-ui-4dd.zip`と展開traceは当Cloud一時ディスク存続期間。
 
 補修後は`npx playwright test management-decisions.spec.js --project=chromium --grep 'growth before renewal' --workers=1 --retries=0`で3幅成功（36.2秒）。同じ公式WebKit2370本体の一時launcher/configで3幅成功（56.5秒）。各テストの既存30秒期限を維持し、ローカルlogは`/tmp/phase1e-growth-ack-{chromium,webkit}.log`。独立レビューもtraceのfalse・既存UIのbusy/recovery制御と同期待ちの妥当性を確認し、追加の確定P0〜P2なし。engine/hooks/年度runnerは4dd6f4dbと同一であり、長時間年度受入は再利用する。最終HEADの全20必須CIはPR #581へ紐付ける。
+
+## 7fb06f4eの共通保存通知・診断読込
+
+run [49548753477](https://github.com/shotaro-hue/baseball-manager/actions/runs/49548753477) は17成功、ナビ/進行UIの2ジョブ失敗、集約failure。Unit/build、正式annual、新経営、保存2群、経営UIの前回成長ケースを含む既存試験は成功。全成功扱いにしない。
+
+WebKit761pxの旧巡回でrecords→OBが逸失。manual保存の通知はHomeで非表示でも別sectionで再表示され、3500ms消去時にOBが59px動いた（trace gyof@4756のbox上端361.1875/入力点383.18）。画面別例外ではこの再表示を残すため、確認済みmanual成功は共通Hub headerへ集約し、既存Scoutの明示manual・autosaveの従来条件・未確認/失敗/他操作通知は維持する。13routeの追加Unitは修正前13fail/旧47pass、修正後60/60pass。recordsの実ポインタ4幅360/390/761/1440は修正前すべて59px移動で失敗、補修後は0px・OB遷移成功。元761px巡回を含むChromium5件（1.5分）/ローカル公式WebKit5件（2.0分）成功。前後8PNGを目視確認した。[位置/raw取得元/hash](./common-save-layout.json)、`screenshots/records-save-{before,after}-{360,390,761,1440}.png`。WebKitは前述と同じ一時host依存/launcherで、通常Ubuntu CI/実iPhoneとは区別する。
+
+もう1件は「残り全1試合→PS→進行保存」の診断pollが5秒以内に結果を返せなかった。traceの正式保存は975155msに完了。2回目のreadSaveは976361.855→978698.875msに実際のday144/revision13/W141 L1 D1＝143試合を返すが、loadGame自体のPerf103.8msに対して全world転送/計装を含む返却が約2.3秒かかり、初回の旧142試合の読込と合わせpoll期限を超えた。保存失敗や143への期待誤りではない。既存progression helperの`readSave({progressOnly:true})`をこの診断1箇所でも使用し、正式loadGameは維持したまま必要な当球団成績/元playerだけ返す。143期待・null再poll・5秒poll/60秒テスト期限は不変。小型証跡と失敗artifact16884348854のhashは上記JSONへ保持する。
+
+独立レビューは両失敗のtrace/ZIP hash、共通manual条件の旧表示保全、正式読込と143の算式不変を確認し、追加の確定P0〜P2なし。製品engine/hooks/年度runnerは年度受入と同一で、長時間年度検証は再実行しない。最終HEADの全20CIはPR #581へ紐付ける。
+
+診断読込補修後の既存ケースは、`CI_PROGRESSION_GROUP=roster-and-ui npx playwright test --config=scripts/ci/progression-e2e.config.js progression.smoke.spec.js --project=chromium --grep 'non-home remaining season action' --workers=1 --retries=0`で1件成功（21.5秒、ケース本体17.9秒）。log `/tmp/phase1e-remaining-progress-green.log`。他の試合/成績/保存assertや元ケースは変更していない。

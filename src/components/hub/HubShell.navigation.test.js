@@ -167,3 +167,9 @@ it.each([
   mount({ initialTab: 'finance', notif, saveResult });
   expect(view.root.find(n => typeof n.type === 'string' && n.props.className?.startsWith('notif ')).children).toContain(notif.msg);
 });
+
+it.each(['roster', 'schedule', 'stats', 'leaderboard', 'standings', 'records', 'alumni', 'contract', 'trade', 'mailbox', 'news', 'settings', 'balance'])('keeps confirmed manual save in the common header across %s navigation', initialTab => {
+  mount({ initialTab, notif: { type: 'ok', msg: '💾 セーブしました' }, saveResult: { ok: true } });
+  expect(view.root.findAll(n => typeof n.type === 'string' && n.props.className === 'notif nok')).toHaveLength(0);
+  expect(text(view.root.findByProps({ 'data-ds': 'home-header' }))).toContain('保存済み');
+});

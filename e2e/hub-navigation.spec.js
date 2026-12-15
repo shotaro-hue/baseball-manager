@@ -216,6 +216,35 @@ for (const width of [360, 390, 1440]) test(`hub navigation FA trade click surviv
   await layout(page); expect(errors).toEqual([]);
 });
 
+for (const width of [360, 390, 761, 1440]) test(`hub navigation records OB click survives manual save notice expiry ${width}px`, async ({ page }, testInfo) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width, height: width === 360 ? 800 : 900 });
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  await prepare(page);
+  await mainNavigation(page, width < 1024).getByRole('button', { name: '成績', exact: true }).click();
+  await page.getByRole('navigation', { name: '成績メニュー' }).getByRole('button', { name: '記録・球団史', exact: true }).click();
+  const menu = page.getByRole('navigation', { name: '記録・球団史メニュー' });
+  await expect(active(page)).toHaveAttribute('data-hub-route', 'records');
+  await page.evaluate(async () => { await document.fonts.ready; });
+  await page.getByRole('button', { name: '保存', exact: true }).click(); await waitSaveIdle(page);
+  await expect(page.locator('.home-save')).toContainText('保存済み');
+  const ob = menu.getByRole('button', { name: 'OB', exact: true });
+  await ob.scrollIntoViewIfNeeded(); const before = await ob.boundingBox();
+  await page.screenshot({ path: testInfo.outputPath('records-before-notice-expiry.png') });
+  await page.mouse.move(before.x + before.width / 2, before.y + before.height / 2); await page.mouse.down();
+  try {
+    // Hold the actual pointer across the real 3500ms notification expiry.
+    await page.waitForTimeout(3600);
+    const after = await ob.boundingBox();
+    writeFileSync(testInfo.outputPath('records-ob-position.json'), JSON.stringify({ width, project: testInfo.project.name, before, after, deltaY: after.y - before.y }, null, 2));
+    await testInfo.attach('records-ob-position', { body: JSON.stringify({ before, after }), contentType: 'application/json' });
+    await page.screenshot({ path: testInfo.outputPath('records-after-notice-expiry.png') });
+    expect.soft(Math.abs(after.y - before.y)).toBeLessThan(1);
+  } finally { await page.mouse.up(); }
+  await expect(active(page)).toHaveAttribute('data-hub-route', 'alumni');
+  await layout(page); expect(errors).toEqual([]);
+});
+
 test('hub navigation notifications preserve FA filter, focus, scroll and existing trade actions', async ({ page }) => {
   test.setTimeout(90_000); await page.setViewportSize({ width: 390, height: 844 }); await prepare(page);
   const before = await saveHub(page);
