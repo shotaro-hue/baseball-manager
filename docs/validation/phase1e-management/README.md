@@ -98,7 +98,7 @@ NODE_ENV=production PHASE1E_MANAGEMENT=1 PHASE1D3_HEALTHY_OPENING=1 PHASE1D3_RES
 
 ## 残工程と次工程
 
-Phase 1-Eの今回範囲: 正式hire/fire/renew、当年確定債務と非更新年0、年度効果、球場費/効果、CPUの既存費用保全と旧移行保留を接続し、実データ年度境界を通過。最新HEADの全19必須CIと最終マージ判断は[PR #581](https://github.com/shotaro-hue/baseball-manager/pull/581)を正本とする。旧契約が不明なannual保存の正式コーチ変更は元データを残して保留する。
+Phase 1-Eの今回範囲: 正式hire/fire/renew、当年確定債務と非更新年0、年度効果、球場費/効果、CPUの既存費用保全と旧移行保留を接続し、実データ年度境界を通過。最新HEADの全20必須CIと最終マージ判断は[PR #581](https://github.com/shotaro-hue/baseball-manager/pull/581)を正本とする。旧契約が不明なannual保存の正式コーチ変更は元データを残して保留する。
 
 Phase 1-D: 戦術/全委任の全面接続、人向けCPU新規提案は本件対象外。PS延期上限時の新決着規則も追加しない。#580の全年度・特殊日程受入は無根拠に全面再実行しない。
 
@@ -134,6 +134,20 @@ Phase 1-F: 本件の最終CI・レビューを満たした後、今回のNode/CA
 - revision80からの更改回答区間を稼働中Node Inspectorで10.632秒だけCPU計測。8670サンプル中8308が既存`resolveRenewalReplies`配下、うち6438が`applyAnnualTransaction`配下。主な自己時間は`parseContractDate`/台帳`rowsFor`/`viewsFor`。`inspectAnnualStaff`/`inspectStadiumInvestments`はこの短い区間で0サンプル。#580で観測された台帳・留保反復審査と同じ経路であり、追加検査の全体負荷が0という主張や実ブラウザ性能値ではない。raw `/tmp/phase1e-market-current.cpuprofile`は当Cloud環境一時ディスクの存続期間のみ取得可能。ゲームstateを書き換えず、計測後クライアントを切断した。
 - Homeの実ユーザーにも同じpointer移動を起こさないため、確認済みの手動保存成功の重複行だけを既存ヘッダーへ集約する最小補修を追加。既存dashboardオートセーブ表示、未確認/失敗/他の操作通知は維持した。新しいmanual Home回帰を修正前REDで確認し、既存37＋新5の全42件がGREEN（`/tmp/phase1e-home-layout-green.log`）。独立静的レビューも追加の確定P0〜P2なし。ゲーム/保存/Hookの処理には変更なし。
 - Homeの3幅比較は同じ既存legacy新規保存fixtureを両版へ正式保存/読込し、通常の手動保存を実操作した。Chromiumの360/390/1440pxで、保存確認直後→実3500ms通知消去後のボタン位置がmainは各45px移動、補修後は各0px。ヘッダー保存済みは保持、横溢れ/pageerrorは全6件なし。実測とfixture hashは[home-layout.json](./home-layout.json)、前後6PNGは`screenshots/{main-home-saved,home-saved}-{360,390,1440}.png`。6枚を目視確認した。これは確認済み通知の消去境界の検査で、保存開始前を含む全font/レイアウト変更や実iPhoneを検証済みとしない。raw/log/一時測定scriptは`/tmp/phase1e-home-capture.log`と`/tmp/capture-phase1e-home.mjs`（当Cloud一時ディスク存続期間）。
-- `1ee35379` のCI run [49481769621](https://github.com/shotaro-hue/baseball-manager/actions/runs/49481769621) は16ジョブ成功（Unit/build、新経営Chromium/WebKit、元のWebKit年度進行を含む）。roster-settingsは依存/ブラウザsetupに16分13秒かかり、88件中82件成功・テスト失敗0で30分上限cancelled、集約ゲートはfailure。成功とは扱わない。30分を維持し、旧8ファイルを既存roster-settings3ファイルと新league-and-farm-records5ファイルへ分割する。`--list`で36＋52=88、交差0、元集合と完全一致（Chromium85/WebKit3）を確認。Unit25分・E2E30分・1worker・retries0・全matrix必須を維持。これは収録確認で実行成功ではない。[分割/元artifactの証跡](./ci-roster-partition.json)。最終HEADで全19ジョブを確認する。
+- `1ee35379` のCI run [49481769621](https://github.com/shotaro-hue/baseball-manager/actions/runs/49481769621) は16ジョブ成功（Unit/build、新経営Chromium/WebKit、元のWebKit年度進行を含む）。roster-settingsは依存/ブラウザsetupに16分13秒かかり、88件中82件成功・テスト失敗0で30分上限cancelled、集約ゲートはfailure。成功とは扱わない。30分を維持し、旧8ファイルを既存roster-settings3ファイルと新league-and-farm-records5ファイルへ分割する。`--list`で36＋52=88、交差0、元集合と完全一致（Chromium85/WebKit3）を確認。Unit25分・E2E30分・1worker・retries0・全matrix必須を維持。これは収録確認で実行成功ではない。[分割/元artifactの証跡](./ci-roster-partition.json)。この時点の対象は19ジョブで、後述の保存CI分割後は20ジョブを最終HEADで確認する。
 
 最終年度証跡は別コンテキストでraw11ファイルのbytes/hash、CPU profile、最終全5store transportを照合し、136境界・財務算式・2試合後/別process再開の一致を独立確認。エンジン/Hookのtree・runner同一性も確認し、追加の確定P0〜P2なし。最終HEADのCIは上記PRへ紐付ける。
+
+## 1a51db0dの最終CIで検出した追加境界
+
+run [49493586092](https://github.com/shotaro-hue/baseball-manager/actions/runs/49493586092) は16ジョブ成功。Unit/build・正式annual・新経営・分割した編成2群を含む。一方、WebKit360pxの旧ナビゲーション1件が失敗し、保存互換ジョブは30分上限で終了、集約もfailure。全成功には数えない。
+
+- FA→トレードのクリック時、確認済み手動保存通知の3500ms消去が重なり、44pxのメニューが59px移動した。traceの入力点y436.98/box上端414.98、消去後の上端355.98でrouteはFAのまま。artifact16856628846（SHA256 `3a58b7dc051f6acb79cd5a4d5b4f6c40e905a139ec64dc5a2e3e6850d53b694d`、2026-12-29まで）。確認済みmanual成功だけをFAでも既存ヘッダーへ集約し、未確認/失敗/獲得結果・旧Scoutの明示manual表示は維持する。
+- 新しいFA5ケースの修正前RED→修正後GREENと旧42件、全47Unitが成功。既存ナビ旅程/期待値/期限は変更せず、実ポインタを実3500ms消去の前後で保持する3幅回帰を追加。修正前Chromium3幅は59px移動・FAのままで失敗、修正後3幅と元360px旅程は成功。[位置/取得元](./fa-save-layout.json)と`screenshots/fa-save-{before,after}-{360,390,1440}.png`へ保持し、前後6PNGを目視確認した。
+- 同じ4ケースはローカルWebKit2370でも成功（1.5分）。初回の通常起動はDebian13のhostライブラリ不足で失敗したため、その試行は成功に含めない。署名済みDebian配布の依存を`/tmp`へ展開し、公式MiniBrowser本体を同じ引数/環境変数＋依存ライブラリpathで起動する一時launcher/configを使用。リポジトリ/CIのブラウザ設定やassertを緩和していない。通常Ubuntu CI・実iPhoneとは区別する。raw/logは`/tmp/phase1e-fa-webkit-actual*`（当Cloud一時ディスク存続期間）。
+- 保存互換はbrowser/OS setup15分04秒、227件中184成功・assert失敗0で上限に達した。8つのimport登録だけを新`save-contract-transactions.spec.js`へ移し、元の本体・`.cases.js`のテストコードを保全。旧227件＝基本保存113＋契約/年度114、交差0、Chromium114/WebKit113を収録確認した。定義ファイル/タイトル/期待status/annotationsで一意に照合し、移動に伴うentrypoint IDと元ファイルの8行移動を区別。元8importを除いた本体はbyte一致し、独立レビューもlocation/timeoutを含む集合一致を確認した。[収録/元artifact](./ci-save-partition.json)。
+- 新entryを同じWebKit allowlistへ追加し、既存grepを維持。全18matrix群＋Unit＋集約＝20チェックを必須とする。Unit25分・各E2E30分・worker1/retries0・既存assertは変更しない。全20成功は最終PRのHEAD結果で確認する。
+
+追加修正はUI・テスト登録・CI容量のみ。src/engine・src/hooks・年度runnerは既存の年度受入sourceと同じため、143日程/PS/オフの長時間受入は再実行せず、その証跡を再利用する。
+
+追加差分を別コンテキストで独立レビューし、保存ケースの定義location/timeoutを含む同一性とFA通知の保持条件を確認。追加の確定P0〜P2なし。47Unit・Chromium4件・上記WebKit4件はそれぞれ実行済みであり、収録のみの227件とは区別する。

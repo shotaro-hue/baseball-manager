@@ -1,0 +1,189 @@
+{
+  "baseline": "1a51db0d before manual FA save feedback suppression; original test definitions plus new expiry regression",
+  "current": "worktree confirmed manual FA save feedback suppression",
+  "method": "normal manual save on FA; hold actual pointer over Trade across real3500ms notice expiry; same fixture/route/viewport; baseline3fail expected, current3pass and old360tour pass",
+  "failureArtifact": {
+    "run": 49493586092,
+    "job": 152365943461,
+    "id": 16856628846,
+    "sha256": "3a58b7dc051f6acb79cd5a4d5b4f6c40e905a139ec64dc5a2e3e6850d53b694d",
+    "expiresAt": "2026-12-29T08:16:24Z"
+  },
+  "measurements": [
+    {
+      "width": 360,
+      "project": "chromium",
+      "baseline": {
+        "before": {
+          "x": 200,
+          "y": 414.984375,
+          "width": 132,
+          "height": 44
+        },
+        "after": {
+          "x": 200,
+          "y": 355.984375,
+          "width": 132,
+          "height": 44
+        }
+      },
+      "baselineDeltaY": -59.0,
+      "current": {
+        "width": 360,
+        "project": "chromium",
+        "before": {
+          "x": 200,
+          "y": 355.984375,
+          "width": 132,
+          "height": 44
+        },
+        "after": {
+          "x": 200,
+          "y": 355.984375,
+          "width": 132,
+          "height": 44
+        },
+        "deltaY": 0
+      },
+      "beforePNG": "screenshots/fa-save-before-360.png",
+      "afterPNG": "screenshots/fa-save-after-360.png"
+    },
+    {
+      "width": 390,
+      "project": "chromium",
+      "baseline": {
+        "before": {
+          "x": 200,
+          "y": 414.984375,
+          "width": 132,
+          "height": 44
+        },
+        "after": {
+          "x": 200,
+          "y": 355.984375,
+          "width": 132,
+          "height": 44
+        }
+      },
+      "baselineDeltaY": -59.0,
+      "current": {
+        "width": 390,
+        "project": "chromium",
+        "before": {
+          "x": 200,
+          "y": 355.984375,
+          "width": 132,
+          "height": 44
+        },
+        "after": {
+          "x": 200,
+          "y": 355.984375,
+          "width": 132,
+          "height": 44
+        },
+        "deltaY": 0
+      },
+      "beforePNG": "screenshots/fa-save-before-390.png",
+      "afterPNG": "screenshots/fa-save-after-390.png"
+    },
+    {
+      "width": 1440,
+      "project": "chromium",
+      "baseline": {
+        "before": {
+          "x": 452,
+          "y": 353.1875,
+          "width": 132,
+          "height": 44
+        },
+        "after": {
+          "x": 452,
+          "y": 294.1875,
+          "width": 132,
+          "height": 44
+        }
+      },
+      "baselineDeltaY": -59.0,
+      "current": {
+        "width": 1440,
+        "project": "chromium",
+        "before": {
+          "x": 452,
+          "y": 294.1875,
+          "width": 132,
+          "height": 44
+        },
+        "after": {
+          "x": 452,
+          "y": 294.1875,
+          "width": 132,
+          "height": 44
+        },
+        "deltaY": 0
+      },
+      "beforePNG": "screenshots/fa-save-before-1440.png",
+      "afterPNG": "screenshots/fa-save-after-1440.png"
+    }
+  ],
+  "rawDirectory": "/tmp/phase1e-fa-{red,green}",
+  "retention": "Cloud temporary disk lifetime; screenshot copies and this summary are committed",
+  "localWebKit": {
+    "initial": "normal launch blocked by missing host libraries; those attempts are not successes",
+    "final": "same Playwright WebKit2370 MiniBrowser, downloaded Debian13 libraries in /tmp and temporary launcher/config; three expiry regressions and original360px journey passed (4/4,1.5m)",
+    "measurements": [
+      {
+        "width": 390,
+        "project": "mobile-webkit",
+        "before": {
+          "x": 200.296875,
+          "y": 355.984375,
+          "width": 131.359375,
+          "height": 44
+        },
+        "after": {
+          "x": 200.296875,
+          "y": 355.984375,
+          "width": 131.359375,
+          "height": 44
+        },
+        "deltaY": 0
+      },
+      {
+        "width": 1440,
+        "project": "mobile-webkit",
+        "before": {
+          "x": 452.296875,
+          "y": 294.1875,
+          "width": 131.359375,
+          "height": 44
+        },
+        "after": {
+          "x": 452.296875,
+          "y": 294.1875,
+          "width": 131.359375,
+          "height": 44
+        },
+        "deltaY": 0
+      },
+      {
+        "width": 360,
+        "project": "mobile-webkit",
+        "before": {
+          "x": 200.296875,
+          "y": 355.984375,
+          "width": 131.359375,
+          "height": 44
+        },
+        "after": {
+          "x": 200.296875,
+          "y": 355.984375,
+          "width": 131.359375,
+          "height": 44
+        },
+        "deltaY": 0
+      }
+    ],
+    "log": "/tmp/phase1e-fa-webkit-actual-final.log",
+    "scope": "local WPE browser operation, not normal Ubuntu CI or physical iPhone"
+  }
+}

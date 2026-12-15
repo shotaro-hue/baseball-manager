@@ -1,0 +1,33 @@
+{
+  "reason": "15m04s browser/OS setup; 184/227 passed with zero test failures before30m cancellation",
+  "run": 49493586092,
+  "job": 152365943355,
+  "listing": {
+    "original": 227,
+    "baseSaveIntegrity": 113,
+    "contractTransactions": 114,
+    "overlap": 0,
+    "unionMatches": true,
+    "identity": "project + definition file + title + expectedStatus + annotations; entrypoint IDs and eight shifted import lines are excluded",
+    "caseSetSha256": "a5ccb94f6a0bbfe851e347e1c0205f624eea02c04cf4ca6c9604313df07fadc4",
+    "baseDefinitionBodyUnchanged": true,
+    "baseDefinitionBodySha256": "3b9216bb8145bd204e07428aca7dd402b026aa64ff7946eee060e4a01c0e1c71",
+    "browsers": {
+      "chromium": 114,
+      "mobile-webkit": 113
+    },
+    "note": "--list collection equivalence, not execution success"
+  },
+  "preserved": {
+    "unitMinutes": 25,
+    "e2eMinutes": 30,
+    "workers": 1,
+    "retries": 0,
+    "allMatrixRequired": true
+  },
+  "artifact": {
+    "id": 16859431699,
+    "sha256": "0cc3bebeb9822c846ecdb1e36d6cb0412712d1f51f90924adb2e5db85a62c9d5",
+    "expiresAt": "2026-12-29T08:33:25Z"
+  }
+}

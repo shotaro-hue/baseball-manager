@@ -51,7 +51,7 @@ V1.0は外部向け販売・公開サービス化を意味しない。新制度�
 
 年度進行は独立したエンジン処理へ寄せ、Hookは操作と保存成功後の画面反映を担当する。共通取引の入口を維持し、個別ルールを重複実装しない。性能計測を開始し、長期検証を妨げるボトルネックを先に解消する。
 
-**Phase 1-E:** 既存コーチ採用/明示更新/解任・球場投資を正式支出/CASと既存画面へ接続。年額800/1200/1800/3000万円、解任後の確定費保持、非更新年の費用/効果0を扱う。Nodeの実名簿由来annualで143日程・PS・正式オフから2027年初戦/次戦と別process再開を通過。球場Lv1・当年度コーチ費1600万円を保持し、旧給与・未記録は自動補正せず保留する。[照合・検証・1-D/1-Eの未接続範囲と1-F条件](./docs/validation/phase1e-management/README.md)。最新HEADの全19必須CI・最終レビュー/マージ判断は[PR #581](https://github.com/shotaro-hue/baseball-manager/pull/581)を正本とし、一般annual公開OFFを維持する。
+**Phase 1-E:** 既存コーチ採用/明示更新/解任・球場投資を正式支出/CASと既存画面へ接続。年額800/1200/1800/3000万円、解任後の確定費保持、非更新年の費用/効果0を扱う。Nodeの実名簿由来annualで143日程・PS・正式オフから2027年初戦/次戦と別process再開を通過。球場Lv1・当年度コーチ費1600万円を保持し、旧給与・未記録は自動補正せず保留する。[照合・検証・1-D/1-Eの未接続範囲と1-F条件](./docs/validation/phase1e-management/README.md)。最新HEADの全20必須CI・最終レビュー/マージ判断は[PR #581](https://github.com/shotaro-hue/baseball-manager/pull/581)を正本とし、一般annual公開OFFを維持する。
 
 **直近:** 1-Aは既存の補償取引を人/CPUの判断・保存・第37ターン後の操作へ接続（[範囲・検証](./docs/validation/phase1a-fa-compensation/README.md)）。1-Bの先行は不要。1-Bは正式ドラフト・新人契約判断・加入待ちまでを接続（[範囲・検証](./docs/validation/phase1b-annual-draft/README.md)）。1-Cは正式join・年次記録・新日程・二軍・年度保存と新シーズン開始を接続（[範囲・検証](./docs/validation/phase1c-annual-spring/README.md)）。1-C時点で残した通常試合/Worker・翌年度初戦の接続を1-Dで進める。一般公開OFFを維持する。1-Dは第1分割のWorker境界に続き、[第2分割の通常annual自動/まとめ・日次due・CPU間正式取引・CAS保存/再開](./docs/validation/phase1d-formal-games/README.md)を統合。第2分割時点では特殊日程前/最終公式戦前で停止していた。[Phase 1-D-3](./docs/validation/phase1d3-annual-progression/README.md)で特殊日程・最終公式戦・PS途中保存/再開・正式オフ開始を接続し、2026-12-13承認の通常不成立仕様（片側0–9、双方は勝敗なし消化）を実装した。正式な更改・回答・ドラフトから59人で翌年開幕し、初戦/次戦のCAS保存・cold再開を検証済み。戦術・人向けCPU提案・一般公開・通年実機受入は後続とする。
 

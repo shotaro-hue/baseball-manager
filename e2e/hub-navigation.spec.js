@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { mainNavigation, reloadAndLoad, saveHub, loadFixture, startNewGame } from './helpers/progression';
+import { mainNavigation, reloadAndLoad, saveHub, loadFixture, startNewGame, waitSaveIdle } from './helpers/progression';
 
 const notifications = page => page.getByRole('button', { name: /^通知（未読/ });
 const active = page => page.locator('[data-hub-route]:not([hidden])');
@@ -186,6 +186,35 @@ for (const width of [360, 390, 760, 761, 1023, 1024, 1440]) {
     expect(errors).toEqual([]);
   });
 }
+
+for (const width of [360, 390, 1440]) test(`hub navigation FA trade click survives manual save notice expiry ${width}px`, async ({ page }, testInfo) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width, height: width === 360 ? 800 : 900 });
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  await prepare(page); await management(page, width);
+  await page.getByRole('navigation', { name: '経営メニュー' }).getByRole('button', { name: '補強', exact: true }).click();
+  const menu = page.getByRole('navigation', { name: '補強メニュー' });
+  await menu.getByRole('button', { name: /^FA/ }).click();
+  await expect(active(page)).toHaveAttribute('data-hub-route', 'fa');
+  await page.evaluate(async () => { await document.fonts.ready; });
+  await page.getByRole('button', { name: '保存', exact: true }).click(); await waitSaveIdle(page);
+  await expect(page.locator('.home-save')).toContainText('保存済み');
+  const trade = menu.getByRole('button', { name: /^トレード/ });
+  await trade.scrollIntoViewIfNeeded(); const before = await trade.boundingBox();
+  await page.screenshot({ path: testInfo.outputPath('fa-before-notice-expiry.png') });
+  await page.mouse.move(before.x + before.width / 2, before.y + before.height / 2); await page.mouse.down();
+  try {
+    // Hold the actual pointer across the real 3500ms notification expiry.
+    await page.waitForTimeout(3600);
+    const after = await trade.boundingBox();
+    writeFileSync(testInfo.outputPath('fa-trade-position.json'), JSON.stringify({ width, project: testInfo.project.name, before, after, deltaY: after.y - before.y }, null, 2));
+    await testInfo.attach('fa-trade-position', { body: JSON.stringify({ before, after }), contentType: 'application/json' });
+    await page.screenshot({ path: testInfo.outputPath('fa-after-notice-expiry.png') });
+    expect.soft(Math.abs(after.y - before.y)).toBeLessThan(1);
+  } finally { await page.mouse.up(); }
+  await expect(active(page)).toHaveAttribute('data-hub-route', 'trade');
+  await layout(page); expect(errors).toEqual([]);
+});
 
 test('hub navigation notifications preserve FA filter, focus, scroll and existing trade actions', async ({ page }) => {
   test.setTimeout(90_000); await page.setViewportSize({ width: 390, height: 844 }); await prepare(page);
