@@ -151,3 +151,13 @@ run [49493586092](https://github.com/shotaro-hue/baseball-manager/actions/runs/4
 追加修正はUI・テスト登録・CI容量のみ。src/engine・src/hooks・年度runnerは既存の年度受入sourceと同じため、143日程/PS/オフの長時間受入は再実行せず、その証跡を再利用する。
 
 追加差分を別コンテキストで独立レビューし、保存ケースの定義location/timeoutを含む同一性とFA通知の保持条件を確認。追加の確定P0〜P2なし。47Unit・Chromium4件・上記WebKit4件はそれぞれ実行済みであり、収録のみの227件とは区別する。
+
+## 4dd6f4dbの保存確認完了境界
+
+run [49543848158](https://github.com/shotaro-hue/baseball-manager/actions/runs/49543848158) は18ジョブ成功（Unit/build・新経営・ナビ・分割した保存2群を含む）。経営UIは115/116成功、Chromium390pxの既存成長→更改ケースが30秒timeoutとなり、集約もfailure。成功扱いにしない。
+
+traceでは保存済み成長の描画を84318.753msに確認し、直後のtest内setScreen('hub')が84339.32→84352.004msにfalseを返した。useGameStateの既存economyCommitRefガードは、adoptionの描画後もfinalize/アーカイブ確認完了まで正しく画面切替を拒否する。テストが戻り値を確認せず、一度だけ呼んだためretire_phaseのまま契約ボタンを待っていた。資金/給与不一致や保存失敗ではない。
+
+隣接offseason-growth-gateと同じ既存「受信箱へ」のenabled待ちを追加し、setScreen成功もassertする。保存ガード・全既存の成長/年俸/失敗/再開assert・30秒期限・retry0は維持。製品ソースは変更しない。失敗artifact16883505369（38,102,338bytes、SHA256 `d4316572ca7f82387d6ab19739e17108938349c010e6a08777748d1c763d7d5b`）はrunリンクから取得可能（14日保持）、ローカル`/tmp/phase1e-management-ui-4dd.zip`と展開traceは当Cloud一時ディスク存続期間。
+
+補修後は`npx playwright test management-decisions.spec.js --project=chromium --grep 'growth before renewal' --workers=1 --retries=0`で3幅成功（36.2秒）。同じ公式WebKit2370本体の一時launcher/configで3幅成功（56.5秒）。各テストの既存30秒期限を維持し、ローカルlogは`/tmp/phase1e-growth-ack-{chromium,webkit}.log`。独立レビューもtraceのfalse・既存UIのbusy/recovery制御と同期待ちの妥当性を確認し、追加の確定P0〜P2なし。engine/hooks/年度runnerは4dd6f4dbと同一であり、長時間年度受入は再利用する。最終HEADの全20必須CIはPR #581へ紐付ける。
