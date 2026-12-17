@@ -211,3 +211,30 @@ it('offers CPU contract settlement only in winter after growth and shows saved r
  await act(async()=>{await button('CPU球団の契約を整理する').props.onClick();});
  expect(run).toHaveBeenCalledTimes(1);expect(text(view.root)).toContain('CPU球団の契約・市場供給を保存しました');
 });
+
+it('confirms a non-renewal separately, waits for persistence and keeps expiry retryable', async () => {
+  const {growRenewalWinter}=await import('../../engine/__tests__/fixtures/renewalGrowth');
+  const gs=state(growRenewalWinter()),p=gs.myTeam.players[0];let finish;
+  const expire=vi.fn(()=>new Promise(r=>{finish=r;}));setup(gs,{handleContractExpiry:expire});
+  act(()=>view.root.findByProps({'aria-label':p.name+'の契約を確認'}).props.onClick());
+  expect(button('契約満了を確認する')).toBeTruthy();click('契約満了を確認する');
+  expect(expire).not.toHaveBeenCalled();expect(text(view.root)).toContain('契約満了の最終確認');
+  let task;act(()=>{task=button('契約満了を確定・保存する').props.onClick();});
+  act(()=>button('契約満了を確定・保存する').props.onClick());expect(expire).toHaveBeenCalledTimes(1);
+  expect(expire).toHaveBeenCalledWith(p.id,p.contractId);
+  await act(async()=>{finish({ok:false});await task;});
+  expect(button('契約満了を確定・保存する')).toBeTruthy();expect(text(view.root)).not.toContain('契約満了を保存しました');
+  act(()=>{task=button('契約満了を確定・保存する').props.onClick();});
+  await act(async()=>{finish({ok:true});await task;});expect(text(view.root)).toContain('契約満了を保存しました');
+});
+it('offers recovery inside the contract confirmation without resubmitting expiry', async () => {
+  const {growRenewalWinter}=await import('../../engine/__tests__/fixtures/renewalGrowth');
+  const recover=vi.fn(async()=>({ok:true})),gs={...state(growRenewalWinter()),recoverEconomyCommand:recover},p=gs.myTeam.players[0];
+  const expire=vi.fn(async()=>({ok:false,reason:'economy_adoption_required'}));setup(gs,{handleContractExpiry:expire});
+  act(()=>view.root.findByProps({'aria-label':p.name+'の契約を確認'}).props.onClick());click('契約満了を確認する');
+  await act(async()=>{await button('契約満了を確定・保存する').props.onClick();});
+  const modal=view.root.findByType(DecisionConfirmation),inside=modal.findAllByType('button').find(n=>text(n)==='保存済みの契約操作を復旧する');
+  expect(inside).toBeTruthy();expect(inside.props.disabled).toBe(false);
+  await act(async()=>{await inside.props.onClick();});expect(recover).toHaveBeenCalledTimes(1);expect(expire).toHaveBeenCalledTimes(1);
+  expect(text(view.root)).toContain('保存済みの契約操作を復旧しました');
+});

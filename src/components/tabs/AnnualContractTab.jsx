@@ -68,6 +68,8 @@ export function AnnualContractTab({ gs, os, focusRequest }) {
   const growthIssue = model.error ? null : yearEndGrowthRenewalIssue(gs);
   const turnGrowthIssue = model.error ? null : offseasonTurnGrowthIssue(gs);
   const pending = selected?.latest?.status === 'pending' ? selected.latest : null;
+  const expiryEligible = selected?.eligible && gs.contractEconomy.clock.phase === 'offseason' && !growthIssue
+    && !gs.contractEconomy.decisions.some(d => d.playerId === selected.player.id && d.status === 'pending');
   const replyDue = pending && model.due.some(d => d.proposalId === pending.proposalId);
   const valid = selected?.eligible && salary.trim() !== '' && Number.isSafeInteger(Number(salary))
     && validContractTerms(selected.player, Number(salary), years);
@@ -88,6 +90,7 @@ export function AnnualContractTab({ gs, os, focusRequest }) {
     if (confirmation === 'offer' && valid && !growthIssue) return run(() => os.handleContractOffer(selected.player.id, Number(salary), years,
       pending ? { replaceProposalId: pending.proposalId } : {}), '提示を保存しました。回答待ちです。');
     if (confirmation === 'cancel' && pending) return run(() => os.handleCancelRenewal(pending.proposalId), '提示を取り消しました。');
+    if (confirmation === 'expire' && expiryEligible) return run(() => os.handleContractExpiry(selected.player.id, selected.player.contractId), '契約満了を保存しました。自由契約市場で確認できます。');
   };
   if (model.error) return <p role="alert">{model.error}</p>;
   const nextBudget = model.rows.find(r => r.season === gs.year + 1);
@@ -157,11 +160,17 @@ export function AnnualContractTab({ gs, os, focusRequest }) {
           <Button disabled={!valid || blocked || Boolean(growthIssue) || (clock.phase === 'offseason' && clock.offseasonTurn > 30)} onClick={() => setConfirmation('offer')}>提示条件を確認する</Button>
           {pending && <Button variant="secondary" onClick={() => setConfirmation('cancel')}>提示を取り消す</Button>}
         </fieldset> : <p>現在は新たな更改の対象ではありません。</p>}
-        {confirmation && <DecisionConfirmation title={confirmation === 'offer' ? '提示条件の最終確認' : '提示取消の確認'}
-          fallbackFocus={focus.heading} onCancel={() => { if (!blocked) setConfirmation(null); }} onConfirm={confirm}
-          confirmLabel={confirmation === 'offer' ? 'この条件で提示する' : '取消を確定する'} error={blocked ? '保存・復旧の完了を待ってください。' : replyDue ? '回答期日に到達しています。先に回答を確認してください。' : confirmation === 'offer' && growthIssue ? growthIssue : confirmation === 'offer' && !valid ? '提示条件を確認してください。' : null}>
+        {selected.eligible && clock.phase === 'offseason' && <div className="decision-actions">
+          <Button variant="secondary" disabled={blocked || !expiryEligible} onClick={() => setConfirmation('expire')}>契約満了を確認する</Button>
+          {pending && <p>回答待ちの交渉を先に確定・取消してください。</p>}
+        </div>}
+        {confirmation && <DecisionConfirmation title={confirmation === 'expire' ? '契約満了の最終確認' : confirmation === 'offer' ? '提示条件の最終確認' : '提示取消の確認'}
+          danger={confirmation === 'expire'} fallbackFocus={focus.heading} onCancel={() => { if (!blocked) setConfirmation(null); }} onConfirm={confirm}
+          confirmLabel={confirmation === 'expire' ? '契約満了を確定・保存する' : confirmation === 'offer' ? 'この条件で提示する' : '取消を確定する'} error={blocked ? '保存・復旧の完了を待ってください。' : confirmation === 'expire' && !expiryEligible ? growthIssue || '所属・来季契約・回答待ちの状況を確認してください。' : replyDue ? '回答期日に到達しています。先に回答を確認してください。' : confirmation === 'offer' && growthIssue ? growthIssue : confirmation === 'offer' && !valid ? '提示条件を確認してください。' : null}>
           {confirmation === 'offer' && pending && <p>保存済みの提示：年俸{money(pending.request.action.salary)}・{pending.request.action.years}年</p>}
-          <p>{confirmation === 'offer' ? `${pending ? '差替後の提示：' : ''}${gs.year + 1}年度から年俸${money(Number(salary))}・${years}年。${pending ? '保存が完了すると現在の提示を置き換えます。' : ''}` : '回答待ちの提示と予算の確保を取り消します。今季の契約は維持します。'}</p>
+          <p>{confirmation === 'expire' ? `${selected.player.name}と来季の契約を結ばず、所属から外して自由契約市場へ移します。当年度の確定費用は残ります。来季の編成を確認してください。` : confirmation === 'offer' ? `${pending ? '差替後の提示：' : ''}${gs.year + 1}年度から年俸${money(Number(salary))}・${years}年。${pending ? '保存が完了すると現在の提示を置き換えます。' : ''}` : '回答待ちの提示と予算の確保を取り消します。今季の契約は維持します。'}</p>
+          {confirmation === 'expire' && failure && !recovery && <p role="alert" className="decision-error">{failure.error || '契約満了を保存できませんでした。同じ判断で再試行してください。'}</p>}
+          {recovery && <Button disabled={busy} onClick={() => run(() => gs.recoverEconomyCommand(), '保存済みの契約操作を復旧しました。')}>保存済みの契約操作を復旧する</Button>}
         </DecisionConfirmation>}
       </>}
     </section></div>

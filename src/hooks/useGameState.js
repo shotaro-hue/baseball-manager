@@ -791,7 +791,7 @@ export function useGameState() {
     commitEconomyOperation(command, reduceEconomyCommand), [commitEconomyOperation]);
   const commitRenewalRequest = useCallback((request, sessionToken) => {
     if (!Number.isSafeInteger(sessionToken)) return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });
-    return commitEconomyOperation(request, reduceRenewalRequest, sessionToken);
+    return commitEconomyOperation(request, reduceRenewalRequest, sessionToken, { flushPendingBase: request?.action?.type === 'expire' });
   }, [commitEconomyOperation]);
   const commitAcquisitionRequest = useCallback((request, sessionToken) => {
     if (!Number.isSafeInteger(sessionToken)) return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });

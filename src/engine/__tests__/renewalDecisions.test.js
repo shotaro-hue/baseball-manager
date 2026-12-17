@@ -238,3 +238,48 @@ describe('human renewal decision lifecycle', () => {
     expect(reply(at(w, '2026-12-01', 1)).contractEconomy.decisions[0].status).toBe('accepted');
   });
 });
+
+describe('explicit human contract expiry', () => {
+  const expiry = w => {
+    const p = w.teams.find(t=>t.id===w.myId).players[0];
+    return renewalRequest(w,{type:'expire',playerId:p.id,contractId:p.contractId});
+  };
+  it('moves a non-renewed expiring player through the shared market transaction exactly once', async () => {
+    const {growRenewalWinter}=await import('./fixtures/renewalGrowth');
+    const w=growRenewalWinter(), before=structuredClone(w), request=expiry(w), player=w.teams[0].players[0];
+    const next=good(reduceRenewalRequest(freezeEconomy(w),request));
+    expect(next.contractEconomy.revision).toBe(w.contractEconomy.revision+1);
+    expect(next.teams[0].players.some(p=>p.id===player.id)).toBe(false);
+    expect(next.faPool.filter(p=>p.id===player.id)).toHaveLength(1);
+    expect(next.contractEconomy.engine.spending.oneOffCosts).toEqual(w.contractEconomy.engine.spending.oneOffCosts);
+    const replay=reduceRenewalRequest(JSON.parse(JSON.stringify(next)),request);
+    expect(replay).toMatchObject({ok:true,replayed:true});expect(replay.world).toEqual(next);expect(w).toEqual(before);
+    const changed=structuredClone(request);changed.action.contractId='another-contract';
+    expect(reduceRenewalRequest(next,changed)).toMatchObject({ok:false,world:next});
+  });
+  it('rejects pre-growth, foreign ownership, stale revision and pending or future agreements', async () => {
+    const {growRenewalWinter,openRenewalWinter}=await import('./fixtures/renewalGrowth');
+    const early=openRenewalWinter();expect(reduceRenewalRequest(early,expiry(early)).ok).toBe(false);
+    const w=growRenewalWinter();
+    const foreign=structuredClone(expiry(w));foreign.action.playerId=w.teams[1].players[0].id;foreign.action.contractId=w.teams[1].players[0].contractId;
+    expect(reduceRenewalRequest(w,foreign).ok).toBe(false);
+    const stale=expiry(w);stale.baseRevision--;expect(reduceRenewalRequest(w,stale).ok).toBe(false);
+    const pending=perform(w,{type:'offer',playerId:w.teams[0].players[0].id,salary:10000,years:1});
+    expect(reduceRenewalRequest(pending,expiry(pending)).ok).toBe(false);
+    const accepted=reply({...pending,contractEconomy:{...pending.contractEconomy,clock:{...pending.contractEconomy.clock,offseasonTurn:7}}});
+    expect(accepted.contractEconomy.decisions[0].status).toBe('accepted');
+    expect(reduceRenewalRequest(accepted,expiry(accepted)).ok).toBe(false);
+  });
+});
+it('allows explicit expiry after a final rejected offer at turn 37 without rewriting the answer', async () => {
+  const {growRenewalWinter}=await import('./fixtures/renewalGrowth');
+  const w=growRenewalWinter(),p=w.teams[0].players[0];
+  const offered=perform(w,{type:'offer',playerId:p.id,salary:420,years:1});
+  expect(offered.contractEconomy.decisions[0].willAccept).toBe(false);
+  const rejected=reply({...offered,contractEconomy:{...offered.contractEconomy,clock:{...offered.contractEconomy.clock,offseasonTurn:37}}});
+  expect(rejected.contractEconomy.decisions[0].status).toBe('rejected');
+  const next=perform(rejected,{type:'expire',playerId:p.id,contractId:p.contractId});
+  expect(next.contractEconomy.decisions).toEqual(rejected.contractEconomy.decisions);
+  expect(next.faPool.filter(x=>x.id===p.id)).toHaveLength(1);
+  expect(economyOverwriteIssue(rejected,next)).toBeNull();
+});

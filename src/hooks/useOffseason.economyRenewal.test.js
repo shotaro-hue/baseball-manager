@@ -164,3 +164,33 @@ it('keeps blocked offers and growth publication failures unchanged across reload
  const saved=storage.get(primary);expect(await run(()=>gs.commitRenewalRequest(request,gs.getProgressSessionToken()))).toMatchObject({ok:true,replayed:true});expect(storage.get(primary)).toBe(saved);
  const final=await loadGame();expect(final.contractEconomy).toEqual(gs.contractEconomy);expect(final.teams).toEqual(gs.teams);
 });
+
+it('saves explicit expiry after an unsaved mail read, retains failure, retries and cold-replays once', async () => {
+  const {growRenewalWinter}=await import('../engine/__tests__/fixtures/renewalGrowth');
+  const w=growRenewalWinter();w.mailbox=[...w.mailbox,{id:'expiry-read',type:'scout',title:'通知',body:'本文',read:false}];
+  await setup(w);const p=gs.myTeam.players[0];
+  act(()=>os.handleMailRead('expiry-read'));
+  const before=structuredClone({teams:gs.teams,faPool:gs.faPool,economy:gs.contractEconomy}),oldRoot=storage.get(primary);
+  expect(typeof os.handleContractExpiry).toBe('function');const expire=os.handleContractExpiry,write=localStorage.setItem;
+  localStorage.setItem=(key,value)=>{if(key===primary)throw Error('quota');write(key,value);};
+  expect(await run(()=>expire(p.id,p.contractId))).toMatchObject({ok:false});
+  expect({teams:gs.teams,faPool:gs.faPool,economy:gs.contractEconomy}).toEqual(before);expect(storage.get(primary)).toBe(oldRoot);
+  localStorage.setItem=write;
+  expect(await run(()=>expire(p.id,p.contractId))).toMatchObject({ok:true});
+  const cold=await loadGame();expect(cold.faPool.filter(x=>x.id===p.id)).toHaveLength(1);
+  expect(cold.mailbox.find(m=>m.id==='expiry-read').read).toBe(true);
+  const revision=gs.contractEconomy.revision;
+  expect(await run(()=>expire(p.id,p.contractId))).toMatchObject({ok:true,replayed:true});expect(gs.contractEconomy.revision).toBe(revision);
+  act(()=>expect(gs.hydrateSavedWorld(cold,{progressToken:gs.getProgressToken(),sessionToken:gs.getProgressSessionToken()})).toBe(true));
+  expect(await run(()=>expire(p.id,p.contractId))).toMatchObject({ok:false,reason:'economy_session_conflict'});
+});
+it('recovers published expiry without departing or writing a second time', async () => {
+  const {growRenewalWinter}=await import('../engine/__tests__/fixtures/renewalGrowth');
+  await setup(growRenewalWinter());const p=gs.myTeam.players[0],revision=gs.contractEconomy.revision,read=localStorage.getItem;let interrupted=false;
+  localStorage.getItem=key=>{if(key===primary&&gs.contractEconomy?.revision===revision+1&&!interrupted){interrupted=true;throw Error('acknowledgement interrupted');}return read(key);};
+  expect(await run(()=>os.handleContractExpiry(p.id,p.contractId))).toMatchObject({ok:false,reason:'economy_adoption_required'});
+  localStorage.getItem=read;const roots=()=>[primary,primary+'_bk1',primary+'_bk2'].map(k=>storage.get(k)),published=roots();
+  expect(await run(()=>gs.recoverEconomyCommand())).toMatchObject({ok:true});expect(roots()).toEqual(published);
+  expect(gs.faPool.filter(x=>x.id===p.id)).toHaveLength(1);expect(gs.contractEconomy.revision).toBe(revision+1);
+  expect((await loadGame()).contractEconomy).toEqual(gs.contractEconomy);
+});

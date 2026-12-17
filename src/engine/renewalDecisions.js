@@ -28,7 +28,7 @@ export function renewalRequest(world, action) {
 
 function inspectRequest(request) {
   const action = request?.action;
-  const fields = { offer: ['playerId', 'salary', 'years', 'replaceProposalId', 'incentives'], cancel: ['proposalId'], 'resolve-due': [] };
+  const fields = { offer: ['playerId', 'salary', 'years', 'replaceProposalId', 'incentives'], cancel: ['proposalId'], expire: ['playerId', 'contractId'], 'resolve-due': [] };
   if (!request || Object.keys(request).some(k => !['saveId', 'epoch', 'baseRevision', 'action'].includes(k))
     || !Number.isSafeInteger(request.baseRevision) || request.baseRevision < 0
     || !action || !Object.hasOwn(fields, action.type)
@@ -149,6 +149,26 @@ export function reduceRenewalRequest(world, request) {
     const e = world.contractEconomy, action = request.action;
     if (request.saveId !== world.saveId || request.epoch !== e.epoch || request.baseRevision > e.revision)
       fail('更改のセーブ・世代が変更されています。');
+    if (action.type === 'expire') {
+      const transaction = { id: key('expiry', request.saveId, request.epoch, request.baseRevision, action.playerId),
+        type: 'enter-market', teamId: world.myId, playerId: action.playerId, contractId: action.contractId, reason: 'expiry' };
+      // The shared transaction checks the saved signature before replay. Only
+      // new departures need current ownership and unresolved-decision checks.
+      if (!e.engine.transactions.some(t => t.id === transaction.id)) {
+        if (request.baseRevision !== e.revision || e.clock.phase !== 'offseason') fail('現在のオフシーズンの契約を確認してください。');
+        const growthIssue = yearEndGrowthRenewalIssue(world);
+        if (growthIssue) fail(growthIssue);
+        const player = ownedPlayers(world.teams.find(t => t.id === world.myId)).find(p => p.id === action.playerId);
+        const current = contractEmploymentAt(e.engine.spending.ledger, `${world.year}-11-30`)
+          .find(r => r.teamId === world.myId && r.contract.playerId === action.playerId);
+        if (!player || !current || current.contract.endSeason !== world.year
+          || employmentContractId(current.contract) !== action.contractId
+          || contractEmploymentAt(e.engine.spending.ledger, `${world.year + 1}-02-01`).some(r => r.contract.playerId === action.playerId))
+          fail('自球団の当年満了・来季未契約の選手を確認してください。');
+        if (e.decisions.some(d => d.playerId === action.playerId && d.status === 'pending')) fail('回答待ちの交渉を先に確定・取消してください。');
+      }
+      return reduceEconomyCommand(world, { saveId: request.saveId, epoch: request.epoch, baseRevision: request.baseRevision, transaction });
+    }
     const own = e.decisions.filter(d => d.kind === kind && d.teamId === world.myId);
     if (action.type === 'offer') {
       const proposalId = decisionId(request);
