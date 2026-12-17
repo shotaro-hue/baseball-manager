@@ -153,3 +153,21 @@ it('recovers an acknowledged interview publication and refuses a callback from a
  const cold=await loadGame();act(()=>gs.setScreen('title'));act(()=>expect(gs.hydrateSavedWorld(cold,{progressToken:gs.getProgressToken(),sessionToken:gs.getProgressSessionToken()})).toBe(true));
  expect(await run(()=>callback('ack-interview',option))).toBe(false);expect(storage.get(primary)).toBe(root);
 },60000);
+
+it('saves a monthly press answer with failure retry and cold match-history fields',async()=>{
+ const {economyFixture}=await import('../engine/__tests__/fixtures/economyWorld');const{pickQuestion}=await import('../engine/pressConference');
+ const w=economyFixture();w.gameDay=27;w.schedule[27]=w.schedule[1];w.lastPressDay=0;w.pressEvent=pickQuestion(27);
+ await setup(w);const callback=gs.handlePressAnswer,root=storage.get(primary),write=localStorage.setItem;
+ localStorage.setItem=(k,v)=>{if(k===primary)throw Error('quota');write(k,v);};expect(await run(()=>callback(2))).toBe(false);expect(storage.get(primary)).toBe(root);
+ localStorage.setItem=write;expect(await run(()=>callback(2))).toBe(true);const cold=await loadGame();expect(cold.lastPressDay).toBe(27);expect(cold.pressEvent).toBe(null);expect(cold.teams[0].popularity).toBe(52);
+ const published=storage.get(primary);expect(await run(()=>callback(2))).toBe(false);expect(storage.get(primary)).toBe(published);
+},60000);
+
+it('recovers a published monthly press answer without applying its effects twice',async()=>{
+ const{economyFixture}=await import('../engine/__tests__/fixtures/economyWorld');const{pickQuestion}=await import('../engine/pressConference');
+ const w=economyFixture();w.gameDay=27;w.schedule[27]=w.schedule[1];w.lastPressDay=0;w.pressEvent=pickQuestion(27);await setup(w);
+ const read=localStorage.getItem;let interrupted=false;
+ localStorage.getItem=key=>{if(key===primary&&gs.contractEconomy?.revision===1&&!interrupted){interrupted=true;throw Error('ack');}return read(key);};
+ expect(await run(()=>gs.handlePressAnswer(2))).toBe(false);expect(gs.isEconomyRecoveryPending).toBe(true);localStorage.getItem=read;const root=storage.get(primary);
+ expect(await run(()=>gs.recoverEconomyCommand())).toMatchObject({ok:true});expect(storage.get(primary)).toBe(root);expect(gs.pressEvent).toBe(null);expect(gs.myTeam.popularity).toBe(52);expect((await loadGame()).lastPressDay).toBe(27);
+},60000);

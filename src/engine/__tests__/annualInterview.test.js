@@ -17,3 +17,16 @@ it('refuses stale, different-club, forged choice and already answered requests w
  for(const bad of [{...r,baseRevision:1},{...r,teamId:1},{...r,epoch:'other'},{...r,option:{...option,popMod:100}},{...r,option:{...option,extra:true}}])expect(reduceAnnualInterview(w,bad)).toMatchObject({ok:false,world:w});
  const answered={...w,news:[{...w.news[0],answered:true}]};expect(reduceAnnualInterview(answered,r)).toMatchObject({ok:false,world:answered});
 });
+
+import {annualPressRequest,reduceAnnualPress} from '../annualInterview';
+import {pickQuestion} from '../pressConference';
+export const pressWorld=()=>{const w=economyFixture();w.gameDay=27;w.schedule[27]=w.schedule[1];w.lastPressDay=0;w.pressEvent=pickQuestion(27);return w;};
+it('saves the monthly answer and effects together, with replay and no skipped next conference',()=>{
+ const w=pressWorld(),r=annualPressRequest(w,2),old=structuredClone(w),result=reduceAnnualPress(w,r);
+ expect(result.ok,result.error).toBe(true);expect(result.dirtyScopes).toEqual(['matchHistory']);expect(w).toEqual(old);
+ expect(result.world.pressEvent).toBe(null);expect(result.world.lastPressDay).toBe(27);
+ expect(result.world.teams[0].popularity).toBe(52);expect(reduceAnnualPress(result.world,r)).toMatchObject({ok:true,replayed:true});
+ expect(reduceAnnualPress(result.world,{...r,choiceIndex:1})).toMatchObject({ok:false});
+ expect(reduceAnnualPress({...result.world,pressEvent:pickQuestion(27)},annualPressRequest(result.world,2))).toMatchObject({ok:false});
+ for(const patch of [{choiceIndex:99},{teamId:1},{lastPressDay:15},{day:28},{baseRevision:1}])expect(reduceAnnualPress(w,{...r,...patch})).toMatchObject({ok:false,world:w});
+});
