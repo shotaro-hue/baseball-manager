@@ -1,3 +1,4 @@
+import { regularSeasonProgress } from './seasonProgress';
 import { projectCoachTeams } from './coachPolicy';
 import { yieldToBrowser } from './yieldToBrowser';
 import { recordedSpringFinances, springFinanceProof, isNativeInitialSeason } from './annualSpringEvidence';
@@ -254,7 +255,9 @@ export function reduceStartAnnualSeasonRequest(world,request) {
     if(old){if(old.goal!==r.goal||old.baseRevision!==r.baseRevision)fail('保存済みの開始操作が異なります。');return {ok:true,world,replayed:true};}
     const initial=isNativeInitialSeason(world,world.year) && e.cycle.transitionReceipts.length===0
       && world.offseasonPlan===null && world.gameDay===1
-      && world.teams.every(t=>!t.wins&&!t.losses&&!t.draws&&!t.noContests)
+      && world.teams.every(t=>{const p=regularSeasonProgress(t);return p.valid&&p.playedGames===0;})
+      && !world.allStarDone && world.allStarResult==null
+      && !Object.values(world.allTeamBoxScoresMap??{}).some(rows=>Object.keys(rows).length)
       && !Object.keys(world.gameResultsMap??{}).length && !Object.values(world.allTeamResultsMap??{}).some(rows=>Object.keys(rows).length)
       && !world.seasonHistory?.championships?.length && !world.seasonHistory?.annualOffseasons?.length;
     const spring=world.offseasonPlan?.stage==='new_season' && e.cycle.transitionReceipts.some(t=>t.kind===kind&&t.nextSeason===world.year);

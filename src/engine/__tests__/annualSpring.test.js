@@ -96,7 +96,7 @@ it('starts a native initial preseason through the same saved season-start bounda
  expect(annualGameCount(result.world,1)).toBe(1);
  expect(reduceStartAnnualSeasonRequest(result.world,request)).toMatchObject({ok:true,replayed:true});
  expect(validateEconomySave(structuredClone(result.world))).toBe('annual');
- for(const alter of [x=>{x.contractEconomy.migration.observedSeason--;},x=>{x.gameDay=2;},x=>{x.contractEconomy.cycle.stage='playing';},x=>{x.offseasonPlan={stage:'new_season'};}]){
+ for(const alter of [x=>{x.contractEconomy.migration.observedSeason--;},x=>{x.gameDay=2;},x=>{x.contractEconomy.cycle.stage='playing';},x=>{x.offseasonPlan={stage:'new_season'};},x=>{x.allStarDone=true;},x=>{x.allStarResult={};},x=>{x.allTeamBoxScoresMap={0:{1:{}}};},x=>{delete x.teams[0].wins;}]){
   const n=structuredClone(w);alter(n);expect(reduceStartAnnualSeasonRequest(n,{...springTransitionRequest(n),goal:'cs'}).ok).toBe(false);
  }
 });

@@ -20,9 +20,9 @@ RED→GREENの新規回帰と実名簿HookのCAS失敗→元root/世界保持→
 
 既存resolveRenewalReplies→applyAnnualTransaction、台帳rowsFor/viewsFor、annualSpendingの正本/immutable snapshotとeconomyPersistence/saveloadの検証を追跡。1-EのCPU profileで観測された日付再計算に限定した。revisionだけのcacheは追加しない。cache対象は有効なGregorian日付文字列から導出する純粋値のみ、最大512件、返却値は独立copy。不正日付は都度拒否し、呼出側変異・evictionを回帰化。world/revision/再開/Workerの状態に依存しないため輸送後も同じ値となる。
 
-`NODE_ENV=production node scripts/benchmark-phase1f.mjs /workspace/baseball-main /workspace/phase1f/comparison-counts.json`。Node v24.22.3/Vite SSR、同一実名簿seed20261129、交互順、1warmup＋5sample、両版の全返却値一致。期首1059契約とその条件を7年離して複製した2118契約（合成14年相当、14年実プレイではない）を利用。保存検証は同一10,745,823byte worldのclone＋validateで、実IDB書込とは別。
+`NODE_ENV=production node scripts/benchmark-phase1f.mjs /workspace/baseball-main /workspace/phase1f/comparison-counts.json --counts`。Node v24.22.3/Vite SSR、同一実名簿seed20261129、交互順、1warmup＋5sample、両版の全返却値一致。期首1059契約とその条件を7年離して複製した2118契約（合成14年相当、14年実プレイではない）を利用。保存検証は同一10,745,823byte worldのclone＋validateで、実IDB書込とは別。
 
-- 非計装 [performance.json](./performance.json): 台帳中央値16.04→13.69ms、保存候補195.72→191.15ms。両SSR context累積maxRSS727660KiB、最終heap400433768byte。
+- 非計装は上記commandの`--counts`を省略して再現する。[performance.json](./performance.json): 台帳中央値16.04→13.69ms、保存候補195.72→191.15ms。両SSR context累積maxRSS727660KiB、最終heap400433768byte。
 - 呼出計装 [performance-counts.json](./performance-counts.json): 台帳37.49→13.01ms、保存225.85→211.15ms。6実行の台帳viewsFor6/rowsFor12708/parse52368回は両版一致。warm状態の日付再計算52368→0回。保存候補viewsFor48/rowsFor12708/parse109632回は一致、日付再計算109632→5853回。両context累積maxRSS915036KiB、heap639055872byte。
 - 計装有無・GC・少数sampleの揺らぎを分離し、大幅な保存/更改/年間速度改善とは断定しない。台帳構築・支出審査・structuredClone/CAS/readbackの反復は残る。Nodeの値をブラウザ/実iPhone/純粋IDB値としない。保存形式/容量の削減は行っていない。
 
@@ -48,5 +48,7 @@ Phase 2の正式な開始判定は保留。ブラウザ年間完走と年度境�
 - policy回帰2件は修正前RED→修正後GREEN。annualStaff/annualClubCostsと計25件成功。
 - 初年度開幕のRED（既存9成功＋新1失敗）→GREEN。関連41件成功（実名簿Hook7、春10、staff14、stadium9、calendar1）。policy2は別実行済み。
 - 既存Chromium390pxのコーチ採用→冷再開→解任/確定費保持は1件成功（40.5秒）。旧テストのassert/期限/retryは変更していない。
-- calendar/ledger/spending/renewal追加回帰、必須CI、最終SHA独立レビュー: 進行中。未実施を成功としない。
+- calendar/ledger/spending/renewal追加回帰181件成功（11ファイル）。必須CIと最終SHA独立レビュー: 進行中。未実施を成功としない。
 - 独立設計レビューは可変定義依存と不変v1 policyを確認。初年度接続はcold inspectorも含む出生年度/最初のreceiptの限定を助言し反映した。最終コードレビューとは別。
+
+独立コードレビュー（69deed54）は初年度gateがAS済みと欠損winsを受入れるP2を再現。AS完了/結果・boxscoreを拒否し、全球団の未消化判定に既存regularSeasonProgressのvalid/playedGamesを再利用した。新拒否回帰はRED→GREEN（春10件）。計装OFFの再現flagも追加し、過去raw数値は変更していない。
