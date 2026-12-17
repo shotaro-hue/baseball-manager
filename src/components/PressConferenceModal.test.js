@@ -21,3 +21,14 @@ it('offers recovery inside the blocking modal instead of sending another answer'
  await act(async()=>{buttons.at(-1).props.onClick();});expect(onRecover).toHaveBeenCalledTimes(1);expect(onAnswer).not.toHaveBeenCalled();
  }finally{if(view)act(()=>view.unmount());}
 });
+it('starts annual persistence at click time and blocks answers during other saves',async()=>{
+ let view,resolve;const onAnswer=vi.fn(()=>new Promise(r=>{resolve=r;}));
+ try{
+ act(()=>{view=create(React.createElement(PressConferenceModal,{event:pickQuestion(27),onAnswer,persistImmediately:true,savePending:true}));});
+ expect(view.root.findAllByType('button').at(-1).props.disabled).toBe(true);
+ act(()=>view.update(React.createElement(PressConferenceModal,{event:pickQuestion(27),onAnswer,persistImmediately:true,savePending:false})));
+ act(()=>view.root.findAllByType('button')[0].props.onClick());act(()=>view.root.findAllByType('button').at(-1).props.onClick());
+ expect(onAnswer).toHaveBeenCalledTimes(1);expect(view.root.findAllByType('button').at(-1).props.disabled).toBe(true);
+ await act(async()=>{resolve(true);});
+ }finally{if(view)act(()=>view.unmount());}
+});
