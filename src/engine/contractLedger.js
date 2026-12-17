@@ -125,7 +125,8 @@ function rowsFor(view) {
 
 // Opt-in, private immutable records for a multi-transaction candidate. Mutable
 // saves never enter this cache: snapshots clone and recursively freeze records.
-// Whole-ledger identity/overlap checks still run on every inspection.
+// Whole-ledger identity/overlap validity is established by full inspection or
+// by checking a new sign against the unchanged, privately validated records.
 const snapshotViews = new WeakMap();
 const snapshotLedgers = new WeakMap();
 export const isContractLedgerSnapshotRecord = record => snapshotViews.has(record);
@@ -150,6 +151,40 @@ export function snapshotContractLedger(ledger) {
 
 // Exact immutable identity only; callers cannot mark a mutable ledger trusted.
 export const isContractLedgerSnapshot = ledger => snapshotLedgers.has(ledger);
+
+// A sign appends one record to a privately validated, deeply frozen ledger.
+// Reuse its unchanged views and check every new cross-record relationship,
+// without rebuilding ID sets and sorting all players' old intervals again.
+function appendSnapshotSign(ledger, next) {
+  const previous = snapshotLedgers.get(ledger), record = freezeSnapshot(structuredClone(next.records.at(-1)));
+  const view = projectRecord(record), action = view.actions[0], player = view.contract.playerId;
+  const contractId = String(employmentContractId(view.contract)), actionId = String(action.id);
+  const playerId = String(player), teamId = String(action.teamId);
+  let playerCollision = false, contractDuplicate = false, teamCollision = false, actionDuplicate = false, overlap = false;
+  for (const old of previous) {
+    const oldPlayer = old.contract.playerId;
+    if (String(oldPlayer) === playerId && oldPlayer !== player) playerCollision = true;
+    if (String(employmentContractId(old.contract)) === contractId) contractDuplicate = true;
+    for (const oldAction of old.actions) {
+      if (String(oldAction.teamId) === teamId && oldAction.teamId !== action.teamId
+        || oldAction.type === 'transfer' && String(oldAction.toTeamId) === teamId && oldAction.toTeamId !== action.teamId) teamCollision = true;
+      if (String(oldAction.id) === actionId) actionDuplicate = true;
+    }
+    if (oldPlayer === player && old.effectiveDate < old.employmentEndDate && view.effectiveDate < view.employmentEndDate
+      && old.effectiveDate < view.employmentEndDate && view.effectiveDate < old.employmentEndDate) overlap = true;
+  }
+  if (playerCollision) fail('識別IDの型が衝突しています。');
+  if (contractDuplicate) fail('契約IDが重複しています。');
+  if (teamCollision) fail('識別IDの型が衝突しています。');
+  if (actionDuplicate) fail('取引IDが重複しています。');
+  const projected = freezeSnapshot({ ...view, rows: rowsFor(view) });
+  if (overlap) fail('同一選手の契約期間が重複しています。');
+  const { records, ...metadata } = next;
+  const snapshot = freezeSnapshot({ ...structuredClone(metadata), records: [...ledger.records, record] });
+  snapshotViews.set(record, projected);
+  snapshotLedgers.set(snapshot, Object.freeze([...previous, projected]));
+  return snapshot;
+}
 
 function viewsFor(ledger) {
   if (snapshotLedgers.has(ledger)) return snapshotLedgers.get(ledger);
@@ -216,9 +251,10 @@ export function applyContractLedgerAction(ledger, input) {
   }
   const next = { ...ledger, records };
   // Keep the private immutable candidate path intact across its next action.
-  // Snapshot creation validates the new record and every cross-record ID and
-  // overlap once; ordinary/cold ledgers retain the mutable public result.
-  if (snapshotLedgers.has(ledger)) return snapshotContractLedger(next);
+  // New signs retain the old snapshot proof and check all new relationships.
+  // Other changes use full snapshot inspection; ordinary/cold ledgers retain
+  // the mutable public result and full validation.
+  if (snapshotLedgers.has(ledger)) return action.type === 'sign' ? appendSnapshotSign(ledger, next) : snapshotContractLedger(next);
   validateContractLedger(next);
   return next;
 }
