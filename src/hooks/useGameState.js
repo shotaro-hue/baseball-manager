@@ -1,3 +1,5 @@
+import { staffRequest, reduceStaffRequest, staffView } from '../engine/annualStaff';
+import { stadiumInvestmentRequest, reduceStadiumInvestment } from '../engine/annualClubCosts';
 import { reduceSpringTransitionRequestAsync, reduceStartAnnualSeasonRequest } from '../engine/annualSpring';
 import { reduceAnnualDraftRequestAsync } from '../engine/annualDraft';
 import { reduceCompensationRequest } from '../engine/annualFaCompensation';
@@ -1509,20 +1511,38 @@ export function useGameState() {
     notify(`${p.name}を二軍降格（再登録まで${REGISTRATION_COOLDOWN_DAYS}日）`,"warn");
   },[myTeam,upd,myId,notify]);
 
+  const staffSession = getProgressSessionToken();
+  const coachManagement = useMemo(() => gameState.contractEconomy?.mode === 'annual' ? staffView(gameState) : null,
+    [gameState.contractEconomy,gameState.teams,gameState.year]);
+  const manageCoach = useCallback((kind, payload) => {
+    if (staffSession !== getProgressSessionToken()) return Promise.resolve({ok:false,reason:'economy_session_conflict'});
+    return commitEconomyOperation(staffRequest(gameState,kind,payload),reduceStaffRequest,staffSession);
+  },[gameState,staffSession,getProgressSessionToken,commitEconomyOperation]);
   const hireCoach = useCallback((cd,cg)=>{
+    if (staffSession !== getProgressSessionToken()) return Promise.resolve({ok:false,reason:'economy_session_conflict'});
+    if (gameState.contractEconomy?.mode === 'annual') return manageCoach('hire-coach',{role:cd?.type,grade:cg?.g});
+    try { if (contractEconomyMode(rosterCommandRef.current)!=='legacy') return false; } catch { return false; }
     if (requiresYearEndGrowth(gameState)) { notify("年度末成長を保存してから翌年度コーチを変更してください。", "warn"); return false; }
     if (economyCommitRef.current) return false;
     if(!myTeam||myTeam.budget<cg.salary*12){notify("予算不足","warn");return;}
     upd(myId,t=>({...t,budget:t.budget-cg.salary*12,coaches:[...t.coaches,{type:cd.type,typeName:cd.name,emoji:cd.emoji,name:pname(),grade:cg.g,label:cg.label,salary:cg.salary*12,bonus:cg.bonus}]}));
     notify(`${cd.name}(Lv${cg.g})を雇いました！`,"ok");
-  },[myTeam,upd,myId,notify,gameState]);
+  },[myTeam,upd,myId,notify,gameState,manageCoach,staffSession,getProgressSessionToken]);
 
   const fireCoach = useCallback((idx)=>{
+    if (staffSession !== getProgressSessionToken()) return Promise.resolve({ok:false,reason:'economy_session_conflict'});
+    if (gameState.contractEconomy?.mode === 'annual') {
+      const sourceId=typeof idx==='string'?idx:myTeam?.coaches[idx]?.staffContractId;
+      const c=gameState.contractEconomy.staffContracts.find(c=>c.id===sourceId);
+      if(!c)return Promise.resolve({ok:false,error:'解任する正式コーチ契約を確認してください。'});
+      return manageCoach('fire-coach',{role:c.role,grade:c.coach.grade,sourceId:c.id});
+    }
+    try { if (contractEconomyMode(rosterCommandRef.current)!=='legacy') return false; } catch { return false; }
     if (requiresYearEndGrowth(gameState)) { notify("年度末成長を保存してから翌年度コーチを変更してください。", "warn"); return false; }
     if (economyCommitRef.current) return false;
     upd(myId,t=>({...t,coaches:t.coaches.filter((_,i)=>i!==idx)}));
     notify("コーチを解雇","warn");
-  },[upd,myId,notify,gameState]);
+  },[myTeam,upd,myId,notify,gameState,manageCoach,staffSession,getProgressSessionToken]);
 
   // Compatibility entry points only. No dispatch, timer, dirty mark or success
   // notification: old reports/missions remain untouched in both economy modes.
@@ -1554,7 +1574,12 @@ export function useGameState() {
     });
   }, [pressEvent, upd, myId, notify, gameDay]);
 
+  const clubCostSession = getProgressSessionToken();
   const handleStadiumUpgrade = useCallback(()=>{
+    if (clubCostSession !== getProgressSessionToken()) return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });
+    if (gameState.contractEconomy?.mode === 'annual')
+      return commitEconomyOperation(stadiumInvestmentRequest(gameState), reduceStadiumInvestment, clubCostSession);
+    try { if (contractEconomyMode(rosterCommandRef.current) !== 'legacy') return false; } catch { return false; }
     if (economyCommitRef.current) return false;
     const current = rosterCommandRef.current;
     if (!current || current.myId !== myId) return;
@@ -1566,7 +1591,7 @@ export function useGameState() {
     if(!Number.isFinite(cost) || !Number.isFinite(team.budget) || team.budget<cost){notify("予算不足","warn");return;}
     commitRosterCommand(current,{...team,budget:team.budget-cost,stadiumLevel:lvl+1});
     notify(`球場をLv${lvl+1}にアップグレード！チケット収入 UP`,"ok");
-  },[myId,notify]);
+  },[myId,notify,gameState,clubCostSession,getProgressSessionToken,commitEconomyOperation]);
 
   const handleSetTicketPrice = useCallback((nextPrice)=>{
     if (economyCommitRef.current) return false;
@@ -1676,6 +1701,7 @@ export function useGameState() {
     demote,
     hireCoach,
     fireCoach,
+    manageCoach, coachManagement,
     sendScout,
     signPlayer,
     handleStadiumUpgrade,

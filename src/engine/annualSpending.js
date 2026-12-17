@@ -203,8 +203,8 @@ function prepare(plan) {
   for (const c of plan.staffContracts ?? []) {
     if (!c || !id(c.id) || !id(c.teamId) || !id(c.role) || !year(c.season) || !money(c.annualSalaryManYen)) fail('スタッフ年度費用が不正です。');
     const identity = JSON.stringify([String(c.id), c.season]), role = JSON.stringify([c.teamId, c.season, c.role]);
-    if (staffIds.has(identity) || staffRoles.has(role)) fail('スタッフの年度担当・費用が重複しています。');
-    staffIds.add(identity); staffRoles.add(role);
+    if (staffIds.has(identity) || !c.endedBy && staffRoles.has(role)) fail('スタッフの年度担当・費用が重複しています。');
+    staffIds.add(identity); if (!c.endedBy) staffRoles.add(role);
     const token = ['staff', c.id, c.teamId, c.season, c.role, c.annualSalaryManYen]; staffCosts.push(token);
     const row = target(c.teamId, c.season); if (!row) continue;
     row.staff += BigInt(c.annualSalaryManYen); row.tokens.push(token);
@@ -274,13 +274,29 @@ function newLedgerActions(before, after) {
   return result;
 }
 
-export function assessAnnualSpendingChange(before, after, { mode = 'spend' } = {}) {
+export function assessAnnualSpendingChange(before, after, options = {}) {
+  return assessChange(before,after,options,false);
+}
+export function assessAnnualStaffChange(before, after) {
+  if (before.ledger !== after.ledger || before.reservations !== after.reservations
+    || before.resolvedReservations !== after.resolvedReservations || before.oneOffCosts !== after.oneOffCosts)
+    fail('スタッフ変更で選手契約・留保・一時支出を変更できません。');
+  for (const old of before.staffContracts ?? []) {
+    const next=(after.staffContracts ?? []).find(c=>c.id===old.id&&c.season===old.season);
+    if(!next)fail('確定したスタッフ費用を取り消すことはできません。');
+    const {endedBy,...fields}=next;
+    const comparable=!old.endedBy&&endedBy?fields:next;
+    if(JSON.stringify(old)!==JSON.stringify(comparable))fail('確定したスタッフ費用を取り消すことはできません。');
+  }
+  return assessChange(before,after,{},true);
+}
+function assessChange(before, after, { mode = 'spend' } = {}, staffChange) {
   const a = prepare(before), b = prepare(after);
   if (!['spend', 'cashless-trade', 'retirement'].includes(mode) || before.budgetSeason !== after.budgetSeason
     || a.authorizations !== b.authorizations || a.historicalFloors !== b.historicalFloors
     || !isContractLedgerExtension(before.ledger, after.ledger)) fail('支出審査で既存の許可額や契約履歴を書き換えることはできません。');
   if (before.renewalPlans !== after.renewalPlans && sorted(before.renewalPlans ?? []) !== sorted(after.renewalPlans ?? [])) fail('通常取引で未更改計画の根拠を変更できません。');
-  if (sorted(a.staffCosts) !== sorted(b.staffCosts)) fail('スタッフ年度契約の変更は専用処理が必要です。');
+  if (!staffChange && sorted(a.staffCosts) !== sorted(b.staffCosts)) fail('スタッフ年度契約の変更は専用処理が必要です。');
   const actions = newLedgerActions(before.ledger, after.ledger);
   const retirement = mode === 'retirement';
   if (retirement && (actions.some(action => action.type !== 'end' || action.reason !== 'retirement'

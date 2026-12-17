@@ -65,7 +65,9 @@ export function economySaveMetadata(world) {
   const e = world?.contractEconomy;
   if (e === undefined) return undefined;
   return { schemaVersion: e?.schemaVersion, mode: e?.mode, epoch: e?.epoch,
-    revision: e?.revision, terms: canonical(e) };
+    revision: e?.revision, terms: canonical(e),
+    stadiumLevels: (world.teams ?? []).map(t => [t.id, t.stadiumLevel ?? 0]),
+    transactionCount: e?.engine?.transactions?.length ?? 0 };
 }
 
 function preservesEconomyHistory(before, after) {
@@ -76,6 +78,14 @@ function preservesEconomyHistory(before, after) {
   for (const r of nextTransitions.slice(oldTransitions.length)) if (r?.kind === 'open-offseason'
     && (before.clock.phase !== 'season' || before.cycle.stage !== 'postseason'
       || before.clock.date !== r.closingDate || r.baseRevision !== before.revision)) return false;
+  const nextStaff = new Map(after.staffContracts.map(c=>[JSON.stringify([String(c.id),c.season]),c]));
+  for(const old of before.staffContracts) {
+    const next=nextStaff.get(JSON.stringify([String(old.id),old.season]));
+    if(!next)return false;
+    const {endedBy,...fields}=next;
+    const comparable=old.kind==='specialist-coach'&&!old.endedBy&&endedBy?fields:next;
+    if(canonical(old)!==canonical(comparable))return false;
+  }
   const oldIncome = before.incomeReceipts, nextIncome = after.incomeReceipts;
   if (!Array.isArray(oldIncome) || !Array.isArray(nextIncome) || nextIncome.length < oldIncome.length
     || !oldIncome.every((row, i) => canonical(row) === canonical(nextIncome[i]))) return false;
@@ -155,6 +165,15 @@ export function economyOverwriteIssue(previous, next, metadata = economySaveMeta
   // their source object's key order. Never use the caller-owned previous world.
   if (after.revision > before.revision
     && !preservesEconomyHistory(JSON.parse(before.terms), JSON.parse(after.terms))) return 'economy_history_conflict';
+  // Stadium changes require a new, proven investment in this publication.
+  const priorTransactionCount = before.transactionCount ?? JSON.parse(before.terms).engine.transactions.length;
+  for (const [teamId, level] of before.stadiumLevels ?? []) {
+    const afterTeam = next.teams.find(t => t.id === teamId);
+    const investments = next.contractEconomy.engine.transactions.slice(priorTransactionCount)
+      .filter(t => t.clubInvestment?.request.teamId === teamId);
+    if (!afterTeam || (afterTeam.stadiumLevel ?? 0) !== level + investments.length)
+      return 'economy_stadium_history_conflict';
+  }
   try { validateSpringYearChange(previous, next, { allowPreIntegrationDomain: true }); } catch { return 'economy_spring_transition_invalid'; }
   return null;
 }

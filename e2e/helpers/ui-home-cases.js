@@ -72,7 +72,9 @@ test('UI-01B non-home remaining season action uses the native flow',async({page}
  await expect(page.getByRole('heading',{name:/2026年 ポストシーズン/})).toBeVisible({timeout:30_000});
  await page.getByRole('button',{name:'進行を保存',exact:true}).click();
  await expect.poll(async()=>{
-  const saved=await readSave(page);
+  // This assertion uses only progress; keep the real load without transporting
+  // every roster/history on each poll (the existing progression helper path).
+  const saved=await readSave(page,{progressOnly:true});
   // A concurrent publication may invalidate the old generation during a read.
   // Keep polling the persisted result instead of throwing on that transient null.
   return saved ? progressSignature(saved).played : null;

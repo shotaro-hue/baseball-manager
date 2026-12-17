@@ -1,3 +1,4 @@
+import { AnnualCoachPanel } from '../AnnualCoachPanel';
 import { outcomeFields } from '../../engine/unavailableFixture';
 import { draftCapacityContext } from '../../engine/rosterCapacity';
 import { regularSeasonRequest } from '../../engine/seasonProgress';
@@ -147,6 +148,7 @@ export default function HubContentRouter({ app, tab, onTabChange, onOpen = onTab
           gameDay={gameDay}
         />
 
+        {gs.contractEconomy?.mode === 'annual' && gs.coachManagement ? <AnnualCoachPanel gs={gs} /> : <>
         <div className="card">
           <div className="card-h">コーチ</div>
           <div
@@ -226,6 +228,7 @@ export default function HubContentRouter({ app, tab, onTabChange, onOpen = onTab
             </div>
           </details>
         </div>
+        </>}
       </>
     );
   }
@@ -422,6 +425,7 @@ export default function HubContentRouter({ app, tab, onTabChange, onOpen = onTab
       <DeferredHubTab label="Loading finance...">
         <FinanceTab
           team={myTeam}
+          economy={gs.contractEconomy}
           onStadiumUpgrade={gs.handleStadiumUpgrade}
           onTicketPriceChange={gs.handleSetTicketPrice}
           gameDay={gameDay}

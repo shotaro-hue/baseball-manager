@@ -39,7 +39,7 @@ export function seeded(seed, stage, operation) {
   Math.random = createFarmRng(stage === 'initial' ? ['cpu-reinforcement', seed] : ['annual-played-v1', seed, stage]);
   try { return operation(); } finally { Math.random = old; }
 }
-export function initialWorld(seed) {
+export function initialWorld(seed, { preseason = false } = {}) {
   return seeded(seed, 'initial', () => {
     const teams = createInitialTeams();
     const initial = forecastInitialAnnualBudget(teams, 2026, { ...OPERATING_SURPLUS_BUDGET_SETTINGS,
@@ -52,8 +52,8 @@ export function initialWorld(seed) {
     w.seasonHistory = { awards: [], records: {}, hallOfFame: [], championships: [], standingsHistory: [], transfers: [] };
     w.allStarTriggerDay = calcAllStarTriggerDay(w.schedule, (SEASON_PARAMS[w.year] ?? getDefaultParams(w.year)).allStarSkipDates);
     w.gameResultsMap = {}; w.allTeamResultsMap = {}; w.allTeamBoxScoresMap = {};
-    w.contractEconomy.clock = economyClockFor({ season: w.year, phase: 'season', schedule: w.schedule, gameDay: 1 });
-    w.contractEconomy.cycle.stage = 'playing';
+    w.contractEconomy.clock = economyClockFor({ season: w.year, phase: preseason ? 'preseason' : 'season', schedule: w.schedule, gameDay: 1 });
+    w.contractEconomy.cycle.stage = preseason ? 'new-season' : 'playing';
     w = fromAnnualState(w, toAnnualState(w));
     return w;
   });

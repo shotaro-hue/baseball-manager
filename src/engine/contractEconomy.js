@@ -1,3 +1,6 @@
+import { inspectAnnualStaff } from './annualStaff';
+import { projectCoachTeams } from './coachPolicy';
+import { inspectStadiumInvestments } from './annualClubCosts';
 import { inspectSpringReceipts } from './annualSpringEvidence';
 import { annualDraftClassProof } from './annualDraftEvidence';
 import { prepareAnnualDraftWorld } from './annualDraftPreparation';
@@ -111,6 +114,8 @@ function inspectEnvelope(world) {
   inspectBudgetApprovals(spending.authorizations, e.budgetPolicies, supplements);
   inspectAnnualBudgetCoverage(world);
   inspectOpenOffseason(world);
+  inspectStadiumInvestments(world);
+  inspectAnnualStaff(world);
   inspectSpringReceipts(world);
   if (Object.hasOwn(spending, 'staffContracts') || Object.hasOwn(spending, 'offseasonDepartures')) fail('スタッフ契約・退団記録の投影を支出正本へ重複保存できません。');
   // All NEW native terms are guaranteed; v1 fixtures remain independent.
@@ -183,7 +188,7 @@ export function projectAnnualWorld(world, input) {
     return { ...projectEmploymentPlayer(p, employment, state.season),
       育成: development, isIkusei: development };
   };
-  const teams = state.teams.map(t => {
+  const teams = projectCoachTeams(state.teams, world.contractEconomy.staffContracts, world.year).map(t => {
     const row = rows.find(r => r.teamId === t.id && r.season === state.spending.budgetSeason);
     if (!row) fail('現在の予算年度の追加余力が未記録です。');
     return { ...t, players: t.players.map(projectPlayer), farm: t.farm.map(projectPlayer), budget: row.remainingManYen };

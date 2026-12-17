@@ -42,6 +42,8 @@ jobs:
           # Split the same management cases; keep assertions, workers and timeouts.
           # New formal annual boundaries have their own workload; all previous
           # suites, assertions, browser coverage and time budgets remain intact.
+          - name: annual-management-costs
+            files: annual-management-costs.spec.js
           - name: annual-unplayed-progression
             files: annual-unplayed-progression.spec.js
           - name: annual-formal-progression
@@ -61,7 +63,12 @@ jobs:
           - name: match-history
             files: match-history.spec.js result-season-average.spec.js draft.spec.js draft-decision.spec.js batch-results.spec.js
           - name: roster-settings
-            files: roster-settings.spec.js player-detail.spec.js eligibility-detail.spec.js first-team-stats.spec.js leaderboard.spec.js league-rankings.spec.js farm-rankings.spec.js farm-development.spec.js
+            # 82 of 88 cases passed with no failures before a 16-minute browser
+            # setup consumed the 30-minute cap. Preserve the complete case set
+            # and all deadlines; split the same files into two bounded jobs.
+            files: roster-settings.spec.js player-detail.spec.js eligibility-detail.spec.js
+          - name: league-and-farm-records
+            files: first-team-stats.spec.js leaderboard.spec.js league-rankings.spec.js farm-rankings.spec.js farm-development.spec.js
           - name: posting-and-finance
             files: posting.spec.js finance.spec.js trade.spec.js club-comparison.spec.js
           - name: management-ui
@@ -70,6 +77,10 @@ jobs:
             files: hub-navigation.spec.js club-reading.spec.js
           - name: save-integrity
             files: save-generations.spec.js career-generations.spec.js ai03-roster-cycle.spec.js core-reliability.spec.js
+          # 184/227 passed without failure before a 15-minute browser setup
+          # exhausted the job cap. Keep every case/browser and both deadlines.
+          - name: save-contract-transactions
+            files: save-contract-transactions.spec.js
           - name: save-capacity
             files: save-capacity.spec.js save-capacity-ui.spec.js
           - name: save-portable-backup-probe

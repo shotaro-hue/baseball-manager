@@ -1,0 +1,30 @@
+{
+  "reason": "Browser/OS dependency setup consumed 16m13s of a 30m job; 82/88 passed with no test assertion failure before cancellation.",
+  "run": 49481769621,
+  "job": 152326748119,
+  "artifact": {
+    "id": 16852948283,
+    "sha256": "8c387f472162bf26b8d4bea7921eeb14d9e9baa2fee21d9cdddf7f181c9189e8",
+    "retentionDays": 14
+  },
+  "listing": {
+    "original": 88,
+    "rosterSettings": 36,
+    "leagueAndFarmRecords": 52,
+    "overlap": 0,
+    "unionMatches": true,
+    "caseSetSha256": "893bca887292061b3f1e71201b9b8025c8e539ff978bf273357cf3e264a382c7",
+    "browsers": {
+      "chromium": 85,
+      "mobile-webkit": 3
+    },
+    "note": "Playwright --list only; this proves collection equivalence, not execution success."
+  },
+  "preserved": {
+    "unitJobMinutes": 25,
+    "e2eJobMinutes": 30,
+    "workers": 1,
+    "retries": 0,
+    "allMatrixRequired": true
+  }
+}

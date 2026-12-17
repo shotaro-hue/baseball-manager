@@ -1,0 +1,83 @@
+{
+  "baseline": "bbc40c14 (same Home UI as latest main 2ed9d39f)",
+  "source": "Phase 1-E worktree after confirmed-manual-Home-save feedback suppression",
+  "fixture": {
+    "path": "e2e/fixtures/new-game.json.gz",
+    "sha256": "d5d4315ce18af3b9782d88a7e469f174092ff768fd7514859d04380fe16ff5d2"
+  },
+  "method": "Chromium, same saved legacy new-game fixture, normal manual save; document-relative game-button position before/during/after real 3500ms notice, not physical iPhone",
+  "measurements": [
+    {
+      "variant": "main",
+      "width": 360,
+      "height": 900,
+      "beforeY": 711.46875,
+      "duringY": 723.6875,
+      "afterY": 678.6875,
+      "noticeCount": 1,
+      "overflow": false,
+      "pageErrors": [],
+      "png": "screenshots/main-home-saved-360.png"
+    },
+    {
+      "variant": "main",
+      "width": 390,
+      "height": 900,
+      "beforeY": 678.6875,
+      "duringY": 723.6875,
+      "afterY": 678.6875,
+      "noticeCount": 1,
+      "overflow": false,
+      "pageErrors": [],
+      "png": "screenshots/main-home-saved-390.png"
+    },
+    {
+      "variant": "main",
+      "width": 1440,
+      "height": 900,
+      "beforeY": 623.6875,
+      "duringY": 668.6875,
+      "afterY": 623.6875,
+      "noticeCount": 1,
+      "overflow": false,
+      "pageErrors": [],
+      "png": "screenshots/main-home-saved-1440.png"
+    },
+    {
+      "variant": "current",
+      "width": 360,
+      "height": 900,
+      "beforeY": 711.46875,
+      "duringY": 678.6875,
+      "afterY": 678.6875,
+      "noticeCount": 0,
+      "overflow": false,
+      "pageErrors": [],
+      "png": "screenshots/home-saved-360.png"
+    },
+    {
+      "variant": "current",
+      "width": 390,
+      "height": 900,
+      "beforeY": 678.6875,
+      "duringY": 678.6875,
+      "afterY": 678.6875,
+      "noticeCount": 0,
+      "overflow": false,
+      "pageErrors": [],
+      "png": "screenshots/home-saved-390.png"
+    },
+    {
+      "variant": "current",
+      "width": 1440,
+      "height": 900,
+      "beforeY": 623.6875,
+      "duringY": 623.6875,
+      "afterY": 623.6875,
+      "noticeCount": 0,
+      "overflow": false,
+      "pageErrors": [],
+      "png": "screenshots/home-saved-1440.png"
+    }
+  ]
+}

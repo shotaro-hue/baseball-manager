@@ -78,3 +78,9 @@ it('keeps legacy investment guidance distinct from the new +3.5 percent baseline
   expect(text(view.root)).not.toContain('改修1段階につき+3.5%');
   expect(text(view.root)).toContain('旧モデルの球場倍率');
 });
+it.each([-1,0.5,4,'1'])('explains invalid stadium level %s without calling it a budget shortage or changing data',stadiumLevel=>{
+ const h=setup({stadiumLevel}),before=structuredClone(h.props.team);
+ expect(text(view.root)).toContain('球場レベルが不正');
+ expect(h.button('投資内容を確認')).toBeUndefined();
+ expect(h.props.onStadiumUpgrade).not.toHaveBeenCalled();expect(h.props.team).toEqual(before);
+});

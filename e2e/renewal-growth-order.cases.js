@@ -28,7 +28,10 @@ for(const width of [360,390,1440])test(`management decisions: growth before rene
  await page.getByRole('button',{name:'年度末成長の保存へ'}).click();await page.getByRole('button',{name:'年度末成長・要求年俸を確認する'}).click();
  await page.getByRole('dialog').getByRole('button',{name:'成長・要求年俸を保存する'}).click();
  await expect(page.getByRole('region',{name:'保存済みの成長・要求年俸'})).toBeVisible();
- await page.evaluate(()=>window.renewalGrowthHarness.current().setScreen('hub'));await select();
+ // Result adoption paints before the acknowledgement releases navigation.
+ // Follow the same enabled control as the adjacent pre-growth turn test.
+ await expect(page.getByRole('button',{name:'受信箱へ',exact:true})).toBeEnabled();
+ expect(await page.evaluate(()=>window.renewalGrowthHarness.current().setScreen('hub'))).toBe(true);await select();
  await expect(page.getByRole('region',{name:'更改前の年度末成長'})).toHaveCount(0);
  await page.getByRole('spinbutton',{name:'提示年俸（万円）'}).fill('2000');await page.getByRole('button',{name:'提示条件を確認する',exact:true}).click();
  await page.getByRole('region',{name:'提示条件の最終確認'}).getByRole('button',{name:'この条件で提示する'}).click();

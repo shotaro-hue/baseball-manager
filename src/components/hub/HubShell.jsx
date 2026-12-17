@@ -54,6 +54,8 @@ export default function HubShell({ state, flows, app }) {
   // the restored row or a pressed control without automatic scroll anchoring.
   const redundantAutoSave = notif?.type === 'ok' && gs.saveResult?.ok === true
     && ((['contract', 'trade', 'scout', 'fa', 'mailbox', 'news', 'alumni'].includes(tab) && notif.msg === '💾 オートセーブ')
+      // Preserve the legacy Scout's explicit manual acknowledgement.
+      || (tab !== 'scout' && notif.msg === '💾 セーブしました')
       || (['finance', 'management', 'reinforcement'].includes(tab) && ['💾 オートセーブ', '💾 セーブしました'].includes(notif.msg)));
   const mailbox = postingMailbox(gs, gs.getMailboxBySelector?.() ?? gs.mailbox);
   const notifications = notificationSummary({ mailbox,

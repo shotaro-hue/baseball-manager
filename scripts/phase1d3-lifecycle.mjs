@@ -12,7 +12,7 @@ export function canonicalNewValidationPlayers(players,previousIds,emptySummary) 
   ? {...p,careerLog:[],recentCareerLog:[],careerLogSummary:{...emptySummary},trimmedCareerLogSummary:{...emptySummary}}:p);
 }
 
-export async function validateLifecycle({server,world,commit,out,checkpoint,resume}) {
+export async function validateLifecycle({server,world,commit,out,checkpoint,resume,onStage}) {
  const load=path=>server.ssrLoadModule(`/src/engine/${path}.js`);
  const {nextOffseason}=await server.ssrLoadModule('/scripts/annual-played/path.js');
  const {annualDraftRequest,reduceAnnualDraftRequest,annualRookieProgress}=await load('annualDraft');
@@ -53,10 +53,14 @@ export async function validateLifecycle({server,world,commit,out,checkpoint,resu
   // operations apart; named stop/stage boundaries always remain resumable.
   if(!healthy||!/^(renewal-offer:|market-turn-|human-expiry:)/.test(label)
     ||report.boundaries.length%5===0||process.env.PHASE1D3_STOP_AFTER===label)await saveCheckpoint();
+  return w;
  }
  if(!healthy||!resume)await saveCheckpoint();
  for(const stage of ['retired','demands','posted','cpu-contracts-and-market',...Array.from({length:37},(_,i)=>`market-turn-${i+1}`)]) {
-  if(done(stage))continue;
+  if(done(stage)) {
+   if(onStage)w=await onStage({server,world:w,stage,publish,out,done,season:oldYear});
+   continue;
+  }
   if(healthy&&stage==='posted') {
    const team=w.teams.find(t=>t.id===w.myId),owned=[...team.players,...team.farm];
    const future=new Set(contractEmploymentAt(w.contractEconomy.engine.spending.ledger,`${w.year+1}-02-01`).filter(e=>e.teamId===w.myId).map(e=>e.contract.playerId));
@@ -80,6 +84,7 @@ export async function validateLifecycle({server,world,commit,out,checkpoint,resu
    }
   }
   const {reduce,command}=nextOffseason(w,stage);await publish(stage,reduce(w,command));
+  if(onStage)w=await onStage({server,world:w,stage,publish,out,done,season:oldYear});
   if(process.env.PHASE1D3_STOP_AFTER===stage)return {world:w,report};
  }
  if(!done('spring')) {
@@ -104,6 +109,7 @@ export async function validateLifecycle({server,world,commit,out,checkpoint,resu
  if(!done('handoff'))await publish('handoff',reduceAnnualDraftRequest(w,annualDraftRequest(w,{type:'handoff'})));
  if(!done('spring'))await publish('spring',reduceSpringTransitionRequest(w,springTransitionRequest(w)));
  }
+ if(onStage)w=await onStage({server,world:w,stage:'spring',publish,out,done,season:oldYear});
  if(!done('season-start'))await publish('season-start',reduceStartAnnualSeasonRequest(w,{...springTransitionRequest(w),goal:'cs'}));
  await writeFile(`${out}/lifecycle-final.json`,JSON.stringify(w));
  return {world:w,report};

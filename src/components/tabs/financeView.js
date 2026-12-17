@@ -47,7 +47,8 @@ export function ticketPreview(team, schedule, input) {
 
 export function stadiumPreview(team, schedule) {
   const level = team.stadiumLevel ?? 0;
-  if (level >= 3) return { max: true };
+  if (!Number.isInteger(level) || level < 0 || level > 3) return { invalid: true, level, affordable: false };
+  if (level === 3) return { max: true };
   const cost = stadiumUpgradeCosts(team)[level];
   const budgetAfter = Number.isFinite(team.budget) && Number.isFinite(cost) ? team.budget - cost : null;
   const base = { level, cost, budgetAfter, affordable: budgetAfter != null && budgetAfter >= 0 };

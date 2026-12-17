@@ -1,3 +1,4 @@
+import { activeCoaches } from './coachPolicy';
 import { contractEmploymentAt } from './contractLedger';
 import { employmentContractId } from './seasonContract';
 import { developPlayers } from './player';
@@ -39,7 +40,7 @@ export function normalizeYearEndGrowth(c) {
 // Historical observations, never a second live staff roster. Duplicate coaches
 // deliberately retain the old developPlayers bonus rule.
 export function growthCoachObservation(teams, season) {
-  return teams.map(t => ({ teamId: t.id, coaches: (t.coaches ?? []).filter(c => c.season === undefined || c.season === season)
+  return teams.map(t => ({ teamId: t.id, coaches: activeCoaches(t,season).filter(c => c.season === undefined || c.season === season)
     .map(c => pick(c, ['type', 'bonus'])) })).sort((a,b) => order(a.teamId,b.teamId));
 }
 export function inspectGrowthCoaches(rows) {
