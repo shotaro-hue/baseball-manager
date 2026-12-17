@@ -55,3 +55,13 @@ it.each([[1250, '金銭支払い 1,250万円'], [-1250, '金銭受取 1,250万�
   act(() => { view = create(React.createElement(NewsTab, { news: [], transfers })); });
   expect(transferText()).toContain(label); expect(transfers[0].cash).toBe(cash);
 });
+
+it('awaits annual persistence, fences a second click and permits retry after failure',async()=>{
+ let resolve;const onInterview=vi.fn(()=>new Promise(r=>{resolve=r;}));render(news(),onInterview);open('会見1');
+ const choice=()=>view.root.findAllByType('button').find(n=>nodeText(n).includes(option.text));
+ act(()=>{choice().props.onClick();choice().props.onClick();});expect(onInterview).toHaveBeenCalledTimes(1);expect(choice().props.disabled).toBe(true);
+ await act(async()=>{resolve(false);});expect(choice().props.disabled).toBe(false);expect(text()).toContain('回答を確定できませんでした');
+ act(()=>choice().props.onClick());await act(async()=>{resolve(true);});expect(onInterview).toHaveBeenCalledTimes(2);
+ // Saving success does not manufacture answered props; the Hook adoption owns them.
+ act(()=>view.update(React.createElement(NewsTab,{news:news(true),onInterview})));expect(text()).not.toContain(option.text);
+});

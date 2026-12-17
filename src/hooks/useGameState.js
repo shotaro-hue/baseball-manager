@@ -1,3 +1,4 @@
+import { annualInterviewRequest, reduceAnnualInterview } from '../engine/annualInterview';
 import { staffRequest, reduceStaffRequest, staffView } from '../engine/annualStaff';
 import { stadiumInvestmentRequest, reduceStadiumInvestment } from '../engine/annualClubCosts';
 import { reduceSpringTransitionRequestAsync, reduceStartAnnualSeasonRequest } from '../engine/annualSpring';
@@ -1272,6 +1273,7 @@ export function useGameState() {
     if (economyCommitRef.current) return false;
     const current = rosterCommandRef.current;
     if (interviewSession !== getProgressSessionToken() || current.progressToken !== getProgressToken()) return false;
+    if(current.contractEconomy?.mode==='annual')return commitEconomyOperation(annualInterviewRequest(current,newsId,opt),reduceAnnualInterview,interviewSession,{flushPendingBase:true}).then(r=>r.ok);
     const choice = interviewChoice(current.news.find(article => article.id === newsId), opt);
     if (!choice) return false;
     const action = { type: G.ANSWER_INTERVIEW, newsId, option: choice, myId: current.myId, saveId: current.saveId };
@@ -1283,7 +1285,7 @@ export function useGameState() {
     markSaveDirty(['news']);
     notify("回答しました！ 人気"+(choice.popMod>=0?"+":"")+choice.popMod+" モラル"+(choice.moraleMod>=0?"+":"")+choice.moraleMod,"ok");
     return true;
-  },[interviewSession,getProgressSessionToken,getProgressToken,progressDispatch,markSaveDirty,notify]);
+  },[interviewSession,getProgressSessionToken,getProgressToken,progressDispatch,markSaveDirty,notify,commitEconomyOperation]);
 
   const toggleLineup = useCallback((pid)=>{
     if (economyCommitRef.current) return false;

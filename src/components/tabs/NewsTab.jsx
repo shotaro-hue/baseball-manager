@@ -11,14 +11,18 @@ export function NewsTab({
     selected = selection.selected;
   const [filter, setFilter] = useState('all'),
     [transferYear, setTransferYear] = useState('all'),
-    [error, setError] = useState(null);
-  const answered = useRef(new Set());
+    [error, setError] = useState(null), [busy,setBusy]=useState(false);
+  const answered = useRef(new Set()), pendingAnswer = useRef(false);
   const years = useMemo(() => [...new Set(transfers.map(t => t?.year).filter(Boolean))].sort((a, b) => b - a), [transfers]);
   const shown = news.filter(n => filter === 'waiting' ? n.type === 'interview' && !n.answered : filter === 'answered' ? n.type === 'interview' && n.answered : true);
   const filteredTransfers = transfers.filter(t => transferYear === 'all' || String(t.year) === transferYear);
   const answer = opt => {
-    if (answered.current.has(selected.id) || selected.answered) return;
-    if (onInterview?.(selected.id, opt) === true) answered.current.add(selected.id);else setError('回答を確定できませんでした。最新の記事と球団の状態を確認してください。');
+    if (pendingAnswer.current || busy || answered.current.has(selected.id) || selected.answered) return;
+    const id=selected.id, accept=ok=>{if(ok===true){answered.current.add(id);setError(null);}else setError('回答を確定できませんでした。最新の記事と球団の状態を確認してください。');};
+    pendingAnswer.current=true;
+    let result;try{result=onInterview?.(id,opt);}catch{pendingAnswer.current=false;accept(false);return;}
+    if(result&&typeof result.then==='function'){setBusy(true);result.then(accept,()=>accept(false)).finally(()=>{pendingAnswer.current=false;setBusy(false);});}
+    else {pendingAnswer.current=false;accept(result);}
   };
   return <main className="club-reading" data-ds="news"><h1>ニュース</h1>
     <p className="reading-muted">球界の動向と記者会見。回答待ち {news.filter(n => n.type === 'interview' && !n.answered).length}件</p>
@@ -41,7 +45,7 @@ export function NewsTab({
         <p className="reading-body">{selected.body}</p>
         {selected.type === 'interview' && (selected.answered ? <StateLabel>回答済み</StateLabel> : <>
           <h3>記者からの質問</h3><p>{selected.question}</p><p className="reading-muted">回答は球団人気・選手モラルに影響します。</p>
-          <div className="reading-choices">{selected.options?.map((opt, i) => <Button key={i} variant="secondary" disabled={answered.current.has(selected.id)} onClick={() => answer(opt)}>
+          <div className="reading-choices">{selected.options?.map((opt, i) => <Button key={i} variant="secondary" disabled={busy||answered.current.has(selected.id)} onClick={() => answer(opt)}>
             {opt.text}<small>人気 {opt.popMod >= 0 ? '+' : ''}{opt.popMod} ／ モラル {opt.moraleMod >= 0 ? '+' : ''}{opt.moraleMod}</small>
           </Button>)}</div>{error && <p role="alert">{error}</p>}
         </>)}

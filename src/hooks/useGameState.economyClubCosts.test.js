@@ -127,3 +127,29 @@ it('starts a real native initial season with failed CAS retry, cold read and sta
  expect(await run(()=>gs.commitStartAnnualSeasonRequest(request,session))).toMatchObject({ok:true,replayed:true});
  expect(storage.get(primary)).toBe(published);
 },60000);
+
+it('answers a real native interview via CAS, keeps failure/retry and cold replay effects once',async()=>{
+ const w=initialWorld(20261129),option={text:'次の試合へ',popMod:2,moraleMod:4};
+ w.news=[{id:'interview-native',type:'interview',headline:'試合後',options:[option]}];await setup(w);
+ const callback=gs.handleInterview,before=await loadGame(),root=storage.get(primary),write=localStorage.setItem;
+ localStorage.setItem=(k,v)=>{if(k===primary)throw Error('quota');write(k,v);};
+ expect(await run(()=>callback('interview-native',option))).toBe(false);expect(storage.get(primary)).toBe(root);expect(gs.news[0].answered).not.toBe(true);
+ localStorage.setItem=write;expect(await run(()=>callback('interview-native',option))).toBe(true);
+ const after=await loadGame(),team=after.teams.find(t=>t.id===w.myId),old=before.teams.find(t=>t.id===w.myId);
+ expect(after.news[0].answered).toBe(true);expect(team.popularity).toBe(Math.min(100,old.popularity+2));expect(team.players[0].morale).toBe(Math.min(100,(old.players[0].morale||60)+4));
+ expect(team.farm).toEqual(old.farm);const published=storage.get(primary);
+ expect(await run(()=>callback('interview-native',option))).toBe(false);expect(storage.get(primary)).toBe(published);
+ const {reduceAnnualInterview,annualInterviewRequest}=await import('../engine/annualInterview');
+ expect(reduceAnnualInterview(after,annualInterviewRequest(before,'interview-native',option))).toMatchObject({ok:true,replayed:true});
+ expect(reduceAnnualInterview(after,annualInterviewRequest(before,'interview-native',{...option,popMod:99}))).toMatchObject({ok:false});
+},60000);
+
+it('recovers an acknowledged interview publication and refuses a callback from a prior session',async()=>{
+ const w=initialWorld(20261129),option={text:'次の試合へ',popMod:2,moraleMod:4};w.news=[{id:'ack-interview',type:'interview',options:[option]}];await setup(w);
+ const callback=gs.handleInterview,read=localStorage.getItem;let interrupted=false;
+ localStorage.getItem=key=>{if(key===primary&&gs.contractEconomy?.revision===1&&!interrupted){interrupted=true;throw Error('ack');}return read(key);};
+ expect(await run(()=>callback('ack-interview',option))).toBe(false);localStorage.getItem=read;const root=storage.get(primary);
+ expect(await run(()=>gs.recoverEconomyCommand())).toMatchObject({ok:true});expect(storage.get(primary)).toBe(root);expect((await loadGame()).news[0].answered).toBe(true);
+ const cold=await loadGame();act(()=>gs.setScreen('title'));act(()=>expect(gs.hydrateSavedWorld(cold,{progressToken:gs.getProgressToken(),sessionToken:gs.getProgressSessionToken()})).toBe(true));
+ expect(await run(()=>callback('ack-interview',option))).toBe(false);expect(storage.get(primary)).toBe(root);
+},60000);
