@@ -1,0 +1,83 @@
+{
+  "baseline": "/workspace/baseball-main",
+  "seed": 20261129,
+  "node": "v24.22.3",
+  "realRecords": 1059,
+  "historyRecords": 2118,
+  "logicalWorldBytes": 10745823,
+  "scenarios": {
+    "liabilities": {
+      "samplesMs": [
+        [
+          34.23180700000012,
+          71.30007699999987,
+          48.28787399999965,
+          23.552582000000257,
+          37.48807999999917
+        ],
+        [
+          25.877560999999332,
+          10.52831900000092,
+          13.011253000000579,
+          19.240896999999677,
+          11.966607999998814
+        ]
+      ],
+      "medianMs": [
+        37.48807999999917,
+        13.011253000000579
+      ],
+      "callCounts": {
+        "/workspace/baseball-main": {
+          "viewsFor": 6,
+          "parseCalls": 52368,
+          "dateComputations": 52368,
+          "rowsFor": 12708
+        },
+        "/workspace/baseball-manager": {
+          "viewsFor": 6,
+          "parseCalls": 52368,
+          "rowsFor": 12708
+        }
+      }
+    },
+    "saveValidation": {
+      "samplesMs": [
+        [
+          295.97853100000066,
+          312.3628919999992,
+          217.41241699999955,
+          224.46370200000092,
+          225.85203899999942
+        ],
+        [
+          277.12068,
+          200.05716500000017,
+          211.1496070000012,
+          224.13200499999948,
+          203.7524259999991
+        ]
+      ],
+      "medianMs": [
+        225.85203899999942,
+        211.1496070000012
+      ],
+      "callCounts": {
+        "/workspace/baseball-main": {
+          "parseCalls": 109632,
+          "dateComputations": 109632,
+          "viewsFor": 48,
+          "rowsFor": 12708
+        },
+        "/workspace/baseball-manager": {
+          "parseCalls": 109632,
+          "dateComputations": 5853,
+          "viewsFor": 48,
+          "rowsFor": 12708
+        }
+      }
+    }
+  },
+  "maxRSSKiB": 915036,
+  "heapUsedBytes": 639055872
+}

@@ -1,6 +1,6 @@
 import { projectCoachTeams } from './coachPolicy';
 import { yieldToBrowser } from './yieldToBrowser';
-import { recordedSpringFinances, springFinanceProof } from './annualSpringEvidence';
+import { recordedSpringFinances, springFinanceProof, isNativeInitialSeason } from './annualSpringEvidence';
 import { rankLeague, standingsContext } from './standings';
 import { annualDraftProof } from './annualDraftEvidence';
 import { toAnnualState, fromAnnualState } from './contractEconomy';
@@ -252,8 +252,14 @@ export function reduceStartAnnualSeasonRequest(world,request) {
     const id=JSON.stringify([world.saveId,e.epoch,world.year,'annual-season-start']);
     const old=e.cycle.transitionReceipts.find(t=>t.id===id);
     if(old){if(old.goal!==r.goal||old.baseRevision!==r.baseRevision)fail('保存済みの開始操作が異なります。');return {ok:true,world,replayed:true};}
-    if(r.baseRevision!==e.revision || e.clock.phase!=='preseason' || e.cycle.stage!=='new-season' || world.offseasonPlan?.stage!=='new_season'
-      || !e.cycle.transitionReceipts.some(t=>t.kind===kind&&t.nextSeason===world.year))fail('保存済みの翌春画面で開始してください。');
+    const initial=isNativeInitialSeason(world,world.year) && e.cycle.transitionReceipts.length===0
+      && world.offseasonPlan===null && world.gameDay===1
+      && world.teams.every(t=>!t.wins&&!t.losses&&!t.draws&&!t.noContests)
+      && !Object.keys(world.gameResultsMap??{}).length && !Object.values(world.allTeamResultsMap??{}).some(rows=>Object.keys(rows).length)
+      && !world.seasonHistory?.championships?.length && !world.seasonHistory?.annualOffseasons?.length;
+    const spring=world.offseasonPlan?.stage==='new_season' && e.cycle.transitionReceipts.some(t=>t.kind===kind&&t.nextSeason===world.year);
+    if(r.baseRevision!==e.revision || e.clock.phase!=='preseason' || e.cycle.stage!=='new-season' || !initial&&!spring)
+      fail('保存済みの開幕前画面で開始してください。');
     const next={...world,offseasonPlan:null,teams:world.teams.map(t=>t.id===world.myId?{...t,ownerGoal:r.goal}:t),
       contractEconomy:{...e,revision:e.revision+1,cycle:{...e.cycle,transitionReceipts:[...e.cycle.transitionReceipts,
         {id,kind:'annual-season-start',season:world.year,baseRevision:e.revision,revision:e.revision+1,goal:r.goal}]}}};

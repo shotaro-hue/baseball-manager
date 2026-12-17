@@ -109,3 +109,21 @@ it('keeps the source and saved root on staff write failure and retries with one 
  localStorage.setItem=write;expect(await run(()=>gs.hireCoach({type:'defense'},{g:2}))).toMatchObject({ok:true});
  const cold=await loadGame();expect(cold.contractEconomy.staffContracts).toHaveLength(1);expect(cold.teams[1].coaches[0]).toMatchObject({type:'defense',salary:1200});
 },60000);
+
+it('starts a real native initial season with failed CAS retry, cold read and stale replay only once',async()=>{
+ await setup({...initialWorld(20261129,{preseason:true}),myId:0});
+ expect(await run(()=>gs.hireCoach({type:'batting'},{g:1}))).toMatchObject({ok:true});
+ const {springTransitionRequest}=await import('../engine/annualSpring');
+ const request={...springTransitionRequest(gs),goal:'cs'},session=gs.getProgressSessionToken();
+ const before=await loadGame(),root=storage.get(primary),write=localStorage.setItem;
+ localStorage.setItem=(k,v)=>{if(k===primary)throw Error('quota');write(k,v);};
+ expect(await run(()=>gs.commitStartAnnualSeasonRequest(request,session))).toMatchObject({ok:false});
+ expect(storage.get(primary)).toBe(root);expect(gs.contractEconomy.revision).toBe(before.contractEconomy.revision);
+ localStorage.setItem=write;
+ expect(await run(()=>gs.commitStartAnnualSeasonRequest(request,session))).toMatchObject({ok:true});
+ const cold=await loadGame();expect(cold.contractEconomy.staffContracts).toEqual(before.contractEconomy.staffContracts);
+ expect(cold.contractEconomy.cycle.transitionReceipts.filter(r=>r.kind==='annual-season-start')).toHaveLength(1);
+ const published=storage.get(primary);
+ expect(await run(()=>gs.commitStartAnnualSeasonRequest(request,session))).toMatchObject({ok:true,replayed:true});
+ expect(storage.get(primary)).toBe(published);
+},60000);
