@@ -32,7 +32,7 @@ CPU rawは `/workspace/phase1f/*.cpuprofile`、全ログ・ブラウザprofile/c
 
 `npm run dev -- --host 0.0.0.0 --port 5173` と `node scripts/validate-phase1f-browser.mjs /workspace/phase1f/browser`。Chromium156/Playwright1.64、1440px。内部annual検証入口で実名簿の新規球団選択/正式生成/初期career保存を確認。現在world論理7,487,943byte。画像 `/workspace/phase1f/browser/native-new-game.png` を目視確認。初年度の追加開幕入口は検証harnessのみ。
 
-`--resume` でブラウザprocessを閉じた全profileのcheckpointを別ディレクトリへ復元。DB5の全5store（career_logs/save_chunks/batted_ball_batches/batted_ball_aggregates/batted_ball_meta）とlocalStorage全保存世代の件数/hash一致をhydration前に検証し、正式load/hydrate後も契約/予算/所属/履歴/成績等の7hash一致を確認。初年度境界だけの結果であり、年度末/翌春/翌年試合後の復元成功とはしない。ユーザー向けportable完全バックアップの実装でもない。
+`--resume` でブラウザprocessを閉じた全profileのcheckpointを別ディレクトリへ復元。DB5の全5store（career_logs/save_chunks/batted_ball_batches/batted_ball_aggregates/batted_ball_meta）とlocalStorage全保存世代の件数/hash一致をhydration前に検証し、正式load/hydrate後も契約/予算/所属/履歴/成績等の7hash一致を確認。この初年度checkpointはsave_chunks6件・他4storeは空である。非空career/archiveを持つ年度末/翌春/翌年試合後の復元成功とはしない。ユーザー向けportable完全バックアップの実装でもない。
 
 年間受入用のGM方針をユーザーへ確認中。未回答の判断を代行しないため、ブラウザ年間通しはGM操作前で停止している。承認後の実行は `--resume --gm-policy-approved`。同flagは検証scriptの明示方針指定であり、ユーザー承認の代替ではない。年間進行scriptの後続操作は受入実行に合わせて補う。
 
@@ -48,7 +48,7 @@ Phase 2の正式な開始判定は保留。ブラウザ年間完走と年度境�
 - policy回帰2件は修正前RED→修正後GREEN。annualStaff/annualClubCostsと計25件成功。
 - 初年度開幕のRED（既存9成功＋新1失敗）→GREEN。関連41件成功（実名簿Hook7、春10、staff14、stadium9、calendar1）。policy2は別実行済み。
 - 既存Chromium390pxのコーチ採用→冷再開→解任/確定費保持は1件成功（40.5秒）。旧テストのassert/期限/retryは変更していない。
-- calendar/ledger/spending/renewal追加回帰181件成功（11ファイル）。必須CIと最終SHA独立レビュー: 進行中。未実施を成功としない。
+- calendar/ledger/spending/renewal追加回帰181件成功（11ファイル）。必須CIと最終SHA独立レビュー: 6674b7da09b4ce11a25fa1e6b58e95068f031419を再レビューし、確定P0〜P2残件なし。春10件も別コンテキストで成功。必須CIは確認中。未実施を成功としない。
 - 独立設計レビューは可変定義依存と不変v1 policyを確認。初年度接続はcold inspectorも含む出生年度/最初のreceiptの限定を助言し反映した。最終コードレビューとは別。
 
 独立コードレビュー（69deed54）は初年度gateがAS済みと欠損winsを受入れるP2を再現。AS完了/結果・boxscoreを拒否し、全球団の未消化判定に既存regularSeasonProgressのvalid/playedGamesを再利用した。新拒否回帰はRED→GREEN（春10件）。計装OFFの再現flagも追加し、過去raw数値は変更していない。
