@@ -37,3 +37,39 @@ it('rejects simultaneous historical salary/ability/expense changes and unknown p
     ...[null,0,2,'1'].map(version=>w=>{w.contractEconomy.engine.transactions.at(-1).clubInvestment.policyVersion=version;}),
   ]) {const w=oldSave();corrupt(w);expect(()=>validateEconomySave(w)).toThrow();}
 });
+it('preserves unversioned #581 purchases when a future issuer selects v2', async () => {
+  const { createServer } = await import('vite');
+  const server = await createServer({ root: process.cwd(), configFile: false,
+    server: { middlewareMode: true, hmr: false, watch: null },
+    plugins: [{ name: 'future-stadium-policy-test',
+      // SSR only: do not start a websocket listener in the unit worker.
+      configureServer(server) { server.ws.listen = () => {}; },
+      transform(code, id) {
+        if (!id.endsWith('/annualClubCosts.js')) return;
+        return code.replace('STADIUM_POLICY_VERSION = 1', 'STADIUM_POLICY_VERSION = 2')
+          .replace('  if (version !== 1 ||', '  if (version === 2) return [1,2,3][level];\n  if (version !== 1 ||');
+      } }] });
+  try {
+    const { validateEconomySave } = await server.ssrLoadModule('/src/engine/economyPersistence.js');
+    const { inspectStadiumInvestments, reduceStadiumInvestment, stadiumInvestmentRequest } = await server.ssrLoadModule('/src/engine/annualClubCosts.js');
+    const w = oldSave(), before = structuredClone(w);
+    expect(validateEconomySave(w)).toBe('annual');
+    const explicit = oldSave(); explicit.contractEconomy.engine.transactions.at(-1).clubInvestment.policyVersion = 1;
+    expect(validateEconomySave(explicit)).toBe('annual');
+    const { IDBFactory, IDBKeyRange } = await import('fake-indexeddb'); const storage = new Map();
+    vi.stubGlobal('indexedDB', new IDBFactory()); vi.stubGlobal('IDBKeyRange', IDBKeyRange);
+    vi.stubGlobal('localStorage', { getItem:k=>storage.get(k)??null, setItem:(k,v)=>storage.set(k,String(v)), removeItem:k=>storage.delete(k) });
+    const { saveGame, loadGame } = await server.ssrLoadModule('/src/engine/saveload.js');
+    expect((await saveGame(w)).ok).toBe(true); const cold = await loadGame();
+    expect(cold.contractEconomy).toEqual(before.contractEconomy);
+    const request = stadiumInvestmentRequest(cold), next = reduceStadiumInvestment(cold, request);
+    expect(next.ok, next.error).toBe(true);
+    expect(next.world.contractEconomy.engine.transactions.at(-1).clubInvestment).toMatchObject({policyVersion:2,amountManYen:[1,2,3][request.level]});
+    expect((await saveGame(next.world)).ok).toBe(true);
+    expect((await loadGame()).contractEconomy).toEqual(next.world.contractEconomy);
+    const altered = oldSave(), tx = altered.contractEconomy.engine.transactions.at(-1);
+    tx.clubInvestment.amountManYen = 1; altered.contractEconomy.engine.spending.oneOffCosts.find(c=>c.id===tx.id).amountManYen = 1;
+    expect(()=>inspectStadiumInvestments(altered)).toThrow();
+    expect(w).toEqual(before);
+  } finally { await server.close(); }
+});

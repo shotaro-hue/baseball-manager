@@ -38,7 +38,7 @@ export function inspectStadiumInvestments(world) {
       || ![r.season, r.season + 1].includes(p.budgetSeason)
       || t.id !== requestId(r) || t.signature !== stable(r)
       || !['club', 'legacy'].includes(p.priceBook)
-      || p.amountManYen !== purchaseCost(p.priceBook, r.level, p.policyVersion)
+      || p.amountManYen !== purchaseCost(p.priceBook, r.level, p.policyVersion === undefined ? 1 : p.policyVersion)
       || levels.has(r.teamId) && levels.get(r.teamId) !== r.level) fail('球場投資の確定履歴が一致しません。');
     const expense = e.engine.spending.oneOffCosts.filter(c => c.id === t.id);
     if (expense.length !== 1 || stable(expense[0]) !== stable(expenseFor(r, p.amountManYen, p.budgetSeason)))
