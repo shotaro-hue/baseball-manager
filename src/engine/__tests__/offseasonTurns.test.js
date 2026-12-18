@@ -71,3 +71,25 @@ it('validates an empty turn once without repeatedly rebuilding the full twelve-c
  try { const r=advanceOffseasonTurn(w,offseasonTurnRequest(w));expect(r.ok,r.error).toBe(true);expect(spy).toHaveBeenCalledTimes(1); }
  finally { spy.mockRestore(); }
 });
+
+it('keeps raw input independent and revalidates transported or same-revision ledgers on the next turn',()=>{
+ const source=winter(),saved=JSON.stringify(source),ledger=source.contractEconomy.engine.spending.ledger;
+ const next=step(source);
+ expect(JSON.stringify(source)).toBe(saved);expect(Object.isFrozen(ledger)).toBe(false);
+ expect(Object.isFrozen(ledger.records[0])).toBe(false);
+ const transported=structuredClone(next);
+ expect(validateEconomySave(transported)).toBe('annual');
+ for(const candidate of [transported,source]){
+  candidate.contractEconomy.engine.spending.ledger.records[0].effectiveDate='2026-02-30';
+  const before=JSON.stringify(candidate),result=advanceOffseasonTurn(candidate,offseasonTurnRequest(candidate));
+  expect(result.ok).toBe(false);expect(result.world).toBe(candidate);expect(JSON.stringify(candidate)).toBe(before);
+ }
+ // Refused sibling inputs cannot poison the earlier admitted immutable world.
+ expect(validateEconomySave(next)).toBe('annual');
+});
+it('returns the original world when a turn is refused after ledger isolation',()=>{
+ const source=winter(37),before=structuredClone(source);
+ const result=advanceOffseasonTurn(source,offseasonTurnRequest(source));
+ expect(result.ok).toBe(false);expect(result.world).toBe(source);expect(source).toEqual(before);
+ expect(Object.isFrozen(source.contractEconomy.engine.spending.ledger)).toBe(false);
+});
