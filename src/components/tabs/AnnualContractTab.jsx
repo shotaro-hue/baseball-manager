@@ -130,7 +130,7 @@ export function AnnualContractTab({ gs, os, focusRequest }) {
       {!cpuResult ? <Button disabled={blocked || Boolean(cpuIssue)} onClick={() => run(() => os.handleCpuContracts(), 'CPU球団の契約・市場供給を保存しました。')}>CPU球団の契約を整理する</Button>
         : <><p role="status">CPU球団の整理を保存済み：更改{cpuResult.rows.filter(r => r.outcome === 'renewed').length}人・継続{cpuResult.rows.filter(r => r.outcome === 'continuing').length}人・市場登録{cpuResult.rows.filter(r => !['renewed','continuing'].includes(r.outcome)).length}人</p>
           <details><summary>球団別の結果と理由</summary><ul>{cpuResult.rows.map(r => <li key={r.playerId}>{gs.teams.find(t => t.id === r.teamId)?.name ?? '球団'} / {r.name}：{{renewed:'更改',continuing:'継続',expiry:'契約満了',release:'自由契約','domestic-fa':'国内FA宣言','overseas-fa':'海外FA宣言'}[r.outcome]} · {r.reason}</li>)}</ul></details></>}
-      <p className="decision-note">翌春加入・年度切替には未接続です。自球団の未判断・回答待ちを含む工程全体の完了ではありません。</p>
+      <p className="decision-note">自球団の未判断と回答、FA補償、新人契約を確認して翌春へ進みます。</p>
     </section>}
     {busy && <p role="status">保存・反映を確認しています…</p>}
     {feedback && <p role="status" className="decision-receipt">{feedback}</p>}
