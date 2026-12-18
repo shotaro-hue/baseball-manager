@@ -1,6 +1,5 @@
-import { pname } from '../utils';
 import { economyRandomContext } from './economyRandom';
-import { coachTerms, isAnnualCoachContract, projectCoachTeams } from './coachPolicy';
+import { coachTerms, coachName, coachPolicyVersion, COACH_POLICY_VERSION, isAnnualCoachContract, projectCoachTeams } from './coachPolicy';
 import { requiresYearEndGrowth, yearEndGrowthId, hasSeasonPosting } from './annualYearEndGrowth';
 import { toAnnualState, projectAnnualWorld } from './contractEconomy';
 import { assessAnnualStaffChange, quoteAnnualSpendingPlan } from './annualSpending';
@@ -16,23 +15,23 @@ export function staffRequest(world, kind, { role, grade, sourceId = null }) {
   return { kind, saveId: world.saveId, epoch: world.contractEconomy?.epoch, baseRevision: world.contractEconomy?.revision,
     season: world.year, teamId: world.myId, role, grade, sourceId };
 }
-function normalize(r) {
+function normalize(r, version = COACH_POLICY_VERSION) {
   if (!r || stable(Object.keys(r).sort()) !== stable(fields) || !kinds.includes(r.kind)
     || !Number.isInteger(r.season) || r.season < 1 || r.season > 9999
     || !Number.isSafeInteger(r.baseRevision) || r.baseRevision < 0
     || (r.kind === 'hire-coach' ? r.sourceId !== null : typeof r.sourceId !== 'string' || !r.sourceId))
     fail('コーチ操作の種類・年度・入力を確認してください。');
-  coachTerms(r.role, r.grade); return { ...r };
+  coachTerms(r.role, r.grade, version); return { ...r };
 }
-function contractFor(world, r, phase, previous) {
-  const id = operationId(r), season = r.season + Number(phase === 'offseason'), terms = coachTerms(r.role,r.grade);
+function contractFor(world, r, phase, previous, version) {
+  const id = operationId(r), season = r.season + Number(phase === 'offseason'), terms = coachTerms(r.role,r.grade,version);
   const random = economyRandomContext(world.contractEconomy.randomRoot,
     { saveId:r.saveId,epoch:r.epoch,season:r.season,subjectId:r.teamId,operationId:id }, 'coach-name');
   return { id, kind:'specialist-coach', teamId:r.teamId, role:r.role, season, annualSalaryManYen:terms.annualSalaryManYen,
-    coachId:previous?.coachId ?? id, coach:{ ...terms.coach, name:previous?.coach.name ?? pname(random) },
+    coachId:previous?.coachId ?? id, coach:{ ...terms.coach, name:previous?.coach.name ?? coachName(random, version) },
     ...(previous ? { renewedFrom:previous.id } : {}) };
 }
-function change(world, contracts, r, phase) {
+function change(world, contracts, r, phase, version = COACH_POLICY_VERSION) {
   const target = r.season + Number(phase === 'offseason'), previous = contracts.find(c => c.id === r.sourceId);
   if (r.kind !== 'hire-coach' && (!previous || previous.teamId !== r.teamId || previous.role !== r.role
     || previous.coach.grade !== r.grade || previous.endedBy)) fail('コーチの元契約が変更されています。');
@@ -43,7 +42,7 @@ function change(world, contracts, r, phase) {
   if (r.kind === 'renew-coach' && previous.season !== target - 1) fail('直前年度のコーチ契約を選んでください。');
   if (contracts.some(c => c.teamId === r.teamId && c.season === target && c.role === r.role && !c.endedBy))
     fail('同じ職種のコーチはグレードを問わず1人だけ雇用できます。');
-  return [...contracts, contractFor(world,r,phase,previous)];
+  return [...contracts, contractFor(world,r,phase,previous,version)];
 }
 
 // Reconstruct native staff from immutable transaction proofs. No second live roster.
@@ -52,7 +51,7 @@ export function inspectAnnualStaff(world) {
   let priorRevision=-1;
   for (const [index,t] of e.engine.transactions.entries()) {
     if (t.clubStaff === undefined) continue;
-    const p=t.clubStaff, r=normalize(p.request);
+    const p=t.clubStaff, version=coachPolicyVersion(p.policyVersion), r=normalize(p.request, version);
     if (r.saveId!==world.saveId || r.epoch!==e.epoch || !world.teams.some(t=>t.id===r.teamId)
       || r.season>world.year || r.baseRevision>=e.revision || r.baseRevision<=priorRevision
       || !['preseason','offseason'].includes(p.phase) || t.id!==operationId(r) || t.signature!==stable(r))
@@ -64,7 +63,7 @@ export function inspectAnnualStaff(world) {
         postingMarketResults:(e.engine.postingMarketResults??[]).filter(p=>e.engine.transactions.slice(0,index).some(t=>t.id===p.id)),
         postingDepartures:(e.engine.postingDepartures??[]).filter(p=>e.engine.transactions.slice(0,index).some(t=>t.id===p.id))},r.season))
       fail('年度末成長より前に翌年度コーチを変更できません。');
-    const next=change(world,contracts,r,p.phase); contracts.splice(0,contracts.length,...next);
+    const next=change(world,contracts,r,p.phase,version); contracts.splice(0,contracts.length,...next);
     priorRevision=r.baseRevision;provenIds.add(t.id);
   }
   const actual=e.staffContracts.filter(isAnnualCoachContract);
@@ -99,7 +98,7 @@ export function reduceStaffRequest(world, request) {
     const spending={...state.spending,staffContracts}, q=assessAnnualStaffChange(state.spending,spending);
     if(!q.ok)fail('選手契約・留保を含む正式予算の残枠が不足しています。');
     const base={...world,contractEconomy:{...e,revision:e.revision+1,staffContracts}};
-    const next=projectAnnualWorld(base,{...state,spending,transactions:[...state.transactions,{id,signature:stable(r),clubStaff:{request:r,phase:e.clock.phase}}]});
+    const next=projectAnnualWorld(base,{...state,spending,transactions:[...state.transactions,{id,signature:stable(r),clubStaff:{request:r,phase:e.clock.phase,policyVersion:COACH_POLICY_VERSION}}]});
     toAnnualState(next);
     return {ok:true,world:next,replayed:false};
   }catch(error){return {ok:false,world,replayed:false,error:error.message};}

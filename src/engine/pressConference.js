@@ -99,3 +99,10 @@ export function pickQuestion(gameDay) {
   const idx = pressCycleIndex(gameDay) % PRESS_QUESTIONS.length;
   return PRESS_QUESTIONS[idx];
 }
+
+// Preserve the existing monthly-conference effects in both save modes.
+export function applyPressChoice(team, choice) {
+  const {popDelta,moraleDelta}=calcPressDelta(choice);
+  return {...team,popularity:Math.min(100,Math.max(0,(team.popularity??50)+popDelta)),
+    players:team.players.map(p=>({...p,morale:Math.min(100,Math.max(0,(p.morale??70)+moraleDelta))}))};
+}

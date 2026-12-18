@@ -1,0 +1,49 @@
+{
+  "scope": "Single Node/Vite calculation from the validated browser world; no save publication and no Node annual rerun. One sample per version; not a browser or iPhone time.",
+  "node": "v24.22.3",
+  "sourceBytes": 34830640,
+  "sourceSha256": "5451d26fdb6339a7c1d790b8b88b1c0e461131843405b165abde74794c0a6322",
+  "beforeHead": "92a6feff",
+  "afterHead": "78f6438e",
+  "beforeLedgerSha256": "ad4c3322f708ac827cbd3e9d2a9907cea29b6f52dec62a9b10962bd0183ba349",
+  "afterLedgerSha256": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+  "before": {
+    "variant": "before",
+    "computeMs": 247630.003555,
+    "sourceRevision": 142,
+    "pending": 95,
+    "resultRevision": 143,
+    "rows": 928,
+    "bytes": 44818627,
+    "sha256": "7f33cca1a34fc5b8c0ddaefeb1ae736729f7f5f6b8ca8b99b5e881c98691e1ca",
+    "memory": {
+      "rss": 618926080,
+      "heapTotal": 389566464,
+      "heapUsed": 248660136,
+      "external": 8907272,
+      "arrayBuffers": 212571
+    },
+    "maxRSSKiB": 822224
+  },
+  "after": {
+    "variant": "after",
+    "computeMs": 134725.305724,
+    "sourceRevision": 142,
+    "pending": 95,
+    "resultRevision": 143,
+    "rows": 928,
+    "bytes": 44818627,
+    "sha256": "7f33cca1a34fc5b8c0ddaefeb1ae736729f7f5f6b8ca8b99b5e881c98691e1ca",
+    "memory": {
+      "rss": 879665152,
+      "heapTotal": 654094336,
+      "heapUsed": 432425520,
+      "external": 8912643,
+      "arrayBuffers": 212571
+    },
+    "maxRSSKiB": 944420
+  },
+  "resultBytesIdentical": true,
+  "observedTimeReductionPercent": 45.594110653042584,
+  "memoryConclusion": "Peak RSS increased in this single comparison; no memory improvement established. GC/JIT effects not isolated."
+}

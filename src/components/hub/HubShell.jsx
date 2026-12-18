@@ -370,6 +370,10 @@ export default function HubShell({ state, flows, app }) {
               <PressConferenceModal
                 event={pressEvent}
                 onAnswer={handlePressAnswer}
+                persistImmediately={gs.contractEconomy?.mode==='annual'}
+                savePending={gs.contractEconomy?.mode==='annual' && gs.saveQueueState?.isSaving}
+                needsRecovery={gs.isEconomyRecoveryPending || gs.saveResult?.reason==='economy_adoption_required'}
+                onRecover={gs.recoverEconomyCommand}
               />
             )}
           </ErrorBoundary>

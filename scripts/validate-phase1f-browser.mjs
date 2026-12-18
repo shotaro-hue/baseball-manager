@@ -1,0 +1,344 @@
+// Opt-in browser integration acceptance. No state injection, simulated results,
+// altered money/ability, or bypass of Hook/Worker/CAS after native creation.
+// Run against `npm run dev -- --host 0.0.0.0 --port 5173`.
+import {chromium,expect} from '@playwright/test';
+import {mkdir,writeFile,readFile,cp} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+const out=resolve(process.argv[2]??'/workspace/phase1f/browser');await mkdir(out,{recursive:true});
+const base=process.env.PHASE1F_URL??'http://127.0.0.1:5173';
+const url=base+'/baseball-manager/e2e/fixtures/phase1d/index.html';
+const resume=process.argv.includes('--resume');
+let context,page;
+const report=resume?JSON.parse(await readFile(out+'/report.json','utf8')):{seed:20261129,policy:'awaiting explicit GM authorization',stages:[],pageErrors:[]};
+if(report.failure){report.failures??=[];report.failures.push(report.failure);delete report.failure;}
+report.attempts??=[];report.attempts.push({time:new Date().toISOString(),head:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),productDiffSha256:createHash('sha256').update(execFileSync('git',['diff','HEAD','--','src'])).digest('hex'),startStage:report.stages.length});
+async function launch(profile=report.activeProfile??out+'/profile'){
+ report.activeProfile=profile;
+ context=await chromium.launchPersistentContext(profile,{headless:true,viewport:{width:1440,height:1000}});page=await context.newPage();for(const other of context.pages())if(other!==page)await other.close();page.setDefaultTimeout(30000);
+ await page.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));
+ page.on('pageerror',e=>report.pageErrors.push(e.message));
+}
+const button=name=>page.getByRole('button',{name,exact:true});
+async function idle(){await expect.poll(()=>page.evaluate(async()=>{const q=(await import('/baseball-manager/src/engine/saveload.js')).getSaveQueueSnapshot();return !q.isSaving&&!q.hasQueuedSave;}),{timeout:120000}).toBe(true);}
+async function snapshot(label){
+ await idle();const data=await page.evaluate(async()=>{
+  const started=performance.now();const{loadGame,getLastLoadResult}=await import('/baseball-manager/src/engine/saveload.js');const w=await loadGame();if(!w)throw Error('no valid save');
+  const hash=async v=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v))))].map(n=>n.toString(16).padStart(2,'0')).join('');
+  const{readBattedBallReceipt}=await import('/baseball-manager/src/engine/battedBallReceipts.js');const archive=await readBattedBallReceipt(w.battedBallReceipt);
+  return {load:getLastLoadResult(),year:w.year,day:w.gameDay,revision:w.contractEconomy.revision,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,
+   loadAndObserveMs:performance.now()-started,logicalBytes:new TextEncoder().encode(JSON.stringify(w)).length,
+   hashes:await Promise.all([w.teams,w.contractEconomy,w.seasonHistory,w.scheduleArchive,w.farmCompetition,w.gameResultsMap,w.allTeamResultsMap,w.allTeamBoxScoresMap,w.news,w.faPool,w.faYears,w.battedBallReceipt,w.lastPressDay].map(hash)),
+   teams:w.teams.map(t=>({id:t.id,active:t.players.length,farm:t.farm.length,wins:t.wins,losses:t.losses,draws:t.draws??0,noContests:t.noContests??0,budget:t.budget,stadium:t.stadiumLevel??0,coaches:t.coaches})),
+   archive:{status:archive.status,recordCount:archive.recordCount},staff:w.contractEconomy.staffContracts,
+   results:Object.entries(w.gameResultsMap??{}).map(([day,r])=>({day,log:r.log?.length,outcome:r.outcome})),
+   plan:w.offseasonPlan?.stage,allStar:!!w.allStarDone,decisions:w.contractEconomy.decisions.map(d=>({kind:d.kind,status:d.status})),
+   retirements:w.contractEconomy.engine.transactions.filter(t=>t.yearEndRetirements).length,growth:w.contractEconomy.engine.transactions.filter(t=>t.yearEndGrowth).length};
+ });
+ report.stages.push({label,observedAt:new Date().toISOString(),...data});await writeFile(out+'/report.json',JSON.stringify(report,null,2));console.log(label,JSON.stringify({year:data.year,day:data.day,revision:data.revision,phase:data.phase,turn:data.turn,bytes:data.logicalBytes}));return data;
+}
+async function capture(label){await page.screenshot({path:out+'/'+label+'.png',fullPage:true});}
+async function current(){return page.evaluate(async()=>{const w=await(await import('/baseball-manager/src/engine/saveload.js')).loadGame();return {year:w.year,day:w.gameDay,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,lastPressDay:w.lastPressDay??0,pressEvent:!!w.pressEvent,plan:w.offseasonPlan?.stage,playoffDone:!!w.offseasonPlan?.playoff?.champion};});}
+async function press(){
+ const state=await current(),dialog=page.getByRole('dialog',{name:'記者会見',exact:true});
+ if(state.pressEvent||(state.phase==='season'&&state.day>1&&state.day<=143&&state.day-state.lastPressDay>=15))await expect(dialog).toBeVisible({timeout:120000});
+ if(!await dialog.isVisible())return;
+ const choose=async()=>{const preferred=dialog.getByRole('button',{name:/冷静分析|バランス/});await(await preferred.count()?preferred:dialog.getByRole('button').first()).click();};
+ await choose();const confirm=dialog.getByRole('button',{name:'回答する',exact:true});await expect(confirm).toBeEnabled({timeout:120000});
+ if(!report.pressFault){
+  const before=await snapshot('press-fault-before'),root=await page.evaluate(()=>localStorage.getItem('baseball_manager_v1'));
+  await page.evaluate(()=>{window.__pressWrite=Storage.prototype.setItem;window.__pressWriteThrows=0;Storage.prototype.setItem=function(k,v){if(k==='baseball_manager_v1'){window.__pressWriteThrows++;throw new DOMException('test quota','QuotaExceededError');}return window.__pressWrite.call(this,k,v);};});
+  await confirm.click();await expect(dialog.getByRole('alert')).toContainText('保存できませんでした',{timeout:120000});await expect(confirm).toBeEnabled({timeout:120000});
+  await page.evaluate(()=>{Storage.prototype.setItem=window.__pressWrite;});const primaryWriteThrows=await page.evaluate(()=>window.__pressWriteThrows);expect(primaryWriteThrows).toBeGreaterThan(0);const after=await snapshot('press-fault-retained');expect(after.hashes).toEqual(before.hashes);expect(await page.evaluate(()=>localStorage.getItem('baseball_manager_v1'))).toBe(root);
+  for(const width of [360,390,1440]){await page.setViewportSize({width,height:844});await capture('press-failed-'+width);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);}
+  report.pressFault={primaryWriteThrows,year:before.year,day:before.day,revision:before.revision,rootRetained:true,hashesRetained:true};await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+  if(process.argv.includes('--stop-after-press-fault')){await context.close();console.log('Paused after verified press write failure; saved world retained.');process.exit(0);}
+  await choose();
+ }
+ await confirm.click();await expect.poll(()=>page.evaluate(()=>{const d=document.querySelector('[role=dialog][aria-label=記者会見]');return !d?'done':d.querySelector('[role=alert]')?'failed':'waiting';}),{timeout:120000}).not.toBe('waiting');
+ if(await dialog.isVisible())throw Error('Press save refused: '+JSON.stringify(await page.evaluate(()=>window.__phase1dSaveState)));
+ if(await button('保存').isVisible()){await button('保存').click();await idle();}
+}
+
+async function interviews(){
+ const pending=page.getByRole('button',{name:/^インタビュー回答待ち/});
+ if(!await pending.isVisible())return;
+ await pending.click();await button('回答待ち').click();
+ while(await page.locator('.reading-list .reading-row').count()){
+  await page.locator('.reading-list .reading-row').first().click();await page.locator('.reading-choices button').first().click();
+  await expect(page.locator('.reading-choices')).toBeHidden({timeout:120000});
+ }
+ await page.getByRole('complementary',{name:'監督メニュー'}).getByRole('button',{name:'ホーム',exact:true}).click();
+ await button('保存').click();await idle();
+}
+async function waitForHub(){
+ // This new manual observer covers validated cold loading of the measured
+ // 44.8 MB world; report an actual hydration error immediately. CI is unchanged.
+ let outcome;await expect.poll(async()=>{if(await page.locator('.topbar').isVisible())return outcome='ready';if(await page.locator('body > #root > p[role=alert]').isVisible())return outcome='failed';return outcome='loading';},{timeout:120000}).not.toBe('loading');
+ if(outcome!=='ready')throw Error('Cold hydration failed: '+await page.locator('body').innerText());
+}
+async function hub(){if(await button('ホームに戻る').isVisible())await button('ホームに戻る').click();if(await button('ホームへ戻る').isVisible())await button('ホームへ戻る').click();await waitForHub();await press();await interviews();}
+async function cold(label){const before=await snapshot(label+'-before');await context.close();await launch();await page.goto(url);await waitForHub();const after=await snapshot(label+'-cold');expect(after.hashes).toEqual(before.hashes);await hub();return after;}
+async function storageProof(){return page.evaluate(async()=>{
+ const hash=async v=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v,(_,x)=>x instanceof ArrayBuffer?{buffer:[...new Uint8Array(x)]}:ArrayBuffer.isView(x)?{view:x.constructor.name,bytes:[...new Uint8Array(x.buffer,x.byteOffset,x.byteLength)]}:x))))].map(n=>n.toString(16).padStart(2,'0')).join('');
+ const req=indexedDB.open('baseball_manager_storage');const db=await new Promise((r,j)=>{req.onsuccess=()=>r(req.result);req.onerror=()=>j(req.error);});
+ const stores={};for(const name of db.objectStoreNames){const tx=db.transaction(name,'readonly'),st=tx.objectStore(name),k=st.getAllKeys(),v=st.getAll();await new Promise((r,j)=>{tx.oncomplete=r;tx.onerror=()=>j(tx.error);});stores[name]={count:k.result.length,hash:await hash([k.result,v.result]),logicalBytes:new TextEncoder().encode(JSON.stringify(v.result)).length};}
+ db.close();return {version:db.version,stores,localStorage:await hash(Object.entries(localStorage).sort())};
+});}
+async function restoreCheckpoint(label){
+ const before=await snapshot(label+'-source');await context.close();
+ // Inspect the quiescent source profile without mounting the app or lease writers.
+ await launch();await page.route('**/phase1f-empty',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Storage transport verification</title>'}));await page.goto(base+'/phase1f-empty');const proof=await storageProof();await context.close();
+ const backup=out+'/checkpoint-'+label;await cp(report.activeProfile,backup,{recursive:true});
+ const target=out+'/restored-'+label;await cp(backup,target,{recursive:true});await launch(target);
+ // Title does not hydrate/publish the annual world. Compare all five stores and
+ // localStorage generations first, then resume via the validated internal UI.
+ await page.route('**/phase1f-empty',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Storage transport verification</title>'}));
+ await page.goto(base+'/phase1f-empty');const restored=await storageProof();expect(restored).toEqual(proof);
+ await page.goto(url);await waitForHub();const after=await snapshot(label+'-restored');expect(after.hashes).toEqual(before.hashes);await hub();
+ report.restores??=[];report.restores.push({label,backup,target,proof});await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+}
+async function roster(){await page.getByRole('complementary',{name:'監督メニュー'}).getByRole('button',{name:/^編成/}).click();}
+async function home(){await page.getByRole('complementary',{name:'監督メニュー'}).getByRole('button',{name:'ホーム',exact:true}).click();await press();await interviews();}
+async function configureRoster(){await roster();const settings=page.locator('.roster-full-settings');await settings.locator('summary').click();await settings.getByRole('button',{name:'🔄 一括自動編成を確認',exact:true}).click();await settings.getByRole('button',{name:/プランを一括反映/}).click();await button('保存').click();await idle();await home();}
+async function coach(renew=false){await roster();const panel=page.getByRole('region',{name:'正式コーチ契約',exact:true});if(renew)await panel.getByRole('button',{name:/更新内容を確認/}).click();else{await panel.locator('summary').filter({hasText:'コーチを雇う'}).click();await panel.locator('.card2').filter({hasText:'打撃コーチ Lv1'}).getByRole('button',{name:'採用内容を確認',exact:true}).click();}
+ await panel.getByRole('button',{name:'この内容でコーチ契約を確定',exact:true}).click();await expect(panel).toContainText('コーチ契約を保存しました',{timeout:120000});await idle();await home();}
+async function playBatch(count){const details=page.locator('details.calm-batch');await details.locator('summary').click();await details.getByLabel('まとめて進める試合数').selectOption(String(count));await details.getByRole('checkbox',{name:'フル自動編成',exact:true}).first().uncheck();await details.getByRole('button',{name:'まとめてシム',exact:true}).click();await expect(button('ホームへ戻る')).toBeVisible({timeout:120000});await hub();}
+async function playSingle(label){
+ await home();await page.locator('.desktop-dashboard').getByRole('button',{name:'試合へ進む',exact:true}).click();
+ await page.getByRole('button',{name:/オートシムモード/}).click();await expect(button('ホームに戻る')).toBeVisible({timeout:120000});
+ await capture(label);await hub();const after=await snapshot(label);expect(after.results.at(-1).log).toBeGreaterThan(0);return after;
+}
+async function regularSeason(){
+ let w=await current();
+ if(w.year!==2026||w.day>=144)return;
+ if(w.day===1)await playSingle('first-regular-game');
+ while((w=await current()).day<144){
+  await home();const details=page.locator('details.calm-batch');if(!await details.evaluate(el=>el.open))await details.locator('summary').click();
+  const select=details.getByLabel('まとめて進める試合数');const choices=await select.locator('option').evaluateAll(xs=>xs.map(x=>Number(x.value)).filter(Number.isFinite));
+  const count=Math.max(...choices.filter(n=>n<=25));expect(count).toBeGreaterThan(0);
+  await select.selectOption(String(count));await details.getByRole('checkbox',{name:'フル自動編成',exact:true}).first().uncheck();
+  console.log('regular request',w.day,count);await details.getByRole('button',{name:'まとめてシム',exact:true}).click();
+  await expect(button('ホームへ戻る')).toBeVisible({timeout:120000});
+  if(await button('オールスター結果を見る').isVisible()){await button('オールスター結果を見る').click();await capture('all-star');await page.reload();await hub();}
+  else await hub();
+  const after=await snapshot('regular-'+(await current()).day);expect(after.day).toBeGreaterThan(w.day);
+ }
+ const end=await snapshot('regular-complete');expect(end.teams.every(t=>t.wins+t.losses+t.draws+t.noContests===143)).toBe(true);
+ await capture('regular-complete');
+}
+async function postseason(){
+ let w=await current();if(w.year!==2026||w.phase==='offseason')return;
+ if(!w.playoffDone){
+  await button('ポストシーズンに戻る').click();
+  await button('次の1試合を進める').first().click();await expect(page.getByRole('status').filter({hasText:'正式保存済み'})).toBeVisible({timeout:120000});await snapshot('postseason-first');
+  await context.close();await launch();await page.goto(url);await hub();await button('ポストシーズンに戻る').click();
+  await button('残り全試合をまとめてシム').click();await expect(button('引退・シーズン終了後の手続きへ')).toBeEnabled({timeout:120000});
+ }
+ if(!report.stages.some(s=>s.label==='postseason-complete')){await capture('postseason-complete');await snapshot('postseason-complete');}
+ if(!report.restores?.some(r=>r.label==='year-end'))await restoreCheckpoint('year-end');
+ if(await button('シーズン終了後の手続きに戻る').isVisible())await button('シーズン終了後の手続きに戻る').click();
+ else {await button('ポストシーズンに戻る').click();await button('引退・シーズン終了後の手続きへ').click();}
+ await button('閉幕と翌年度予算を保存してオフを開始').click();
+ await expect(button('期末の引退判断を確認する')).toBeVisible({timeout:120000});await snapshot('offseason-open');
+}
+async function contracts(){await page.getByRole('complementary',{name:'監督メニュー'}).getByRole('button',{name:/^経営/}).click();await page.getByRole('navigation',{name:'経営メニュー'}).getByRole('button',{name:'契約',exact:true}).click();await expect(page.getByRole('heading',{name:'契約更改',exact:true})).toBeVisible();}
+async function selectExpiry(){
+ await contracts();
+ if(!report.expirySelection){
+  report.expirySelection=await page.evaluate(async()=>{
+   const w=await(await import('/baseball-manager/src/engine/saveload.js')).loadGame();
+   const{contractEmploymentAt}=await import('/baseball-manager/src/engine/contractLedger.js');
+   const ledger=w.contractEconomy.engine.spending.ledger,current=contractEmploymentAt(ledger,`${w.year}-11-30`),future=new Set(contractEmploymentAt(ledger,`${w.year+1}-02-01`).map(e=>e.contract.playerId));
+   const candidates=w.teams.find(t=>t.id===w.myId).farm.filter(p=>!p.isPitcher&&Number.isFinite(p.potential)&&!future.has(p.id)&&!w.contractEconomy.decisions.some(d=>d.playerId===p.id&&d.status==='pending')&&current.some(e=>e.teamId===w.myId&&e.contract.playerId===p.id&&e.contract.endSeason===w.year));
+   candidates.sort((a,b)=>a.potential-b.potential||a.salary-b.salary||String(a.id).localeCompare(String(b.id)));
+   const p=candidates[0];if(!p)throw Error('No eligible unoffered farm batter for the explicit non-renewal decision');
+   return {id:p.id,name:p.name,contractId:p.contractId,potential:p.potential,salary:p.salary,pos:p.pos};
+  });await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+ }
+ const p=report.expirySelection;console.log('explicit non-renewal selection',JSON.stringify(p));
+ await button(p.name+'の契約を確認').click();return p;
+}
+async function expiryPreview(label,missing=false){
+ await selectExpiry();
+ for(const width of [360,390,1440]){
+  await page.setViewportSize({width,height:width===360?800:width===1440?900:844});
+  if(missing)expect(await button('契約満了を確認する').count()).toBe(0);else await expect(button('契約満了を確認する')).toBeEnabled();
+  await capture(label+'-'+width);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ }
+}
+async function explicitExpiry(){
+ if(report.expiry)return;
+ const p=await selectExpiry();await expiryPreview('expiry-after');
+ const before=await snapshot('expiry-before'),roots=await page.evaluate(()=>['baseball_manager_v1','baseball_manager_v1_bk1','baseball_manager_v1_bk2'].map(k=>localStorage.getItem(k)));
+ await button('契約満了を確認する').click();const dialog=page.getByRole('region',{name:'契約満了の最終確認',exact:true}),confirm=dialog.getByRole('button',{name:'契約満了を確定・保存する',exact:true});
+ await page.evaluate(()=>{window.__expiryWrite=Storage.prototype.setItem;window.__expiryWriteThrows=0;Storage.prototype.setItem=function(k,v){if(k==='baseball_manager_v1'){window.__expiryWriteThrows++;throw new DOMException('test quota','QuotaExceededError');}return window.__expiryWrite.call(this,k,v);};});
+ await confirm.dblclick();await expect(dialog.getByRole('alert')).toContainText('保存できませんでした',{timeout:120000});await expect(confirm).toBeEnabled({timeout:120000});
+ await page.evaluate(()=>{Storage.prototype.setItem=window.__expiryWrite;});
+ const primaryWriteThrows=await page.evaluate(()=>window.__expiryWriteThrows);expect(primaryWriteThrows).toBeGreaterThan(0);const retained=await snapshot('expiry-write-failed');expect(retained.hashes).toEqual(before.hashes);expect(await page.evaluate(()=>['baseball_manager_v1','baseball_manager_v1_bk1','baseball_manager_v1_bk2'].map(k=>localStorage.getItem(k)))).toEqual(roots);
+ for(const width of [360,390,1440]){await page.setViewportSize({width,height:width===360?800:width===1440?900:844});await capture('expiry-failed-'+width);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);}
+ // Fail the adoption readback after publication, before the UI world changes.
+ await page.evaluate(()=>{window.__expiryRead=Storage.prototype.getItem;window.__expiryAckFailed=false;Storage.prototype.getItem=function(k){if(k==='baseball_manager_v1'&&!window.__expiryAckFailed&&new Error().stack.includes('adoptPublishedEconomy')){window.__expiryAckFailed=true;throw Error('test adoption readback');}return window.__expiryRead.call(this,k);};});
+ await confirm.click();const recover=dialog.getByRole('button',{name:'保存済みの契約操作を復旧する',exact:true});await expect(recover).toBeEnabled({timeout:120000});
+ expect(await page.evaluate(()=>window.__expiryAckFailed)).toBe(true);await page.evaluate(()=>{Storage.prototype.getItem=window.__expiryRead;});
+ const published=await page.evaluate(()=>localStorage.getItem('baseball_manager_v1'));await capture('expiry-recovery');await recover.click();await expect(dialog).toBeHidden({timeout:120000});expect(await page.evaluate(()=>localStorage.getItem('baseball_manager_v1'))).toBe(published);
+ const after=await snapshot('expiry-saved');expect(after.revision).toBe(before.revision+1);
+ const moved=await page.evaluate(async id=>{const w=await(await import('/baseball-manager/src/engine/saveload.js')).loadGame();return {pool:w.faPool.filter(p=>p.id===id).length,owned:w.teams.flatMap(t=>[...t.players,...t.farm]).filter(p=>p.id===id).length};},p.id);expect(moved).toEqual({pool:1,owned:0});
+ await cold('expiry');report.expiry={...p,beforeRevision:before.revision,revision:after.revision,primaryWriteThrows,quotaFault:true,ackFault:true,rootRetainedOnFailure:true,rootRetainedOnRecovery:true};await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+ await contracts();
+}
+async function offseason(){
+ let w=await current();if(w.year!==2026||w.phase!=='offseason')return;
+ if(!await page.locator('main.offseason-review').isVisible())await contracts();
+ const growthLink=button('年度末成長の保存へ');
+ if(await growthLink.isVisible())await growthLink.click();
+ if(await page.locator('main.offseason-review').isVisible()){
+  if(await button('期末の引退判断を確認する').isVisible()){
+   const accepts=button('引退を受け入れる');for(let i=0;i<await accepts.count();i++)await accepts.nth(i).click();
+   await button('期末の引退判断を確認する').click();await button('引退判断を保存する').click();
+   await expect(button('年度末成長・要求年俸を確認する')).toBeEnabled({timeout:120000});await snapshot('retirements');
+  }
+  if(await button('年度末成長・要求年俸を確認する').isVisible()){
+   await button('年度末成長・要求年俸を確認する').click();await button('成長・要求年俸を保存する').click();
+   await expect(button('引退予約を確定して希望を確認する')).toBeEnabled({timeout:120000});await snapshot('growth');
+  }
+  if(await button('引退予約を確定して希望を確認する').isVisible()){
+   await button('引退予約を確定して希望を確認する').click();await button('予約と希望確認を保存する').click();
+   await expect(button('受信箱へ')).toBeEnabled({timeout:120000});await snapshot('posting-prepared');
+  }
+  await button('受信箱へ').click();await expect(page.getByRole('heading',{name:'受信箱',exact:true})).toBeVisible();
+  await button('要対応').click();
+  const requests=page.locator('.reading-row').filter({hasText:'ポスティング申請'});
+  while(await requests.count()){
+   await requests.first().click();await button('拒否内容を確認する').click();await button('拒否を確定する').click();
+   await expect(button('拒否を確定する')).toBeHidden({timeout:120000});await idle();
+  }
+  await contracts();
+ }
+ await explicitExpiry();
+ // Read the same saved growth/demand projection the official renewal reducer
+ // uses, then enter each salary through the ordinary UI. No values are written.
+ const offers=await page.evaluate(async()=>{
+  const w=await(await import('/baseball-manager/src/engine/saveload.js')).loadGame();
+  const {contractEmploymentAt}=await import('/baseball-manager/src/engine/contractLedger.js');
+  const{calcPlayerDemand}=await import('/baseball-manager/src/engine/contract.js');const{savedYearEndSalary}=await import('/baseball-manager/src/engine/annualYearEndGrowth.js');
+  const team=w.teams.find(t=>t.id===w.myId),ledger=w.contractEconomy.engine.spending.ledger;
+  const current=contractEmploymentAt(ledger,`${w.year}-11-30`),future=new Set(contractEmploymentAt(ledger,`${w.year+1}-02-01`).map(e=>e.contract.playerId));
+  return [...team.players,...team.farm].filter(p=>!future.has(p.id)&&current.some(e=>e.contract.playerId===p.id&&e.contract.endSeason===w.year)&&!w.contractEconomy.decisions.some(d=>d.playerId===p.id&&d.status==='pending')).map(p=>({id:p.id,name:p.name,salary:calcPlayerDemand(p,{year:w.year,team,teams:w.teams,awards:w.seasonHistory?.awards?.find(a=>a.year===w.year),championship:w.seasonHistory?.championships?.find(a=>a.year===w.year)},savedYearEndSalary(w,p.id)).demandSalary}));
+ });
+ for(const p of offers){
+  console.log('human renewal',p.name,p.salary);
+  await button(p.name+'の契約を確認').click();await page.getByLabel('提示年俸（万円）',{exact:true}).fill(String(p.salary));await page.getByLabel('契約年数',{exact:true}).selectOption('1');
+  await button('提示条件を確認する').click();await button('この条件で提示する').click();
+  await expect(page.getByRole('dialog')).toBeHidden({timeout:120000});await expect(button('← 選手一覧に戻る')).toBeEnabled({timeout:120000});await button('← 選手一覧に戻る').click();
+  await snapshot('renewal-offer-'+p.id);
+ }
+ const cpu=button('CPU球団の契約を整理する');
+ if(await cpu.isVisible()){
+  await expect(cpu).toBeEnabled();const started=Date.now();await cpu.click();
+  // This observational deadline covers the measured 247s baseline operation;
+  // it is not a performance acceptance target or a change to any CI deadline.
+  let outcome;await expect.poll(async()=>{if(await page.getByText('CPU球団の整理を保存済み：',{exact:false}).isVisible())return outcome='saved';if(await page.locator('.decision-error[role=alert]').first().isVisible())return outcome='failed';return outcome='waiting';},{timeout:600000}).not.toBe('waiting');
+  if(outcome!=='saved')throw Error('CPU contract operation failed: '+await page.locator('.decision-error[role=alert]').first().innerText());
+  report.cpuContractsWallMs=Date.now()-started;await snapshot('cpu-contracts');
+ }
+ while((w=await current()).turn<37){
+  const advance=button('オフシーズンを1ターン進める');await expect(advance).toBeEnabled({timeout:120000});const started=Date.now();console.log('market turn requested',w.turn+1);
+  // The existing synchronous market calculation also blocks the click ack.
+  // Observe its result rather than interpreting the automation's 30s click
+  // default as an application failure. No CI/test deadline is changed.
+  await advance.click({timeout:600000});
+  let outcome;await expect.poll(async()=>{if(await page.getByText('オフ第'+(w.turn+1)+'ターン',{exact:true}).isVisible())return outcome='advanced';if(await page.locator('.decision-error[role=alert]').first().isVisible())return outcome='failed';return outcome='waiting';},{timeout:600000}).not.toBe('waiting');
+  if(outcome!=='advanced')throw Error('Market turn failed: '+await page.locator('.decision-error[role=alert]').first().innerText());
+  if(w.turn+1<37)await expect(advance).toBeEnabled({timeout:120000});else await expect(advance).toBeDisabled();report.marketTurns??=[];report.marketTurns.push({turn:w.turn+1,wallMs:Date.now()-started});await snapshot('market-turn-'+(w.turn+1));
+ }
+ const panel=page.getByRole('region',{name:'FA補償',exact:true});
+ while(await panel.getByRole('button',{name:'金銭補償を確認する',exact:true}).count()){
+  await panel.getByRole('button',{name:'金銭補償を確認する',exact:true}).first().click();await button('この内容で確定・保存する').click();await expect(button('この内容で確定・保存する')).toBeHidden({timeout:120000});
+ }
+ const cpuComp=panel.getByRole('button',{name:'補償工程を進める（CPU判断・精算）',exact:true});
+ if(await cpuComp.isVisible()){await cpuComp.click();await expect(panel.getByText('未精算の補償はありません',{exact:false})).toBeVisible({timeout:120000});}
+ await snapshot('market-complete');await capture('market-complete');
+}
+async function draftAndSpring(){
+ let w=await current();if(w.year!==2026||w.phase!=='offseason')return;
+ await contracts();const prepare=button('同年度の新人候補を準備する');
+ if(await prepare.isVisible()){await prepare.click();await expect(button('新人候補・ドラフトを確認する')).toBeEnabled({timeout:120000});await snapshot('draft-prepared');}
+ await button('新人候補・ドラフトを確認する').click();
+ const rookiePanel=page.getByRole('region',{name:'翌年度の新人契約',exact:true});
+ await expect.poll(async()=>await rookiePanel.isVisible()||await button('正式ドラフトを開始する').isVisible()||await button('残りの指名を自動操作する').isVisible()||await button('新人契約・結果を確認する').isVisible(),{timeout:120000}).toBe(true);
+ // A completed saved conference opens review directly; it must not be started
+ // or auto-picked again. Fresh play waits for the actual conference controls.
+ if(!await rookiePanel.isVisible()){
+  if(await button('正式ドラフトを開始する').isVisible()){await button('正式ドラフトを開始する').click();await expect(button('残りの指名を自動操作する')).toBeEnabled({timeout:120000});}
+  if(await button('残りの指名を自動操作する').isVisible()){
+   await button('残りの指名を自動操作する').click();await expect(button('新人契約・結果を確認する')).toBeEnabled({timeout:120000});await snapshot('draft-complete');
+  }
+  await button('新人契約・結果を確認する').click();
+ }
+ await expect(rookiePanel).toBeVisible({timeout:120000});
+ const reserve=page.getByRole('button',{name:/の留保条件を確認$/});
+ while(await reserve.count()){
+  const name=await reserve.first().innerText();console.log('rookie',name);await reserve.first().click();
+  await expect(button('この条件を留保する')).toBeEnabled({timeout:120000});await button('この条件を留保する').click();
+  await expect(button('この条件を留保する')).toBeHidden({timeout:120000});await snapshot('rookie-'+name);
+ }
+ const cpu=button('CPU新人の契約を処理する');if(await cpu.isVisible()){await cpu.click();await expect(cpu).toBeHidden({timeout:120000});await snapshot('cpu-rookies');}
+ await expect(button('新人判断の完了を保存する')).toBeEnabled({timeout:120000});await button('新人判断の完了を保存する').click();await expect(page.getByText('新人判断完了・翌春へ進めます（未完了の契約等があれば下に表示します）',{exact:true})).toBeVisible({timeout:120000});await snapshot('ready-for-spring');
+ await capture('ready-for-spring');
+ await button('翌春への進行を確認する').click();
+ const springConfirm=button('2027年度への進行を確定する');
+ if(!report.springWriteFault){
+  const before=await snapshot('spring-write-before');const roots=()=>page.evaluate(()=>['baseball_manager_v1','baseball_manager_v1_bk1','baseball_manager_v1_bk2'].map(k=>localStorage.getItem(k)));const originalRoots=await roots();
+  await page.evaluate(()=>{window.__springWrite=Storage.prototype.setItem;window.__springWriteThrows=0;Storage.prototype.setItem=function(k,v){if(k==='baseball_manager_v1'){window.__springWriteThrows++;throw new DOMException('test quota','QuotaExceededError');}return window.__springWrite.call(this,k,v);};});
+  try{await springConfirm.click({timeout:600000});await expect(page.locator('.decision-error[role=alert]')).toBeVisible({timeout:120000});await expect(springConfirm).toBeEnabled({timeout:120000});}
+  finally{await page.evaluate(()=>{Storage.prototype.setItem=window.__springWrite;});}
+  const primaryWriteThrows=await page.evaluate(()=>window.__springWriteThrows);expect(primaryWriteThrows).toBeGreaterThan(0);const retained=await snapshot('spring-write-retained');expect(retained.hashes).toEqual(before.hashes);expect(await roots()).toEqual(originalRoots);expect(retained.year).toBe(2026);
+  await capture('spring-write-failed');report.springWriteFault={primaryWriteThrows,revision:before.revision,rootGenerationsRetained:true,hashesRetained:true};await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+ }
+ await springConfirm.click({timeout:600000});
+ await expect(button('⚾ 開幕！')).toBeEnabled({timeout:120000});await snapshot('spring');await capture('spring');
+ await restoreCheckpoint('spring');
+}
+async function openNextSeason(){
+ const state=await page.evaluate(async()=>{const w=await(await import('/baseball-manager/src/engine/saveload.js')).loadGame();return {year:w.year,started:w.contractEconomy.cycle.transitionReceipts.some(r=>r.kind==='annual-season-start'&&r.season===w.year),coach:w.contractEconomy.staffContracts.some(c=>c.teamId===w.myId&&c.kind==='specialist-coach'&&c.role==='batting'&&c.season===w.year&&!c.endedBy)};});
+ if(state.year!==2027||state.started)return;
+ // Resume a saved spring through the same formal screens, never straight to
+ // a game. Already committed staff renewal must not be issued a second time.
+ if(!report.restores?.some(r=>r.label==='spring'))await restoreCheckpoint('spring');
+ if(!state.coach)await coach(true);
+ if(!report.stages.some(s=>s.label==='spring-management')){await configureRoster();await snapshot('spring-management');}
+ await button('開幕前の確認へ').click();await expect(button('⚾ 開幕！')).toBeEnabled({timeout:120000});await button('⚾ 開幕！').click();await hub();await snapshot('next-season-start');
+}
+async function nextSeason(){
+ let w=await current();if(w.year!==2027)return;
+ if(w.day===1)await playSingle('next-year-first-game');
+ if(!report.restores?.some(r=>r.label==='next-year-first-game'))await restoreCheckpoint('next-year-first-game');
+ if((await current()).day===2){await playSingle('next-year-second-game');await snapshot('completed');await capture('completed');}
+}
+try{
+ await launch();
+ if(!resume){await page.goto(url+'?new');await button('読売ジャイアンツ').click();await expect(page.locator('.topbar')).toBeVisible({timeout:120000});await snapshot('native-new-game');await capture('native-new-game');}
+ else {await page.goto(url);await waitForHub();await snapshot('resume-cold');}
+ if(process.argv.includes('--expiry-preview-only')){await expiryPreview('expiry-before',process.argv.includes('--expect-expiry-missing'));await context.close();console.log('Captured expiry preview without GM operations.');process.exit(0);}
+ if(process.argv.includes('--inspect-only')){if(process.argv.includes('--export-world')){const w=await page.evaluate(async()=>await(await import('/baseball-manager/src/engine/saveload.js')).loadGame());await writeFile(out+'/inspected-world.json',JSON.stringify(w));}await snapshot('cold-after-environment-restart');await context.close();console.log('Inspected the persisted world without GM operations.');process.exit(0);}
+ if(!report.restores?.length)await restoreCheckpoint('initial');
+ if(!process.argv.includes('--gm-policy-approved')){await writeFile(out+'/report.json',JSON.stringify(report,null,2));console.log('Stopped before GM decisions; rerun with --resume --gm-policy-approved after authorization.');}
+ else {
+  await hub();
+  report.policy='One-time FULL roster plan and current-roster batch, accept retirement, 100% demand one-year renewals except one explicit farm expiry, no optional FA/posting, cash compensation, delegated draft, fixed rookie terms, batting Lv1 renew, stadium Lv1.';
+  // Additional stages intentionally added as the real UI is exercised.
+  if(!report.stages.some(s=>s.label==='season-start')){
+   await configureRoster();await coach();
+   await page.getByRole('complementary',{name:'監督メニュー'}).getByRole('button',{name:/^経営/}).click();await page.getByRole('navigation',{name:'経営メニュー'}).getByRole('button',{name:'財務',exact:true}).click();
+   await button('投資内容を確認').click();await button('この内容で投資を確定').click();await expect(page.getByText('現在 Lv1 →',{exact:false})).toBeVisible({timeout:120000});await idle();await home();
+   await snapshot('preseason-management');await cold('preseason');await button('開幕前の確認へ').click();await expect(button('⚾ 開幕！')).toBeEnabled({timeout:120000});await button('⚾ 開幕！').click();await hub();await snapshot('season-start');
+  }
+  await regularSeason();await postseason();await offseason();await draftAndSpring();await openNextSeason();await nextSeason();
+  const finished=await current();expect(finished.year).toBe(2027);expect(finished.day).toBe(3);
+  expect(report.stages.some(s=>s.label==='completed')).toBe(true);
+  for(const label of ['year-end','spring','next-year-first-game'])expect(report.restores.some(r=>r.label===label)).toBe(true);
+ }
+} catch(error){report.failure={message:error.stack,url:page?.url(),text:await page?.locator('body').innerText().catch(()=>null)};await capture('failure').catch(()=>{});throw error;}
+finally{await writeFile(out+'/report.json',JSON.stringify(report,null,2));await context?.close();}

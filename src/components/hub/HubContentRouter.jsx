@@ -286,6 +286,8 @@ export default function HubContentRouter({ app, tab, onTabChange, onOpen = onTab
       <NewsTab
         news={newsForView}
         onInterview={gs.handleInterview}
+        needsRecovery={gs.isEconomyRecoveryPending || gs.saveResult?.reason==='economy_adoption_required'}
+        onRecover={gs.recoverEconomyCommand}
         transfers={gs.getSeasonHistory().transfers || []}
         currentYear={year}
       />

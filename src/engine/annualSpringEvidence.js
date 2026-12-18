@@ -15,6 +15,14 @@ export function recordedSpringFinances(world) {
     return {teamId:t.id,finance:t.clubFinance};
   });
 }
+// The constructor already records the native birth year. Do not infer an
+// initial season from an empty lifecycle in a migrated or later-year save.
+export function isNativeInitialSeason(world, season) {
+  const e=world.contractEconomy, id=JSON.stringify(['new-game',world.saveId]), m=e.migration;
+  return e.epoch===id && m?.migrationId===id && m.status==='applied'
+    && m.fromSaveId===world.saveId && m.observedSeason===season && m.earliestOffseason===season
+    && e.faExerciseBirth?.season===season;
+}
 export function inspectSpringReceipts(world) {
   const e=world.contractEconomy,seen=new Set(), starts=new Set();let revision=-1,startRevision=-1;
   for(const r of e.cycle.transitionReceipts) {
@@ -24,7 +32,8 @@ export function inspectSpringReceipts(world) {
       if(!Number.isInteger(r.season)||r.season>world.year||r.id!==JSON.stringify([world.saveId,e.epoch,r.season,'annual-season-start'])
         ||!Number.isSafeInteger(r.baseRevision)||r.baseRevision<0||r.revision!==r.baseRevision+1||r.revision>e.revision
         ||!['cs','champion','pennant','rebuild'].includes(r.goal)
-        ||!e.cycle.transitionReceipts.some(t=>t.kind==='annual-spring'&&t.nextSeason===r.season&&t.revision<=r.baseRevision))fail();
+        ||!(e.cycle.transitionReceipts.some(t=>t.kind==='annual-spring'&&t.nextSeason===r.season&&t.revision<=r.baseRevision)
+          || e.cycle.transitionReceipts[0]===r && isNativeInitialSeason(world,r.season)))fail();
     }
     if(r.kind!=='annual-spring')continue;
     if(r.version!==1 || !Number.isInteger(r.season) || r.season<1 || r.nextSeason!==r.season+1 || r.nextSeason>world.year

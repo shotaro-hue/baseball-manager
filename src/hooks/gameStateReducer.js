@@ -1,6 +1,7 @@
 import { MATCH_HISTORY_FIELDS } from '../engine/matchHistory';
 import { validateSpringYearChange } from '../engine/annualSpring';
-import { clamp } from '../utils';
+import { applyInterviewAnswer } from '../engine/interview';
+export { interviewChoice } from '../engine/interview';
 import { contractEconomyMode, toAnnualState } from '../engine/contractEconomy';
 import { validateEconomyClock } from '../engine/economyCalendar';
 
@@ -71,14 +72,6 @@ export function canApplyLegacyProgress(state, candidate) {
   catch { return false; }
 }
 
-// Accept only a choice actually offered by the current, unanswered article.
-export function interviewChoice(article, option) {
-  if (article?.type !== 'interview' || article.answered || !option) return null;
-  return article.options?.find(choice => choice && typeof choice.text === 'string'
-    && Number.isFinite(choice.popMod) && Number.isFinite(choice.moraleMod)
-    && choice.text === option.text && choice.popMod === option.popMod && choice.moraleMod === option.moraleMod) ?? null;
-}
-
 /**
  * @param {{ teams: any[], gameDay: number, year: number, myId: string|null }} state
  * @param {{ type: string, [key: string]: any }} action
@@ -128,18 +121,7 @@ export function gameStateReducer(state, action) {
     case G.ANSWER_INTERVIEW: {
       if (state.myId == null || state.myId !== action.myId || state.saveId !== action.saveId
         || !state.teams.some(team => team.id === state.myId)) return state;
-      const choice = interviewChoice(state.news.find(article => article.id === action.newsId), action.option);
-      if (!choice) return state;
-      // One pure transition: queued/replayed decisions see answered before effects.
-      return {
-        ...state,
-        teams: state.teams.map(team => team.id === state.myId ? {
-          ...team,
-          popularity: clamp((team.popularity || 50) + choice.popMod, 0, 100),
-          players: team.players.map(player => ({ ...player, morale: clamp((player.morale || 60) + choice.moraleMod, 0, 100) })),
-        } : team),
-        news: state.news.map(article => article.id === action.newsId ? { ...article, answered: true } : article),
-      };
+      return applyInterviewAnswer(state,action.newsId,action.option);
     }
     case G.APPLY_PROGRESS:
       return {...state,

@@ -84,3 +84,19 @@ it('binds the archived cohort to the actual previous world at the year boundary'
  next.contractEconomy.cycle.transitionReceipts[0].draftProof=annualDraftProof({...next,year:2026,offseasonPlan:archive.plan});
  expect(economyOverwriteIssue(w,next)).toBe('economy_spring_transition_invalid');
 });
+
+it('starts a native initial preseason through the same saved season-start boundary',async()=>{
+ const {initialWorld}=await import('../../../scripts/annual-played/path');
+ const {reduceStartAnnualSeasonRequest,springTransitionRequest}=await import('../annualSpring');
+ const {annualGameCount}=await import('../annualGameProgress');
+ const w=initialWorld(20261129,{preseason:true}),request={...springTransitionRequest(w),goal:'cs'};
+ expect(()=>annualGameCount(w,1)).toThrow();
+ const result=reduceStartAnnualSeasonRequest(w,request);expect(result.ok,result.error).toBe(true);
+ expect(result.world.contractEconomy.cycle.transitionReceipts).toHaveLength(1);
+ expect(annualGameCount(result.world,1)).toBe(1);
+ expect(reduceStartAnnualSeasonRequest(result.world,request)).toMatchObject({ok:true,replayed:true});
+ expect(validateEconomySave(structuredClone(result.world))).toBe('annual');
+ for(const alter of [x=>{x.contractEconomy.migration.observedSeason--;},x=>{x.gameDay=2;},x=>{x.contractEconomy.cycle.stage='playing';},x=>{x.offseasonPlan={stage:'new_season'};},x=>{x.allStarDone=true;},x=>{x.allStarResult={};},x=>{x.allTeamBoxScoresMap={0:{1:{}}};},x=>{delete x.teams[0].wins;}]){
+  const n=structuredClone(w);alter(n);expect(reduceStartAnnualSeasonRequest(n,{...springTransitionRequest(n),goal:'cs'}).ok).toBe(false);
+ }
+});

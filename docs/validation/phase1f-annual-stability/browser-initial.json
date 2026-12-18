@@ -1,0 +1,573 @@
+{
+  "seed": 20261129,
+  "policy": "awaiting explicit GM authorization",
+  "stages": [
+    {
+      "label": "native-new-game",
+      "year": 2026,
+      "day": 1,
+      "revision": 0,
+      "phase": "preseason",
+      "stage": "new-season",
+      "turn": 0,
+      "loadAndObserveMs": 279.0999999999767,
+      "logicalBytes": 7487943,
+      "hashes": [
+        "e529bf94077b6bcde8e7371afd921b03afb530d7b6c4b5fd24e213ef335f944b",
+        "8170cf8f1b7cd202d6130ed9e920b82142641ec74c0c55df9b4cd5e81c0f8304",
+        "36fbca2429a888f4ac40496496da5cb7c3909fe8668d679959a2cf75f154389f",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "7fdd5b79de7fde16ba238bc12a741129fd0a370d7b3fdb183e26157788e7f3a1",
+        "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      ],
+      "teams": [
+        {
+          "id": 0,
+          "active": 28,
+          "farm": 50,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 119902,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 1,
+          "active": 28,
+          "farm": 53,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 424164,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 2,
+          "active": 28,
+          "farm": 50,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 120694,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 3,
+          "active": 28,
+          "farm": 50,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 139471,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 4,
+          "active": 28,
+          "farm": 76,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 371902,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 5,
+          "active": 28,
+          "farm": 52,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 181412,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 6,
+          "active": 28,
+          "farm": 89,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 43794,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 7,
+          "active": 28,
+          "farm": 52,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 56217,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 8,
+          "active": 28,
+          "farm": 73,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": -29390,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 9,
+          "active": 28,
+          "farm": 59,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 118244,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 10,
+          "active": 28,
+          "farm": 55,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 223589,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 11,
+          "active": 28,
+          "farm": 64,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 200833,
+          "stadium": 0,
+          "coaches": []
+        }
+      ],
+      "archive": {
+        "status": "legacy_unverified",
+        "recordCount": 0
+      },
+      "staff": [],
+      "results": [],
+      "allStar": false,
+      "decisions": [],
+      "retirements": 0,
+      "growth": 0
+    },
+    {
+      "label": "initial-source",
+      "year": 2026,
+      "day": 1,
+      "revision": 0,
+      "phase": "preseason",
+      "stage": "new-season",
+      "turn": 0,
+      "loadAndObserveMs": 364.60000000009313,
+      "logicalBytes": 7487943,
+      "hashes": [
+        "e529bf94077b6bcde8e7371afd921b03afb530d7b6c4b5fd24e213ef335f944b",
+        "8170cf8f1b7cd202d6130ed9e920b82142641ec74c0c55df9b4cd5e81c0f8304",
+        "36fbca2429a888f4ac40496496da5cb7c3909fe8668d679959a2cf75f154389f",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "7fdd5b79de7fde16ba238bc12a741129fd0a370d7b3fdb183e26157788e7f3a1",
+        "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      ],
+      "teams": [
+        {
+          "id": 0,
+          "active": 28,
+          "farm": 50,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 119902,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 1,
+          "active": 28,
+          "farm": 53,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 424164,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 2,
+          "active": 28,
+          "farm": 50,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 120694,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 3,
+          "active": 28,
+          "farm": 50,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 139471,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 4,
+          "active": 28,
+          "farm": 76,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 371902,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 5,
+          "active": 28,
+          "farm": 52,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 181412,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 6,
+          "active": 28,
+          "farm": 89,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 43794,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 7,
+          "active": 28,
+          "farm": 52,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 56217,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 8,
+          "active": 28,
+          "farm": 73,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": -29390,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 9,
+          "active": 28,
+          "farm": 59,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 118244,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 10,
+          "active": 28,
+          "farm": 55,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 223589,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 11,
+          "active": 28,
+          "farm": 64,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 200833,
+          "stadium": 0,
+          "coaches": []
+        }
+      ],
+      "archive": {
+        "status": "legacy_unverified",
+        "recordCount": 0
+      },
+      "staff": [],
+      "results": [],
+      "allStar": false,
+      "decisions": [],
+      "retirements": 0,
+      "growth": 0
+    },
+    {
+      "label": "initial-restored",
+      "year": 2026,
+      "day": 1,
+      "revision": 0,
+      "phase": "preseason",
+      "stage": "new-season",
+      "turn": 0,
+      "loadAndObserveMs": 533,
+      "logicalBytes": 7487943,
+      "hashes": [
+        "e529bf94077b6bcde8e7371afd921b03afb530d7b6c4b5fd24e213ef335f944b",
+        "8170cf8f1b7cd202d6130ed9e920b82142641ec74c0c55df9b4cd5e81c0f8304",
+        "36fbca2429a888f4ac40496496da5cb7c3909fe8668d679959a2cf75f154389f",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "7fdd5b79de7fde16ba238bc12a741129fd0a370d7b3fdb183e26157788e7f3a1",
+        "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      ],
+      "teams": [
+        {
+          "id": 0,
+          "active": 28,
+          "farm": 50,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 119902,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 1,
+          "active": 28,
+          "farm": 53,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 424164,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 2,
+          "active": 28,
+          "farm": 50,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 120694,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 3,
+          "active": 28,
+          "farm": 50,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 139471,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 4,
+          "active": 28,
+          "farm": 76,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 371902,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 5,
+          "active": 28,
+          "farm": 52,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 181412,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 6,
+          "active": 28,
+          "farm": 89,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 43794,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 7,
+          "active": 28,
+          "farm": 52,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 56217,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 8,
+          "active": 28,
+          "farm": 73,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": -29390,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 9,
+          "active": 28,
+          "farm": 59,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 118244,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 10,
+          "active": 28,
+          "farm": 55,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 223589,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 11,
+          "active": 28,
+          "farm": 64,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "noContests": 0,
+          "budget": 200833,
+          "stadium": 0,
+          "coaches": []
+        }
+      ],
+      "archive": {
+        "status": "legacy_unverified",
+        "recordCount": 0
+      },
+      "staff": [],
+      "results": [],
+      "allStar": false,
+      "decisions": [],
+      "retirements": 0,
+      "growth": 0
+    }
+  ],
+  "pageErrors": [],
+  "restores": [
+    {
+      "label": "initial",
+      "backup": "/workspace/phase1f/browser/checkpoint-initial",
+      "target": "/workspace/phase1f/browser/restored-initial",
+      "proof": {
+        "version": 5,
+        "stores": {
+          "batted_ball_aggregates": {
+            "count": 0,
+            "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+            "logicalBytes": 2
+          },
+          "batted_ball_batches": {
+            "count": 0,
+            "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+            "logicalBytes": 2
+          },
+          "batted_ball_meta": {
+            "count": 0,
+            "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+            "logicalBytes": 2
+          },
+          "career_logs": {
+            "count": 0,
+            "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+            "logicalBytes": 2
+          },
+          "save_chunks": {
+            "count": 6,
+            "hash": "e7123e7702d7c4a7192236264606ac44cbf1a2eaa08a179f132114c0fba56b96",
+            "logicalBytes": 773128
+          }
+        },
+        "localStorage": "acfdc0e2f891899481b70a5dc4e46ce9a951668966b595616d659505f1633159"
+      }
+    }
+  ]
+}

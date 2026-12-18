@@ -91,6 +91,7 @@ export function useOffseason(gs) {
     ? gs.commitRenewalRequest(renewalRequest(gs, action), renewalSession)
     : Promise.resolve({ ok: false, reason: 'economy_not_active' });
   const handleCancelRenewal = proposalId => commitRenewal({ type: 'cancel', proposalId });
+  const handleContractExpiry = (playerId, contractId) => commitRenewal({ type: 'expire', playerId, contractId });
   const commitAcquisition = action => gs.commitAcquisitionRequest
     ? gs.commitAcquisitionRequest(acquisitionRequest(gs, action), renewalSession)
     : Promise.resolve({ ok: false, reason: 'economy_not_active' });
@@ -1017,6 +1018,7 @@ export function useOffseason(gs) {
     handleSpringTrainingComplete,
     handleContractOffer,
     handleCancelRenewal,
+    handleContractExpiry,
     handleResolveRenewals, handleAdvanceOffseasonTurn, handleCpuContracts, handleAnnualDraft, handleFaCompensation,
     handleContractRenewalSign,
     handleFaPhaseNext,

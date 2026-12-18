@@ -1,19 +1,25 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 /**
  * 月次記者会見モーダル
  * @param {{ event: import('../engine/pressConference').PressQuestion, onAnswer: (choiceIdx: number) => void }} props
  */
-export function PressConferenceModal({ event, onAnswer }) {
+export function PressConferenceModal({ event, onAnswer, needsRecovery=false, onRecover, savePending=false, persistImmediately=false }) {
   const [selected, setSelected] = useState(null);
-  const [answered, setAnswered] = useState(false);
+  const [answered, setAnswered] = useState(false), [saving,setSaving]=useState(false), [error,setError]=useState(null);
+  const pending=useRef(false);
 
   if (!event) return null;
 
   const handleAnswer = () => {
+    if (pending.current || (savePending && !needsRecovery)) return;
+    if(needsRecovery){pending.current=true;setSaving(true);setError(null);Promise.resolve(onRecover?.()).then(r=>{if(!r?.ok)setError('保存済みの回答を復旧できませんでした。再試行してください。');},()=>setError('保存済みの回答を復旧できませんでした。再試行してください。')).finally(()=>{pending.current=false;setSaving(false);});return;}
     if (selected === null) return;
-    setAnswered(true);
-    setTimeout(() => onAnswer(selected), 900);
+    pending.current=true;setSaving(true);setError(null);
+    const commit=async()=>{try{const result=await onAnswer(selected);if(result===false)setError('回答を保存できませんでした。同じ回答で再試行してください。');else setAnswered(true);}
+      catch{setError('回答を保存できませんでした。同じ回答で再試行してください。');}
+      finally{pending.current=false;setSaving(false);}};
+    if(persistImmediately)void commit();else setTimeout(commit,900);
   };
 
   const choice = selected !== null ? event.choices[selected] : null;
@@ -41,7 +47,8 @@ export function PressConferenceModal({ event, onAnswer }) {
           {event.choices.map((c, i) => (
             <button
               key={i}
-              onClick={() => !answered && setSelected(i)}
+              disabled={saving||answered||needsRecovery||savePending}
+              onClick={() => !answered && !saving && setSelected(i)}
               style={{
                 background: selected === i
                   ? 'rgba(96,165,250,.18)'
@@ -72,9 +79,10 @@ export function PressConferenceModal({ event, onAnswer }) {
           </div>
         )}
 
+        {error&&<p role="alert">{error}</p>}
         <button
           onClick={handleAnswer}
-          disabled={selected === null || answered}
+          disabled={(!needsRecovery && (selected === null || answered || savePending)) || saving}
           style={{
             width: '100%', padding: '10px 0', borderRadius: 8, fontSize: 13, fontWeight: 700,
             background: selected !== null && !answered
@@ -86,7 +94,7 @@ export function PressConferenceModal({ event, onAnswer }) {
             transition: 'all .15s',
           }}
         >
-          {answered ? '回答済み…' : '回答する'}
+          {saving?'保存を確認しています…':needsRecovery?'保存済みの記者会見を復旧する':savePending?'保存処理を待っています…':answered ? '回答済み…' : '回答する'}
         </button>
       </div>
     </div>

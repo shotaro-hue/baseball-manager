@@ -1,0 +1,86 @@
+{
+  "scope": "Closed Chromium profile database files. Includes journals/unreferenced/LevelDB overhead; excludes browser HTTP/code caches. Not portable export size or iPhone usage.",
+  "originEstimateCaveat": "Copied-profile navigator.storage.estimate reported usage=0 despite nonempty DB. Do not interpret as actual zero bytes.",
+  "boundaries": [
+    {
+      "label": "year-end",
+      "areas": {
+        "IndexedDB": {
+          "files": 20,
+          "fileBytes": 29598392,
+          "allocatedBytes": 29642752
+        },
+        "Local Storage": {
+          "files": 8,
+          "fileBytes": 53629,
+          "allocatedBytes": 77824
+        },
+        "WebStorage": {
+          "files": 2,
+          "fileBytes": 40960,
+          "allocatedBytes": 40960
+        }
+      }
+    },
+    {
+      "label": "spring",
+      "areas": {
+        "IndexedDB": {
+          "files": 24,
+          "fileBytes": 30521723,
+          "allocatedBytes": 30580736
+        },
+        "Local Storage": {
+          "files": 9,
+          "fileBytes": 75284,
+          "allocatedBytes": 90112
+        },
+        "WebStorage": {
+          "files": 2,
+          "fileBytes": 40960,
+          "allocatedBytes": 40960
+        }
+      }
+    },
+    {
+      "label": "next-year-first-game",
+      "areas": {
+        "IndexedDB": {
+          "files": 26,
+          "fileBytes": 29889513,
+          "allocatedBytes": 29949952
+        },
+        "Local Storage": {
+          "files": 10,
+          "fileBytes": 65570,
+          "allocatedBytes": 86016
+        },
+        "WebStorage": {
+          "files": 2,
+          "fileBytes": 40960,
+          "allocatedBytes": 40960
+        }
+      }
+    },
+    {
+      "label": "continued",
+      "areas": {
+        "IndexedDB": {
+          "files": 26,
+          "fileBytes": 31084655,
+          "allocatedBytes": 31145984
+        },
+        "Local Storage": {
+          "files": 10,
+          "fileBytes": 74809,
+          "allocatedBytes": 94208
+        },
+        "WebStorage": {
+          "files": 2,
+          "fileBytes": 40960,
+          "allocatedBytes": 40960
+        }
+      }
+    }
+  ]
+}

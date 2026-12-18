@@ -1,3 +1,4 @@
+import { annualInterviewRequest, reduceAnnualInterview, annualPressRequest, reduceAnnualPress } from '../engine/annualInterview';
 import { staffRequest, reduceStaffRequest, staffView } from '../engine/annualStaff';
 import { stadiumInvestmentRequest, reduceStadiumInvestment } from '../engine/annualClubCosts';
 import { reduceSpringTransitionRequestAsync, reduceStartAnnualSeasonRequest } from '../engine/annualSpring';
@@ -790,7 +791,7 @@ export function useGameState() {
     commitEconomyOperation(command, reduceEconomyCommand), [commitEconomyOperation]);
   const commitRenewalRequest = useCallback((request, sessionToken) => {
     if (!Number.isSafeInteger(sessionToken)) return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });
-    return commitEconomyOperation(request, reduceRenewalRequest, sessionToken);
+    return commitEconomyOperation(request, reduceRenewalRequest, sessionToken, { flushPendingBase: request?.action?.type === 'expire' });
   }, [commitEconomyOperation]);
   const commitAcquisitionRequest = useCallback((request, sessionToken) => {
     if (!Number.isSafeInteger(sessionToken)) return Promise.resolve({ ok: false, reason: 'economy_session_conflict' });
@@ -917,7 +918,7 @@ export function useGameState() {
   useEffect(()=>{
     // An offseason save retains the final regular-season cursor. It must not
     // start a new in-season interview (and dirty/save the base) on hydration.
-    if(contractEconomy?.mode === 'annual' && contractEconomy.clock.phase !== 'season') return;
+    if(contractEconomy?.mode === 'annual' && (contractEconomy.clock.phase !== 'season' || saveQueueState.isSaving)) return;
     if(!isTeamIdSet(myId) || gameDay <= 1 || gameDay > 143) return;
     if(pressEvent) return; // 既にイベント表示中
     let current = true;
@@ -932,7 +933,7 @@ export function useGameState() {
     }
     return () => { current = false; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[gameDay, myId, contractEconomy?.mode, contractEconomy?.clock?.phase]);
+  },[gameDay, myId, contractEconomy?.mode, contractEconomy?.clock?.phase, saveQueueState.isSaving, lastPressDay]);
 
   // シーズン日程をyear変更時に再生成（チームID・リーグ構成は不変なのでteams.lengthで十分）
   useEffect(()=>{
@@ -1272,6 +1273,7 @@ export function useGameState() {
     if (economyCommitRef.current) return false;
     const current = rosterCommandRef.current;
     if (interviewSession !== getProgressSessionToken() || current.progressToken !== getProgressToken()) return false;
+    if(current.contractEconomy?.mode==='annual')return commitEconomyOperation(annualInterviewRequest(current,newsId,opt),reduceAnnualInterview,interviewSession,{flushPendingBase:true}).then(r=>r.ok);
     const choice = interviewChoice(current.news.find(article => article.id === newsId), opt);
     if (!choice) return false;
     const action = { type: G.ANSWER_INTERVIEW, newsId, option: choice, myId: current.myId, saveId: current.saveId };
@@ -1283,7 +1285,7 @@ export function useGameState() {
     markSaveDirty(['news']);
     notify("回答しました！ 人気"+(choice.popMod>=0?"+":"")+choice.popMod+" モラル"+(choice.moraleMod>=0?"+":"")+choice.moraleMod,"ok");
     return true;
-  },[interviewSession,getProgressSessionToken,getProgressToken,progressDispatch,markSaveDirty,notify]);
+  },[interviewSession,getProgressSessionToken,getProgressToken,progressDispatch,markSaveDirty,notify,commitEconomyOperation]);
 
   const toggleLineup = useCallback((pid)=>{
     if (economyCommitRef.current) return false;
@@ -1549,20 +1551,17 @@ export function useGameState() {
   const sendScout = useCallback(() => false, []);
   const signPlayer = useCallback(() => false, []);
 
+  const pressSession = getProgressSessionToken();
   const handlePressAnswer = useCallback((choiceIdx) => {
+    if(pressSession!==getProgressSessionToken())return false;
+    const current={...rosterCommandRef.current,...getMatchHistorySnapshot()};
+    if(current.contractEconomy?.mode==='annual')return commitEconomyOperation(annualPressRequest(current,choiceIdx),reduceAnnualPress,pressSession,{flushPendingBase:true}).then(r=>r.ok);
     if (economyCommitRef.current) return false;
     if (!pressEvent) return;
     const choice = pressEvent.choices[choiceIdx];
     loadPressConferenceModule().then((mod) => {
       const { popDelta, moraleDelta } = mod.calcPressDelta(choice);
-    upd(myId, t => ({
-      ...t,
-      popularity: Math.min(100, Math.max(0, (t.popularity ?? 50) + popDelta)),
-      players: t.players.map(p => ({
-        ...p,
-        morale: Math.min(100, Math.max(0, (p.morale ?? 70) + moraleDelta)),
-      })),
-    }));
+    upd(myId, t => mod.applyPressChoice(t,choice));
     notify(
       `記者会見「${choice.label}」— 人気${popDelta >= 0 ? '+' : ''}${popDelta} チームモラル${moraleDelta >= 0 ? '+' : ''}${moraleDelta}`,
       popDelta + moraleDelta >= 0 ? 'ok' : 'warn',
@@ -1572,7 +1571,7 @@ export function useGameState() {
     }).catch((error) => {
       console.error('Failed to resolve press conference choice:', error);
     });
-  }, [pressEvent, upd, myId, notify, gameDay]);
+  }, [pressEvent, upd, myId, notify, gameDay,pressSession,getProgressSessionToken,getMatchHistorySnapshot,commitEconomyOperation]);
 
   const clubCostSession = getProgressSessionToken();
   const handleStadiumUpgrade = useCallback(()=>{

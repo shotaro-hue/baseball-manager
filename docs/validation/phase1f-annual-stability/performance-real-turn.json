@@ -1,0 +1,109 @@
+{
+  "scope": "One official offseason turn from a validated browser save, Node/Vite calculation only; no game save publication or annual replay. One pair, not iPhone timing.",
+  "sourceBytes": 44844256,
+  "sourceSha256": "e376fdc2105dcdf524a9bbbdd513c1af4dc9ab42ff1b137fc8f77ea6a1ef084a",
+  "beforeHead": "78f6438e",
+  "afterHead": "3a5a6aca",
+  "before": {
+    "variant": "before",
+    "node": "v24.22.3",
+    "sourceSha256": "e376fdc2105dcdf524a9bbbdd513c1af4dc9ab42ff1b137fc8f77ea6a1ef084a",
+    "engineSha256": "88e39db5714259d5588ecd24f13e56cd82e735e3df0a7184628ce3ff524caae6",
+    "computeMs": 2875823.762813,
+    "sourceRevision": 145,
+    "sourceTurn": 2,
+    "resultRevision": 146,
+    "resultTurn": 3,
+    "decisionStatuses": {
+      "accepted": 85,
+      "pending": 15
+    },
+    "addedTransactions": 85,
+    "addedRecords": 85,
+    "bytes": 45002261,
+    "sha256": "b8744a967ec0300d9b736d737b894b43a9ddad88c9cd472eabbf2a102f986aa9",
+    "memory": {
+      "rss": 1424732160,
+      "heapTotal": 617435136,
+      "heapUsed": 462529384,
+      "external": 8907272,
+      "arrayBuffers": 212571
+    },
+    "maxRSSKiB": 1477000
+  },
+  "after": {
+    "variant": "after",
+    "node": "v24.22.3",
+    "sourceSha256": "e376fdc2105dcdf524a9bbbdd513c1af4dc9ab42ff1b137fc8f77ea6a1ef084a",
+    "engineSha256": "d3666a7621a7f1828aeb81f35be3b2477a7f95910e80eade7996bf3a41d3af6e",
+    "computeMs": 453299.265713,
+    "sourceRevision": 145,
+    "sourceTurn": 2,
+    "resultRevision": 146,
+    "resultTurn": 3,
+    "decisionStatuses": {
+      "accepted": 85,
+      "pending": 15
+    },
+    "addedTransactions": 85,
+    "addedRecords": 85,
+    "bytes": 45002261,
+    "sha256": "b8744a967ec0300d9b736d737b894b43a9ddad88c9cd472eabbf2a102f986aa9",
+    "memory": {
+      "rss": 1604636672,
+      "heapTotal": 786096128,
+      "heapUsed": 697451440,
+      "external": 8907272,
+      "arrayBuffers": 212571
+    },
+    "maxRSSKiB": 1652688
+  },
+  "resultBytesIdentical": true,
+  "measurement": {
+    "beforeFullWallComparable": false,
+    "beforeIsolatedUnfinishedPrefixMs": 1389570.542014,
+    "pausedAtUtc": "2026-12-18T05:04:16Z",
+    "resumedAtUtc": "2026-12-18T05:12:50Z",
+    "beforePrefixVmHWMKiB": 1265848,
+    "explanation": "Baseline was suspended without discarding computation. After was measured alone while the suspended baseline remained resident. Baseline resumed alongside other work and received a read-only debugger inspection; its full wall is not a comparable timing point. Use only its isolated unfinished prefix as the conservative lower bound.",
+    "observedReductionAtLeastPercent": 67.37846320086764
+  },
+  "memoryConclusion": "After maxRSS is higher in this pair; no memory improvement established. Baseline resident memory, JIT/GC and single sampling limit inference.",
+  "formalBrowser": {
+    "head": "dc1c5047",
+    "revision": 146,
+    "turn": 3,
+    "keys": [
+      "teams",
+      "contractEconomy",
+      "seasonHistory",
+      "scheduleArchive",
+      "farmCompetition",
+      "gameResultsMap",
+      "allTeamResultsMap",
+      "allTeamBoxScoresMap",
+      "news",
+      "faPool",
+      "faYears",
+      "battedBallReceipt",
+      "lastPressDay"
+    ],
+    "hashes": [
+      "55530827583b2da2a3b46a1f622856de76b314ede1938a1c7bd0c7ee428965a2",
+      "f8d2cd46f6a2b0ec786c87f4a435defb9ba52fef403b406f58d51996e08b9afe",
+      "0d0b9eb035ec81f3fa76396176d121c8d63fbc800123248a82a156bcda2095ba",
+      "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "e4c829cf523138c78afbc1084171b6a813a43abcb5d212c21bf9f623dc138d27",
+      "43606fdc69bdc70cdd058f2adbb44ce9253388ed521ae566321d1cf41fb1d062",
+      "342831981f5abde32c6b63dd121f948ea4c5c8d4257f746679cdbf0fbceecbe5",
+      "787b082a37aadc941e17f5354aff9f7a915849b055ac4ab5971cd471fe24508e",
+      "3a1c50b78620c5a817d5ba5fc88f07bcceacb57859939dae22b51b7e90bb1d16",
+      "cad099c5fd45c29bb6240658455955a8e1023f4e4b950d70b1d73f6c32c2ae69",
+      "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "c3d83edd7dae6282af567db308564b120af4c60a50ff3f29a2f4ba06a199a7f1",
+      "3038bfb575bee6a0e61945eff8784835bb2c720634e42734678c083994b7f018"
+    ],
+    "equal": true,
+    "wallMs": 445394
+  }
+}

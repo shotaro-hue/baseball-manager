@@ -1,0 +1,719 @@
+{
+  "startedAt": "2026-12-18T09:44:30.238Z",
+  "head": "dc1c5047a712d4a244fb1230dbd5cded84065927",
+  "boundaries": [
+    {
+      "storage": {
+        "databases": {
+          "baseball_manager_storage": {
+            "version": 5,
+            "stores": {
+              "batted_ball_aggregates": {
+                "count": 523,
+                "hash": "5fbdbc08c970eddd5400805792fe760cacaa8aa3a6c2682090fc26d2af0e9163",
+                "logicalBytes": 1090753
+              },
+              "batted_ball_batches": {
+                "count": 15694,
+                "hash": "eeb89a66547544fd6516da7ad3a9382881374fa2555346fee587c8b92434d8ec",
+                "logicalBytes": 19931396
+              },
+              "batted_ball_meta": {
+                "count": 1,
+                "hash": "9af810a3f86f28400c7fb83713de9f8dd354ecaed04c001e3aa48384928f89e0",
+                "logicalBytes": 231
+              },
+              "career_logs": {
+                "count": 0,
+                "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+                "logicalBytes": 2
+              },
+              "save_chunks": {
+                "count": 198,
+                "hash": "d50d6ed5d091113013582d6f40410bce6960100aac95636b9c15f44d35d37fab",
+                "logicalBytes": 45125435
+              }
+            }
+          }
+        },
+        "localStorage": "2015380e4e0ee2f40fe64e1b525d94a1f561511b2ab8f67d65ecf32e37263d70",
+        "originEstimate": {
+          "quota": 8589934592,
+          "usage": 0,
+          "usageDetails": {}
+        }
+      },
+      "label": "year-end",
+      "year": 2026,
+      "day": 144,
+      "revision": 38,
+      "semantic": null,
+      "generations": [
+        {
+          "source": "primary",
+          "generation": "e01ef6e9-a6c2-47ed-9aca-900163d5b152",
+          "year": 2026,
+          "day": 144,
+          "revision": 38,
+          "archiveStatus": "legacy_unverified",
+          "archiveRecords": 15694,
+          "careerPlayers": 1059,
+          "careerEntries": 3725
+        },
+        {
+          "source": "backup-1",
+          "generation": "5ecace0b-a93e-4576-a8c8-d60af6381786",
+          "year": 2026,
+          "day": 144,
+          "revision": 37,
+          "archiveStatus": "legacy_unverified",
+          "archiveRecords": 15694,
+          "careerPlayers": 1059,
+          "careerEntries": 3725
+        },
+        {
+          "source": "backup-2",
+          "generation": "ff903564-694c-4233-80c0-8d5c1aaf9b27",
+          "year": 2026,
+          "day": 94,
+          "revision": 22,
+          "archiveStatus": "legacy_unverified",
+          "archiveRecords": 10213,
+          "careerPlayers": 1059,
+          "careerEntries": 3725
+        }
+      ],
+      "activity": {
+        "ledgerRecords": 1059,
+        "transactions": 30,
+        "decisions": {},
+        "faDeclarations": 0,
+        "acquisitions": [],
+        "compensationResolutions": null,
+        "staff": [
+          {
+            "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+            "teamId": 4,
+            "season": 2026,
+            "salary": 800,
+            "ended": false
+          }
+        ],
+        "stadiums": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            11,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "storage": {
+        "databases": {
+          "baseball_manager_storage": {
+            "version": 5,
+            "stores": {
+              "batted_ball_aggregates": {
+                "count": 523,
+                "hash": "5fbdbc08c970eddd5400805792fe760cacaa8aa3a6c2682090fc26d2af0e9163",
+                "logicalBytes": 1090753
+              },
+              "batted_ball_batches": {
+                "count": 15694,
+                "hash": "eeb89a66547544fd6516da7ad3a9382881374fa2555346fee587c8b92434d8ec",
+                "logicalBytes": 19931396
+              },
+              "batted_ball_meta": {
+                "count": 1,
+                "hash": "9af810a3f86f28400c7fb83713de9f8dd354ecaed04c001e3aa48384928f89e0",
+                "logicalBytes": 231
+              },
+              "career_logs": {
+                "count": 0,
+                "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+                "logicalBytes": 2
+              },
+              "save_chunks": {
+                "count": 198,
+                "hash": "a5212d9984bb4def8cc8b0ef93da110ccab8d43c9fc7ddfc0212d1ec1e4edf46",
+                "logicalBytes": 37766008
+              }
+            }
+          }
+        },
+        "localStorage": "8430491a04aaf9c19750dfa2f97d8a6ed4f29af60d699fea5e94cf74c6f497ad",
+        "originEstimate": {
+          "quota": 8589934592,
+          "usage": 0,
+          "usageDetails": {}
+        }
+      },
+      "label": "spring",
+      "year": 2027,
+      "day": 1,
+      "revision": 192,
+      "semantic": {
+        "pastCareerEntries": 3725,
+        "careerCount": 693,
+        "departureCount": 18,
+        "employed": 1078,
+        "standings": true,
+        "postseason": true,
+        "farmArchive": true,
+        "matchArchive": true
+      },
+      "generations": [
+        {
+          "source": "primary",
+          "generation": "624c53f7-8c45-47bd-86ba-ddb13b8c7fb5",
+          "year": 2027,
+          "day": 1,
+          "revision": 192,
+          "archiveStatus": "legacy_unverified",
+          "archiveRecords": 15694,
+          "careerPlayers": 1059,
+          "careerEntries": 4450
+        },
+        {
+          "source": "backup-1",
+          "generation": "46252753-d338-4e84-b2fd-d76e97311c74",
+          "year": 2026,
+          "day": 144,
+          "revision": 190,
+          "archiveStatus": "legacy_unverified",
+          "archiveRecords": 15694,
+          "careerPlayers": 1059,
+          "careerEntries": 3737
+        },
+        {
+          "source": "backup-2",
+          "generation": "82225b97-0cf3-4744-8911-212a52922ca6",
+          "year": 2026,
+          "day": 144,
+          "revision": 185,
+          "archiveStatus": "legacy_unverified",
+          "archiveRecords": 15694,
+          "careerPlayers": 1059,
+          "careerEntries": 3737
+        }
+      ],
+      "activity": {
+        "ledgerRecords": 2098,
+        "transactions": 2704,
+        "decisions": {
+          "human-renewal:accepted": 95,
+          "cpu-acquisition:accepted": 4,
+          "cpu-acquisition:lost": 2
+        },
+        "faDeclarations": 1,
+        "acquisitions": [
+          {
+            "playerId": "5nvg8w2",
+            "joinedDate": "2027-02-01",
+            "marketKind": "released"
+          },
+          {
+            "playerId": "k1de8hd",
+            "joinedDate": "2027-02-01",
+            "marketKind": "released"
+          },
+          {
+            "playerId": "pqqjmk2",
+            "joinedDate": "2027-02-01",
+            "marketKind": "released"
+          },
+          {
+            "playerId": "d0i3oad",
+            "joinedDate": "2027-02-01",
+            "marketKind": "released"
+          }
+        ],
+        "compensationResolutions": null,
+        "staff": [
+          {
+            "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+            "teamId": 4,
+            "season": 2026,
+            "salary": 800,
+            "ended": false
+          }
+        ],
+        "stadiums": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            11,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "storage": {
+        "databases": {
+          "baseball_manager_storage": {
+            "version": 5,
+            "stores": {
+              "batted_ball_aggregates": {
+                "count": 631,
+                "hash": "a13592b5acba236339f46b722c571f3be82f245a135b6b5e55512efd939ca960",
+                "logicalBytes": 1310339
+              },
+              "batted_ball_batches": {
+                "count": 15802,
+                "hash": "eeaf1cc6e28bbcf03e997315dfc665dc0a4daad425e0c0c8b7e4fc1bc80c43f2",
+                "logicalBytes": 20065821
+              },
+              "batted_ball_meta": {
+                "count": 1,
+                "hash": "8624262d512d689812e9802b542f823353c67b9a07319e4ac679a0d5ae0d333a",
+                "logicalBytes": 231
+              },
+              "career_logs": {
+                "count": 0,
+                "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+                "logicalBytes": 2
+              },
+              "save_chunks": {
+                "count": 202,
+                "hash": "4d94e4c03b301ba32402d3193f91e265206fd1f985862c2418a1aee584159248",
+                "logicalBytes": 40412063
+              }
+            }
+          }
+        },
+        "localStorage": "cba7261dc2cc1c4104031c26d2c2c8340d4248dbb95dd214c9c8c096f96ee791",
+        "originEstimate": {
+          "quota": 8589934592,
+          "usage": 0,
+          "usageDetails": {}
+        }
+      },
+      "label": "next-year-first-game",
+      "year": 2027,
+      "day": 2,
+      "revision": 195,
+      "semantic": {
+        "pastCareerEntries": 3725,
+        "careerCount": 693,
+        "departureCount": 18,
+        "employed": 1078,
+        "standings": true,
+        "postseason": true,
+        "farmArchive": true,
+        "matchArchive": true
+      },
+      "generations": [
+        {
+          "source": "primary",
+          "generation": "487e7a0c-656b-46cf-b955-f7d4da202c69",
+          "year": 2027,
+          "day": 2,
+          "revision": 195,
+          "archiveStatus": "legacy_unverified",
+          "archiveRecords": 15802,
+          "careerPlayers": 1059,
+          "careerEntries": 4450
+        },
+        {
+          "source": "backup-1",
+          "generation": "c800d3e3-fcdd-4e78-847e-68d399070bc8",
+          "year": 2027,
+          "day": 1,
+          "revision": 194,
+          "archiveStatus": "legacy_unverified",
+          "archiveRecords": 15694,
+          "careerPlayers": 1059,
+          "careerEntries": 4450
+        },
+        {
+          "source": "backup-2",
+          "generation": "46252753-d338-4e84-b2fd-d76e97311c74",
+          "year": 2026,
+          "day": 144,
+          "revision": 190,
+          "archiveStatus": "legacy_unverified",
+          "archiveRecords": 15694,
+          "careerPlayers": 1059,
+          "careerEntries": 3737
+        }
+      ],
+      "activity": {
+        "ledgerRecords": 2098,
+        "transactions": 2705,
+        "decisions": {
+          "human-renewal:accepted": 95,
+          "cpu-acquisition:accepted": 4,
+          "cpu-acquisition:lost": 2
+        },
+        "faDeclarations": 1,
+        "acquisitions": [
+          {
+            "playerId": "5nvg8w2",
+            "joinedDate": "2027-02-01",
+            "marketKind": "released"
+          },
+          {
+            "playerId": "k1de8hd",
+            "joinedDate": "2027-02-01",
+            "marketKind": "released"
+          },
+          {
+            "playerId": "pqqjmk2",
+            "joinedDate": "2027-02-01",
+            "marketKind": "released"
+          },
+          {
+            "playerId": "d0i3oad",
+            "joinedDate": "2027-02-01",
+            "marketKind": "released"
+          }
+        ],
+        "compensationResolutions": null,
+        "staff": [
+          {
+            "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+            "teamId": 4,
+            "season": 2026,
+            "salary": 800,
+            "ended": false
+          },
+          {
+            "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",192,2027,4,\"batting\"]",
+            "teamId": 4,
+            "season": 2027,
+            "salary": 800,
+            "ended": false
+          }
+        ],
+        "stadiums": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            11,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "storage": {
+        "databases": {
+          "baseball_manager_storage": {
+            "version": 5,
+            "stores": {
+              "batted_ball_aggregates": {
+                "count": 642,
+                "hash": "5398f1b2f4ef8d39389de73c4e29ad31a17e39a9a25a36f9074c4c6bc6a258e9",
+                "logicalBytes": 1333185
+              },
+              "batted_ball_batches": {
+                "count": 15915,
+                "hash": "8fb0a498cbfec4c79409754abbd6967b239371defe9712d5ce1d35d88681a4b9",
+                "logicalBytes": 20206285
+              },
+              "batted_ball_meta": {
+                "count": 1,
+                "hash": "6871414a947bf09e1a85dc18d21605d5f4d2ebecb9732aec7f5bca5fc9da60ed",
+                "logicalBytes": 231
+              },
+              "career_logs": {
+                "count": 0,
+                "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+                "logicalBytes": 2
+              },
+              "save_chunks": {
+                "count": 205,
+                "hash": "169a40819b875e65a792afbf79dfd3f9cf38aeb79ba4940bca28d47912436f41",
+                "logicalBytes": 40575778
+              }
+            }
+          }
+        },
+        "localStorage": "315a8884ba4a00180f9fc09042af31c2e111f799bef016fd3b5afbd39bd07234",
+        "originEstimate": {
+          "quota": 8589934592,
+          "usage": 0,
+          "usageDetails": {}
+        }
+      },
+      "label": "continued",
+      "year": 2027,
+      "day": 3,
+      "revision": 196,
+      "semantic": {
+        "pastCareerEntries": 3725,
+        "careerCount": 693,
+        "departureCount": 18,
+        "employed": 1078,
+        "standings": true,
+        "postseason": true,
+        "farmArchive": true,
+        "matchArchive": true
+      },
+      "generations": [
+        {
+          "source": "primary",
+          "generation": "a6b2fbba-7ec3-4f8e-b72b-399f5de3e1a1",
+          "year": 2027,
+          "day": 3,
+          "revision": 196,
+          "archiveStatus": "legacy_unverified",
+          "archiveRecords": 15915,
+          "careerPlayers": 1059,
+          "careerEntries": 4450
+        },
+        {
+          "source": "backup-1",
+          "generation": "c800d3e3-fcdd-4e78-847e-68d399070bc8",
+          "year": 2027,
+          "day": 1,
+          "revision": 194,
+          "archiveStatus": "legacy_unverified",
+          "archiveRecords": 15694,
+          "careerPlayers": 1059,
+          "careerEntries": 4450
+        },
+        {
+          "source": "backup-2",
+          "generation": "46252753-d338-4e84-b2fd-d76e97311c74",
+          "year": 2026,
+          "day": 144,
+          "revision": 190,
+          "archiveStatus": "legacy_unverified",
+          "archiveRecords": 15694,
+          "careerPlayers": 1059,
+          "careerEntries": 3737
+        }
+      ],
+      "activity": {
+        "ledgerRecords": 2098,
+        "transactions": 2705,
+        "decisions": {
+          "human-renewal:accepted": 95,
+          "cpu-acquisition:accepted": 4,
+          "cpu-acquisition:lost": 2
+        },
+        "faDeclarations": 1,
+        "acquisitions": [
+          {
+            "playerId": "5nvg8w2",
+            "joinedDate": "2027-02-01",
+            "marketKind": "released"
+          },
+          {
+            "playerId": "k1de8hd",
+            "joinedDate": "2027-02-01",
+            "marketKind": "released"
+          },
+          {
+            "playerId": "pqqjmk2",
+            "joinedDate": "2027-02-01",
+            "marketKind": "released"
+          },
+          {
+            "playerId": "d0i3oad",
+            "joinedDate": "2027-02-01",
+            "marketKind": "released"
+          }
+        ],
+        "compensationResolutions": null,
+        "staff": [
+          {
+            "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+            "teamId": 4,
+            "season": 2026,
+            "salary": 800,
+            "ended": false
+          },
+          {
+            "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",192,2027,4,\"batting\"]",
+            "teamId": 4,
+            "season": 2027,
+            "salary": 800,
+            "ended": false
+          }
+        ],
+        "stadiums": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            11,
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "complete": true
+}
