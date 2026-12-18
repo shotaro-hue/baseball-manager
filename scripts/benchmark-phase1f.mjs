@@ -1,8 +1,39 @@
 // Same real generated inputs in isolated Vite contexts; Node only, not iPhone.
 import {createServer} from 'vite';
-import {writeFile} from 'node:fs/promises';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 const baseline=process.argv[2],out=process.argv[3];if(!baseline||!out)throw Error('baseline checkout and result path required');
+// A single calculation from an earned, validated browser world. This never
+// publishes a save or substitutes for the browser annual acceptance.
+const cpuWorldIndex=process.argv.indexOf('--cpu-world'),turnWorldIndex=process.argv.indexOf('--offseason-turn-world');
+if(cpuWorldIndex>=0||turnWorldIndex>=0){
+ if(cpuWorldIndex>=0&&turnWorldIndex>=0)throw Error('choose one calculation');
+ const isTurn=turnWorldIndex>=0,source=await readFile(process.argv[(isTurn?turnWorldIndex:cpuWorldIndex)+1],'utf8');
+ const context=await createServer({root:baseline,configFile:false,optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,watch:null},
+  plugins:[{name:'no-benchmark-listener',configureServer(server){server.ws.listen=()=>{};}}]});
+ try{
+  const {cpuContractsRequest}=await context.ssrLoadModule('/src/engine/annualCpuContracts.js');
+  const {reduceEconomyCommandAsync}=await context.ssrLoadModule('/src/engine/contractEconomy.js');
+  const {advanceOffseasonTurn,offseasonTurnRequest}=await context.ssrLoadModule('/src/engine/economyDecisions.js');
+  const {validateEconomySave}=await context.ssrLoadModule('/src/engine/economyPersistence.js');
+  const world=JSON.parse(source);if(validateEconomySave(world)!=='annual')throw Error('invalid source world');
+  const sourceJson=JSON.stringify(world),started=performance.now(),result=isTurn?advanceOffseasonTurn(world,offseasonTurnRequest(world)):await reduceEconomyCommandAsync(world,cpuContractsRequest(world)),computeMs=performance.now()-started;
+  if(!result.ok)throw Error(result.error);
+  if(JSON.stringify(world)!==sourceJson)throw Error('input mutated');
+  if(validateEconomySave(result.world)!=='annual')throw Error('invalid result world');
+  const json=JSON.stringify(result.world),before=world.contractEconomy.engine,after=result.world.contractEconomy.engine;
+  const record={root:baseline,operation:isTurn?'offseason-turn':'cpu-contracts',node:process.version,sourceSha256:createHash('sha256').update(source).digest('hex'),
+   computeMs,sourceRevision:world.contractEconomy.revision,decisions:world.contractEconomy.decisions.length,
+   resultRevision:result.world.contractEconomy.revision,
+   ...(isTurn?{sourceTurn:world.contractEconomy.clock.offseasonTurn,resultTurn:result.world.contractEconomy.clock.offseasonTurn,decisionStatuses:result.world.contractEconomy.decisions.reduce((a,d)=>(a[d.status]=(a[d.status]??0)+1,a),{})}:{rows:after.transactions.at(-1).cpuContracts.rows.length}),
+   addedRecords:after.spending.ledger.records.length-before.spending.ledger.records.length,
+   addedTransactions:after.transactions.length-before.transactions.length,bytes:Buffer.byteLength(json),
+   resultSha256:createHash('sha256').update(json).digest('hex'),memory:process.memoryUsage(),maxRSSKiB:process.resourceUsage().maxRSS};
+  await writeFile(out,JSON.stringify(record,null,2));console.log(JSON.stringify(record));
+ }finally{await context.close();}
+ process.exit(0);
+}
 const instrument=process.argv.includes('--counts');
 const counters={};globalThis.__phase1fBench=counters;
 const make=root=>{counters[root]={};const count=key=>`globalThis.__phase1fBench[${JSON.stringify(root)}][${JSON.stringify(key)}]=(globalThis.__phase1fBench[${JSON.stringify(root)}][${JSON.stringify(key)}]??0)+1;`;

@@ -15,6 +15,7 @@ function Harness() {
   const gs = useGameState(), sf = useSeasonFlow(gs), os = useOffseason(gs);
   // Read-only fault-test observation; no production gate or state injection.
   window.__phase1dRevision = gs.contractEconomy?.revision;
+  window.__phase1dSaveState = {reason:gs.saveResult?.reason,error:gs.saveResult?.error,saving:gs.saveQueueState?.isSaving,recovery:gs.isEconomyRecoveryPending};
   const newGame = new URLSearchParams(location.search).has('new');
   const [creating, setCreating] = useState(false);
   const [ready, setReady] = useState(false), [error, setError] = useState(null);

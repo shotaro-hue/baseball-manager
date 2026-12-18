@@ -1,0 +1,159 @@
+{
+  "sourceDirectory": "/workspace/phase1f/browser",
+  "capturedWith": "Chromium/Playwright; not physical iPhone",
+  "groups": {
+    "expiry": "same 2026 save/player, before/after/failure; original full-page PNGs",
+    "contract-caption": "same revision145 profile copies; 3 root generations unchanged",
+    "press": "failure-state PNGs only; before-state PNGs not captured",
+    "annual-endpoints": "PC evidence: real spring quota failure, next-year first result and continued day3 hub"
+  },
+  "images": [
+    {
+      "file": "contract-caption-after-1440.png",
+      "width": 1440,
+      "height": 844,
+      "sha256": "951883dc4eafb8d13e2dd6fd79131f3642aa15eac1db183beb16be73770a045d",
+      "bytes": 103990
+    },
+    {
+      "file": "contract-caption-after-360.png",
+      "width": 360,
+      "height": 844,
+      "sha256": "f4e3d08b1b2caeb2c7d3e45d9176d90462509630ca91320050359cc6ec1c7a5e",
+      "bytes": 80443
+    },
+    {
+      "file": "contract-caption-after-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "4fe6b4724adbf279a6bd1b7bdee36b74325a178bf2ffba5044b80d92e238509f",
+      "bytes": 80707
+    },
+    {
+      "file": "contract-caption-before-1440.png",
+      "width": 1440,
+      "height": 844,
+      "sha256": "fa4800d27cd54010f5647f9657be79b638cf60d5df99a2c69efc6931fca6f631",
+      "bytes": 106008
+    },
+    {
+      "file": "contract-caption-before-360.png",
+      "width": 360,
+      "height": 844,
+      "sha256": "21127ece64da3371b614fb7bf1ddb418e2653c30b8263c73efaa71c2bbf26e28",
+      "bytes": 82626
+    },
+    {
+      "file": "contract-caption-before-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "df9f40e5de71278bb7bf99279b5b3b2d9c96444f02ef3a2033db235ad605feba",
+      "bytes": 82856
+    },
+    {
+      "file": "expiry-after-1440.png",
+      "width": 1440,
+      "height": 8317,
+      "sha256": "c2ed3672ed85194b97ab7b900307db7b52bbb3024448a3f3d8cbca45d0a2508e",
+      "bytes": 846474
+    },
+    {
+      "file": "expiry-after-360.png",
+      "width": 360,
+      "height": 2024,
+      "sha256": "bddc64f5fe66681d3172b008349940fbdfcffe25ef2a4189e02634d791d5f6d8",
+      "bytes": 186845
+    },
+    {
+      "file": "expiry-after-390.png",
+      "width": 390,
+      "height": 1992,
+      "sha256": "31dcc5c9c09aadc9586667075723ab40f516d5f4e87bdd4f3d8c1e492b1afba5",
+      "bytes": 188354
+    },
+    {
+      "file": "expiry-before-1440.png",
+      "width": 1440,
+      "height": 8317,
+      "sha256": "fa6193fe69a196ec914f73d896ac1bc313b863a17e4890decee225aa30721329",
+      "bytes": 842138
+    },
+    {
+      "file": "expiry-before-360.png",
+      "width": 360,
+      "height": 1952,
+      "sha256": "4c735e3bd26fafd69dff1bf894d807d05b13719917390374debd808dd392196c",
+      "bytes": 182371
+    },
+    {
+      "file": "expiry-before-390.png",
+      "width": 390,
+      "height": 1919,
+      "sha256": "2dcb89e787bd2688c174c518efc8b16e5ecdc6575094304aebb09d2812da9858",
+      "bytes": 183804
+    },
+    {
+      "file": "expiry-failed-1440.png",
+      "width": 1440,
+      "height": 8379,
+      "sha256": "930c517b7f738028b998b93a6db5d58ae45c3270fb2d938acc513688d6375ff0",
+      "bytes": 900421
+    },
+    {
+      "file": "expiry-failed-360.png",
+      "width": 360,
+      "height": 2597,
+      "sha256": "1961cfd17616d25d3ce52b5f6f942794d4b829b538ea2864caef9f22bcdeaf48",
+      "bytes": 235862
+    },
+    {
+      "file": "expiry-failed-390.png",
+      "width": 390,
+      "height": 2544,
+      "sha256": "ffe2d90d30c36eabcadd11d009bb5e1463d0d6ee053556d1935471f585bb5671",
+      "bytes": 230964
+    },
+    {
+      "file": "press-failed-1440.png",
+      "width": 1440,
+      "height": 2087,
+      "sha256": "1577cceae17dec18c18aa367f6270704453790767380a99c543a4188ff3f0aa9",
+      "bytes": 347630
+    },
+    {
+      "file": "press-failed-360.png",
+      "width": 360,
+      "height": 1536,
+      "sha256": "5888bb911a946aa8ddd9d66d8599d37ffd953b997be3686b4f8a553b61643673",
+      "bytes": 138507
+    },
+    {
+      "file": "press-failed-390.png",
+      "width": 390,
+      "height": 1502,
+      "sha256": "871988c3d4763b9c26b31c8539d366fc2d11ca533067e8d0cf9c6cc35d795315",
+      "bytes": 141385
+    },
+    {
+      "file": "spring-write-failed.png",
+      "width": 1440,
+      "height": 3948,
+      "sha256": "9049f6b35306e1964105ffa7c94f3ae7240d748a4c2ad9290a1674b62552a1d1",
+      "bytes": 421035
+    },
+    {
+      "file": "next-year-first-game.png",
+      "width": 1440,
+      "height": 1638,
+      "sha256": "6a454f1259b7979ae08bd33989cc5d82c596d111a1272b2ad83fe9d41184bbe1",
+      "bytes": 128676
+    },
+    {
+      "file": "completed.png",
+      "width": 1440,
+      "height": 2071,
+      "sha256": "7717a50a4484106f6e7e4edfc251f5f371d9f18efed52a8fcd1413660ef884a2",
+      "bytes": 272406
+    }
+  ]
+}

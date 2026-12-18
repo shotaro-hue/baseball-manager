@@ -1,4 +1,10 @@
-> Phase 1-F（進行中）: #581のコーチ給与・職種/能力/名前生成と球場price bookを不変v1 policyへ固定。旧receiptのversion未記録は保存を書き換えずv1として検証し、新規receiptはpolicyVersionを明記する。設定調整時は過去版を編集せず新versionを追加し、発行側と表示の条件を揃える。未記録契約の推測・旧費用の再計算はしない。正式native初年度の開幕前から既存の開始receipt/CASへ接続し、翌春は従来の春receipt必須を維持。一般annual公開OFF/schema1/DB5。[証拠・未達条件](./docs/validation/phase1f-annual-stability/README.md)。
+> Phase 1-F（OFF経路の年間統合受入）: #581のコーチ給与・職種/能力/名前生成と球場price bookを不変v1 policyへ固定。旧receiptのversion未記録は保存を書き換えずv1として検証し、新規receiptはpolicyVersionを明記する。設定調整時は過去版を編集せず新versionを追加し、発行側と表示の条件を揃える。未記録契約の推測・旧費用の再計算はしない。正式native初年度の開幕前から既存の開始receipt/CASへ接続し、翌春は従来の春receipt必須を維持。一般annual公開OFF/schema1/DB5。[受入証拠・残条件](./docs/validation/phase1f-annual-stability/README.md)。
+
+新制度の内部ブラウザ経路は新規開始から143試合/AS/PS・オフ/新人・翌春・翌年2試合と保存再開まで接続した。年度末・春・翌年度初戦後は全DB5領域と保存世代を検証用profileコピーで復元する。ゲーム本体のportableバックアップ機能はPhase 3。私有immutable台帳の投影をsign追加/単一オフターンで再利用し、cold/Worker/CAS clone後は再検証する。最終CI・独立レビューはPR #583を参照する。
+
+annualのインタビューと月次会見は、提示済み選択肢/質問とsaveId・epoch・revisionを照合し、既存効果と回答済み状態を共通CASで一度だけ保存してから画面へ反映する。月次会見は保存完了後に表示条件を再評価し、他の保存中は回答を待つ。保存失敗は同じ回答を再試行、採用確認失敗は保存済み結果を復旧する。legacyの効果・回答経路は維持する。
+
+annualの契約画面では、オフの成長保存後、当年満了・来季未契約・回答待ちなしの自球団選手を明示確認して満了にできる。元契約とrevisionを再審査し、既存enter-market/expiryで市場・所属・履歴を更新する。第31ターン以降の新提示禁止は維持し、最終辞退後は満了判断で春への未確定所属を解決する。保存失敗の同操作再試行と保存済み結果の復旧は共通CASを使う。
 
 # Baseball Manager 2025 — 仕様書
 
