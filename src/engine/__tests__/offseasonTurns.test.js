@@ -109,3 +109,13 @@ it('preserves untouched historical proposal fields and save metadata on an empty
  expect(advanceOffseasonTurn(cold,offseasonTurnRequest(cold))).toMatchObject({ok:false,world:cold});
  expect(validateEconomySave(n)).toBe('annual');
 });
+
+it.each(['authorizations','oneOffCosts','reservations','resolvedReservations'])('keeps %s candidate lists mutable and rechecks edits on the next turn',field=>{
+ const n=step(winter()),before=JSON.stringify(n);
+ step(n);expect(JSON.stringify(n)).toBe(before);
+ // Existing callers can extend candidate lists; a prior turn's immutable
+ // member proofs must never certify an altered mutable container.
+ n.contractEconomy.engine.spending[field].push(null);
+ const changed=JSON.stringify(n),r=advanceOffseasonTurn(n,offseasonTurnRequest(n));
+ expect(r.ok).toBe(false);expect(r.world).toBe(n);expect(JSON.stringify(n)).toBe(changed);
+});
