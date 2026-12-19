@@ -1,5 +1,5 @@
 import LZString from 'lz-string';
-import { ROOT_BODY_PREFIX } from './saveRootBodies';
+import { ROOT_BODY_PREFIX, decodeSaveBase64 } from './saveRootBodies';
 import { openBaseballManagerDb, BASEBALL_MANAGER_DB_STORES } from './baseballManagerDb';
 import { createSaveId } from './saveIdentity';
 import { matchHistoryForSave, matchHistorySnapshot } from './matchHistory';
@@ -43,7 +43,7 @@ async function decodeCareerData(data) {
   let json;
   if (data.codec === 'lz-utf16') json=LZString.decompressFromUTF16(data.payload);
   else if(data.codec === 'gzip-base64' && typeof DecompressionStream === 'function') {
-    const bytes=Uint8Array.from(atob(data.payload),c=>c.charCodeAt(0));
+    const bytes=decodeSaveBase64(data.payload);
     json=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   } else throw new Error('unsupported_career_encoding');
   const decoded=JSON.parse(json);

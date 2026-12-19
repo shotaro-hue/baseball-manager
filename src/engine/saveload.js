@@ -942,8 +942,19 @@ const economyCommits = new WeakMap();
 function releaseEconomyCommit(storage, entry) {
   if (economyCommits.get(storage) === entry) economyCommits.delete(storage);
 }
-const canonicalEconomy = value => JSON.stringify(value, (_, item) => item && typeof item === 'object' && !Array.isArray(item)
-  ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item);
+// The CAS content fence still serializes every field on every check. Build the
+// same ordered object without allocating a pair array for each nested field.
+// Keep __proto__ as an own data property, as Object.fromEntries did.
+export const canonicalEconomy = value => JSON.stringify(value, (_, item) => {
+  if (!item || typeof item !== 'object' || Array.isArray(item)) return item;
+  const ordered = {};
+  for (const key of Object.keys(item).sort()) {
+    if (key === '__proto__') Object.defineProperty(ordered, key,
+      { value: item[key], enumerable: true, writable: true, configurable: true });
+    else ordered[key] = item[key];
+  }
+  return ordered;
+});
 const adoptionFields = ['saveId', 'myId', 'year', 'gameDay', 'teams', 'faPool', 'faYears',
   'offseasonPlan', 'schedule', 'news', 'mailbox', 'seasonHistory', 'contractEconomy', 'farmCompetition', 'farmCompetitionVersion', 'battedBallReceipt'];
 // Presence and undefined are part of the state contract, not JSON omissions.

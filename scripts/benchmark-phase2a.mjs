@@ -11,9 +11,21 @@ import os from 'node:os';
 const [root, operation, input, output] = process.argv.slice(2);
 if (!root || !operation || !input) throw Error('ROOT OP INPUT [OUT] required');
 const hash = value => createHash('sha256').update(value).digest('hex');
+const counts = process.argv.includes('--counts') ? {} : null;
+if (counts) globalThis.__phase2aCounts = counts;
+const increment = key => `globalThis.__phase2aCounts[${JSON.stringify(key)}]=(globalThis.__phase2aCounts[${JSON.stringify(key)}]??0)+1;`;
 const vite = await createServer({ root, configFile: false, optimizeDeps: { noDiscovery: true, include: [] },
   server: { middlewareMode: true, watch: null }, logLevel: 'error',
-  plugins: [{ name: 'no-benchmark-listener', configureServer(server) { server.ws.listen = () => {}; } }] });
+  plugins: [{ name: 'no-benchmark-listener', configureServer(server) { server.ws.listen = () => {}; } },
+    ...(counts ? [{ name: 'benchmark-counts', transform(code, id) {
+      const entries = { 'contractLedger.js': ['viewsFor', 'rowsFor'], 'annualSpending.js': ['prepare'],
+        'contractEconomy.js': ['toAnnualState', 'inspectEnvelope'], 'economyPersistence.js': ['validateEconomySave'] };
+      for (const [file, functions] of Object.entries(entries)) if (id.endsWith('/' + file)) {
+        for (const fn of functions) code = code.replace(new RegExp(`function ${fn}\\([^)]*\\) \\{`), match => match + increment(fn));
+        if (file === 'annualSpending.js') code = code.replace('const tokens = [...row.tokens,', increment('comparisonRows') + 'const tokens = [...row.tokens,');
+      }
+      return code;
+    } }] : [])] });
 try {
   if (operation === 'generate-replies') {
     const { replyWorld } = await vite.ssrLoadModule('/scripts/phase2a/input.js');
@@ -39,8 +51,10 @@ try {
       ledgerRecords: world.contractEconomy.engine.spending.ledger.records.length,
       decisions: world.contractEconomy.decisions.length, samplesMs: [] };
     record.spendingSourceSha256 = hash(await readFile(`${root}/src/engine/annualSpending.js`));
+    record.benchmarkSourceSha256 = hash(await readFile(new URL(import.meta.url)));
     let result = world;
     const budgetPlan = economy.toAnnualState(world).spending;
+    if (counts) for (const key of Object.keys(counts)) delete counts[key];
     if (operation === 'save') {
       globalThis.indexedDB = new IDBFactory();
       const rows = new Map();
@@ -80,7 +94,9 @@ try {
         replies: () => decisions.advanceOffseasonTurn(world, decisions.offseasonTurnRequest(world)),
         cpu: () => economy.reduceEconomyCommandAsync(world, cpu.cpuContractsRequest(world)) };
       if (!tasks[operation]) throw Error('unknown operation');
-      for (let i = 0; i < (['cpu', 'replies'].includes(operation) ? 3 : 6); i++) {
+      // Heavy reply batches use independent-process pairs rather than keeping
+      // several large output worlds alive in one process. CPU has 3 repeats.
+      for (let i = 0; i < (operation === 'replies' ? 1 : operation === 'cpu' ? 3 : 6); i++) {
         const start = performance.now(), r = await tasks[operation]();
         record.samplesMs.push(performance.now() - start);
         if (['cpu', 'replies'].includes(operation)) { if (!r.ok) throw Error(r.error); result = r.world; }
@@ -96,7 +112,8 @@ try {
     if (JSON.stringify(world) !== source) throw Error('source mutated');
     record.maxRSSKiB = process.resourceUsage().maxRSS;
     record.memory = process.memoryUsage();
+    if (counts) record.counts = counts;
     await writeFile(output, JSON.stringify(record, null, 2) + '\n');
     console.log(JSON.stringify(record));
   }
-} finally { await vite.close(); }
+} finally { await vite.close(); delete globalThis.__phase2aCounts; }

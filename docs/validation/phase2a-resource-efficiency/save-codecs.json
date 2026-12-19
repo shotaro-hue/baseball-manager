@@ -1,0 +1,1363 @@
+{
+  "scope": "Node isolated-process comparisons; see the validation README for generated/played/synthetic input scope and device limits",
+  "records": [
+    {
+      "file": "after-base64-1.json",
+      "root": "/workspace/baseball-manager",
+      "operation": "base64",
+      "node": "v24.22.3",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "samplesMs": [
+        11.368364000000156,
+        9.2817,
+        9.303633999999875,
+        9.174979000000121,
+        9.09381600000006,
+        9.821846999999934
+      ],
+      "encodedSha256": "b9164473359b0e36b3dc2a49088d2f9e511f55cc20c71767a1365fabd69056a8",
+      "encodedBytes": 5078162,
+      "codeSha256": "ed6f66c591b43ce9df94079eeec89f21607152a9ce73f3f12f3c33fb6e610923",
+      "resultSha256": "0b7d3a703554f667d22bd5de4b20cce1eeb7d7fe1b47933a3150251d32a3f392",
+      "maxRSSKiB": 480820
+    },
+    {
+      "file": "after-base64-2.json",
+      "root": "/workspace/baseball-manager",
+      "operation": "base64",
+      "node": "v24.22.3",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "samplesMs": [
+        28.29343000000017,
+        11.652806999999939,
+        11.492095000000063,
+        12.648472999999967,
+        12.4459260000001,
+        11.226092999999992
+      ],
+      "encodedSha256": "b9164473359b0e36b3dc2a49088d2f9e511f55cc20c71767a1365fabd69056a8",
+      "encodedBytes": 5078162,
+      "codeSha256": "ed6f66c591b43ce9df94079eeec89f21607152a9ce73f3f12f3c33fb6e610923",
+      "resultSha256": "0b7d3a703554f667d22bd5de4b20cce1eeb7d7fe1b47933a3150251d32a3f392",
+      "maxRSSKiB": 480644
+    },
+    {
+      "file": "after-canonical-1.json",
+      "root": "/workspace/baseball-manager",
+      "operation": "canonical",
+      "node": "v24.22.3",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "samplesMs": [
+        578.1696859999997,
+        507.38185799999974,
+        543.219067,
+        655.9738369999995,
+        615.9596949999996,
+        570.9568429999999
+      ],
+      "codeSha256": "97afdb415b06fc42548151a160cc6e8f65704efb0e79cf2509cb3c71f8f18e49",
+      "resultSha256": "23fe0af30567e389cdff7ea5bc35d1a58f9e47e3ec070ee022bbccea263d0881",
+      "maxRSSKiB": 1321152
+    },
+    {
+      "file": "after-canonical-2.json",
+      "root": "/workspace/baseball-manager",
+      "operation": "canonical",
+      "node": "v24.22.3",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "samplesMs": [
+        490.8220389999997,
+        665.4502000000002,
+        647.5822939999998,
+        617.4242979999999,
+        663.056998,
+        795.6795400000001
+      ],
+      "codeSha256": "97afdb415b06fc42548151a160cc6e8f65704efb0e79cf2509cb3c71f8f18e49",
+      "resultSha256": "23fe0af30567e389cdff7ea5bc35d1a58f9e47e3ec070ee022bbccea263d0881",
+      "maxRSSKiB": 1185240
+    },
+    {
+      "file": "after-root-1.json",
+      "root": "/workspace/baseball-manager",
+      "operation": "root",
+      "node": "v24.22.3",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "samplesMs": [
+        225.27068499999996,
+        178.89272700000015,
+        223.6428820000001,
+        178.47554600000012,
+        251.18303800000012,
+        254.60092600000007
+      ],
+      "encodedSha256": "b9164473359b0e36b3dc2a49088d2f9e511f55cc20c71767a1365fabd69056a8",
+      "encodedBytes": 5078162,
+      "codeSha256": "ed6f66c591b43ce9df94079eeec89f21607152a9ce73f3f12f3c33fb6e610923",
+      "resultSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "maxRSSKiB": 569948
+    },
+    {
+      "file": "after-root-2.json",
+      "root": "/workspace/baseball-manager",
+      "operation": "root",
+      "node": "v24.22.3",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "samplesMs": [
+        227.40462000000002,
+        183.26722199999995,
+        171.607121,
+        164.75673600000005,
+        165.88402499999984,
+        167.60490200000004
+      ],
+      "encodedSha256": "b9164473359b0e36b3dc2a49088d2f9e511f55cc20c71767a1365fabd69056a8",
+      "encodedBytes": 5078162,
+      "codeSha256": "ed6f66c591b43ce9df94079eeec89f21607152a9ce73f3f12f3c33fb6e610923",
+      "resultSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "maxRSSKiB": 541356
+    },
+    {
+      "file": "after-save-history-1-1.json",
+      "operation": "save",
+      "root": "/workspace/baseball-manager",
+      "revision": "bb3fa1ec84ea6e5932242622f6b20d8c9fc674b2",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "b4a670bc63207d1b10a0f53a2f115a4e2b68d2bab3a89a797673ddb58ff301f6",
+      "sourceBytes": 10752224,
+      "ledgerRecords": 1059,
+      "decisions": 0,
+      "samplesMs": [
+        1158.6325040000002,
+        896.6174179999998,
+        813.7136639999999
+      ],
+      "spendingSourceSha256": "0a02e0b429186f7d1e2dcbe653b4dafe6c687675741be56f395c2bc9304512a0",
+      "benchmarkSourceSha256": "a507a0f6c221349f9a3997c3806f665cb3f771862a33e6c9d685a7e1c84da441",
+      "loadMs": [
+        184.33189499999935,
+        191.1409880000001,
+        160.8598949999996
+      ],
+      "localStorageUtf16Bytes": 2750,
+      "stores": {
+        "batted_ball_aggregates": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_batches": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_meta": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "career_logs": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "save_chunks": {
+          "rows": 16,
+          "jsonBytes": 1864085
+        }
+      },
+      "roundTripHash": "7afed850b09460044d86e7a5b1755e73d19c689331a1572739f5d7664901ba26",
+      "maxRSSKiB": 862648,
+      "memory": {
+        "rss": 862121984,
+        "heapTotal": 374398976,
+        "heapUsed": 275504456,
+        "external": 17221870,
+        "arrayBuffers": 1569062
+      }
+    },
+    {
+      "file": "after-save-history-10-1.json",
+      "operation": "save",
+      "root": "/workspace/baseball-manager",
+      "revision": "bb3fa1ec84ea6e5932242622f6b20d8c9fc674b2",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "4e0e2898049063339d86eff2ad3437cd556bb880dcc0e4ddc99b9723ca1801ed",
+      "sourceBytes": 25031811,
+      "ledgerRecords": 10590,
+      "decisions": 0,
+      "samplesMs": [
+        2430.1985210000003,
+        2286.6049140000014,
+        2640.0129690000012
+      ],
+      "spendingSourceSha256": "0a02e0b429186f7d1e2dcbe653b4dafe6c687675741be56f395c2bc9304512a0",
+      "benchmarkSourceSha256": "a507a0f6c221349f9a3997c3806f665cb3f771862a33e6c9d685a7e1c84da441",
+      "loadMs": [
+        698.4748659999996,
+        642.5425230000001,
+        588.7078290000009
+      ],
+      "localStorageUtf16Bytes": 2746,
+      "stores": {
+        "batted_ball_aggregates": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_batches": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_meta": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "career_logs": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "save_chunks": {
+          "rows": 16,
+          "jsonBytes": 2761007
+        }
+      },
+      "roundTripHash": "87c5a99b7dc6b27ae3bba71f009dc6f0b1df5bc277995b16da08515439b72672",
+      "maxRSSKiB": 1043804,
+      "memory": {
+        "rss": 1019420672,
+        "heapTotal": 484663296,
+        "heapUsed": 356803408,
+        "external": 38740123,
+        "arrayBuffers": 1581382
+      }
+    },
+    {
+      "file": "after-save-history-3-1.json",
+      "operation": "save",
+      "root": "/workspace/baseball-manager",
+      "revision": "bb3fa1ec84ea6e5932242622f6b20d8c9fc674b2",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "92cd3a7261576c4e661cdd0d4c1b5436eb437e2bdd4a50ce431c6196e88c6b6d",
+      "sourceBytes": 13925191,
+      "ledgerRecords": 3177,
+      "decisions": 0,
+      "samplesMs": [
+        965.5454910000003,
+        1062.180303,
+        1482.1584279999997
+      ],
+      "spendingSourceSha256": "0a02e0b429186f7d1e2dcbe653b4dafe6c687675741be56f395c2bc9304512a0",
+      "benchmarkSourceSha256": "a507a0f6c221349f9a3997c3806f665cb3f771862a33e6c9d685a7e1c84da441",
+      "loadMs": [
+        317.46409600000015,
+        269.1457199999995,
+        278.87885800000004
+      ],
+      "localStorageUtf16Bytes": 2748,
+      "stores": {
+        "batted_ball_aggregates": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_batches": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_meta": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "career_logs": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "save_chunks": {
+          "rows": 16,
+          "jsonBytes": 2087978
+        }
+      },
+      "roundTripHash": "78057e016492e61ead9b205865fb52ed7150186af0ac92a1ca0fd9a5bc3ca818",
+      "maxRSSKiB": 886004,
+      "memory": {
+        "rss": 879788032,
+        "heapTotal": 436080640,
+        "heapUsed": 306947040,
+        "external": 53602326,
+        "arrayBuffers": 2017174
+      }
+    },
+    {
+      "file": "after-save-history-5-1.json",
+      "operation": "save",
+      "root": "/workspace/baseball-manager",
+      "revision": "bb3fa1ec84ea6e5932242622f6b20d8c9fc674b2",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "bdbbabe05ae6e54e4087c2d729c13f4eb700f76f3fea3862b7457664465c13cb",
+      "sourceBytes": 17098511,
+      "ledgerRecords": 5295,
+      "decisions": 0,
+      "samplesMs": [
+        1304.910534,
+        1414.4104040000002,
+        1893.0346399999999
+      ],
+      "spendingSourceSha256": "0a02e0b429186f7d1e2dcbe653b4dafe6c687675741be56f395c2bc9304512a0",
+      "benchmarkSourceSha256": "a507a0f6c221349f9a3997c3806f665cb3f771862a33e6c9d685a7e1c84da441",
+      "loadMs": [
+        388.6984330000005,
+        355.1185150000001,
+        374.6339259999986
+      ],
+      "localStorageUtf16Bytes": 2742,
+      "stores": {
+        "batted_ball_aggregates": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_batches": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_meta": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "career_logs": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "save_chunks": {
+          "rows": 16,
+          "jsonBytes": 2284629
+        }
+      },
+      "roundTripHash": "c0e05af8c6d02a6d4bd3f2eced421dcf2a0c0bbf44ce3a8dfbbde7ebdf854826",
+      "maxRSSKiB": 932792,
+      "memory": {
+        "rss": 911757312,
+        "heapTotal": 410234880,
+        "heapUsed": 279370008,
+        "external": 47652328,
+        "arrayBuffers": 1380173
+      }
+    },
+    {
+      "file": "before-base64-1.json",
+      "root": "/workspace/baseball-phase2a-base",
+      "operation": "base64",
+      "node": "v24.22.3",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "samplesMs": [
+        291.042197,
+        272.08900300000005,
+        426.443992,
+        264.8016169999996,
+        278.23408100000006,
+        301.40211100000033
+      ],
+      "encodedSha256": "b9164473359b0e36b3dc2a49088d2f9e511f55cc20c71767a1365fabd69056a8",
+      "encodedBytes": 5078162,
+      "codeSha256": "de3e7db22e9ced1af1317faea81a8e65d055af3f402ab4f51f1023de7954409f",
+      "resultSha256": "0b7d3a703554f667d22bd5de4b20cce1eeb7d7fe1b47933a3150251d32a3f392",
+      "maxRSSKiB": 696540
+    },
+    {
+      "file": "before-base64-2.json",
+      "root": "/workspace/baseball-phase2a-base",
+      "operation": "base64",
+      "node": "v24.22.3",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "samplesMs": [
+        281.95918299999994,
+        359.61725599999977,
+        251.794441,
+        268.6640870000001,
+        367.8431840000003,
+        367.0016340000002
+      ],
+      "encodedSha256": "b9164473359b0e36b3dc2a49088d2f9e511f55cc20c71767a1365fabd69056a8",
+      "encodedBytes": 5078162,
+      "codeSha256": "de3e7db22e9ced1af1317faea81a8e65d055af3f402ab4f51f1023de7954409f",
+      "resultSha256": "0b7d3a703554f667d22bd5de4b20cce1eeb7d7fe1b47933a3150251d32a3f392",
+      "maxRSSKiB": 696824
+    },
+    {
+      "file": "before-canonical-1.json",
+      "root": "/workspace/baseball-phase2a-base",
+      "operation": "canonical",
+      "node": "v24.22.3",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "samplesMs": [
+        896.5870349999996,
+        1008.5647710000003,
+        610.279442,
+        633.4867599999998,
+        777.1499309999999,
+        654.0250550000001
+      ],
+      "codeSha256": "19f33db85871c60dcefef474d5d06e1773c8ecc7168e4bd04a705fb181d7e88e",
+      "resultSha256": "23fe0af30567e389cdff7ea5bc35d1a58f9e47e3ec070ee022bbccea263d0881",
+      "maxRSSKiB": 1314988
+    },
+    {
+      "file": "before-canonical-2.json",
+      "root": "/workspace/baseball-phase2a-base",
+      "operation": "canonical",
+      "node": "v24.22.3",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "samplesMs": [
+        668.4495610000004,
+        730.8549370000001,
+        850.6631889999999,
+        802.5159389999999,
+        780.6890320000002,
+        797.832778
+      ],
+      "codeSha256": "19f33db85871c60dcefef474d5d06e1773c8ecc7168e4bd04a705fb181d7e88e",
+      "resultSha256": "23fe0af30567e389cdff7ea5bc35d1a58f9e47e3ec070ee022bbccea263d0881",
+      "maxRSSKiB": 1325636
+    },
+    {
+      "file": "before-root-1.json",
+      "root": "/workspace/baseball-phase2a-base",
+      "operation": "root",
+      "node": "v24.22.3",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "samplesMs": [
+        483.73980299999994,
+        427.9225059999999,
+        488.7357109999998,
+        412.36803899999995,
+        406.6117629999999,
+        431.94788100000005
+      ],
+      "encodedSha256": "b9164473359b0e36b3dc2a49088d2f9e511f55cc20c71767a1365fabd69056a8",
+      "encodedBytes": 5078162,
+      "codeSha256": "de3e7db22e9ced1af1317faea81a8e65d055af3f402ab4f51f1023de7954409f",
+      "resultSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "maxRSSKiB": 539288
+    },
+    {
+      "file": "before-root-2.json",
+      "root": "/workspace/baseball-phase2a-base",
+      "operation": "root",
+      "node": "v24.22.3",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "samplesMs": [
+        446.29230000000007,
+        448.3707770000001,
+        452.3575430000001,
+        478.43502199999966,
+        529.4267910000003,
+        443.2532650000003
+      ],
+      "encodedSha256": "b9164473359b0e36b3dc2a49088d2f9e511f55cc20c71767a1365fabd69056a8",
+      "encodedBytes": 5078162,
+      "codeSha256": "de3e7db22e9ced1af1317faea81a8e65d055af3f402ab4f51f1023de7954409f",
+      "resultSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "maxRSSKiB": 540216
+    },
+    {
+      "file": "before-save-history-1-1.json",
+      "operation": "save",
+      "root": "/workspace/baseball-phase2a-base",
+      "revision": "0ca8222e66331c881d55ee62b0adad03ea196f43",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "b4a670bc63207d1b10a0f53a2f115a4e2b68d2bab3a89a797673ddb58ff301f6",
+      "sourceBytes": 10752224,
+      "ledgerRecords": 1059,
+      "decisions": 0,
+      "samplesMs": [
+        905.8341310000001,
+        916.4359180000001,
+        1229.0091350000002
+      ],
+      "spendingSourceSha256": "9ee3566f011f29db90dfa528605ca07f4a47014da94e7cbad929c7c51b02c21e",
+      "benchmarkSourceSha256": "a507a0f6c221349f9a3997c3806f665cb3f771862a33e6c9d685a7e1c84da441",
+      "loadMs": [
+        285.50325099999964,
+        263.136211,
+        219.660398
+      ],
+      "localStorageUtf16Bytes": 2728,
+      "stores": {
+        "batted_ball_aggregates": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_batches": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_meta": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "career_logs": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "save_chunks": {
+          "rows": 16,
+          "jsonBytes": 1864085
+        }
+      },
+      "roundTripHash": "7afed850b09460044d86e7a5b1755e73d19c689331a1572739f5d7664901ba26",
+      "maxRSSKiB": 890536,
+      "memory": {
+        "rss": 890716160,
+        "heapTotal": 389308416,
+        "heapUsed": 299572136,
+        "external": 42577280,
+        "arrayBuffers": 5581328
+      }
+    },
+    {
+      "file": "before-save-history-10-1.json",
+      "operation": "save",
+      "root": "/workspace/baseball-phase2a-base",
+      "revision": "0ca8222e66331c881d55ee62b0adad03ea196f43",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "4e0e2898049063339d86eff2ad3437cd556bb880dcc0e4ddc99b9723ca1801ed",
+      "sourceBytes": 25031811,
+      "ledgerRecords": 10590,
+      "decisions": 0,
+      "samplesMs": [
+        1927.4960190000002,
+        2596.14736,
+        3254.9533059999994
+      ],
+      "spendingSourceSha256": "9ee3566f011f29db90dfa528605ca07f4a47014da94e7cbad929c7c51b02c21e",
+      "benchmarkSourceSha256": "a507a0f6c221349f9a3997c3806f665cb3f771862a33e6c9d685a7e1c84da441",
+      "loadMs": [
+        704.3686930000003,
+        759.3305870000004,
+        702.1462759999995
+      ],
+      "localStorageUtf16Bytes": 2758,
+      "stores": {
+        "batted_ball_aggregates": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_batches": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_meta": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "career_logs": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "save_chunks": {
+          "rows": 16,
+          "jsonBytes": 2761003
+        }
+      },
+      "roundTripHash": "87c5a99b7dc6b27ae3bba71f009dc6f0b1df5bc277995b16da08515439b72672",
+      "maxRSSKiB": 998936,
+      "memory": {
+        "rss": 963035136,
+        "heapTotal": 485314560,
+        "heapUsed": 355383192,
+        "external": 38740123,
+        "arrayBuffers": 988301
+      }
+    },
+    {
+      "file": "before-save-history-3-1.json",
+      "operation": "save",
+      "root": "/workspace/baseball-phase2a-base",
+      "revision": "0ca8222e66331c881d55ee62b0adad03ea196f43",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "92cd3a7261576c4e661cdd0d4c1b5436eb437e2bdd4a50ce431c6196e88c6b6d",
+      "sourceBytes": 13925191,
+      "ledgerRecords": 3177,
+      "decisions": 0,
+      "samplesMs": [
+        1006.3326180000004,
+        1083.489915,
+        1797.5962849999996
+      ],
+      "spendingSourceSha256": "9ee3566f011f29db90dfa528605ca07f4a47014da94e7cbad929c7c51b02c21e",
+      "benchmarkSourceSha256": "a507a0f6c221349f9a3997c3806f665cb3f771862a33e6c9d685a7e1c84da441",
+      "loadMs": [
+        403.3854510000001,
+        311.4253349999999,
+        330.07856600000014
+      ],
+      "localStorageUtf16Bytes": 2742,
+      "stores": {
+        "batted_ball_aggregates": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_batches": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_meta": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "career_logs": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "save_chunks": {
+          "rows": 16,
+          "jsonBytes": 2087969
+        }
+      },
+      "roundTripHash": "78057e016492e61ead9b205865fb52ed7150186af0ac92a1ca0fd9a5bc3ca818",
+      "maxRSSKiB": 890996,
+      "memory": {
+        "rss": 858877952,
+        "heapTotal": 390340608,
+        "heapUsed": 249850872,
+        "external": 30539646,
+        "arrayBuffers": 8017414
+      }
+    },
+    {
+      "file": "before-save-history-5-1.json",
+      "operation": "save",
+      "root": "/workspace/baseball-phase2a-base",
+      "revision": "0ca8222e66331c881d55ee62b0adad03ea196f43",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "bdbbabe05ae6e54e4087c2d729c13f4eb700f76f3fea3862b7457664465c13cb",
+      "sourceBytes": 17098511,
+      "ledgerRecords": 5295,
+      "decisions": 0,
+      "samplesMs": [
+        1295.704071,
+        1710.2080349999997,
+        2207.015353
+      ],
+      "spendingSourceSha256": "9ee3566f011f29db90dfa528605ca07f4a47014da94e7cbad929c7c51b02c21e",
+      "benchmarkSourceSha256": "a507a0f6c221349f9a3997c3806f665cb3f771862a33e6c9d685a7e1c84da441",
+      "loadMs": [
+        472.04066499999954,
+        462.1774569999998,
+        501.10836500000005
+      ],
+      "localStorageUtf16Bytes": 2724,
+      "stores": {
+        "batted_ball_aggregates": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_batches": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "batted_ball_meta": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "career_logs": {
+          "rows": 0,
+          "jsonBytes": 2
+        },
+        "save_chunks": {
+          "rows": 16,
+          "jsonBytes": 2284630
+        }
+      },
+      "roundTripHash": "c0e05af8c6d02a6d4bd3f2eced421dcf2a0c0bbf44ce3a8dfbbde7ebdf854826",
+      "maxRSSKiB": 932904,
+      "memory": {
+        "rss": 876462080,
+        "heapTotal": 414175232,
+        "heapUsed": 277982608,
+        "external": 37762643,
+        "arrayBuffers": 10556733
+      }
+    }
+  ],
+  "comparisons": {
+    "base64": {
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "resultSha256": "0b7d3a703554f667d22bd5de4b20cce1eeb7d7fe1b47933a3150251d32a3f392",
+      "before": {
+        "ms": {
+          "samples": [
+            291.042197,
+            272.08900300000005,
+            426.443992,
+            264.8016169999996,
+            278.23408100000006,
+            301.40211100000033,
+            281.95918299999994,
+            359.61725599999977,
+            251.794441,
+            268.6640870000001,
+            367.8431840000003,
+            367.0016340000002
+          ],
+          "median": 286.50068999999996,
+          "min": 251.794441,
+          "max": 426.443992
+        },
+        "maxRSSKiB": {
+          "samples": [
+            696540,
+            696824
+          ],
+          "median": 696682,
+          "min": 696540,
+          "max": 696824
+        }
+      },
+      "after": {
+        "ms": {
+          "samples": [
+            11.368364000000156,
+            9.2817,
+            9.303633999999875,
+            9.174979000000121,
+            9.09381600000006,
+            9.821846999999934,
+            28.29343000000017,
+            11.652806999999939,
+            11.492095000000063,
+            12.648472999999967,
+            12.4459260000001,
+            11.226092999999992
+          ],
+          "median": 11.297228500000074,
+          "min": 9.09381600000006,
+          "max": 28.29343000000017
+        },
+        "maxRSSKiB": {
+          "samples": [
+            480820,
+            480644
+          ],
+          "median": 480732,
+          "min": 480644,
+          "max": 480820
+        }
+      },
+      "timeReductionPercent": 96.05682328374145
+    },
+    "canonical": {
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "resultSha256": "23fe0af30567e389cdff7ea5bc35d1a58f9e47e3ec070ee022bbccea263d0881",
+      "before": {
+        "ms": {
+          "samples": [
+            896.5870349999996,
+            1008.5647710000003,
+            610.279442,
+            633.4867599999998,
+            777.1499309999999,
+            654.0250550000001,
+            668.4495610000004,
+            730.8549370000001,
+            850.6631889999999,
+            802.5159389999999,
+            780.6890320000002,
+            797.832778
+          ],
+          "median": 778.9194815000001,
+          "min": 610.279442,
+          "max": 1008.5647710000003
+        },
+        "maxRSSKiB": {
+          "samples": [
+            1314988,
+            1325636
+          ],
+          "median": 1320312,
+          "min": 1314988,
+          "max": 1325636
+        }
+      },
+      "after": {
+        "ms": {
+          "samples": [
+            578.1696859999997,
+            507.38185799999974,
+            543.219067,
+            655.9738369999995,
+            615.9596949999996,
+            570.9568429999999,
+            490.8220389999997,
+            665.4502000000002,
+            647.5822939999998,
+            617.4242979999999,
+            663.056998,
+            795.6795400000001
+          ],
+          "median": 616.6919964999997,
+          "min": 490.8220389999997,
+          "max": 795.6795400000001
+        },
+        "maxRSSKiB": {
+          "samples": [
+            1321152,
+            1185240
+          ],
+          "median": 1253196,
+          "min": 1185240,
+          "max": 1321152
+        }
+      },
+      "timeReductionPercent": 20.827247084331702
+    },
+    "root": {
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "resultSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "before": {
+        "ms": {
+          "samples": [
+            483.73980299999994,
+            427.9225059999999,
+            488.7357109999998,
+            412.36803899999995,
+            406.6117629999999,
+            431.94788100000005,
+            446.29230000000007,
+            448.3707770000001,
+            452.3575430000001,
+            478.43502199999966,
+            529.4267910000003,
+            443.2532650000003
+          ],
+          "median": 447.3315385000001,
+          "min": 406.6117629999999,
+          "max": 529.4267910000003
+        },
+        "maxRSSKiB": {
+          "samples": [
+            539288,
+            540216
+          ],
+          "median": 539752,
+          "min": 539288,
+          "max": 540216
+        }
+      },
+      "after": {
+        "ms": {
+          "samples": [
+            225.27068499999996,
+            178.89272700000015,
+            223.6428820000001,
+            178.47554600000012,
+            251.18303800000012,
+            254.60092600000007,
+            227.40462000000002,
+            183.26722199999995,
+            171.607121,
+            164.75673600000005,
+            165.88402499999984,
+            167.60490200000004
+          ],
+          "median": 181.07997450000005,
+          "min": 164.75673600000005,
+          "max": 254.60092600000007
+        },
+        "maxRSSKiB": {
+          "samples": [
+            569948,
+            541356
+          ],
+          "median": 555652,
+          "min": 541356,
+          "max": 569948
+        }
+      },
+      "timeReductionPercent": 59.519962507628996
+    },
+    "save-history-1": {
+      "sourceSha256": "b4a670bc63207d1b10a0f53a2f115a4e2b68d2bab3a89a797673ddb58ff301f6",
+      "sourceBytes": 10752224,
+      "ledgerRecords": 1059,
+      "decisions": 0,
+      "resultSha256": "7afed850b09460044d86e7a5b1755e73d19c689331a1572739f5d7664901ba26",
+      "before": {
+        "ms": {
+          "samples": [
+            905.8341310000001,
+            916.4359180000001,
+            1229.0091350000002
+          ],
+          "median": 916.4359180000001,
+          "min": 905.8341310000001,
+          "max": 1229.0091350000002
+        },
+        "maxRSSKiB": {
+          "samples": [
+            890536
+          ],
+          "median": 890536,
+          "min": 890536,
+          "max": 890536
+        },
+        "loadMs": {
+          "samples": [
+            285.50325099999964,
+            263.136211,
+            219.660398
+          ],
+          "median": 263.136211,
+          "min": 219.660398,
+          "max": 285.50325099999964
+        },
+        "stores": {
+          "batted_ball_aggregates": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_batches": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_meta": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "career_logs": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "save_chunks": {
+            "rows": 16,
+            "jsonBytes": 1864085
+          }
+        },
+        "localStorageUtf16Bytes": 2728
+      },
+      "after": {
+        "ms": {
+          "samples": [
+            1158.6325040000002,
+            896.6174179999998,
+            813.7136639999999
+          ],
+          "median": 896.6174179999998,
+          "min": 813.7136639999999,
+          "max": 1158.6325040000002
+        },
+        "maxRSSKiB": {
+          "samples": [
+            862648
+          ],
+          "median": 862648,
+          "min": 862648,
+          "max": 862648
+        },
+        "loadMs": {
+          "samples": [
+            184.33189499999935,
+            191.1409880000001,
+            160.8598949999996
+          ],
+          "median": 184.33189499999935,
+          "min": 160.8598949999996,
+          "max": 191.1409880000001
+        },
+        "stores": {
+          "batted_ball_aggregates": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_batches": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_meta": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "career_logs": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "save_chunks": {
+            "rows": 16,
+            "jsonBytes": 1864085
+          }
+        },
+        "localStorageUtf16Bytes": 2750
+      },
+      "timeReductionPercent": 2.162562554646652
+    },
+    "save-history-10": {
+      "sourceSha256": "4e0e2898049063339d86eff2ad3437cd556bb880dcc0e4ddc99b9723ca1801ed",
+      "sourceBytes": 25031811,
+      "ledgerRecords": 10590,
+      "decisions": 0,
+      "resultSha256": "87c5a99b7dc6b27ae3bba71f009dc6f0b1df5bc277995b16da08515439b72672",
+      "before": {
+        "ms": {
+          "samples": [
+            1927.4960190000002,
+            2596.14736,
+            3254.9533059999994
+          ],
+          "median": 2596.14736,
+          "min": 1927.4960190000002,
+          "max": 3254.9533059999994
+        },
+        "maxRSSKiB": {
+          "samples": [
+            998936
+          ],
+          "median": 998936,
+          "min": 998936,
+          "max": 998936
+        },
+        "loadMs": {
+          "samples": [
+            704.3686930000003,
+            759.3305870000004,
+            702.1462759999995
+          ],
+          "median": 704.3686930000003,
+          "min": 702.1462759999995,
+          "max": 759.3305870000004
+        },
+        "stores": {
+          "batted_ball_aggregates": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_batches": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_meta": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "career_logs": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "save_chunks": {
+            "rows": 16,
+            "jsonBytes": 2761003
+          }
+        },
+        "localStorageUtf16Bytes": 2758
+      },
+      "after": {
+        "ms": {
+          "samples": [
+            2430.1985210000003,
+            2286.6049140000014,
+            2640.0129690000012
+          ],
+          "median": 2430.1985210000003,
+          "min": 2286.6049140000014,
+          "max": 2640.0129690000012
+        },
+        "maxRSSKiB": {
+          "samples": [
+            1043804
+          ],
+          "median": 1043804,
+          "min": 1043804,
+          "max": 1043804
+        },
+        "loadMs": {
+          "samples": [
+            698.4748659999996,
+            642.5425230000001,
+            588.7078290000009
+          ],
+          "median": 642.5425230000001,
+          "min": 588.7078290000009,
+          "max": 698.4748659999996
+        },
+        "stores": {
+          "batted_ball_aggregates": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_batches": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_meta": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "career_logs": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "save_chunks": {
+            "rows": 16,
+            "jsonBytes": 2761007
+          }
+        },
+        "localStorageUtf16Bytes": 2746
+      },
+      "timeReductionPercent": 6.3921193980298385
+    },
+    "save-history-3": {
+      "sourceSha256": "92cd3a7261576c4e661cdd0d4c1b5436eb437e2bdd4a50ce431c6196e88c6b6d",
+      "sourceBytes": 13925191,
+      "ledgerRecords": 3177,
+      "decisions": 0,
+      "resultSha256": "78057e016492e61ead9b205865fb52ed7150186af0ac92a1ca0fd9a5bc3ca818",
+      "before": {
+        "ms": {
+          "samples": [
+            1006.3326180000004,
+            1083.489915,
+            1797.5962849999996
+          ],
+          "median": 1083.489915,
+          "min": 1006.3326180000004,
+          "max": 1797.5962849999996
+        },
+        "maxRSSKiB": {
+          "samples": [
+            890996
+          ],
+          "median": 890996,
+          "min": 890996,
+          "max": 890996
+        },
+        "loadMs": {
+          "samples": [
+            403.3854510000001,
+            311.4253349999999,
+            330.07856600000014
+          ],
+          "median": 330.07856600000014,
+          "min": 311.4253349999999,
+          "max": 403.3854510000001
+        },
+        "stores": {
+          "batted_ball_aggregates": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_batches": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_meta": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "career_logs": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "save_chunks": {
+            "rows": 16,
+            "jsonBytes": 2087969
+          }
+        },
+        "localStorageUtf16Bytes": 2742
+      },
+      "after": {
+        "ms": {
+          "samples": [
+            965.5454910000003,
+            1062.180303,
+            1482.1584279999997
+          ],
+          "median": 1062.180303,
+          "min": 965.5454910000003,
+          "max": 1482.1584279999997
+        },
+        "maxRSSKiB": {
+          "samples": [
+            886004
+          ],
+          "median": 886004,
+          "min": 886004,
+          "max": 886004
+        },
+        "loadMs": {
+          "samples": [
+            317.46409600000015,
+            269.1457199999995,
+            278.87885800000004
+          ],
+          "median": 278.87885800000004,
+          "min": 269.1457199999995,
+          "max": 317.46409600000015
+        },
+        "stores": {
+          "batted_ball_aggregates": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_batches": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_meta": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "career_logs": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "save_chunks": {
+            "rows": 16,
+            "jsonBytes": 2087978
+          }
+        },
+        "localStorageUtf16Bytes": 2748
+      },
+      "timeReductionPercent": 1.966756838710404
+    },
+    "save-history-5": {
+      "sourceSha256": "bdbbabe05ae6e54e4087c2d729c13f4eb700f76f3fea3862b7457664465c13cb",
+      "sourceBytes": 17098511,
+      "ledgerRecords": 5295,
+      "decisions": 0,
+      "resultSha256": "c0e05af8c6d02a6d4bd3f2eced421dcf2a0c0bbf44ce3a8dfbbde7ebdf854826",
+      "before": {
+        "ms": {
+          "samples": [
+            1295.704071,
+            1710.2080349999997,
+            2207.015353
+          ],
+          "median": 1710.2080349999997,
+          "min": 1295.704071,
+          "max": 2207.015353
+        },
+        "maxRSSKiB": {
+          "samples": [
+            932904
+          ],
+          "median": 932904,
+          "min": 932904,
+          "max": 932904
+        },
+        "loadMs": {
+          "samples": [
+            472.04066499999954,
+            462.1774569999998,
+            501.10836500000005
+          ],
+          "median": 472.04066499999954,
+          "min": 462.1774569999998,
+          "max": 501.10836500000005
+        },
+        "stores": {
+          "batted_ball_aggregates": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_batches": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_meta": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "career_logs": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "save_chunks": {
+            "rows": 16,
+            "jsonBytes": 2284630
+          }
+        },
+        "localStorageUtf16Bytes": 2724
+      },
+      "after": {
+        "ms": {
+          "samples": [
+            1304.910534,
+            1414.4104040000002,
+            1893.0346399999999
+          ],
+          "median": 1414.4104040000002,
+          "min": 1304.910534,
+          "max": 1893.0346399999999
+        },
+        "maxRSSKiB": {
+          "samples": [
+            932792
+          ],
+          "median": 932792,
+          "min": 932792,
+          "max": 932792
+        },
+        "loadMs": {
+          "samples": [
+            388.6984330000005,
+            355.1185150000001,
+            374.6339259999986
+          ],
+          "median": 374.6339259999986,
+          "min": 355.1185150000001,
+          "max": 388.6984330000005
+        },
+        "stores": {
+          "batted_ball_aggregates": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_batches": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "batted_ball_meta": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "career_logs": {
+            "rows": 0,
+            "jsonBytes": 2
+          },
+          "save_chunks": {
+            "rows": 16,
+            "jsonBytes": 2284629
+          }
+        },
+        "localStorageUtf16Bytes": 2742
+      },
+      "timeReductionPercent": 17.296002880725535
+    }
+  },
+  "afterImplementationFiles": {
+    "src/engine/annualSpending.js": "0a02e0b429186f7d1e2dcbe653b4dafe6c687675741be56f395c2bc9304512a0",
+    "src/engine/saveload.js": "97afdb415b06fc42548151a160cc6e8f65704efb0e79cf2509cb3c71f8f18e49",
+    "src/engine/saveRootBodies.js": "ed6f66c591b43ce9df94079eeec89f21607152a9ce73f3f12f3c33fb6e610923",
+    "src/engine/saveGenerations.js": "f409d06e22d7957e2e363e8f0c0e46ea4e7eb10aabde6a88b170361fd7aeaeb3"
+  },
+  "excludedPair": {
+    "path": "/workspace/phase2a/codecs-contended",
+    "reason": "Task-owned Docker image pull/unpack overlapped the last history-10 pair. Both modes were rerun after it stopped, without choosing by measured time."
+  }
+}
