@@ -137,7 +137,7 @@ node scripts/benchmark-phase2a.mjs "$PWD" replies /workspace/phase2b/inputs/repl
 
 さらに[保存結果の全過年度球歴照合](./career-audit.json)を別実行した。各mode/履歴量で3回の正式load後、`readCareerGeneration` の全players/行を `captureInlineCareerLogs` の合成入力全履歴とJSON全一致で検査した（1年相当 3,725行 / 3年相当 7,192行 / 5年相当 9,721行 / 10年相当 15,021行）。前後の全球歴hashも一致する。これはrecent表示への正規化とは独立した、過年度の欠落を検査する監査である。
 
-`--verify-careers` はこの合成inline入力用の任意検証で、性能比較後にrunnerへ追加した。既存時間標本のrunner SHAは記録どおり `415ead5...`、監査runner SHAは `cc1e4abc...`。任意監査は時間測定の外で実行し、監査processの時間/RSSは比較へ使用しない。
+`--verify-careers` はこの合成inline入力用の任意検証で、初段性能比較後にrunnerへ追加した。初段時間標本のrunner SHAは記録どおり `415ead5...`、最終の回答時間標本は `cc1e4abc...`（監査flagなし）、全球歴監査も `cc1e4abc...`（監査flagあり）。任意監査は時間測定の外で実行し、監査processの時間/RSSは比較へ使用しない。
 
 ```sh
 node scripts/benchmark-phase2a.mjs "$BASE" save /workspace/phase2b/inputs/history-10.json /workspace/phase2b/before-careers.json --verify-careers
@@ -146,7 +146,7 @@ node scripts/benchmark-phase2a.mjs "$PWD" save /workspace/phase2b/inputs/history
 
 ## 検証・レビュー
 
-- productionは `c69a6aa0`、`c94204c3` はキー順保全の説明commentのみ。関連6file123件成功。snapshotのcold/改変・留保/FA補償・renewal決定・ターン・CPU整理・翌春と、旧未知フィールド/正規化identityの追加回帰を確認した。最終productionでsnapshot証明・mutable/cold・留保・回答関連6file60件も成功したが、重複分を合計しない。
+- 初段productionは `c69a6aa0`、`c94204c3` はキー順保全の説明commentのみ。関連6file123件とsnapshot/回答関連6file60件が成功した（重複は合計しない）が、全CIで上記凍結回帰を検出した。最終productionは `6be6c35b`。修正後のFA審査・ターン・保存Hookの3file46件が成功し、既存の失敗経路と追加4件を確認した。全既存テストはPRの最終HEADのCIで確認する。
 - 独立コードレビューはこのproduction/test/測定runnerにP0〜P2残件なし。初段で検出したcanonical proposalの証明登録漏れは修正し、identity再利用の回帰を追加した。
 - 全件build/test・ストレス/物理・保存世代/CAS/失敗/旧セーブ・Chromium/WebKitの必須CIは、PRの最新HEAD結果を正本とする。CI待ち・未実行を成功として扱わず、全成功までDraftを維持する。assert/期限/retry/既存テストは変更しない。
 - UI変更はなく、今回のNode合成測定・自動テストは実iPhone Safariや実3年連続運営の受入ではない。
