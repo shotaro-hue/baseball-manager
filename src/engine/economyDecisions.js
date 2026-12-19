@@ -3,7 +3,7 @@ import { acquisitionRequest, reduceAcquisitionRequest, validateAcquisitionDecisi
 import { renewalRequest, reduceRenewalRequest, validateRenewalDecisions, dueRenewalDecisions } from './renewalDecisions';
 import { validateEconomyClock } from './economyCalendar';
 import { contractEconomyMode, toAnnualState } from './contractEconomy';
-import { snapshotContractLedger } from './contractLedger';
+import { snapshotAnnualSpendingProposals } from './annualSpending';
 import { requiresYearEndGrowth } from './annualYearEndGrowth';
 
 // Explicit saved-clock boundary for human UI now, day/Worker producers later.
@@ -60,11 +60,13 @@ export function advanceOffseasonTurn(world, request) {
       || Object.keys(request).some(k => !['saveId', 'epoch', 'baseRevision', 'action'].includes(k))
       || request.action?.type !== 'advance-offseason-turn' || Object.keys(request.action).length !== 1)
       throw new Error('ターン進行のセーブ・世代・revisionを確認してください。');
-    // Isolate and validate the raw ledger once for this unpublished turn. All
-    // existing market/reply validators still run; only their immutable ledger
-    // projections are shared. CAS/Worker/cold clones lose this private proof.
+    // Share the existing immutable ledger and proposal/answer records, while
+    // preserving mutable candidate lists and budget/cost metadata. Every derived
+    // plan still rechecks those fields; cold/CAS/Worker inputs revalidate.
+    const snapshot = snapshotAnnualSpendingProposals(e.engine.spending);
     world = { ...world, contractEconomy: { ...e, engine: { ...e.engine,
-      spending: { ...e.engine.spending, ledger: snapshotContractLedger(e.engine.spending.ledger) } } } };
+      spending: { ...e.engine.spending, ledger: snapshot.ledger,
+        reservations: [...snapshot.reservations], resolvedReservations: [...snapshot.resolvedReservations] } } } };
     toAnnualState(world); validateRenewalDecisions(world); validateAcquisitionDecisions(world);
     if (e.clock.phase !== 'offseason' || e.clock.offseasonTurn >= 37)
       throw new Error('オフのターン進行は第37ターンまでです。届いた回答・未解決案件を確認してください。');

@@ -1,0 +1,186 @@
+{
+  "scope": "Whole-process baseline heavy reply CPU profile; includes startup/validation/hash, not timing comparison",
+  "sourceSha256": "71abbda36f8a61f51614c3165a1fcb137d566bc4fffc535443be14fa3398b593",
+  "selfSamples": [
+    {
+      "function": "appendSnapshotSign",
+      "file": "contractLedger.js",
+      "line": 167,
+      "samples": 9618
+    },
+    {
+      "function": "rowsFor",
+      "file": "contractLedger.js",
+      "line": 108,
+      "samples": 5916
+    },
+    {
+      "function": "stable",
+      "file": "",
+      "line": 32,
+      "samples": 5104
+    },
+    {
+      "function": "prepare",
+      "file": "annualSpending.js",
+      "line": 99,
+      "samples": 4609
+    },
+    {
+      "function": "viewsFor",
+      "file": "contractLedger.js",
+      "line": 198,
+      "samples": 2876
+    },
+    {
+      "function": "inspectCpuContracts",
+      "file": "annualCpuContracts.js",
+      "line": 187,
+      "samples": 2786
+    },
+    {
+      "function": "",
+      "file": "annualCpuContracts.js",
+      "line": 32,
+      "samples": 2778
+    },
+    {
+      "function": "stable",
+      "file": "annualCpuContracts.js",
+      "line": 32,
+      "samples": 2680
+    },
+    {
+      "function": "applyContractLedgerAction",
+      "file": "contractLedger.js",
+      "line": 245,
+      "samples": 2362
+    },
+    {
+      "function": "(garbage collector)",
+      "file": "",
+      "line": 0,
+      "samples": 2117
+    },
+    {
+      "function": "freezeSnapshot",
+      "file": "contractLedger.js",
+      "line": 140,
+      "samples": 2101
+    },
+    {
+      "function": "appendSnapshotSign",
+      "file": "",
+      "line": 167,
+      "samples": 1771
+    },
+    {
+      "function": "inspectPostingIncome",
+      "file": "postingIncome.js",
+      "line": 54,
+      "samples": 1687
+    },
+    {
+      "function": "inspectAnnualIncome",
+      "file": "annualIncome.js",
+      "line": 39,
+      "samples": 1683
+    },
+    {
+      "function": "inspect",
+      "file": "annualTransactions.js",
+      "line": 173,
+      "samples": 1557
+    },
+    {
+      "function": "parseContractDate",
+      "file": "contractCalendar.js",
+      "line": 10,
+      "samples": 1420
+    },
+    {
+      "function": "",
+      "file": "contractLedger.js",
+      "line": 320,
+      "samples": 1302
+    },
+    {
+      "function": "keyCollision",
+      "file": "rosterCapacity.js",
+      "line": 19,
+      "samples": 1238
+    },
+    {
+      "function": "evaluateRosterCapacity",
+      "file": "rosterCapacity.js",
+      "line": 31,
+      "samples": 1216
+    },
+    {
+      "function": "inspectOffseasonPosting",
+      "file": "annualOffseasonPosting.js",
+      "line": 47,
+      "samples": 1077
+    },
+    {
+      "function": "inspectAnnualDepartures",
+      "file": "annualDepartures.js",
+      "line": 107,
+      "samples": 1076
+    },
+    {
+      "function": "inspectGeneratedPostingRequests",
+      "file": "generatedPostingRequests.js",
+      "line": 84,
+      "samples": 1076
+    },
+    {
+      "function": "inspectAnnualRetirements",
+      "file": "annualRetirements.js",
+      "line": 72,
+      "samples": 1074
+    },
+    {
+      "function": "inspectAnnualPostingQualifications",
+      "file": "annualPostingQualifications.js",
+      "line": 45,
+      "samples": 1071
+    },
+    {
+      "function": "inspectAnnualPostingPhases",
+      "file": "annualPostingPhase.js",
+      "line": 92,
+      "samples": 1063
+    },
+    {
+      "function": "inspectGeneratedPostingMarkets",
+      "file": "generatedPostingMarket.js",
+      "line": 66,
+      "samples": 1054
+    },
+    {
+      "function": "inspectAnnualPostingMarketResults",
+      "file": "annualPostingMarketResults.js",
+      "line": 59,
+      "samples": 1052
+    },
+    {
+      "function": "inspectAnnualPostingApplications",
+      "file": "annualPostingApplications.js",
+      "line": 63,
+      "samples": 1048
+    },
+    {
+      "function": "inspectYearEndRetirements",
+      "file": "annualYearEndRetirements.js",
+      "line": 104,
+      "samples": 1044
+    },
+    {
+      "function": "inspectAnnualFaDeclarations",
+      "file": "annualFaDeclarations.js",
+      "line": 210,
+      "samples": 1038
+    }
+  ]
+}

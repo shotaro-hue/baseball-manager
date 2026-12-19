@@ -93,3 +93,29 @@ it('returns the original world when a turn is refused after ledger isolation',()
  expect(result.ok).toBe(false);expect(result.world).toBe(source);expect(source).toEqual(before);
  expect(Object.isFrozen(source.contractEconomy.engine.spending.ledger)).toBe(false);
 });
+
+it('preserves untouched historical proposal fields and save metadata on an empty turn',()=>{
+ let w=offer(winter());
+ while(w.contractEconomy.decisions[0].status==='pending')w=step(w);
+ w=structuredClone(w);
+ const old=w.contractEconomy.engine.spending.resolvedReservations[0].proposal;
+ old.legacyNote={source:'old-save'};old.contract.legacyTerm={observed:true};
+ const source=JSON.stringify(w),history=JSON.stringify(w.contractEconomy.engine.spending.resolvedReservations);
+ const n=step(w);
+ expect(JSON.stringify(n.contractEconomy.engine.spending.resolvedReservations)).toBe(history);
+ expect(economyOverwriteIssue(w,n)).toBeNull();expect(JSON.stringify(w)).toBe(source);
+ const cold=structuredClone(n);
+ cold.contractEconomy.engine.spending.resolvedReservations[0].proposal.contract.annualSalaryManYen++;
+ expect(advanceOffseasonTurn(cold,offseasonTurnRequest(cold))).toMatchObject({ok:false,world:cold});
+ expect(validateEconomySave(n)).toBe('annual');
+});
+
+it.each(['authorizations','oneOffCosts','reservations','resolvedReservations'])('keeps %s candidate lists mutable and rechecks edits on the next turn',field=>{
+ const n=step(winter()),before=JSON.stringify(n);
+ step(n);expect(JSON.stringify(n)).toBe(before);
+ // Existing callers can extend candidate lists; a prior turn's immutable
+ // member proofs must never certify an altered mutable container.
+ n.contractEconomy.engine.spending[field].push(null);
+ const changed=JSON.stringify(n),r=advanceOffseasonTurn(n,offseasonTurnRequest(n));
+ expect(r.ok).toBe(false);expect(r.world).toBe(n);expect(JSON.stringify(n)).toBe(changed);
+});

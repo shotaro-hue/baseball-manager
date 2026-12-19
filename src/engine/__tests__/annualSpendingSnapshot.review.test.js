@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { snapshotAnnualSpendingProposals, quoteAnnualSpendingPlan, reserveContractProposal, commitContractReservation } from '../annualSpending';
+import { snapshotAnnualSpendingProposals, quoteAnnualSpendingPlan, reserveContractProposal, commitContractReservation, snapshotAnnualProposal } from '../annualSpending';
 import { createContractLedger } from '../contractLedger';
 import { createSeasonContract } from '../seasonContract';
 const plan = (budgetSeason=2026) => ({version:1,budgetSeason,ledger:createContractLedger(),reservations:[],resolvedReservations:[],oneOffCosts:[],
@@ -38,4 +38,29 @@ it('full spending snapshots isolate other cost fields and never trust spread der
  expect(()=>quoteAnnualSpendingPlan({...snap,budgetSeason:0})).toThrow();
  expect(()=>{snap.staffContracts[0].annualSalaryManYen=0;}).toThrow();
  expect(()=>{snap.oneOffCosts[0].amountManYen=0;}).toThrow();
+});
+
+it('retains exact stored proposal fields while comparing their normalized terms',()=>{
+ const p={...proposal(),legacyNote:{source:'old-save'},contract:{...proposal().contract,legacyTerm:{observed:true}}};
+ const held=reserveContractProposal(plan(),{kind:'offer',proposal:p});
+ // Older/extended saves may contain fields that normalization deliberately ignores.
+ held.reservations[0].proposal=p;
+ const before=JSON.stringify(held),snap=snapshotAnnualSpendingProposals(held);
+ expect(JSON.stringify(snap.reservations)).toBe(JSON.stringify(held.reservations));
+ expect(quoteAnnualSpendingPlan(snap)).toEqual(quoteAnnualSpendingPlan(held));
+ expect(commitContractReservation(snap,p,{effectiveDate:'2026-07-16',answeredDate:'2026-07-16'}))
+   .toEqual(commitContractReservation(held,p,{effectiveDate:'2026-07-16',answeredDate:'2026-07-16'}));
+ expect(JSON.stringify(held)).toBe(before);
+ p.legacyNote.source='edited';p.contract.annualSalaryManYen=-1;
+ expect(snap.reservations[0].proposal.legacyNote.source).toBe('old-save');
+ expect(()=>quoteAnnualSpendingPlan(held)).toThrow();
+ const cold=structuredClone(snap);cold.reservations[0].proposal.contract.annualSalaryManYen=-1;
+ expect(()=>snapshotAnnualSpendingProposals(cold)).toThrow();
+});
+
+it('keeps canonical native proposals reusable by identity',()=>{
+ const raw=proposal(),snap=snapshotAnnualProposal(raw);
+ expect(snapshotAnnualProposal(snap)).toBe(snap);
+ expect(Object.isFrozen(snap.contract)).toBe(true);
+ expect(Object.isFrozen(raw.contract)).toBe(false);
 });

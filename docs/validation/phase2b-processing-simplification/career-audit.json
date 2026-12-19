@@ -1,0 +1,117 @@
+{
+  "scope": "Correctness-only audit of ALL career generation rows after each formal load; timing/RSS excluded",
+  "comparisons": [
+    {
+      "years": 1,
+      "loadsPerMode": 3,
+      "before": {
+        "revision": "d69a0f13aa68d647e33b5ea6442b45a36f0dd40f",
+        "sourceSha256": "b4a670bc63207d1b10a0f53a2f115a4e2b68d2bab3a89a797673ddb58ff301f6",
+        "changedSourceSha256": {
+          "annualSpending": "0a02e0b429186f7d1e2dcbe653b4dafe6c687675741be56f395c2bc9304512a0",
+          "economyDecisions": "d3666a7621a7f1828aeb81f35be3b2477a7f95910e80eade7996bf3a41d3af6e"
+        },
+        "benchmarkSourceSha256": "cc1e4abc177b1c9ffbf0dc47be6e501cd57254232536fc9b263a31baf246f2a9",
+        "fullCareerSha256": "e32bd9d3038df71b8c4c24d7e29ba9ff7864c5ed3b35ab5d00785d88d8b612fa",
+        "fullCareerRows": 3725,
+        "roundTripHash": "7afed850b09460044d86e7a5b1755e73d19c689331a1572739f5d7664901ba26"
+      },
+      "after": {
+        "revision": "c94204c3d28930dcb8150180a831d39713c745fc",
+        "sourceSha256": "b4a670bc63207d1b10a0f53a2f115a4e2b68d2bab3a89a797673ddb58ff301f6",
+        "changedSourceSha256": {
+          "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+          "economyDecisions": "a16efed2eec12e34db6a11d6f7d504d3e4363b69b69694bb19f7511f3bf9f080"
+        },
+        "benchmarkSourceSha256": "cc1e4abc177b1c9ffbf0dc47be6e501cd57254232536fc9b263a31baf246f2a9",
+        "fullCareerSha256": "e32bd9d3038df71b8c4c24d7e29ba9ff7864c5ed3b35ab5d00785d88d8b612fa",
+        "fullCareerRows": 3725,
+        "roundTripHash": "7afed850b09460044d86e7a5b1755e73d19c689331a1572739f5d7664901ba26"
+      }
+    },
+    {
+      "years": 3,
+      "loadsPerMode": 3,
+      "before": {
+        "revision": "d69a0f13aa68d647e33b5ea6442b45a36f0dd40f",
+        "sourceSha256": "92cd3a7261576c4e661cdd0d4c1b5436eb437e2bdd4a50ce431c6196e88c6b6d",
+        "changedSourceSha256": {
+          "annualSpending": "0a02e0b429186f7d1e2dcbe653b4dafe6c687675741be56f395c2bc9304512a0",
+          "economyDecisions": "d3666a7621a7f1828aeb81f35be3b2477a7f95910e80eade7996bf3a41d3af6e"
+        },
+        "benchmarkSourceSha256": "cc1e4abc177b1c9ffbf0dc47be6e501cd57254232536fc9b263a31baf246f2a9",
+        "fullCareerSha256": "66425196b44716701821f95e4181dcbef5df6e639467187152a3fa24c0003778",
+        "fullCareerRows": 7192,
+        "roundTripHash": "78057e016492e61ead9b205865fb52ed7150186af0ac92a1ca0fd9a5bc3ca818"
+      },
+      "after": {
+        "revision": "c94204c3d28930dcb8150180a831d39713c745fc",
+        "sourceSha256": "92cd3a7261576c4e661cdd0d4c1b5436eb437e2bdd4a50ce431c6196e88c6b6d",
+        "changedSourceSha256": {
+          "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+          "economyDecisions": "a16efed2eec12e34db6a11d6f7d504d3e4363b69b69694bb19f7511f3bf9f080"
+        },
+        "benchmarkSourceSha256": "cc1e4abc177b1c9ffbf0dc47be6e501cd57254232536fc9b263a31baf246f2a9",
+        "fullCareerSha256": "66425196b44716701821f95e4181dcbef5df6e639467187152a3fa24c0003778",
+        "fullCareerRows": 7192,
+        "roundTripHash": "78057e016492e61ead9b205865fb52ed7150186af0ac92a1ca0fd9a5bc3ca818"
+      }
+    },
+    {
+      "years": 5,
+      "loadsPerMode": 3,
+      "before": {
+        "revision": "d69a0f13aa68d647e33b5ea6442b45a36f0dd40f",
+        "sourceSha256": "bdbbabe05ae6e54e4087c2d729c13f4eb700f76f3fea3862b7457664465c13cb",
+        "changedSourceSha256": {
+          "annualSpending": "0a02e0b429186f7d1e2dcbe653b4dafe6c687675741be56f395c2bc9304512a0",
+          "economyDecisions": "d3666a7621a7f1828aeb81f35be3b2477a7f95910e80eade7996bf3a41d3af6e"
+        },
+        "benchmarkSourceSha256": "cc1e4abc177b1c9ffbf0dc47be6e501cd57254232536fc9b263a31baf246f2a9",
+        "fullCareerSha256": "c012e77eeda4d2483f62bf4167c0ba830965dc832afbb4a2f09b58e746a95a95",
+        "fullCareerRows": 9721,
+        "roundTripHash": "c0e05af8c6d02a6d4bd3f2eced421dcf2a0c0bbf44ce3a8dfbbde7ebdf854826"
+      },
+      "after": {
+        "revision": "c94204c3d28930dcb8150180a831d39713c745fc",
+        "sourceSha256": "bdbbabe05ae6e54e4087c2d729c13f4eb700f76f3fea3862b7457664465c13cb",
+        "changedSourceSha256": {
+          "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+          "economyDecisions": "a16efed2eec12e34db6a11d6f7d504d3e4363b69b69694bb19f7511f3bf9f080"
+        },
+        "benchmarkSourceSha256": "cc1e4abc177b1c9ffbf0dc47be6e501cd57254232536fc9b263a31baf246f2a9",
+        "fullCareerSha256": "c012e77eeda4d2483f62bf4167c0ba830965dc832afbb4a2f09b58e746a95a95",
+        "fullCareerRows": 9721,
+        "roundTripHash": "c0e05af8c6d02a6d4bd3f2eced421dcf2a0c0bbf44ce3a8dfbbde7ebdf854826"
+      }
+    },
+    {
+      "years": 10,
+      "loadsPerMode": 3,
+      "before": {
+        "revision": "d69a0f13aa68d647e33b5ea6442b45a36f0dd40f",
+        "sourceSha256": "4e0e2898049063339d86eff2ad3437cd556bb880dcc0e4ddc99b9723ca1801ed",
+        "changedSourceSha256": {
+          "annualSpending": "0a02e0b429186f7d1e2dcbe653b4dafe6c687675741be56f395c2bc9304512a0",
+          "economyDecisions": "d3666a7621a7f1828aeb81f35be3b2477a7f95910e80eade7996bf3a41d3af6e"
+        },
+        "benchmarkSourceSha256": "cc1e4abc177b1c9ffbf0dc47be6e501cd57254232536fc9b263a31baf246f2a9",
+        "fullCareerSha256": "f1613c2ee1c119fd1eccaebb54805c8b76b96478a6fab8fc9d16180438f931b5",
+        "fullCareerRows": 15021,
+        "roundTripHash": "87c5a99b7dc6b27ae3bba71f009dc6f0b1df5bc277995b16da08515439b72672"
+      },
+      "after": {
+        "revision": "c94204c3d28930dcb8150180a831d39713c745fc",
+        "sourceSha256": "4e0e2898049063339d86eff2ad3437cd556bb880dcc0e4ddc99b9723ca1801ed",
+        "changedSourceSha256": {
+          "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+          "economyDecisions": "a16efed2eec12e34db6a11d6f7d504d3e4363b69b69694bb19f7511f3bf9f080"
+        },
+        "benchmarkSourceSha256": "cc1e4abc177b1c9ffbf0dc47be6e501cd57254232536fc9b263a31baf246f2a9",
+        "fullCareerSha256": "f1613c2ee1c119fd1eccaebb54805c8b76b96478a6fab8fc9d16180438f931b5",
+        "fullCareerRows": 15021,
+        "roundTripHash": "87c5a99b7dc6b27ae3bba71f009dc6f0b1df5bc277995b16da08515439b72672"
+      }
+    }
+  ]
+}
