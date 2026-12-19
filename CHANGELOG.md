@@ -1,5 +1,13 @@
 # 変更履歴
 
+## 2026-12-19 — Phase 2-A 長期運営前の資源評価
+
+- 共通支出投影の読み取りquoteで比較用token/集合/ソートの生成を省き、契約・履歴・全年度予算・FA補償・安全整数の検証と変更審査の完全証拠を維持。新正本/cacheや保存形式変更はない。
+- 実ブラウザ会見保存のprofileからCAS比較文字列と圧縮root復元の割当を調査。同一33MB fixtureのNode比較でcanonical文字列生成779→617ms、base64→byte変換286→11ms、root展開447→181msを確認。文字列/byte/hash一致と旧gzip/LZ/plain・checksum・CASの全照合を維持する。
+- 同一入力のCPU整理は中央値15433→12416ms（19.5%減）。74件回答は94746→89407msだが標本範囲が重なるため安定した短縮とはしない。CPU/回答/投影/保存復元の全結果hash一致を確認。
+- 実名簿を基に合成1/3/5/10年相当の履歴量で、処理時間・process最大RSS・全5store/主予備世代を含む論理容量を比較。保存中央値は2〜17%減の標本だが安定した全体短縮率やメモリ/容量改善は示せない。連続年度/実機の成功とは区別し、計測と年度境界の正式保存/再開を伴うCloud上の3年試験へ進める資源面の判断と限界を[検証記録](./docs/validation/phase2a-resource-efficiency/README.md)へ残した。実際の着手には最新HEADの全CI成功・独立レビューと開発者のGM方針決定が必要。
+- 旧セーブの未知フィールドを正規化で落とし得る全支出snapshot置換案は採用せず、ledger-only隔離を維持。一般annual公開OFF/schema1/DB5を維持し、GM判断・マージは行わない。最終CI/独立レビューは[PR #584](https://github.com/shotaro-hue/baseball-manager/pull/584)を参照。
+
 ## 2026-12-18 — Phase 1-F 年間ブラウザ統合・保存安定化
 
 - 実名簿の新規ゲームから143試合/AS/PS・オフ・新人・翌春を正式UI/Worker/CASで完走し、翌年初戦保存→完全終了/復元→次戦を確認。全5store/主・予備2世代と過年度球歴/成績/二軍/試合履歴を監査した。一般公開OFF/schema1/DB5を維持し、実iPhone/portable完全バックアップはPhase 3、Phase 2は未着手。

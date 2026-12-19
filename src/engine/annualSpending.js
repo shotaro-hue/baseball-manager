@@ -87,7 +87,7 @@ const overlaps = (a, b) => a.contract.playerId === b.contract.playerId
   && a.effectiveDate < `${String(b.contract.endSeason).padStart(4, '0')}-12-01`
   && b.effectiveDate < `${String(a.contract.endSeason).padStart(4, '0')}-12-01`;
 
-function prepare(plan) {
+function prepare(plan, includeEvidence = true) {
   if (spendingSnapshots.has(plan)) return spendingSnapshots.get(plan);
   if (!plan || plan.version !== 1 || !year(plan.budgetSeason) || !Array.isArray(plan.authorizations)
     || !Array.isArray(plan.reservations) || !Array.isArray(plan.resolvedReservations) || !Array.isArray(plan.oneOffCosts)) fail();
@@ -102,7 +102,7 @@ function prepare(plan) {
     byYear.set(key, { teamId: authorization.teamId, season: authorization.season,
       approvedManYen: authorization.approvedManYen, minimumRosterReserveManYen: authorization.minimumRosterReserveManYen,
       salary: 0n, guarantee: 0n, oneOff: 0n, reserved: 0n, staff: 0n, planned: 0n, tokens: [] });
-    authorizations.push([authorization.teamId, authorization.season, authorization.approvedManYen]);
+    if (includeEvidence) authorizations.push([authorization.teamId, authorization.season, authorization.approvedManYen]);
   }
   const target = (teamId, season) => {
     if (season < plan.budgetSeason) return null;
@@ -113,7 +113,7 @@ function prepare(plan) {
   for (const cost of liabilities) {
     const row = target(cost.teamId, cost.season); if (!row) continue;
     row[cost.kind] += BigInt(cost.amountManYen);
-    row.tokens.push(['contract', cost.contractId, cost.playerId, cost.kind, cost.amountManYen]);
+    if (includeEvidence) row.tokens.push(['contract', cost.contractId, cost.playerId, cost.kind, cost.amountManYen]);
   }
   const resolvedIds = new Set(), resolutions = [];
   const recordsByAction = new Map(plan.ledger.records.map(record => [record.actionId, record]));
@@ -155,7 +155,7 @@ function prepare(plan) {
     if (row) {
       if (obligation.record.resolution === 'pending') row.reserved += BigInt(obligation.amountManYen);
       // Pending→paid is the same accepted obligation, not fresh spending.
-      row.tokens.push(['fa-obligation', p.id, obligation.amountManYen]);
+      if (includeEvidence) row.tokens.push(['fa-obligation', p.id, obligation.amountManYen]);
     }
   }
   const holdIds = new Set(), heldContracts = new Set(), reservations = [];
@@ -184,19 +184,19 @@ function prepare(plan) {
     for (const cost of certificate.rows) {
       const row = target(cost.teamId, cost.season); if (!row) continue;
       row.reserved += BigInt(cost.amountManYen);
-      row.tokens.push(['hold', hold.kind, proposal.id, cost.contractId, cost.amountManYen]);
+      if (includeEvidence) row.tokens.push(['hold', hold.kind, proposal.id, cost.contractId, cost.amountManYen]);
     }
     if (requiresFaCompensation(proposal) && proposal.marketEntry.compensationBasis) {
       const amount = faCashCompensationManYen(proposal), row = target(proposal.teamId, proposal.contract.startSeason);
       target(proposal.marketEntry.originTeamId, proposal.contract.startSeason);
-      if (row) { row.reserved += BigInt(amount); row.tokens.push(['fa-bid-compensation', proposal.id, amount]); }
+      if (row) { row.reserved += BigInt(amount); if (includeEvidence) row.tokens.push(['fa-bid-compensation', proposal.id, amount]); }
     }
-    reservations.push([hold.kind, proposal]);
+    if (includeEvidence) reservations.push([hold.kind, proposal]);
   }
   for (const p of activeRenewalPlans(plan)) {
     const row = target(p.teamId, p.season); if (!row) continue;
     row.planned += BigInt(p.amountManYen);
-    row.tokens.push(['renewal-plan', p.playerId, p.sourceContractId, p.amountManYen]);
+    if (includeEvidence) row.tokens.push(['renewal-plan', p.playerId, p.sourceContractId, p.amountManYen]);
   }
   const staffIds = new Set(), staffRoles = new Set(), staffCosts = [];
   if (plan.staffContracts !== undefined && !Array.isArray(plan.staffContracts)) fail('スタッフ年度契約を確認してください。');
@@ -205,9 +205,9 @@ function prepare(plan) {
     const identity = JSON.stringify([String(c.id), c.season]), role = JSON.stringify([c.teamId, c.season, c.role]);
     if (staffIds.has(identity) || !c.endedBy && staffRoles.has(role)) fail('スタッフの年度担当・費用が重複しています。');
     staffIds.add(identity); if (!c.endedBy) staffRoles.add(role);
-    const token = ['staff', c.id, c.teamId, c.season, c.role, c.annualSalaryManYen]; staffCosts.push(token);
+    const token = ['staff', c.id, c.teamId, c.season, c.role, c.annualSalaryManYen]; if (includeEvidence) staffCosts.push(token);
     const row = target(c.teamId, c.season); if (!row) continue;
-    row.staff += BigInt(c.annualSalaryManYen); row.tokens.push(token);
+    row.staff += BigInt(c.annualSalaryManYen); if (includeEvidence) row.tokens.push(token);
   }
   const expenseIds = new Set(), faExpenseIds = new Set(), expenses = [];
   for (const expense of plan.oneOffCosts) {
@@ -228,39 +228,45 @@ function prepare(plan) {
     }
     const token = [expense.id, expense.teamId, expense.season, expense.kind, expense.amountManYen,
       ...(faCost ? [expense.proposalId] : [])];
-    expenses.push(token);
+    if (includeEvidence) expenses.push(token);
     const row = target(expense.teamId, expense.season); if (!row) continue;
     row.oneOff += BigInt(expense.amountManYen);
-    if (!faCost || expense.amountManYen < 0) row.tokens.push(['expense', ...token]);
+    if (includeEvidence && (!faCost || expense.amountManYen < 0)) row.tokens.push(['expense', ...token]);
   }
   if (compensation.costs.some(cost => !faExpenseIds.has(cost.id))) fail('FA補償の支払・受取の両行が必要です。');
   const fingerprints = new Map(), tokenSets = new Map(), contractTotals = new Map(), rows = [];
   for (const [key, row] of byYear) {
     if (row.season < plan.budgetSeason) continue;
-    const tokens = [...row.tokens, ['minimum-roster', row.minimumRosterReserveManYen]];
-    fingerprints.set(key, sorted(tokens));
-    tokenSets.set(key, new Set(tokens.filter(token => token[0] !== 'contract' && token[0] !== 'renewal-plan'
-      && !(token[0] === 'expense' && token[4] === 'fa-compensation' && token[5] < 0)).map(token => JSON.stringify(token))));
-    // Approval follows each existing obligation, independent of salary/guarantee
-    // classification. Keep the detailed tokens above for quoting and change detection.
-    const totals = new Map();
-    for (const token of row.tokens) if (token[0] === 'contract') {
-      const contractId = token[1];
-      totals.set(contractId, (totals.get(contractId) ?? 0n) + BigInt(token[4]));
+    if (includeEvidence) {
+      const tokens = [...row.tokens, ['minimum-roster', row.minimumRosterReserveManYen]];
+      fingerprints.set(key, sorted(tokens));
+      tokenSets.set(key, new Set(tokens.filter(token => token[0] !== 'contract' && token[0] !== 'renewal-plan'
+        && !(token[0] === 'expense' && token[4] === 'fa-compensation' && token[5] < 0)).map(token => JSON.stringify(token))));
+      // Approval follows each existing obligation, independent of salary/guarantee
+      // classification. Keep the detailed tokens above for quoting and change detection.
+      const totals = new Map();
+      for (const token of row.tokens) if (token[0] === 'contract') {
+        const contractId = token[1];
+        totals.set(contractId, (totals.get(contractId) ?? 0n) + BigInt(token[4]));
+      }
+      contractTotals.set(key, totals);
     }
-    contractTotals.set(key, totals);
     rows.push({ teamId: row.teamId, season: row.season, approvedManYen: row.approvedManYen,
       salaryManYen: numeric(row.salary), guaranteeManYen: numeric(row.guarantee), oneOffManYen: numeric(row.oneOff),
       reservedManYen: numeric(row.reserved), staffManYen: numeric(row.staff), renewalPlanReserveManYen: numeric(row.planned), minimumRosterReserveManYen: row.minimumRosterReserveManYen,
       remainingManYen: numeric(BigInt(row.approvedManYen) - row.salary - row.guarantee - row.oneOff - row.reserved - row.staff - row.planned - BigInt(row.minimumRosterReserveManYen)) });
   }
+  // Quotes need the same complete validation and monetary rows, but do not
+  // compare candidates. Only change admission/snapshots need these derived
+  // fingerprints and token sets. No proof is retained for a mutable quote.
+  if (!includeEvidence) return { rows };
   const historicalFloors = sorted(plan.authorizations.filter(a => a.season < plan.budgetSeason)
     .map(a => [a.teamId, a.season, a.minimumRosterReserveManYen]));
   return { rows, fingerprints, tokenSets, contractTotals, staffCosts, authorizations: sorted(authorizations), historicalFloors,
     reservations: sorted(reservations), resolutions, expenses, faCompensations: compensation.records };
 }
 
-export function quoteAnnualSpendingPlan(plan) { return prepare(plan).rows; }
+export function quoteAnnualSpendingPlan(plan) { return prepare(plan, false).rows; }
 
 function newLedgerActions(before, after) {
   if (before === after) return [];

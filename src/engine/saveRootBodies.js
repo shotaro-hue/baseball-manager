@@ -7,6 +7,14 @@ export const MAX_INLINE_ROOT_BYTES = 64 * 1024;
 const STORE = BASEBALL_MANAGER_DB_STORES.chunks;
 const GZIP_PREFIX = 'gzip-json-v1:';
 
+// atob returns one Latin-1 character per byte. Avoid the string iterator and
+// callback allocation in Uint8Array.from for large saved roots/career chunks.
+export function decodeSaveBase64(payload) {
+  const binary = atob(payload), bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
 export function rootCompressionApi(json) {
   return json.length * 2 > MAX_INLINE_ROOT_BYTES && typeof CompressionStream === 'function' && typeof DecompressionStream === 'function'
     ? 'CompressionStream' : 'LZString.compressToUTF16';
@@ -28,7 +36,7 @@ export async function decodeRootJson(raw) {
   if(separator<1||encoded.slice(0,separator)!==signature(payload))throw new Error('invalid_root_encoding');
   // Inline roots have the same accidental-corruption protection as referenced bodies.
   // A stream failure with an intact checksum remains an I/O/environment error: fail closed.
-  const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+  const bytes=decodeSaveBase64(payload);
   return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
 }
 

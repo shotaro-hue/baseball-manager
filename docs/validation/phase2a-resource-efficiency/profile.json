@@ -1,0 +1,97 @@
+{
+  "scope": "baseline generated CPU batch, three repeats, profiler enabled; not timing comparison",
+  "profileSha256": "2320ca71bb5e7481734d105bb284845d5b25935b05f1084e6ee2c7823a77849d",
+  "samples": 37928,
+  "topSelfSamples": [
+    {
+      "function": "prepare",
+      "file": "annualSpending.js",
+      "samples": 5591
+    },
+    {
+      "function": "",
+      "file": "annualSpending.js",
+      "samples": 4704
+    },
+    {
+      "function": "",
+      "file": "contractLedger.js",
+      "samples": 3541
+    },
+    {
+      "function": "appendSnapshotSign",
+      "file": "contractLedger.js",
+      "samples": 2663
+    },
+    {
+      "function": "contractLiabilityRows",
+      "file": "contractLedger.js",
+      "samples": 2403
+    },
+    {
+      "function": "(idle)",
+      "file": "",
+      "samples": 1860
+    },
+    {
+      "function": "isContractLedgerExtension",
+      "file": "contractLedger.js",
+      "samples": 1536
+    },
+    {
+      "function": "employmentAt",
+      "file": "contractLedger.js",
+      "samples": 1487
+    },
+    {
+      "function": "(garbage collector)",
+      "file": "",
+      "samples": 1226
+    },
+    {
+      "function": "sorted",
+      "file": "",
+      "samples": 866
+    },
+    {
+      "function": "newLedgerActions",
+      "file": "annualSpending.js",
+      "samples": 822
+    },
+    {
+      "function": "keyFor",
+      "file": "",
+      "samples": 648
+    },
+    {
+      "function": "assessChange",
+      "file": "annualSpending.js",
+      "samples": 618
+    },
+    {
+      "function": "count",
+      "file": "annualTransactions.js",
+      "samples": 525
+    },
+    {
+      "function": "",
+      "file": "annualTransactions.js",
+      "samples": 516
+    },
+    {
+      "function": "applyContractLedgerAction",
+      "file": "contractLedger.js",
+      "samples": 441
+    },
+    {
+      "function": "",
+      "file": "benchmark-phase2a.mjs",
+      "samples": 408
+    },
+    {
+      "function": "freezeProposal",
+      "file": "annualSpending.js",
+      "samples": 392
+    }
+  ]
+}

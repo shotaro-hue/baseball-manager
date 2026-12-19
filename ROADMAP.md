@@ -53,7 +53,7 @@ V1.0は外部向け販売・公開サービス化を意味しない。新制度�
 
 **Phase 1-E:** 既存コーチ採用/明示更新/解任・球場投資を正式支出/CASと既存画面へ接続。年額800/1200/1800/3000万円、解任後の確定費保持、非更新年の費用/効果0を扱う。Nodeの実名簿由来annualで143日程・PS・正式オフから2027年初戦/次戦と別process再開を通過。球場Lv1・当年度コーチ費1600万円を保持し、旧給与・未記録は自動補正せず保留する。[照合・検証・1-D/1-Eの未接続範囲と1-F条件](./docs/validation/phase1e-management/README.md)。最新HEADの全20必須CI・最終レビュー/マージ判断は[PR #581](https://github.com/shotaro-hue/baseball-manager/pull/581)を正本とし、一般annual公開OFFを維持する。
 
-**Phase 1-F（OFF経路の受入成立）:** 新規ゲームの正式操作から143試合/AS/PS・更改/市場/新人・翌春・2027年初戦保存/完全終了/復元/次戦を通過。年度末/春/翌年初戦後と継続後の全5store・主/予備2世代を監査し、旧球歴3725件と2026年成績/PS/順位/二軍/試合履歴を保持。過去確定条件を不変policyで保全し、開幕/会見/満了の接続漏れと台帳反復を補修した。[受入・性能・残リスク](./docs/validation/phase1f-annual-stability/README.md)。最終HEADの必須CI/独立レビュー/マージ判定は[PR #583](https://github.com/shotaro-hue/baseball-manager/pull/583)を正本とする。Phase 2へは開発者判断後に進める状態であり、今回は未着手。長期検証前の資源評価、実iPhone/portableバックアップ/一般有効化のPhase 3ゲートは維持。一般annual公開OFF。
+**Phase 1-F（OFF経路の受入成立）:** 新規ゲームの正式操作から143試合/AS/PS・更改/市場/新人・翌春・2027年初戦保存/完全終了/復元/次戦を通過。年度末/春/翌年初戦後と継続後の全5store・主/予備2世代を監査し、旧球歴3725件と2026年成績/PS/順位/二軍/試合履歴を保持。過去確定条件を不変policyで保全し、開幕/会見/満了の接続漏れと台帳反復を補修した。[受入・性能・残リスク](./docs/validation/phase1f-annual-stability/README.md)。最終HEADの必須CI/独立レビュー/マージ判定は[PR #583](https://github.com/shotaro-hue/baseball-manager/pull/583)を正本とする。#583時点ではPhase 2未着手。現在のPhase 2-Aは下記§4を参照。長期検証前の資源評価、実iPhone/portableバックアップ/一般有効化のPhase 3ゲートは維持。一般annual公開OFF。
 
 **直近:** 1-Aは既存の補償取引を人/CPUの判断・保存・第37ターン後の操作へ接続（[範囲・検証](./docs/validation/phase1a-fa-compensation/README.md)）。1-Bの先行は不要。1-Bは正式ドラフト・新人契約判断・加入待ちまでを接続（[範囲・検証](./docs/validation/phase1b-annual-draft/README.md)）。1-Cは正式join・年次記録・新日程・二軍・年度保存と新シーズン開始を接続（[範囲・検証](./docs/validation/phase1c-annual-spring/README.md)）。1-C時点で残した通常試合/Worker・翌年度初戦の接続を1-Dで進める。一般公開OFFを維持する。1-Dは第1分割のWorker境界に続き、[第2分割の通常annual自動/まとめ・日次due・CPU間正式取引・CAS保存/再開](./docs/validation/phase1d-formal-games/README.md)を統合。第2分割時点では特殊日程前/最終公式戦前で停止していた。[Phase 1-D-3](./docs/validation/phase1d3-annual-progression/README.md)で特殊日程・最終公式戦・PS途中保存/再開・正式オフ開始を接続し、2026-12-13承認の通常不成立仕様（片側0–9、双方は勝敗なし消化）を実装した。正式な更改・回答・ドラフトから59人で翌年開幕し、初戦/次戦のCAS保存・cold再開を検証済み。戦術・人向けCPU提案・一般公開・通年実機受入は後続とする。
 
@@ -62,6 +62,10 @@ Phase 1-D-3の追加レビューは[B〜Dの検証記録](./docs/validation/phas
 ## 4. Phase 2 — 長期運営の安定化
 
 同一の正式プレイ経路で1年→3年→5年→10年と段階的に検証し、複数seedで10年の連続運営を確認する。独立した単年度の合計を連続年度とみなさない。
+
+**Phase 2-A（資源評価）:** #583マージ後のmainを基準に、既存の支出投影で読み取りに不要な比較証拠の生成を省いた。全検証・変更審査・保存互換性は維持し、新しい正本/cacheは追加しない。同一入力のCPU整理は中央値15433→12416ms、74件回答は94746→89407msだが回答の範囲は重なり、全体のメモリ/保存容量改善は示せない。合成1/3/5/10年相当の履歴で時間・最大RSS・全store容量と結果一致を記録した。これは連続年度の完走ではない。資源監視と正式な年度境界保存/復元を伴うCloud上の3年連続試験には着手可と判断し、5/10年への拡大は実3年の結果を見て決める。GM方針・一般公開OFF・Phase 3ゲートは維持。[実測・限界・再現](./docs/validation/phase2a-resource-efficiency/README.md)、最終HEADの必須CI/独立レビューは[PR #584](https://github.com/shotaro-hue/baseball-manager/pull/584)を参照。
+
+保存ではCAS全照合の文字列生成と既存base64 codecのbyte変換も同じ出力のまま効率化し、実producer由来fixtureでcanonical生成20.8%減/root展開59.5%減のNode標本を得た。保存全体・実機へ同率を外挿しない。実際の3年試験着手には最新HEADの必須CI全成功・独立レビュー完了と開発者のGM方針決定を必要とし、CI未達の時点では保留する。
 
 | 検証 | 重点 |
 |---|---|

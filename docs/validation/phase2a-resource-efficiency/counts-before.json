@@ -1,0 +1,40 @@
+{
+  "operation": "budget",
+  "root": "/workspace/baseball-phase2a-base",
+  "revision": "0ca8222e66331c881d55ee62b0adad03ea196f43",
+  "node": "v24.22.3",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "sourceSha256": "b4a670bc63207d1b10a0f53a2f115a4e2b68d2bab3a89a797673ddb58ff301f6",
+  "sourceBytes": 10752224,
+  "ledgerRecords": 1059,
+  "decisions": 0,
+  "samplesMs": [
+    9.016759000000093,
+    5.247601999999915,
+    7.714264999999841,
+    6.813979999999901,
+    6.8791080000000875,
+    7.455629999999928
+  ],
+  "spendingSourceSha256": "9ee3566f011f29db90dfa528605ca07f4a47014da94e7cbad929c7c51b02c21e",
+  "benchmarkSourceSha256": "a507a0f6c221349f9a3997c3806f665cb3f771862a33e6c9d685a7e1c84da441",
+  "operationResultSha256": "1172594cc9c301574202ec9ba6dea12dae22c055e9d6b16e27b245531bee83f5",
+  "resultSha256": "b4a670bc63207d1b10a0f53a2f115a4e2b68d2bab3a89a797673ddb58ff301f6",
+  "maxRSSKiB": 408244,
+  "memory": {
+    "rss": 396759040,
+    "heapTotal": 282783744,
+    "heapUsed": 205222232,
+    "external": 10804574,
+    "arrayBuffers": 440982
+  },
+  "counts": {
+    "prepare": 8,
+    "viewsFor": 14,
+    "rowsFor": 8472,
+    "comparisonRows": 768,
+    "validateEconomySave": 1,
+    "inspectEnvelope": 2,
+    "toAnnualState": 1
+  }
+}
