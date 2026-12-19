@@ -63,6 +63,7 @@ export function advanceOffseasonTurn(world, request) {
     // Isolate the spending plan once for this unpublished turn. Existing
     // validators and per-answer admission still run, sharing unchanged immutable
     // proposals/answers as well as ledger views. Cold/CAS/Worker inputs revalidate.
+    // Overlay in saved key order so snapshot layout cannot alter serialized output.
     world = { ...world, contractEconomy: { ...e, engine: { ...e.engine,
       spending: { ...e.engine.spending, ...snapshotAnnualSpendingProposals(e.engine.spending) } } } };
     toAnnualState(world); validateRenewalDecisions(world); validateAcquisitionDecisions(world);
