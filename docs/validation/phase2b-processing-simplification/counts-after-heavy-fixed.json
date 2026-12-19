@@ -1,0 +1,41 @@
+{
+  "operation": "replies",
+  "root": "/workspace/baseball-manager",
+  "revision": "6be6c35baeb5e71b56414d4e9decd2c39ebd49b2",
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "sourceSha256": "71abbda36f8a61f51614c3165a1fcb137d566bc4fffc535443be14fa3398b593",
+  "sourceBytes": 14876117,
+  "ledgerRecords": 2005,
+  "decisions": 74,
+  "samplesMs": [
+    91293.37488100001
+  ],
+  "changedSourceSha256": {
+    "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+    "economyDecisions": "be45ff8ee658024ae194f9bb41c7a1db673b104e3908845d51ae2d510cb38312"
+  },
+  "spendingSourceSha256": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+  "benchmarkSourceSha256": "cc1e4abc177b1c9ffbf0dc47be6e501cd57254232536fc9b263a31baf246f2a9",
+  "operationResultSha256": "becbbe6da5dd17f1a288103470c18aceeb578f0952da592edea41c0df6d58dff",
+  "resultSha256": "becbbe6da5dd17f1a288103470c18aceeb578f0952da592edea41c0df6d58dff",
+  "maxRSSKiB": 757396,
+  "memory": {
+    "rss": 746459136,
+    "heapTotal": 440573952,
+    "heapUsed": 207977616,
+    "external": 8988413,
+    "arrayBuffers": 353877
+  },
+  "counts": {
+    "viewsFor": 16367,
+    "rowsFor": 11424,
+    "normalizedProposal": 110797,
+    "normalizeProposalWork": 1020,
+    "prepare": 970,
+    "comparisonRows": 35616,
+    "toAnnualState": 154,
+    "inspectEnvelope": 233,
+    "validateEconomySave": 1
+  }
+}

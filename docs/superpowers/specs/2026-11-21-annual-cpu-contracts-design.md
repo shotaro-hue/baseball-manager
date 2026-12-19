@@ -28,3 +28,5 @@ schemaVersion1、DB5、公開OFF、既存セーブ互換を維持。自球団判
 CPU整理で蓄積した解決履歴を人の各回答で再正規化していたため、`advanceOffseasonTurn` でも同じ支出snapshotと既存の不変提示・解決履歴の証明を利用する。専用の回答取引基盤は作らず、個別審査・処理順序・失敗時の元world・保存境界を維持する。
 
 snapshotは保存済みproposalの原文（キー順・未知フィールドを含む）を保全し、privateな正規化viewと区別する。native commandは従来のcanonical termsとその不変identityを返す。mutable/cold/Worker/CASの入力は再検証し、revisionや浅いfreezeでは証明しない。実測・回帰・残課題は[Phase 2-B検証記録](../../validation/phase2b-processing-simplification/README.md)を参照。正本・責務・主要境界の変更はなく、ARCHITECTUREの構成は維持する。
+
+回答ターンで共有するのは不変の台帳とhold/proposal recordに限る。留保/解決履歴の配列は浅くコピーし、予算・費用・計画等は元の可変性を維持する。派生plan全体を検証済みとして登録せず、配列の追加やmetadataの変更は次の審査で必ず再検証する。

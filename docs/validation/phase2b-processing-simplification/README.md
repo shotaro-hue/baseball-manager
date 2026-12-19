@@ -61,7 +61,21 @@ node scripts/benchmark-phase2a.mjs "$PWD" replies /workspace/phase2b/inputs/repl
 # --counts は別実行。時間比較には混ぜない。
 ```
 
-## 実測結果
+## 最終修正後の再測定
+
+凍結範囲を限定した `6be6c35b` を、基準mainと同一の入力JSON・同じrunnerで再比較した。[18独立process / 3比較group](./final-performance.json)。各3組で順序を反転し、全world JSON hashが前後および初段の対応groupと一致した。Node/CPU型は同じだが実行期間/ホスト状態が異なるため、初段と合算した中央値や初段→最終の絶対時間比較は作らない。
+
+| 操作 | 前 ms 中央値（最小–最大） | 後 ms 中央値（最小–最大） | 判定 |
+|---|---:|---:|---|
+| CPU履歴946件 + 74件回答 | 146766.7 (140057.4–149001.3) | 86912.9 (81849.7–87637.2) | **40.8%短縮**、全3組で範囲非重複 |
+| 履歴なし12件回答 | 2923.3 (2333.9–2935.3) | 2278.9 (2176.8–2486.3) | 中央値22.0%減だが範囲重複、安定した改善とはしない |
+| 未提示の空ターン | 83.4 (77.0–125.7) | 84.1 (61.5–92.1) | 範囲重複、差を確定しない |
+
+最終の[別計装](./counts-after-heavy-fixed.json)でも実正規化2,905,038→1,020回、viewsFor 5,956,298→16,367回、rowsFor 3,014,364→11,424回で初段の実行回数と一致した。prepare969→970、world審査154/233回、最終保存検証1回を維持し、結果hashも一致する。
+
+多数回答のprocess最大RSSの最大値は 784.7→762.7MiB。このprocess標本をゲーム全体/実機のメモリ改善へ外挿しない。最終版の主たる採用根拠は、多数回答の時間が初段・修正後の両比較で約40%短縮し、実計算回数と全結果一致でも裏付けられること。CPU整理・春・保存・メモリ/容量の全体改善は主張しない。少数/空ターンの中央値の傾向は組により変わる。
+
+## 初段の実測結果（凍結回帰修正前）
 
 実装 `c94204c3`（productionは `c69a6aa0`、追加は説明commentのみ）。[全76 process・13比較group](./performance.json)で入力と対応する結果hashが前後一致した。CPU/回答/春移行は全worldのJSON hash、投影は返却stateのJSON hash、保存は既存の復元fingerprintで照合する。計装やprofile、生成中に競合した初段trialは時間比較へ混ぜない。以下は中央値（最小–最大）、単位ms。
 
@@ -106,6 +120,16 @@ node scripts/benchmark-phase2a.mjs "$PWD" replies /workspace/phase2b/inputs/repl
 | validateEconomySave | 1→1 | 結果保存検証を維持 |
 
 正規化と項目検証を終えたprivate immutable proposalの実計算だけを再利用し、台帳全体・他の提示との関係・日付・全年度予算は候補ごとの既存審査を維持する。単なるObject.freeze、同じrevision、unknown保存データを信用するcacheにはしない。
+
+## CIで検出した凍結回帰と修正
+
+初段 `e9b3ba00` の [CI #843](https://github.com/shotaro-hue/baseball-manager/actions/runs/50546863247) で、`annual-journey.spec.js:392` が両browserで失敗した。既存 `historicalCompensationWorld` が翌年度予算を追加する際、全snapshotのoverlayで新たに凍結したauthorizations配列へpushできなかった。既存の `annualFaCompensationReview` にも、ターン後のresolvedReservationsへ過年度行を追加する合法な経路がある。
+
+`6be6c35b` では、snapshotから共有する範囲を台帳と不変の提示/回答recordに限定した。reservations/resolvedReservationsの入れ物は浅くコピーし、予算・費用・計画・補償・拡張metadataは元の参照/可変性を維持する。派生planに全体の証明は登録せず、毎回の集計/相互参照/metadata審査を継続する。
+
+初段CIは17/20成功。失敗は上記E2E2件、同じ凍結原因の単体3件（FA審査2件・保存Hook1件）と集約jobだった。既存FA審査の2件と新しいcontainer回帰4件のREDを確認し、修正後はFA審査21件・ターン20件・保存Hook5件の46件が成功した。fixtureや既存assertを変更せず、失敗保存/再試行/cold reloadも確認する。独立レビューで修正差分にP0〜P2残件なし。
+
+回答ターンに影響するheavy/small/emptyの時間は修正後に3組ずつ再測定した。初段のJSON・profile・失敗記録は保持し、最終結果として混ぜない。CPU整理・投影・春移行・保存の操作ではこの修正関数を実行しないため、影響しない既存の同一入力測定と全球歴監査を再利用する。
 
 ## 同等性・保存安全性
 
