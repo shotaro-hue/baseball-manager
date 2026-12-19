@@ -18,16 +18,20 @@ const vite = await createServer({ root, configFile: false, optimizeDeps: { noDis
   server: { middlewareMode: true, watch: null }, logLevel: 'error',
   plugins: [{ name: 'no-benchmark-listener', configureServer(server) { server.ws.listen = () => {}; } },
     ...(counts ? [{ name: 'benchmark-counts', transform(code, id) {
-      const entries = { 'contractLedger.js': ['viewsFor', 'rowsFor'], 'annualSpending.js': ['prepare'],
+      const entries = { 'contractLedger.js': ['viewsFor', 'rowsFor'], 'annualSpending.js': ['prepare', 'normalizedProposal'],
         'contractEconomy.js': ['toAnnualState', 'inspectEnvelope'], 'economyPersistence.js': ['validateEconomySave'] };
       for (const [file, functions] of Object.entries(entries)) if (id.endsWith('/' + file)) {
         for (const fn of functions) code = code.replace(new RegExp(`function ${fn}\\([^)]*\\) \\{`), match => match + increment(fn));
+        if (file === 'annualSpending.js') code = code.replace("  if (input?.type !== 'sign')", increment('normalizeProposalWork') + "  if (input?.type !== 'sign')");
         if (file === 'annualSpending.js') code = code.replace('const tokens = [...row.tokens,', increment('comparisonRows') + 'const tokens = [...row.tokens,');
       }
       return code;
     } }] : [])] });
 try {
-  if (operation === 'generate-replies') {
+  if (operation === 'generate-spring') {
+    const { readySpringFixture } = await vite.ssrLoadModule('/src/engine/__tests__/fixtures/springWorld.js');
+    await writeFile(input, JSON.stringify(readySpringFixture()));
+  } else if (operation === 'generate-replies') {
     const { replyWorld } = await vite.ssrLoadModule('/scripts/phase2a/input.js');
     const world = replyWorld(JSON.parse(await readFile(input, 'utf8')), Infinity);
     await writeFile(output, JSON.stringify(world));
@@ -50,6 +54,7 @@ try {
       node: process.version, cpu: os.cpus()[0].model, sourceSha256: hash(source), sourceBytes: Buffer.byteLength(source),
       ledgerRecords: world.contractEconomy.engine.spending.ledger.records.length,
       decisions: world.contractEconomy.decisions.length, samplesMs: [] };
+    record.changedSourceSha256 = Object.fromEntries(await Promise.all(['annualSpending', 'economyDecisions'].map(async name => [name, hash(await readFile(`${root}/src/engine/${name}.js`))])));
     record.spendingSourceSha256 = hash(await readFile(`${root}/src/engine/annualSpending.js`));
     record.benchmarkSourceSha256 = hash(await readFile(new URL(import.meta.url)));
     let result = world;
@@ -88,7 +93,8 @@ try {
       });
       db.close(); record.roundTripHash = expected.hash;
     } else {
-      const tasks = { validation: () => p.validateEconomySave(world), clone: () => structuredClone(world),
+      const spring = operation === 'spring' ? await vite.ssrLoadModule('/src/engine/annualSpring.js') : null;
+      const tasks = { spring: () => spring.reduceSpringTransitionRequest(world, spring.springTransitionRequest(world)), validation: () => p.validateEconomySave(world), clone: () => structuredClone(world),
         projection: () => economy.toAnnualState(world), liabilities: () => ledger.contractLiabilityRows(world.contractEconomy.engine.spending.ledger),
         budget: () => spending.quoteAnnualSpendingPlan(budgetPlan),
         replies: () => decisions.advanceOffseasonTurn(world, decisions.offseasonTurnRequest(world)),
@@ -99,8 +105,8 @@ try {
       for (let i = 0; i < (operation === 'replies' ? 1 : operation === 'cpu' ? 3 : 6); i++) {
         const start = performance.now(), r = await tasks[operation]();
         record.samplesMs.push(performance.now() - start);
-        if (['cpu', 'replies'].includes(operation)) { if (!r.ok) throw Error(r.error); result = r.world; }
-        const actual = hash(JSON.stringify(['cpu', 'replies'].includes(operation) ? r.world : r));
+        if (['cpu', 'replies', 'spring'].includes(operation)) { if (!r.ok) throw Error(r.error); result = r.world; }
+        const actual = hash(JSON.stringify(['cpu', 'replies', 'spring'].includes(operation) ? r.world : r));
         if (record.operationResultSha256 && record.operationResultSha256 !== actual) throw Error('non-repeatable output');
         record.operationResultSha256 = actual;
         console.log(JSON.stringify({ sample: i, operation, ms: record.samplesMs.at(-1) }));

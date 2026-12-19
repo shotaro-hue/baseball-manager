@@ -40,8 +40,12 @@ function freezeProposal(value) {
 }
 function snapshotProposal(input) {
   if (proposalSnapshots.has(input)) return input;
-  const copy = freezeProposal(structuredClone(normalizedProposal(input)));
-  proposalSnapshots.set(copy, copy); snapshotSignatures.set(copy, JSON.stringify(copy)); return copy;
+  // Preserve the exact saved proposal, including legacy/unknown fields. The
+  // normalized validation view is private; snapshotting must not rewrite history.
+  const normalized = freezeProposal(normalizedProposal(input));
+  proposalSnapshots.set(normalized, normalized); snapshotSignatures.set(normalized, JSON.stringify(normalized));
+  const copy = freezeProposal(structuredClone(input));
+  proposalSnapshots.set(copy, normalized); snapshotSignatures.set(copy, JSON.stringify(normalized)); return copy;
 }
 export function snapshotAnnualSpendingProposals(plan) {
   if (spendingSnapshots.has(plan)) return plan;
@@ -57,7 +61,7 @@ export function snapshotAnnualSpendingProposals(plan) {
 }
 
 // Shares validated immutable terms inside private read-only/native batches.
-export const snapshotAnnualProposal = input => snapshotProposal(input);
+export const snapshotAnnualProposal = input => normalizedProposal(snapshotProposal(input));
 
 function normalizedProposal(input) {
   if (proposalSnapshots.has(input)) return proposalSnapshots.get(input);
