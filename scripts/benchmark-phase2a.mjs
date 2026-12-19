@@ -70,6 +70,12 @@ try {
       const { saveGame, loadGame } = await vite.ssrLoadModule('/src/engine/saveload.js');
       const { fingerprintWorld, assertSameWorld } = await vite.ssrLoadModule('/scripts/annual-played/worldComparison.js');
       const expected = fingerprintWorld(world);
+      // Optional correctness audit, kept out of performance comparisons: inspect
+      // ALL archived career rows, which the display fingerprint normalizes.
+      const auditCareers = process.argv.includes('--verify-careers');
+      const { captureInlineCareerLogs } = auditCareers ? await vite.ssrLoadModule('/src/engine/careerGenerations.js') : {};
+      const { readCareerGeneration } = auditCareers ? await vite.ssrLoadModule('/src/engine/saveGenerations.js') : {};
+      const expectedCareers = auditCareers ? JSON.stringify(captureInlineCareerLogs(world)) : null;
       for (let i = 0; i < 3; i++) {
         rows.set('baseball_manager_v1_last_rotate_at', '0');
         const start = performance.now(), saved = await saveGame(world); // production compression
@@ -81,6 +87,12 @@ try {
         (record.loadMs ??= []).push(performance.now() - read);
         if (!result) throw Error('load failed');
         assertSameWorld(expected, fingerprintWorld(result), 'roundtrip');
+        if (auditCareers) {
+          const archived = await readCareerGeneration(result);
+          if (JSON.stringify(archived.players) !== expectedCareers) throw Error('full career archive mismatch');
+          record.fullCareerSha256 = hash(expectedCareers);
+          record.fullCareerRows = archived.players.reduce((n, [, rows]) => n + rows.length, 0);
+        }
       }
       record.localStorageUtf16Bytes = [...rows.values()].reduce((n, v) => n + 2 * v.length, 0);
       const { openBaseballManagerDb } = await vite.ssrLoadModule('/src/engine/baseballManagerDb.js');
