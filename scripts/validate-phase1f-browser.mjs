@@ -22,7 +22,7 @@ const {fingerprintWorld,assertSameWorld}=await vite.ssrLoadModule('/scripts/annu
 await vite.close();
 const report=resume?JSON.parse(await readFile(out+'/report.json','utf8')):{seed:20261129,policy:'awaiting explicit GM authorization',stages:[],pageErrors:[]};
 if(resume&&(report.years??1)!==years)throw Error('Resume run length/policy mismatch');
-report.years=years;report.complete=false;
+report.years=years;if(!process.argv.includes('--inspect-only'))report.complete=false;
 if(report.failure){report.failures??=[];report.failures.push(report.failure);delete report.failure;}
 const runnerSource=await readFile(new URL(import.meta.url));
 const productTree=execFileSync('git',['rev-parse','HEAD:src'],{encoding:'utf8'}).trim();

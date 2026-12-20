@@ -44,7 +44,7 @@ for(const {label,kind,year} of boundaries){
    const {contractEmploymentAt}=await import('/baseball-manager/src/engine/contractLedger.js');
    const {readBattedBallReceipt}=await import('/baseball-manager/src/engine/battedBallReceipts.js');
    const {farmStandings}=await import('/baseball-manager/src/engine/farmRecordStats.js');
-   const loadStarted=performance.now();const primary=await sl.loadGame();const formalLoadMs=performance.now()-loadStarted;if(!primary||sl.getLastLoadResult().source!=='primary')fail('primary did not load');
+   const loadStarted=performance.now();const primary=await sl.loadGame();const sourceLoadMs=performance.now()-loadStarted;if(!primary||sl.getLastLoadResult().source!=='primary')fail('primary did not load');
    let nextBaseline=null,semantic=null;
    if(kind==='year-end'){
     if(primary.year!==year||!primary.offseasonPlan?.playoff?.champion)fail('year-end PS missing');
@@ -114,9 +114,9 @@ for(const {label,kind,year} of boundaries){
     reservations:e.engine.spending.reservations.length,resolutions:e.engine.spending.resolvedReservations.length,transitionReceipts:e.cycle.transitionReceipts.length,
     staff:e.staffContracts.map(c=>({id:c.id,teamId:c.teamId,season:c.season,salary:c.annualSalaryManYen,ended:!!c.endedBy})),stadiums:primary.teams.map(t=>[t.id,t.stadiumLevel??0])};
    const saveStarted=performance.now(),saveResult=await sl.saveGame(primary);const formalSaveMs=performance.now()-saveStarted;if(!saveResult.ok)fail('audit copy formal save failed: '+JSON.stringify(saveResult));
-   const roundtrip=await sl.loadGame();if(await hash(await readCareerGeneration(roundtrip))!==await hash(await readCareerGeneration(primary)))fail('audit copy full career readback');
+   const reloadStarted=performance.now();const roundtrip=await sl.loadGame();const formalLoadMs=performance.now()-reloadStarted;if(await hash(await readCareerGeneration(roundtrip))!==await hash(await readCareerGeneration(primary)))fail('audit copy full career readback');
    if(!roundtrip||roundtrip.saveId!==primary.saveId||roundtrip.contractEconomy.revision!==primary.contractEconomy.revision)fail('audit copy save readback');
-   return {sourceWorld:primary,roundtripWorld:roundtrip,formalLoadMs,formalSaveMs,historical,careerRows,saveId:primary.saveId,storage,label,year:primary.year,day:primary.gameDay,revision:e.revision,semantic,generations,activity,baseline:nextBaseline};
+   return {sourceWorld:primary,roundtripWorld:roundtrip,sourceLoadMs,formalLoadMs,formalSaveMs,historical,careerRows,saveId:primary.saveId,storage,label,year:primary.year,day:primary.gameDay,revision:e.revision,semantic,generations,activity,baseline:nextBaseline};
   },{label,kind,year,baseline});
   assertSameWorld(fingerprintWorld(data.sourceWorld),fingerprintWorld(data.roundtripWorld),label+'-audit-save');delete data.sourceWorld;delete data.roundtripWorld;
   if(data.baseline){baseline=data.baseline;await writeFile(runDir+'/'+year+'-year-end-basis.json',JSON.stringify(baseline));}delete data.baseline;
