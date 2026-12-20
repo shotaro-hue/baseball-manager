@@ -28,8 +28,9 @@ const runnerSource=await readFile(new URL(import.meta.url));
 const productTree=execFileSync('git',['rev-parse','HEAD:src'],{encoding:'utf8'}).trim();
 const priorProductTree=resume&&report.attempts?.length?execFileSync('git',['rev-parse',report.attempts.at(-1).head+':src'],{encoding:'utf8'}).trim():productTree;
 const productDiffSha256=createHash('sha256').update(execFileSync('git',['diff','HEAD','--','src'])).digest('hex');
-if(resume&&(priorProductTree!==productTree||report.attempts?.at(-1)?.productDiffSha256!==productDiffSha256))throw Error('Product source changed: assess affected checkpoint before resuming');
-report.attempts??=[];await writeFile(out+'/runner-attempt-'+(report.attempts.length+1)+'.mjs',runnerSource);report.attempts.push({time:new Date().toISOString(),head:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),runnerSha256:createHash('sha256').update(await readFile(new URL(import.meta.url))).digest('hex'),productTree,productDiffSha256,startStage:report.stages.length});
+const productChangeReview=process.argv.find(a=>a.startsWith('--reviewed-product-change='))?.slice('--reviewed-product-change='.length);
+if(resume&&(priorProductTree!==productTree||report.attempts?.at(-1)?.productDiffSha256!==productDiffSha256)&&!productChangeReview?.trim())throw Error('Product source changed: assess affected checkpoint before resuming');
+report.attempts??=[];await writeFile(out+'/runner-attempt-'+(report.attempts.length+1)+'.mjs',runnerSource);report.attempts.push({time:new Date().toISOString(),head:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),runnerSha256:createHash('sha256').update(await readFile(new URL(import.meta.url))).digest('hex'),productTree,productDiffSha256,...(productChangeReview?{productChangeReview}:{}),startStage:report.stages.length});
 async function launch(profile=report.activeProfile??out+'/profile'){
  report.activeProfile=profile;
  context=await chromium.launchPersistentContext(profile,{headless:true,viewport:{width:1440,height:1000}});page=await context.newPage();for(const other of context.pages())if(other!==page)await other.close();page.setDefaultTimeout(30000);

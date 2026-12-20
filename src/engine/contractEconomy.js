@@ -14,7 +14,7 @@ import { employmentContractId, projectEmploymentPlayer, validateAnnualEmployment
 import { createSeasonContract } from './seasonContract';
 import { createContractLedger, applyContractLedgerAction, contractEmploymentAt, validateContractLedger } from './contractLedger';
 import { applyAnnualTransactionAsync, applyAnnualTransaction, projectAnnualState } from './annualTransactions';
-import { quoteAnnualSpendingPlan } from './annualSpending';
+import { quoteAnnualSpendingPlan, snapshotAnnualSpendingProposals } from './annualSpending';
 import { draftCapacityContext, isIkuseiPlayer } from './rosterCapacity';
 import { economyClockFor, validateEconomyClock } from './economyCalendar';
 import { inspectAnnualDepartureCalendar } from './annualDepartures';
@@ -254,7 +254,17 @@ function runCommand(world, command, apply = applyAnnualTransaction) {
     if (!result.replayed && !counter(current.baseRevision + 1)) fail('契約revisionが安全な範囲を超えています。');
     return result;
   };
-  const result = apply(state, c);
+  let candidateState = state;
+  if (c.type === 'offer-renewal' && c.proposal?.teamId === world.myId
+    && command.baseRevision === current.baseRevision && !state.transactions.some(r => r.id === c.id)) {
+    // Initial admission above remains cold/full. Reuse the existing immutable
+    // ledger/terms only inside this one candidate; mutable budget/cost metadata
+    // and every derived plan still pass the ordinary transaction inspections.
+    const snapshot = snapshotAnnualSpendingProposals(state.spending);
+    candidateState = { ...state, spending: { ...state.spending, ledger: snapshot.ledger,
+      reservations: [...snapshot.reservations], resolvedReservations: [...snapshot.resolvedReservations] } };
+  }
+  const result = apply(candidateState, c);
   return result instanceof Promise ? result.then(checkResult) : checkResult(result);
 }
 
