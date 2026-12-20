@@ -12,8 +12,9 @@ const {fingerprintWorld,assertSameWorld}=await vite.ssrLoadModule('/scripts/annu
 import {browserBoundary} from './annual-played/checkpoint.js';
 const report=JSON.parse(await readFile(out+'/report.json','utf8'));
 const audit={startedAt:new Date().toISOString(),head:(await import('node:child_process')).execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),boundaries:[],complete:false};let baseline;const historyProofs=new Map(),careerProofs=new Map();
-await writeFile(out+'/checkpoint-audit.json',JSON.stringify(audit,null,2));
-const runDir=out+'/audit-'+new Date().toISOString().replaceAll(':','-');await mkdir(runDir,{recursive:true});
+const runDir=out+'/audit-'+audit.startedAt.replaceAll(':','-');await mkdir(runDir,{recursive:true});
+async function publishAudit(){const json=JSON.stringify(audit,null,2);await writeFile(runDir+'/checkpoint-audit.json',json);await writeFile(out+'/checkpoint-audit.json',json);}
+await publishAudit();
 try{
 const years=report.years??1;
 const boundaries=Array.from({length:years},(_,i)=>2026+i).flatMap(year=>(process.argv.includes('--year-end-only')?['year-end']:['year-end','spring','next-year-first-game',...(year===2025+years?['continued']:[])]).map(kind=>({year,kind,label:browserBoundary(year,kind,years)})));
@@ -107,7 +108,7 @@ for(const {label,kind,year} of boundaries){
    const careerRows=[];for(const [id,entries] of (await readCareerGeneration(primary)).players)for(const entry of entries)careerRows.push([id+':'+getCareerEntryKey(entry),await hash(entry)]);
    let selectedMultiyearContracts=0;for(const p of selections){if(primary.year<=p.season)continue;const rows=primary.contractEconomy.engine.spending.ledger.records.filter(r=>r.contract.playerId===p.id&&r.contract.signedSeason===p.season&&r.contract.purpose==='renewal');if(rows.length!==1)fail('selected multiyear contract missing/duplicated: '+p.id);const c=rows[0].contract;if(c.startSeason!==p.season+1||c.endSeason!==p.season+p.years||c.termYears!==p.years||c.annualSalaryManYen!==p.salary||c.guaranteed!==true)fail('selected multiyear terms changed: '+p.id);selectedMultiyearContracts++;}
    const e=primary.contractEconomy,counts=xs=>xs.reduce((a,k)=>(a[k]=(a[k]??0)+1,a),{});
-   const activity={selectedMultiyearContracts,ledgerRecords:e.engine.spending.ledger.records.length,transactions:e.engine.transactions.length,
+   const activity={selectedMultiyearContracts,departures:counts(primary.teams.flatMap(t=>t.history??[]).map(p=>p.exitYear+':'+p.exitReason)),ledgerRecords:e.engine.spending.ledger.records.length,transactions:e.engine.transactions.length,
     decisions:counts(e.decisions.map(d=>d.kind+':'+d.status)),faDeclarations:(e.engine.faDeclarations??[]).length,
     acquisitions:(e.engine.acquisitions??[]).map(a=>({playerId:a.player.id,joinedDate:a.joinedDate??null,marketKind:a.player.marketEntry?.kind??null})),
     compensationResolutions:Array.isArray(e.engine.spending.faCompensations)?counts(e.engine.spending.faCompensations.map(c=>c.resolution)):null,
@@ -129,10 +130,10 @@ for(const {label,kind,year} of boundaries){
   const currentCareers=new Map(data.careerRows);for(const key of careerProofs.keys())if(!currentCareers.has(key))throw Error('career row missing: '+key);
   data.historicalRows=data.historical.length;data.careerRowsCount=data.careerRows.length;delete data.historical;delete data.careerRows;
   if(checkpoint){expect(Object.keys(data.storage.databases)).toEqual(['baseball_manager_storage']);expect(data.storage.databases.baseball_manager_storage).toEqual({version:checkpoint.proof.version,stores:checkpoint.proof.stores});expect(data.storage.localStorage).toBe(checkpoint.proof.localStorage);}
-  expect(data.generations).toHaveLength(3);audit.boundaries.push(data);await writeFile(out+'/checkpoint-audit.json',JSON.stringify(audit,null,2));console.log(label,JSON.stringify({year:data.year,day:data.day,revision:data.revision,semantic:data.semantic,generations:data.generations.length,careerRows:data.careerRowsCount}));
+  expect(data.generations).toHaveLength(3);audit.boundaries.push(data);await publishAudit();console.log(label,JSON.stringify({year:data.year,day:data.day,revision:data.revision,semantic:data.semantic,generations:data.generations.length,careerRows:data.careerRowsCount}));
  }finally{await context.close();}
 }
 
-audit.complete=audit.boundaries.length===boundaries.length&&!process.argv.includes('--year-end-only');await writeFile(out+'/checkpoint-audit.json',JSON.stringify(audit,null,2));
+audit.complete=audit.boundaries.length===boundaries.length&&!process.argv.includes('--year-end-only');await publishAudit();
 
-}catch(error){audit.complete=false;audit.failure={message:error.stack};await writeFile(out+'/checkpoint-audit.json',JSON.stringify(audit,null,2));throw error;}
+}catch(error){audit.complete=false;audit.failure={message:error.stack};await publishAudit();throw error;}
