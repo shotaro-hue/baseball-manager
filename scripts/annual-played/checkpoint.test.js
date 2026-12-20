@@ -41,3 +41,22 @@ it.each([
   edit(result);
   expect(() => assertResumeFingerprint(result, fingerprint)).toThrow(/checkpoint/);
 });
+
+import { browserRunYears, browserBoundary, assertBrowserCompletion } from './checkpoint';
+it('keeps single-year boundary names and separates repeated multiyear boundaries', () => {
+  expect(browserRunYears()).toBe(1);
+  expect(browserRunYears('3')).toBe(3);
+  expect(() => browserRunYears('5')).toThrow();
+  expect(browserBoundary(2026, 'spring')).toBe('spring');
+  expect(browserBoundary(2026, 'spring', 3)).not.toBe(browserBoundary(2027, 'spring', 3));
+});
+it('requires every cold boundary and the final continuation, not three independent annual completions', () => {
+  const report = { saveId:'same-save', restores: [2026, 2027, 2028].flatMap(y => ['year-end', 'spring', 'next-year-first-game'].map(l => ({label: browserBoundary(y,l,3),domain:{saveId:'same-save'}}))) };
+  expect(() => assertBrowserCompletion(report, {year:2029,day:3},3)).not.toThrow();
+  expect(() => assertBrowserCompletion(report, {year:2027,day:3},3)).toThrow(/incomplete/);
+  expect(() => assertBrowserCompletion(report, {year:2029,day:2},3)).toThrow(/incomplete/);
+  report.restores[4].domain.saveId='replacement-world';
+  expect(() => assertBrowserCompletion(report, {year:2029,day:3},3)).toThrow(/2027:spring/);
+  report.restores.splice(4,1);
+  expect(() => assertBrowserCompletion(report, {year:2029,day:3},3)).toThrow(/2027:spring/);
+});
