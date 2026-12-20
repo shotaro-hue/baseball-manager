@@ -7,7 +7,7 @@ import {resolve} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createServer} from 'vite';
-import {browserRunYears,browserBoundary,assertBrowserCompletion} from './annual-played/checkpoint.js';
+import {browserRunYears,browserBoundary,assertBrowserCompletion,contractMenuButton} from './annual-played/checkpoint.js';
 const out=resolve(process.argv[2]??'/workspace/phase1f/browser');await mkdir(out,{recursive:true});
 const base=process.env.PHASE1F_URL??'http://127.0.0.1:5173';
 const url=base+'/baseball-manager/e2e/fixtures/phase1d/index.html';
@@ -156,7 +156,7 @@ async function regularSeason(){
   await expect(button('ホームへ戻る')).toBeVisible({timeout:120000});
   if(await button('オールスター結果を見る').isVisible()){await button('オールスター結果を見る').click();await capture('all-star');await page.reload();await hub();}
   else await hub();
-  const after=await snapshot('regular-'+(await current()).day);expect(after.day).toBeGreaterThan(w.day);report.gameBatches??=[];report.gameBatches.push({year:w.year,from:w.day,to:after.day,wallMs:Date.now()-started});
+  const after=await snapshot('regular-'+(await current()).day);expect(after.day).toBeGreaterThan(w.day);report.gameBatches??=[];report.gameBatches.push({year:w.year,from:w.day,to:after.day,wallMs:Date.now()-started});await writeFile(out+'/report.json',JSON.stringify(report,null,2));
  }
  const end=await snapshot('regular-complete');expect(end.teams.every(t=>t.wins+t.losses+t.draws+t.noContests===143)).toBe(true);
  await capture('regular-complete');
@@ -176,7 +176,7 @@ async function postseason(){
  await button('閉幕と翌年度予算を保存してオフを開始').click();
  await expect(button('期末の引退判断を確認する')).toBeVisible({timeout:120000});await snapshot('offseason-open');
 }
-async function contracts(){await page.getByRole('complementary',{name:'監督メニュー'}).getByRole('button',{name:/^経営/}).click();await page.getByRole('navigation',{name:'経営メニュー'}).getByRole('button',{name:'契約',exact:true}).click();await expect(page.getByRole('heading',{name:'契約更改',exact:true})).toBeVisible();}
+async function contracts(){await page.getByRole('complementary',{name:'監督メニュー'}).getByRole('button',{name:/^経営/}).click();await contractMenuButton(page).click();await expect(page.getByRole('heading',{name:'契約更改',exact:true})).toBeVisible();}
 async function selectExpiry(){
  await contracts();
  if(!report.expirySelection){
@@ -359,7 +359,7 @@ async function nextSeason(){
 try{
  await launch();
  if(!resume){await page.goto(url+'?new');await button('読売ジャイアンツ').click();await expect(page.locator('.topbar')).toBeVisible({timeout:120000});await snapshot('native-new-game');await capture('native-new-game');}
- else {await page.goto(url);await waitForHub();const saved=await current();if(report.saveId)expect(saved.saveId).toBe(report.saveId);await snapshot('resume-cold');}
+ else {await page.goto(url);await waitForHub();const saved=await current();operatingYear=Math.min(saved.year,2025+years);if(report.saveId)expect(saved.saveId).toBe(report.saveId);await snapshot('resume-cold');}
  if(process.argv.includes('--expiry-preview-only')){await expiryPreview('expiry-before',process.argv.includes('--expect-expiry-missing'));await context.close();console.log('Captured expiry preview without GM operations.');process.exit(0);}
  if(process.argv.includes('--inspect-only')){if(process.argv.includes('--export-world')){const w=await page.evaluate(async()=>await(await import('/baseball-manager/src/engine/saveload.js')).loadGame());await writeFile(out+'/inspected-world.json',JSON.stringify(w));}await snapshot('cold-after-environment-restart');await context.close();console.log('Inspected the persisted world without GM operations.');process.exit(0);}
  if(!report.restores?.length)await restoreCheckpoint('initial');

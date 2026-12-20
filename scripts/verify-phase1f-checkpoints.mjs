@@ -27,7 +27,7 @@ for(const {label,kind,year} of boundaries){
   const page=await context.newPage();
   await page.route('**/phase1f-empty',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Checkpoint audit</title>'}));
   await page.goto(base+'/phase1f-empty');
-  const data=await page.evaluate(async({label,kind,year,baseline})=>{
+  const data=await page.evaluate(async({label,kind,year,baseline,selections})=>{
    const fail=message=>{throw Error(label+': '+message);};
    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
    const hash=async v=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v,(_,x)=>x instanceof ArrayBuffer?{buffer:[...new Uint8Array(x)]}:ArrayBuffer.isView(x)?{view:x.constructor.name,bytes:[...new Uint8Array(x.buffer,x.byteOffset,x.byteLength)]}:x))))].map(n=>n.toString(16).padStart(2,'0')).join('');
@@ -103,9 +103,11 @@ for(const {label,kind,year} of boundaries){
     }finally{Storage.prototype.getItem=original;}
    }
    const historical=[];for(const field of ['annualOffseasons','standingsHistory','farmArchives','championships','awards'])for(const row of primary.seasonHistory[field]??[])historical.push([field+':'+row.year,await hash(row)]);for(const row of primary.scheduleArchive??[])historical.push(['matches:'+row.year,await hash(row)]);
+   for(const club of primary.teams)for(const row of club.history??[]){const digest=await hash(row);historical.push(['clubHistory:'+club.id+':'+digest,digest]);}
    const careerRows=[];for(const [id,entries] of (await readCareerGeneration(primary)).players)for(const entry of entries)careerRows.push([id+':'+getCareerEntryKey(entry),await hash(entry)]);
+   let selectedMultiyearContracts=0;for(const p of selections){if(primary.year<=p.season)continue;const rows=primary.contractEconomy.engine.spending.ledger.records.filter(r=>r.contract.playerId===p.id&&r.contract.signedSeason===p.season&&r.contract.purpose==='renewal');if(rows.length!==1)fail('selected multiyear contract missing/duplicated: '+p.id);const c=rows[0].contract;if(c.startSeason!==p.season+1||c.endSeason!==p.season+p.years||c.termYears!==p.years||c.annualSalaryManYen!==p.salary||c.guaranteed!==true)fail('selected multiyear terms changed: '+p.id);selectedMultiyearContracts++;}
    const e=primary.contractEconomy,counts=xs=>xs.reduce((a,k)=>(a[k]=(a[k]??0)+1,a),{});
-   const activity={ledgerRecords:e.engine.spending.ledger.records.length,transactions:e.engine.transactions.length,
+   const activity={selectedMultiyearContracts,ledgerRecords:e.engine.spending.ledger.records.length,transactions:e.engine.transactions.length,
     decisions:counts(e.decisions.map(d=>d.kind+':'+d.status)),faDeclarations:(e.engine.faDeclarations??[]).length,
     acquisitions:(e.engine.acquisitions??[]).map(a=>({playerId:a.player.id,joinedDate:a.joinedDate??null,marketKind:a.player.marketEntry?.kind??null})),
     compensationResolutions:Array.isArray(e.engine.spending.faCompensations)?counts(e.engine.spending.faCompensations.map(c=>c.resolution)):null,
@@ -117,7 +119,7 @@ for(const {label,kind,year} of boundaries){
    const reloadStarted=performance.now();const roundtrip=await sl.loadGame();const formalLoadMs=performance.now()-reloadStarted;if(await hash(await readCareerGeneration(roundtrip))!==await hash(await readCareerGeneration(primary)))fail('audit copy full career readback');
    if(!roundtrip||roundtrip.saveId!==primary.saveId||roundtrip.contractEconomy.revision!==primary.contractEconomy.revision)fail('audit copy save readback');
    return {sourceWorld:primary,roundtripWorld:roundtrip,sourceLoadMs,formalLoadMs,formalSaveMs,historical,careerRows,saveId:primary.saveId,storage,label,year:primary.year,day:primary.gameDay,revision:e.revision,semantic,generations,activity,baseline:nextBaseline};
-  },{label,kind,year,baseline});
+  },{label,kind,year,baseline,selections:report.multiyearSelections??[]});
   assertSameWorld(fingerprintWorld(data.sourceWorld),fingerprintWorld(data.roundtripWorld),label+'-audit-save');delete data.sourceWorld;delete data.roundtripWorld;
   if(data.baseline){baseline=data.baseline;await writeFile(runDir+'/'+year+'-year-end-basis.json',JSON.stringify(baseline));}delete data.baseline;
   if(audit.saveId&&audit.saveId!==data.saveId)throw Error('world replacement');audit.saveId=data.saveId;

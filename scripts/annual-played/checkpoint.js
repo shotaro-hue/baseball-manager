@@ -40,3 +40,9 @@ export function assertBrowserCompletion(report, state, years = 1) {
     }
   }
 }
+
+// The public tab's accessible name includes its pending-count badge.
+export function contractMenuButton(page) {
+  return page.getByRole('navigation', { name: '経営メニュー' })
+    .getByRole('button', { name: /^契約(?:\s*要対応\s*\d+)?$/ });
+}
