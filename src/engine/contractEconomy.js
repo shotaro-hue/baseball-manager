@@ -13,7 +13,7 @@ import { inspectAnnualBudgetCoverage } from './annualBudgetPolicy';
 import { employmentContractId, projectEmploymentPlayer, validateAnnualEmploymentContract, normalizeEmploymentContract } from './seasonContract';
 import { createSeasonContract } from './seasonContract';
 import { createContractLedger, applyContractLedgerAction, contractEmploymentAt, validateContractLedger } from './contractLedger';
-import { applyAnnualTransactionAsync, applyAnnualTransaction, projectAnnualState } from './annualTransactions';
+import { applyAnnualTransactionAsync, applyAnnualTransaction, projectAnnualState, createAnnualAcquisitionOfferBatch } from './annualTransactions';
 import { quoteAnnualSpendingPlan, snapshotAnnualSpendingProposals } from './annualSpending';
 import { draftCapacityContext, isIkuseiPlayer } from './rosterCapacity';
 import { economyClockFor, validateEconomyClock } from './economyCalendar';
@@ -178,7 +178,11 @@ export function fromAnnualState(world, input) {
 // Unpublished domain projection for the civil-day scheduler. Callers must
 // validate the final canonical world before exposing it to persistence.
 export function projectAnnualWorld(world, input) {
-  const state = projectAnnualState(input), rows = quoteAnnualSpendingPlan(state.spending);
+  return projectCheckedAnnualWorld(world, projectAnnualState(input));
+}
+
+function projectCheckedAnnualWorld(world, state) {
+  const rows = quoteAnnualSpendingPlan(state.spending);
   const rosterDate = state.phase === 'offseason' ? `${String(state.season).padStart(4, '0')}-11-30` : state.date;
   const employed = new Map(contractEmploymentAt(state.spending.ledger, rosterDate).map(e => [e.contract.playerId, e]));
   const projectPlayer = p => {
@@ -202,8 +206,8 @@ export function projectAnnualWorld(world, input) {
   return next;
 }
 
-function runCommand(world, command, apply = applyAnnualTransaction) {
-  const state = toAnnualState(world), current = identity(world);
+function runCommand(world, command, apply = applyAnnualTransaction, inspectedState) {
+  const state = inspectedState ?? toAnnualState(world), current = identity(world);
   if (!command || Object.keys(command).some(k => !['saveId', 'epoch', 'baseRevision', 'transaction'].includes(k))
     || command.saveId !== current.saveId || command.epoch !== current.epoch || !counter(command.baseRevision)
     || command.baseRevision > current.baseRevision || !command.transaction) fail('取引のsaveId・epoch・revisionが古いか未記録です。');
@@ -284,15 +288,41 @@ export function quoteEconomyCommand(world, command) {
   } catch (error) { return { ok: false, error: error.message }; }
 }
 
-function reducedWorld(world, result) {
+function reducedWorld(world, result, project = fromAnnualState) {
   if (result.replayed) return { ok: true, world, replayed: true };
-  let next = fromAnnualState(world, result.state);
+  let next = project(world, result.state);
   const cpu = result.state.transactions.find(t => t.cpuContracts?.season === world.year
     && !world.contractEconomy.engine.transactions.some(old => old.id === t.id));
   if(cpu && world.offseasonPlan?.draftEvaluation)next = { ...next, contractEconomy: { ...next.contractEconomy,
     engine: { ...next.contractEconomy.engine, transactions: next.contractEconomy.engine.transactions.map(t =>
       t.id === cpu.id ? { ...t, draftPreparation: annualDraftClassProof(next) } : t) } } };
   return { ok: true, world: { ...next, contractEconomy: { ...next.contractEconomy, revision: world.contractEconomy.revision + 1 } }, replayed: false };
+}
+
+// Used only by the synchronous CPU-offer round, which owns the isolated world
+// and rolls back the whole candidate on failure. No caller-supplied validator
+// or skip flag enters the public single-command paths.
+export function createCpuAcquisitionEconomyBatch(world) {
+  let state = toAnnualState(world), finished = false;
+  const batch = createAnnualAcquisitionOfferBatch(state);
+  return {
+    apply(current, transaction) {
+      if (finished || transaction.type !== 'offer-fa') fail('CPU市場一括提示の子取引が不正です。');
+      state = { ...state, transactions: current.contractEconomy.engine.transactions,
+        economyIdentity: identity(current) };
+      const result = runCommand(current, { ...identity(current), transaction },
+        (input, c) => batch.apply(c, input.transactions), state);
+      const reduced = reducedWorld(current, result, projectCheckedAnnualWorld);
+      state = result.state;
+      return reduced;
+    },
+    finish(current) {
+      if (finished) fail('CPU市場一括提示は確定済みです。');
+      finished = true;
+      return fromAnnualState(current, { ...batch.finish(current.contractEconomy.engine.transactions),
+        economyIdentity: identity(current) });
+    }
+  };
 }
 export function reduceEconomyCommand(world, command) {
   const original = world;

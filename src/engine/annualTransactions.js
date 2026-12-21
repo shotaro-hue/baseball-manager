@@ -758,6 +758,46 @@ export function createAnnualAcquisitionPreview(input) {
   } };
 }
 
+// Native offer-only batch. Offers do not alter employment, market ownership or
+// historical provenance. Recheck those in full at both boundaries, and retain
+// the same subject, capacity, floor and all-year spending admission per child.
+export function createAnnualAcquisitionOfferBatch(input) {
+  const isolated = structuredClone(input);
+  const { state: checked, teams, players } = inspect(isolated);
+  if (checked.phase !== 'offseason') fail('CPU市場一括提示はオフに処理してください。');
+  const capacities = new Map(), project = s => withRosterFloors(s, teams, players, capacities);
+  let state = project(checked), finished = false;
+  return {
+    apply(command, transactions) {
+      try {
+        if (finished) fail('CPU市場一括提示は確定済みです。');
+        const c = commandFor(command);
+        if (c.type !== 'offer-fa') fail('CPU市場一括提示の子取引が不正です。');
+        const before = { ...state, transactions };
+        if (before.transactions.some(t => t.id === c.id)) fail('市場提示の子取引IDが重複しています。');
+        assertRetirementCommandCompatible(before, c);
+        const after = project(faCandidate(before, c, project, snapshotAnnualSpendingProposals));
+        const q = assessTransactionSpending(before, after, 'spend', false);
+        if (!q.ok) fail(q.error);
+        const snapshot = snapshotAnnualSpendingProposals(after.spending);
+        state = { ...after, spending: { ...before.spending, ...after.spending, ledger: snapshot.ledger,
+          reservations: [...snapshot.reservations], resolvedReservations: [...snapshot.resolvedReservations] },
+        transactions: [...after.transactions, { id: c.id, signature: stable(c) }] };
+        return { ok: true, state, rows: q.rows, replayed: false };
+      } catch (error) { return { ok: false, error: error.message }; }
+    },
+    finish(transactions) {
+      if (finished) fail('CPU市場一括提示は確定済みです。');
+      finished = true;
+      // Only ledger/holds remain immutable outside this private batch. Budget,
+      // cost and other metadata must retain the ordinary caller mutability.
+      const spending = Object.fromEntries(Object.entries(state.spending).map(([k,v]) =>
+        [k, k === 'ledger' ? v : ['reservations','resolvedReservations'].includes(k) ? [...v] : structuredClone(v)]));
+      return withFloors({ ...state, spending, transactions });
+    }
+  };
+}
+
 // Read-only draft batch: inspect the unchanged official world once. Native
 // reservation, roster-floor and aggregate spending admission remain shared.
 export function createAnnualRookiePreview(input) {
