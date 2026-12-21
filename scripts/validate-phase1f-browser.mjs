@@ -22,6 +22,12 @@ const {fingerprintWorld,assertSameWorld}=await vite.ssrLoadModule('/scripts/annu
 await vite.close();
 const report=resume?JSON.parse(await readFile(out+'/report.json','utf8')):{seed:20261129,policy:'awaiting explicit GM authorization',stages:[],pageErrors:[]};
 if(resume&&(report.years??1)!==years)throw Error('Resume run length/policy mismatch');
+const priorBatchCap=report.batchCap??25;
+const batchCap=Number(process.argv.find(a=>a.startsWith('--batch-cap='))?.slice('--batch-cap='.length)??priorBatchCap);
+if(![5,10,15,20,25].includes(batchCap))throw Error('Batch cap must be an existing UI size: 5, 10, 15, 20 or 25');
+const batchCapReason=process.argv.find(a=>a.startsWith('--batch-cap-reason='))?.slice('--batch-cap-reason='.length);
+if(resume&&batchCap!==priorBatchCap&&!batchCapReason?.trim())throw Error('Changed batch cap requires a recorded exception reason');
+report.batchCap=batchCap;
 report.years=years;if(!process.argv.includes('--inspect-only'))report.complete=false;
 if(report.failure){report.failures??=[];report.failures.push(report.failure);delete report.failure;}
 const runnerSource=await readFile(new URL(import.meta.url));
@@ -30,7 +36,7 @@ const priorProductTree=resume&&report.attempts?.length?execFileSync('git',['rev-
 const productDiffSha256=createHash('sha256').update(execFileSync('git',['diff','HEAD','--','src'])).digest('hex');
 const productChangeReview=process.argv.find(a=>a.startsWith('--reviewed-product-change='))?.slice('--reviewed-product-change='.length);
 if(resume&&(priorProductTree!==productTree||report.attempts?.at(-1)?.productDiffSha256!==productDiffSha256)&&!productChangeReview?.trim())throw Error('Product source changed: assess affected checkpoint before resuming');
-report.attempts??=[];await writeFile(out+'/runner-attempt-'+(report.attempts.length+1)+'.mjs',runnerSource);report.attempts.push({time:new Date().toISOString(),head:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),runnerSha256:createHash('sha256').update(await readFile(new URL(import.meta.url))).digest('hex'),productTree,productDiffSha256,...(productChangeReview?{productChangeReview}:{}),startStage:report.stages.length});
+report.attempts??=[];await writeFile(out+'/runner-attempt-'+(report.attempts.length+1)+'.mjs',runnerSource);report.attempts.push({time:new Date().toISOString(),head:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),runnerSha256:createHash('sha256').update(await readFile(new URL(import.meta.url))).digest('hex'),productTree,productDiffSha256,...(productChangeReview?{productChangeReview}:{}),batchCap,...(batchCapReason?{priorBatchCap,batchCapReason}:{}),startStage:report.stages.length});
 async function launch(profile=report.activeProfile??out+'/profile'){
  report.activeProfile=profile;
  context=await chromium.launchPersistentContext(profile,{headless:true,viewport:{width:1440,height:1000}});page=await context.newPage();for(const other of context.pages())if(other!==page)await other.close();page.setDefaultTimeout(30000);
@@ -151,7 +157,7 @@ async function regularSeason(){
  while((w=await current()).day<144){
   await home();const details=page.locator('details.calm-batch');if(!await details.evaluate(el=>el.open))await details.locator('summary').click();
   const select=details.getByLabel('まとめて進める試合数');const choices=await select.locator('option').evaluateAll(xs=>xs.map(x=>Number(x.value)).filter(Number.isFinite));
-  const count=Math.max(...choices.filter(n=>n<=25));expect(count).toBeGreaterThan(0);
+  const count=Math.max(...choices.filter(n=>n<=batchCap));expect(count).toBeGreaterThan(0);
   await select.selectOption(String(count));await details.getByRole('checkbox',{name:'フル自動編成',exact:true}).first().uncheck();
   const started=Date.now();console.log('regular request',w.year,w.day,count);await details.getByRole('button',{name:'まとめてシム',exact:true}).click();
   await expect(button('ホームへ戻る')).toBeVisible({timeout:120000});
