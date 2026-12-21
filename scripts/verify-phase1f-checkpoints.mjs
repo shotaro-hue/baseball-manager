@@ -46,7 +46,7 @@ for(const {label,kind,year} of boundaries){
    const {readCareerGeneration}=await import('/baseball-manager/src/engine/saveGenerations.js');
    const {rankLeague,standingsContext}=await import('/baseball-manager/src/engine/standings.js');
    const {contractEmploymentAt}=await import('/baseball-manager/src/engine/contractLedger.js');
-   const {readBattedBallReceipt}=await import('/baseball-manager/src/engine/battedBallReceipts.js');
+   const {readBattedBallReceipt,collectBattedBallReceiptKeys}=await import('/baseball-manager/src/engine/battedBallReceipts.js');
    const {farmStandings}=await import('/baseball-manager/src/engine/farmRecordStats.js');
    const loadStarted=performance.now();const primary=await sl.loadGame();const sourceLoadMs=performance.now()-loadStarted;if(!primary||sl.getLastLoadResult().source!=='primary')fail('primary did not load');
    let nextBaseline=null,semantic=null;
@@ -108,6 +108,8 @@ for(const {label,kind,year} of boundaries){
    }
    const historical=[];for(const field of ['annualOffseasons','standingsHistory','farmArchives','championships','awards'])for(const row of primary.seasonHistory[field]??[])historical.push([field+':'+row.year,await hash(row)]);for(const row of primary.scheduleArchive??[])historical.push(['matches:'+row.year,await hash(row)]);
    for(const club of primary.teams)for(const row of club.history??[]){const digest=await hash(row);historical.push(['clubHistory:'+club.id+':'+digest,digest]);}
+   const battedBallKeys=await collectBattedBallReceiptKeys(primary.battedBallReceipt);
+   for(const [key,digest] of battedBallKeys)historical.push(['batted-ball:'+key,digest]);
    const careerRows=[];for(const [id,entries] of (await readCareerGeneration(primary)).players)for(const entry of entries)careerRows.push([JSON.stringify([id,getCareerEntryKey(entry)]),await hash(entry)]);
    let selectedMultiyearContracts=0;for(const p of selections){if(primary.year<=p.season)continue;const rows=primary.contractEconomy.engine.spending.ledger.records.filter(r=>r.contract.playerId===p.id&&r.contract.signedSeason===p.season&&r.contract.purpose==='renewal');if(rows.length!==1)fail('selected multiyear contract missing/duplicated: '+p.id);const c=rows[0].contract;if(c.startSeason!==p.season+1||c.endSeason!==p.season+p.years||c.termYears!==p.years||c.annualSalaryManYen!==p.salary||c.guaranteed!==true)fail('selected multiyear terms changed: '+p.id);selectedMultiyearContracts++;}
    const e=primary.contractEconomy,counts=xs=>xs.reduce((a,k)=>(a[k]=(a[k]??0)+1,a),{});
