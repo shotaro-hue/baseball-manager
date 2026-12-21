@@ -8,10 +8,13 @@ const out=resolve(process.argv[2]??'/workspace/phase1f/browser');
 const base=process.env.PHASE1F_URL??'http://127.0.0.1:5173';
 import {createServer} from 'vite';
 const vite=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom'});
-const {fingerprintWorld,assertSameWorld}=await vite.ssrLoadModule('/scripts/annual-played/worldComparison.js');await vite.close();
+const {fingerprintWorld,assertSameWorld}=await vite.ssrLoadModule('/scripts/annual-played/worldComparison.js');
+const {isContractLedgerExtension}=await vite.ssrLoadModule('/src/engine/contractLedger.js');
+const {preservesRenewalDecisions}=await vite.ssrLoadModule('/src/engine/renewalDecisions.js');
+const {preservesAcquisitionDecisions}=await vite.ssrLoadModule('/src/engine/acquisitionDecisions.js');await vite.close();
 import {browserBoundary} from './annual-played/checkpoint.js';
 const report=JSON.parse(await readFile(out+'/report.json','utf8'));
-const audit={startedAt:new Date().toISOString(),head:(await import('node:child_process')).execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),boundaries:[],complete:false};let baseline;const historyProofs=new Map(),careerProofs=new Map();
+const audit={startedAt:new Date().toISOString(),head:(await import('node:child_process')).execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),boundaries:[],complete:false};let baseline,previousDomain;const historyProofs=new Map(),careerProofs=new Map();
 const runDir=out+'/audit-'+audit.startedAt.replaceAll(':','-');await mkdir(runDir,{recursive:true});
 async function publishAudit(){const json=JSON.stringify(audit,null,2);await writeFile(runDir+'/checkpoint-audit.json',json);await writeFile(out+'/checkpoint-audit.json',json);}
 await publishAudit();
@@ -108,6 +111,32 @@ for(const {label,kind,year} of boundaries){
    const careerRows=[];for(const [id,entries] of (await readCareerGeneration(primary)).players)for(const entry of entries)careerRows.push([id+':'+getCareerEntryKey(entry),await hash(entry)]);
    let selectedMultiyearContracts=0;for(const p of selections){if(primary.year<=p.season)continue;const rows=primary.contractEconomy.engine.spending.ledger.records.filter(r=>r.contract.playerId===p.id&&r.contract.signedSeason===p.season&&r.contract.purpose==='renewal');if(rows.length!==1)fail('selected multiyear contract missing/duplicated: '+p.id);const c=rows[0].contract;if(c.startSeason!==p.season+1||c.endSeason!==p.season+p.years||c.termYears!==p.years||c.annualSalaryManYen!==p.salary||c.guaranteed!==true)fail('selected multiyear terms changed: '+p.id);selectedMultiyearContracts++;}
    const e=primary.contractEconomy,counts=xs=>xs.reduce((a,k)=>(a[k]=(a[k]??0)+1,a),{});
+   const archiveRows=historical.length;
+   // Reuse the longitudinal archive proof for immutable financial evidence.
+   // Ledger actions may append, promises may resolve, and staff may end; their
+   // previously published terms/answers/costs must never disappear or change.
+   for(const [i,{changes,...terms}] of e.engine.spending.ledger.records.entries()){
+    historical.push(['ledger:'+i,await hash(terms)]);
+    for(const [j,action] of changes.entries())historical.push(['ledger-action:'+i+':'+j,await hash(action)]);
+   }
+   for(const [i,row] of e.engine.transactions.entries())historical.push(['transaction:'+i,await hash(row)]);
+   for(const row of [...e.engine.spending.reservations,...e.engine.spending.resolvedReservations])historical.push(['proposal:'+row.proposal.id,await hash({kind:row.kind,proposal:row.proposal})]);
+   for(const row of e.engine.spending.resolvedReservations)historical.push(['resolution:'+row.proposal.id,await hash(row)]);
+   for(const row of e.decisions.filter(d=>d.status!=='pending'))historical.push(['decision:'+row.proposalId,await hash(row)]);
+   // Future forecasts are legitimately replaced at the next official opening.
+   // The current/past seasons are retained by that same native boundary.
+   for(const row of e.budgetPolicies.filter(row=>row.season<=primary.year))historical.push(['budget-policy:'+JSON.stringify([row.teamId,row.season]),await hash(row)]);
+   for(const row of e.engine.spending.oneOffCosts)historical.push(['cost:'+JSON.stringify(row.id),await hash(row)]);
+   for(const [i,row] of e.incomeReceipts.entries())historical.push(['income:'+i,await hash(row)]);
+   for(const [i,row] of e.cycle.transitionReceipts.entries())historical.push(['transition:'+i,await hash(row)]);
+   for(const row of e.staffContracts){const id=JSON.stringify([String(row.id),row.season]);const {endedBy,...terms}=row;
+    historical.push(['staff:'+id,await hash(row.kind==='specialist-coach'?terms:row)]);
+    if(row.kind==='specialist-coach'&&endedBy)historical.push(['staff-end:'+id,await hash(endedBy)]);
+   }
+   for(const row of e.engine.spending.faCompensations??[]){historical.push(['compensation:'+row.proposalId,await hash(row.proposalId)]);
+    if(row.resolution!=='pending')historical.push(['compensation-resolved:'+row.proposalId,await hash(row)]);
+   }
+   const financialRows=historical.length-archiveRows;
    const activity={selectedMultiyearContracts,departures:counts(primary.teams.flatMap(t=>t.history??[]).map(p=>p.exitYear+':'+p.exitReason)),ledgerRecords:e.engine.spending.ledger.records.length,transactions:e.engine.transactions.length,
     decisions:counts(e.decisions.map(d=>d.kind+':'+d.status)),faDeclarations:(e.engine.faDeclarations??[]).length,
     acquisitions:(e.engine.acquisitions??[]).map(a=>({playerId:a.player.id,joinedDate:a.joinedDate??null,marketKind:a.player.marketEntry?.kind??null})),
@@ -119,9 +148,12 @@ for(const {label,kind,year} of boundaries){
    const saveStarted=performance.now(),saveResult=await sl.saveGame(primary);const formalSaveMs=performance.now()-saveStarted;if(!saveResult.ok)fail('audit copy formal save failed: '+JSON.stringify(saveResult));
    const reloadStarted=performance.now();const roundtrip=await sl.loadGame();const formalLoadMs=performance.now()-reloadStarted;if(await hash(await readCareerGeneration(roundtrip))!==await hash(await readCareerGeneration(primary)))fail('audit copy full career readback');
    if(!roundtrip||roundtrip.saveId!==primary.saveId||roundtrip.contractEconomy.revision!==primary.contractEconomy.revision)fail('audit copy save readback');
-   return {sourceWorld:primary,roundtripWorld:roundtrip,sourceLoadMs,formalLoadMs,formalSaveMs,historical,careerRows,saveId:primary.saveId,storage,label,year:primary.year,day:primary.gameDay,revision:e.revision,semantic,generations,activity,baseline:nextBaseline};
+   return {sourceWorld:primary,roundtripWorld:roundtrip,sourceLoadMs,formalLoadMs,formalSaveMs,historical,archiveRows,financialRows,careerRows,saveId:primary.saveId,storage,label,year:primary.year,day:primary.gameDay,revision:e.revision,semantic,generations,activity,baseline:nextBaseline};
   },{label,kind,year,baseline,selections:report.multiyearSelections??[]});
-  assertSameWorld(fingerprintWorld(data.sourceWorld),fingerprintWorld(data.roundtripWorld),label+'-audit-save');delete data.sourceWorld;delete data.roundtripWorld;
+  assertSameWorld(fingerprintWorld(data.sourceWorld),fingerprintWorld(data.roundtripWorld),label+'-audit-save');
+  const e=data.sourceWorld.contractEconomy;
+  if(previousDomain){expect(isContractLedgerExtension(previousDomain.ledger,e.engine.spending.ledger),label+' ledger extension').toBe(true);expect(preservesRenewalDecisions(previousDomain,e),label+' renewal promises').toBe(true);expect(preservesAcquisitionDecisions(previousDomain,e),label+' acquisition promises').toBe(true);}
+  previousDomain={ledger:e.engine.spending.ledger,decisions:e.decisions};delete data.sourceWorld;delete data.roundtripWorld;
   if(data.baseline){baseline=data.baseline;await writeFile(runDir+'/'+year+'-year-end-basis.json',JSON.stringify(baseline));}delete data.baseline;
   if(audit.saveId&&audit.saveId!==data.saveId)throw Error('world replacement');audit.saveId=data.saveId;
   for(const [key,value] of data.historical){if(historyProofs.has(key)&&historyProofs.get(key)!==value)throw Error('historical row changed: '+label+':'+key);historyProofs.set(key,value);}
