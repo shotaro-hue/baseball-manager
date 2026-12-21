@@ -108,7 +108,7 @@ for(const {label,kind,year} of boundaries){
    }
    const historical=[];for(const field of ['annualOffseasons','standingsHistory','farmArchives','championships','awards'])for(const row of primary.seasonHistory[field]??[])historical.push([field+':'+row.year,await hash(row)]);for(const row of primary.scheduleArchive??[])historical.push(['matches:'+row.year,await hash(row)]);
    for(const club of primary.teams)for(const row of club.history??[]){const digest=await hash(row);historical.push(['clubHistory:'+club.id+':'+digest,digest]);}
-   const careerRows=[];for(const [id,entries] of (await readCareerGeneration(primary)).players)for(const entry of entries)careerRows.push([id+':'+getCareerEntryKey(entry),await hash(entry)]);
+   const careerRows=[];for(const [id,entries] of (await readCareerGeneration(primary)).players)for(const entry of entries)careerRows.push([JSON.stringify([id,getCareerEntryKey(entry)]),await hash(entry)]);
    let selectedMultiyearContracts=0;for(const p of selections){if(primary.year<=p.season)continue;const rows=primary.contractEconomy.engine.spending.ledger.records.filter(r=>r.contract.playerId===p.id&&r.contract.signedSeason===p.season&&r.contract.purpose==='renewal');if(rows.length!==1)fail('selected multiyear contract missing/duplicated: '+p.id);const c=rows[0].contract;if(c.startSeason!==p.season+1||c.endSeason!==p.season+p.years||c.termYears!==p.years||c.annualSalaryManYen!==p.salary||c.guaranteed!==true)fail('selected multiyear terms changed: '+p.id);selectedMultiyearContracts++;}
    const e=primary.contractEconomy,counts=xs=>xs.reduce((a,k)=>(a[k]=(a[k]??0)+1,a),{});
    const archiveRows=historical.length;
@@ -159,7 +159,7 @@ for(const {label,kind,year} of boundaries){
   for(const [key,value] of data.historical){if(historyProofs.has(key)&&historyProofs.get(key)!==value)throw Error('historical row changed: '+label+':'+key);historyProofs.set(key,value);}
   const currentHistory=new Map(data.historical);if(currentHistory.size!==data.historical.length)throw Error('duplicate historical year: '+label);for(const key of historyProofs.keys())if(!currentHistory.has(key))throw Error('historical row missing: '+key);
   for(const [key,value] of data.careerRows){if(careerProofs.has(key)&&careerProofs.get(key)!==value)throw Error('career row changed: '+label+':'+key);careerProofs.set(key,value);}
-  const currentCareers=new Map(data.careerRows);for(const key of careerProofs.keys())if(!currentCareers.has(key))throw Error('career row missing: '+key);
+  const currentCareers=new Map(data.careerRows);if(currentCareers.size!==data.careerRows.length)throw Error('duplicate career rows: '+label);for(const key of careerProofs.keys())if(!currentCareers.has(key))throw Error('career row missing: '+key);
   data.historicalRows=data.historical.length;data.careerRowsCount=data.careerRows.length;delete data.historical;delete data.careerRows;
   if(checkpoint){expect(Object.keys(data.storage.databases)).toEqual(['baseball_manager_storage']);expect(data.storage.databases.baseball_manager_storage).toEqual({version:checkpoint.proof.version,stores:checkpoint.proof.stores});expect(data.storage.localStorage).toBe(checkpoint.proof.localStorage);}
   expect(data.generations).toHaveLength(3);audit.boundaries.push(data);await publishAudit();console.log(label,JSON.stringify({year:data.year,day:data.day,revision:data.revision,semantic:data.semantic,generations:data.generations.length,careerRows:data.careerRowsCount}));
