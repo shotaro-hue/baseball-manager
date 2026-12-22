@@ -1,0 +1,4153 @@
+{
+  "seed": 20261129,
+  "saveId": "budget-forecast",
+  "runComplete": true,
+  "auditComplete": true,
+  "latest": "2028-completed",
+  "attempts": [
+    {
+      "head": "30345e27204f532b302609e790faf4be094243ff",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "68497e74151b3bd9a75601c20edc8590ff447a19ee03310da75afee00ab45e81",
+      "productChangeReview": null
+    },
+    {
+      "head": "30345e27204f532b302609e790faf4be094243ff",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "f3627b971ee5f7eae088e267bfe8e8c1b43556e934d37e5743eb2e76a248647a",
+      "productChangeReview": null
+    },
+    {
+      "head": "30345e27204f532b302609e790faf4be094243ff",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "4783e415925a9914c63b6fe471678b5c2fd8f482c96977906480a60c48ae76c4",
+      "productChangeReview": null
+    },
+    {
+      "head": "30345e27204f532b302609e790faf4be094243ff",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "794a68b591b5c8b3020e37d961ea13e8d41a1dd6c0c68f4eb47191cb3e930601",
+      "productChangeReview": null
+    },
+    {
+      "head": "1a7b768b706902d64df32f5de882577dd3feb298",
+      "productTree": "9b63f4c62b5d5310a44bb2a357fda1d8446af664",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "22651096d5ed8f5627bc1c5eb5a813d34dd27aa8c3ad5b259bb407c0ce9e7c60",
+      "productChangeReview": null
+    },
+    {
+      "head": "b22ae0835d5cd91851c8e51e24ceaf5282a99f66",
+      "productTree": "9b63f4c62b5d5310a44bb2a357fda1d8446af664",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "129786eaeb28c3cc2c63e92fefb9152d23c8fc40fe7a9c22b6ce9e526d1e5e60",
+      "productChangeReview": null
+    },
+    {
+      "head": "9a9a88f0593632bd2f2508b7ceefdd88db0cd88e",
+      "productTree": "9b63f4c62b5d5310a44bb2a357fda1d8446af664",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "b2a1aae8e26c7b63ef9b37010292959ad62872812f4a056def46c00067d40f59",
+      "productChangeReview": null
+    },
+    {
+      "head": "c97f5fdee8d99310be35b10f7a734f86c4fb4f3e",
+      "productTree": "931b26443092d13698c855d04254f530330ca78e",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "55caba3f756b6e3f3b3738125c0a3ba3ca34759c23646b4e126faa85a7fda710",
+      "productChangeReview": "offer-snapshot-r290-reviewed-identical-world-no-prior-outcome-change"
+    },
+    {
+      "head": "c97f5fdee8d99310be35b10f7a734f86c4fb4f3e",
+      "productTree": "931b26443092d13698c855d04254f530330ca78e",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "55caba3f756b6e3f3b3738125c0a3ba3ca34759c23646b4e126faa85a7fda710",
+      "productChangeReview": null
+    },
+    {
+      "head": "6487a75acef846b2c5fdeb3c94181f1682f3ae0d",
+      "productTree": "23836a02b20d9010e547dcbf3c51e8229f1e3309",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "55caba3f756b6e3f3b3738125c0a3ba3ca34759c23646b4e126faa85a7fda710",
+      "productChangeReview": "cpu-offer-batch-r343-reviewed-identical-world-no-prior-outcome-change"
+    },
+    {
+      "head": "6487a75acef846b2c5fdeb3c94181f1682f3ae0d",
+      "productTree": "23836a02b20d9010e547dcbf3c51e8229f1e3309",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "55caba3f756b6e3f3b3738125c0a3ba3ca34759c23646b4e126faa85a7fda710",
+      "productChangeReview": null
+    },
+    {
+      "head": "d7013b3c3febab678e44aa68d99fb55faf6989cb",
+      "productTree": "23836a02b20d9010e547dcbf3c51e8229f1e3309",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "1ff2c3ee800485707e681b424396092109f296feca07cf2d3c302b8d9737f6e0",
+      "productChangeReview": null
+    },
+    {
+      "head": "d7013b3c3febab678e44aa68d99fb55faf6989cb",
+      "productTree": "23836a02b20d9010e547dcbf3c51e8229f1e3309",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "1ff2c3ee800485707e681b424396092109f296feca07cf2d3c302b8d9737f6e0",
+      "productChangeReview": null
+    },
+    {
+      "head": "d7013b3c3febab678e44aa68d99fb55faf6989cb",
+      "productTree": "23836a02b20d9010e547dcbf3c51e8229f1e3309",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "1ff2c3ee800485707e681b424396092109f296feca07cf2d3c302b8d9737f6e0",
+      "productChangeReview": null
+    },
+    {
+      "head": "d2af0d4183f1dea19b37f423f8800110fd4bca95",
+      "productTree": "23836a02b20d9010e547dcbf3c51e8229f1e3309",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "1ff2c3ee800485707e681b424396092109f296feca07cf2d3c302b8d9737f6e0",
+      "productChangeReview": null
+    },
+    {
+      "head": "ed389d8e6c3332d7122bff1415bfd29c9e9fe2aa",
+      "productTree": "f015e914ced1b7799ad660fd77e7457f13cc51a9",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "1ff2c3ee800485707e681b424396092109f296feca07cf2d3c302b8d9737f6e0",
+      "productChangeReview": "offseason-reply-batch-r567-reviewed-identical-world-no-prior-outcome-change"
+    },
+    {
+      "head": "910750ea02559982e3f50659d6654733b54937f6",
+      "productTree": "f015e914ced1b7799ad660fd77e7457f13cc51a9",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runnerSha256": "1df29e31bc519955928346881ab5994c2d494b4fc830f55686a706c6d366ea2d",
+      "productChangeReview": null
+    }
+  ],
+  "multiyearSelections": [
+    {
+      "id": "0pfewa9",
+      "name": "坂本 達也",
+      "maxYears": 3,
+      "salary": 240,
+      "years": 2,
+      "season": 2026,
+      "reason": "two low-demand eligible offers; official budget review required"
+    },
+    {
+      "id": "0zs93ar",
+      "name": "西川 歩",
+      "maxYears": 3,
+      "salary": 240,
+      "years": 2,
+      "season": 2026,
+      "reason": "two low-demand eligible offers; official budget review required"
+    }
+  ],
+  "units": {
+    "wall": "milliseconds; UI batches include interview, press, save and observation",
+    "node": "observer process RSS bytes; maxRSS KiB cumulative per process",
+    "browser": "CDP-listed Chromium process RSS sum KiB at snapshots; shared pages can count twice; not peak heap",
+    "stores": "UTF-8 JSON bytes of all stored values, excluding keys/indexes/physical LevelDB",
+    "localStorage": "UTF-16 bytes of key plus value",
+    "money": "native units of 10,000 JPY"
+  },
+  "years": [
+    {
+      "year": 2026,
+      "season": [
+        {
+          "id": 0,
+          "active": 28,
+          "farm": 50,
+          "wins": 61,
+          "losses": 73,
+          "draws": 9,
+          "noContests": 0,
+          "budget": 119902,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 1,
+          "active": 28,
+          "farm": 53,
+          "wins": 73,
+          "losses": 62,
+          "draws": 8,
+          "noContests": 0,
+          "budget": 418264,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 2,
+          "active": 28,
+          "farm": 50,
+          "wins": 66,
+          "losses": 66,
+          "draws": 11,
+          "noContests": 0,
+          "budget": 120694,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 3,
+          "active": 28,
+          "farm": 50,
+          "wins": 71,
+          "losses": 63,
+          "draws": 9,
+          "noContests": 0,
+          "budget": 139471,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 4,
+          "active": 28,
+          "farm": 76,
+          "wins": 74,
+          "losses": 60,
+          "draws": 9,
+          "noContests": 0,
+          "budget": 271102,
+          "stadium": 1,
+          "coaches": [
+            {
+              "type": "batting",
+              "typeName": "打撃コーチ",
+              "emoji": "🏏",
+              "grade": 1,
+              "label": "平凡",
+              "bonus": 1,
+              "name": "中島　颯",
+              "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+              "staffContractVersion": 1,
+              "staffContractId": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+              "season": 2026,
+              "salary": 800
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "active": 28,
+          "farm": 52,
+          "wins": 59,
+          "losses": 73,
+          "draws": 11,
+          "noContests": 0,
+          "budget": 181412,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 6,
+          "active": 28,
+          "farm": 89,
+          "wins": 75,
+          "losses": 60,
+          "draws": 8,
+          "noContests": 0,
+          "budget": 43794,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 7,
+          "active": 28,
+          "farm": 52,
+          "wins": 70,
+          "losses": 60,
+          "draws": 13,
+          "noContests": 0,
+          "budget": 57367,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 8,
+          "active": 28,
+          "farm": 73,
+          "wins": 72,
+          "losses": 63,
+          "draws": 8,
+          "noContests": 0,
+          "budget": -29390,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 9,
+          "active": 28,
+          "farm": 59,
+          "wins": 48,
+          "losses": 83,
+          "draws": 12,
+          "noContests": 0,
+          "budget": 122994,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 10,
+          "active": 28,
+          "farm": 55,
+          "wins": 69,
+          "losses": 64,
+          "draws": 10,
+          "noContests": 0,
+          "budget": 223589,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 11,
+          "active": 28,
+          "farm": 64,
+          "wins": 59,
+          "losses": 70,
+          "draws": 14,
+          "noContests": 0,
+          "budget": 200833,
+          "stadium": 0,
+          "coaches": []
+        }
+      ],
+      "gameBatches": {
+        "count": 4,
+        "records": [
+          {
+            "year": 2026,
+            "from": 2,
+            "to": 27,
+            "wallMs": 42111
+          },
+          {
+            "year": 2026,
+            "from": 27,
+            "to": 52,
+            "wallMs": 37841
+          },
+          {
+            "year": 2026,
+            "from": 52,
+            "to": 77,
+            "wallMs": 70389
+          },
+          {
+            "year": 2026,
+            "from": 77,
+            "to": 94,
+            "wallMs": 38616
+          }
+        ],
+        "wallMsSum": 188957
+      },
+      "cpuContracts": [
+        {
+          "year": 2026,
+          "wallMs": 106662
+        }
+      ],
+      "replyTurns": [
+        {
+          "year": 2026,
+          "turn": 1,
+          "wallMs": 52437
+        },
+        {
+          "year": 2026,
+          "turn": 2,
+          "wallMs": 30171
+        },
+        {
+          "year": 2026,
+          "turn": 3,
+          "wallMs": 252313
+        },
+        {
+          "year": 2026,
+          "turn": 4,
+          "wallMs": 65691
+        },
+        {
+          "year": 2026,
+          "turn": 5,
+          "wallMs": 28169
+        },
+        {
+          "year": 2026,
+          "turn": 6,
+          "wallMs": 22167
+        },
+        {
+          "year": 2026,
+          "turn": 7,
+          "wallMs": 19423
+        },
+        {
+          "year": 2026,
+          "turn": 8,
+          "wallMs": 27158
+        },
+        {
+          "year": 2026,
+          "turn": 9,
+          "wallMs": 23772
+        },
+        {
+          "year": 2026,
+          "turn": 10,
+          "wallMs": 20578
+        },
+        {
+          "year": 2026,
+          "turn": 11,
+          "wallMs": 20831
+        },
+        {
+          "year": 2026,
+          "turn": 12,
+          "wallMs": 25971
+        },
+        {
+          "year": 2026,
+          "turn": 13,
+          "wallMs": 20637
+        },
+        {
+          "year": 2026,
+          "turn": 14,
+          "wallMs": 24222
+        },
+        {
+          "year": 2026,
+          "turn": 15,
+          "wallMs": 20950
+        },
+        {
+          "year": 2026,
+          "turn": 16,
+          "wallMs": 21706
+        },
+        {
+          "year": 2026,
+          "turn": 17,
+          "wallMs": 22645
+        },
+        {
+          "year": 2026,
+          "turn": 18,
+          "wallMs": 23016
+        },
+        {
+          "year": 2026,
+          "turn": 19,
+          "wallMs": 22408
+        },
+        {
+          "year": 2026,
+          "turn": 20,
+          "wallMs": 22695
+        },
+        {
+          "year": 2026,
+          "turn": 21,
+          "wallMs": 23056
+        },
+        {
+          "year": 2026,
+          "turn": 22,
+          "wallMs": 22746
+        },
+        {
+          "year": 2026,
+          "turn": 23,
+          "wallMs": 24310
+        },
+        {
+          "year": 2026,
+          "turn": 24,
+          "wallMs": 23690
+        },
+        {
+          "year": 2026,
+          "turn": 25,
+          "wallMs": 20458
+        },
+        {
+          "year": 2026,
+          "turn": 26,
+          "wallMs": 22878
+        },
+        {
+          "year": 2026,
+          "turn": 27,
+          "wallMs": 23660
+        },
+        {
+          "year": 2026,
+          "turn": 28,
+          "wallMs": 23330
+        },
+        {
+          "year": 2026,
+          "turn": 29,
+          "wallMs": 21895
+        },
+        {
+          "year": 2026,
+          "turn": 30,
+          "wallMs": 23852
+        },
+        {
+          "year": 2026,
+          "turn": 31,
+          "wallMs": 23561
+        },
+        {
+          "year": 2026,
+          "turn": 32,
+          "wallMs": 22518
+        },
+        {
+          "year": 2026,
+          "turn": 33,
+          "wallMs": 21986
+        },
+        {
+          "year": 2026,
+          "turn": 34,
+          "wallMs": 26135
+        },
+        {
+          "year": 2026,
+          "turn": 35,
+          "wallMs": 19303
+        },
+        {
+          "year": 2026,
+          "turn": 36,
+          "wallMs": 20541
+        },
+        {
+          "year": 2026,
+          "turn": 37,
+          "wallMs": 19461
+        }
+      ],
+      "spring": [
+        {
+          "year": 2026,
+          "wallMs": 45773
+        }
+      ],
+      "resources": {
+        "nodeRssBytes": {
+          "min": 170631168,
+          "max": 1544101888
+        },
+        "nodeCumulativeMaxRssKiB": 1613712,
+        "browserRssSumKiB": {
+          "min": 694588,
+          "max": 3609804
+        }
+      },
+      "boundaries": [
+        {
+          "label": "2026-year-end",
+          "wallMs": 62789,
+          "coldHydrationWallMs": null,
+          "localStorageUtf16Bytes": 17872,
+          "stores": {
+            "batted_ball_aggregates": {
+              "count": 523,
+              "hash": "c3ae077a476d016f3b36b501f261507072f2639d7343566c9905a632ba47cc54",
+              "logicalBytes": 1090753
+            },
+            "batted_ball_batches": {
+              "count": 15694,
+              "hash": "252d19886833048a1c1ff95ee349780a2f28f7616129565dc536f8399558c6b0",
+              "logicalBytes": 19931396
+            },
+            "batted_ball_meta": {
+              "count": 1,
+              "hash": "04c1f6192c02e9a7b3a31aaabfcc9e2d80570ed1971c2fc371feed0d1d980dc6",
+              "logicalBytes": 231
+            },
+            "career_logs": {
+              "count": 0,
+              "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+              "logicalBytes": 2
+            },
+            "save_chunks": {
+              "count": 198,
+              "hash": "a4f370b5b5dbfaa2b6f2cd2ef270f0457f94d1ea945069f3ba9a01d370d5da93",
+              "logicalBytes": 46914795
+            }
+          },
+          "totalStoreValueJsonBytes": 67937177,
+          "source": null
+        },
+        {
+          "label": "2026-spring",
+          "wallMs": 75780,
+          "coldHydrationWallMs": null,
+          "localStorageUtf16Bytes": 17846,
+          "stores": {
+            "batted_ball_aggregates": {
+              "count": 523,
+              "hash": "c3ae077a476d016f3b36b501f261507072f2639d7343566c9905a632ba47cc54",
+              "logicalBytes": 1090753
+            },
+            "batted_ball_batches": {
+              "count": 15694,
+              "hash": "252d19886833048a1c1ff95ee349780a2f28f7616129565dc536f8399558c6b0",
+              "logicalBytes": 19931396
+            },
+            "batted_ball_meta": {
+              "count": 1,
+              "hash": "04c1f6192c02e9a7b3a31aaabfcc9e2d80570ed1971c2fc371feed0d1d980dc6",
+              "logicalBytes": 231
+            },
+            "career_logs": {
+              "count": 0,
+              "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+              "logicalBytes": 2
+            },
+            "save_chunks": {
+              "count": 198,
+              "hash": "fc139c5fab8b97cba31edd76f03d385b63f1b7310b5ffdedbd9c3789be3bbbc2",
+              "logicalBytes": 37707553
+            }
+          },
+          "totalStoreValueJsonBytes": 58729935,
+          "source": null
+        },
+        {
+          "label": "2026-next-year-first-game",
+          "wallMs": 75937,
+          "coldHydrationWallMs": null,
+          "localStorageUtf16Bytes": 17868,
+          "stores": {
+            "batted_ball_aggregates": {
+              "count": 631,
+              "hash": "4941cc88a4bbde3fc53e03e4c61214fe23c3447417871f90ea2faec5d8fcae52",
+              "logicalBytes": 1310339
+            },
+            "batted_ball_batches": {
+              "count": 15802,
+              "hash": "50141c870c3f2006efc81ee7fef828105f8852d8a42a94f61fbc94d76c182d3a",
+              "logicalBytes": 20065821
+            },
+            "batted_ball_meta": {
+              "count": 1,
+              "hash": "9bd49004426388dc7c2bf3a77a5738ce76a1387a7ba08f642b3c7794ba5df8d5",
+              "logicalBytes": 231
+            },
+            "career_logs": {
+              "count": 0,
+              "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+              "logicalBytes": 2
+            },
+            "save_chunks": {
+              "count": 202,
+              "hash": "7a0c37ca38d1064837f0c354467c0a1626222ddd3b0ed92c981fcbf262ff1485",
+              "logicalBytes": 40418360
+            }
+          },
+          "totalStoreValueJsonBytes": 61794753,
+          "source": null
+        }
+      ],
+      "audits": [
+        {
+          "label": "2026-year-end",
+          "saveId": "budget-forecast",
+          "revision": 38,
+          "sourceLoadMs": 540.6999999992549,
+          "formalSaveMs": 3146.800000000745,
+          "formalLoadMs": 579.1000000014901,
+          "historicalRows": 1304,
+          "archiveRows": 187,
+          "financialRows": 1117,
+          "careerRows": 3725,
+          "generations": [
+            {
+              "source": "primary",
+              "generation": "3e5305e8-4e9a-40b2-a774-59482031fd2a",
+              "year": 2026,
+              "day": 144,
+              "revision": 38,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 15694,
+              "careerPlayers": 1059,
+              "careerEntries": 3725
+            },
+            {
+              "source": "backup-1",
+              "generation": "c8480803-ccd2-4d5d-8e99-349395eb887a",
+              "year": 2026,
+              "day": 144,
+              "revision": 34,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 15694,
+              "careerPlayers": 1059,
+              "careerEntries": 3725
+            },
+            {
+              "source": "backup-2",
+              "generation": "d6dc203d-8fb1-4643-859c-6025ebdbe0f6",
+              "year": 2026,
+              "day": 119,
+              "revision": 29,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 12957,
+              "careerPlayers": 1059,
+              "careerEntries": 3725
+            }
+          ],
+          "semantic": null,
+          "activity": {
+            "selectedMultiyearContracts": 0,
+            "departures": {
+              "2026:トレード": 4
+            },
+            "ledgerRecords": 1059,
+            "transactions": 30,
+            "decisions": {},
+            "faDeclarations": 0,
+            "acquisitionCount": 0,
+            "joinedAcquisitions": 0,
+            "compensationResolutions": null,
+            "authorizationCount": 96,
+            "currentYearAuthorizations": [
+              {
+                "teamId": 0,
+                "season": 2026,
+                "approvedManYen": 488752,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 1,
+                "season": 2026,
+                "approvedManYen": 827084,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 2,
+                "season": 2026,
+                "approvedManYen": 424314,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 3,
+                "season": 2026,
+                "approvedManYen": 646911,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 4,
+                "season": 2026,
+                "approvedManYen": 793492,
+                "minimumRosterReserveManYen": 420
+              },
+              {
+                "teamId": 5,
+                "season": 2026,
+                "approvedManYen": 452592,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 6,
+                "season": 2026,
+                "approvedManYen": 767784,
+                "minimumRosterReserveManYen": 840
+              },
+              {
+                "teamId": 7,
+                "season": 2026,
+                "approvedManYen": 362022,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 8,
+                "season": 2026,
+                "approvedManYen": 318440,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 9,
+                "season": 2026,
+                "approvedManYen": 481674,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 10,
+                "season": 2026,
+                "approvedManYen": 675769,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 11,
+                "season": 2026,
+                "approvedManYen": 543473,
+                "minimumRosterReserveManYen": 0
+              }
+            ],
+            "oneOffCostCount": 1,
+            "oneOffCostsByYear": {
+              "2026": 100000
+            },
+            "multiyearContractCount": 39,
+            "reservations": 0,
+            "resolutions": 0,
+            "transitionReceipts": 10,
+            "staff": [
+              {
+                "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2026,
+                "salary": 800,
+                "ended": false
+              }
+            ],
+            "stadiums": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                9,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                11,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "label": "2026-spring",
+          "saveId": "budget-forecast",
+          "revision": 192,
+          "sourceLoadMs": 1266.2999999970198,
+          "formalSaveMs": 6743,
+          "formalLoadMs": 1113.7999999970198,
+          "historicalRows": 7324,
+          "archiveRows": 274,
+          "financialRows": 7050,
+          "careerRows": 4450,
+          "generations": [
+            {
+              "source": "primary",
+              "generation": "c066daea-d228-43b9-9749-329317cde078",
+              "year": 2027,
+              "day": 1,
+              "revision": 192,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 15694,
+              "careerPlayers": 1059,
+              "careerEntries": 4450
+            },
+            {
+              "source": "backup-1",
+              "generation": "6cd86bb3-db38-4f2a-98ef-dfb7b50f5d7f",
+              "year": 2026,
+              "day": 144,
+              "revision": 186,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 15694,
+              "careerPlayers": 1059,
+              "careerEntries": 3737
+            },
+            {
+              "source": "backup-2",
+              "generation": "ba0fe1ad-d7f8-4333-87bd-3cca81dc45dd",
+              "year": 2026,
+              "day": 144,
+              "revision": 176,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 15694,
+              "careerPlayers": 1059,
+              "careerEntries": 3737
+            }
+          ],
+          "semantic": {
+            "pastCareerEntries": 3725,
+            "careerCount": 693,
+            "departureCount": 18,
+            "employed": 1079,
+            "standings": true,
+            "postseason": true,
+            "farmArchive": true,
+            "matchArchive": true
+          },
+          "activity": {
+            "selectedMultiyearContracts": 2,
+            "departures": {
+              "2026:引退": 12,
+              "2026:ポスティング": 18,
+              "2026:戦力外": 51,
+              "2026:トレード": 4,
+              "2026:国内FA宣言": 1,
+              "2026:契約満了": 1
+            },
+            "ledgerRecords": 2099,
+            "transactions": 2705,
+            "decisions": {
+              "human-renewal:accepted": 96,
+              "cpu-acquisition:accepted": 4,
+              "cpu-acquisition:lost": 2
+            },
+            "faDeclarations": 1,
+            "acquisitionCount": 4,
+            "joinedAcquisitions": 4,
+            "compensationResolutions": null,
+            "authorizationCount": 108,
+            "currentYearAuthorizations": [
+              {
+                "teamId": 0,
+                "season": 2027,
+                "approvedManYen": 501336,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 1,
+                "season": 2027,
+                "approvedManYen": 827084,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 2,
+                "season": 2027,
+                "approvedManYen": 478152,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 3,
+                "season": 2027,
+                "approvedManYen": 695352,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 4,
+                "season": 2027,
+                "approvedManYen": 927961,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 5,
+                "season": 2027,
+                "approvedManYen": 330512,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 6,
+                "season": 2027,
+                "approvedManYen": 915069,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 7,
+                "season": 2027,
+                "approvedManYen": 499134,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 8,
+                "season": 2027,
+                "approvedManYen": 365376,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 9,
+                "season": 2027,
+                "approvedManYen": 282903,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 10,
+                "season": 2027,
+                "approvedManYen": 773697,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 11,
+                "season": 2027,
+                "approvedManYen": 517211,
+                "minimumRosterReserveManYen": 0
+              }
+            ],
+            "oneOffCostCount": 1,
+            "oneOffCostsByYear": {
+              "2026": 100000
+            },
+            "multiyearContractCount": 712,
+            "reservations": 0,
+            "resolutions": 1042,
+            "transitionReceipts": 12,
+            "staff": [
+              {
+                "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2026,
+                "salary": 800,
+                "ended": false
+              }
+            ],
+            "stadiums": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                9,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                11,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "label": "2026-next-year-first-game",
+          "saveId": "budget-forecast",
+          "revision": 195,
+          "sourceLoadMs": 1368.0999999977648,
+          "formalSaveMs": 6722.199999999255,
+          "formalLoadMs": 1064.800000000745,
+          "historicalRows": 7331,
+          "archiveRows": 277,
+          "financialRows": 7054,
+          "careerRows": 4450,
+          "generations": [
+            {
+              "source": "primary",
+              "generation": "3dc7bad0-92ba-4b50-894d-627459ec1716",
+              "year": 2027,
+              "day": 2,
+              "revision": 195,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 15802,
+              "careerPlayers": 1059,
+              "careerEntries": 4450
+            },
+            {
+              "source": "backup-1",
+              "generation": "c066daea-d228-43b9-9749-329317cde078",
+              "year": 2027,
+              "day": 1,
+              "revision": 192,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 15694,
+              "careerPlayers": 1059,
+              "careerEntries": 4450
+            },
+            {
+              "source": "backup-2",
+              "generation": "6cd86bb3-db38-4f2a-98ef-dfb7b50f5d7f",
+              "year": 2026,
+              "day": 144,
+              "revision": 186,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 15694,
+              "careerPlayers": 1059,
+              "careerEntries": 3737
+            }
+          ],
+          "semantic": {
+            "pastCareerEntries": 3725,
+            "careerCount": 693,
+            "departureCount": 18,
+            "employed": 1079,
+            "standings": true,
+            "postseason": true,
+            "farmArchive": true,
+            "matchArchive": true
+          },
+          "activity": {
+            "selectedMultiyearContracts": 2,
+            "departures": {
+              "2026:引退": 12,
+              "2026:ポスティング": 18,
+              "2026:戦力外": 51,
+              "2026:トレード": 4,
+              "2026:国内FA宣言": 1,
+              "2026:契約満了": 1
+            },
+            "ledgerRecords": 2099,
+            "transactions": 2706,
+            "decisions": {
+              "human-renewal:accepted": 96,
+              "cpu-acquisition:accepted": 4,
+              "cpu-acquisition:lost": 2
+            },
+            "faDeclarations": 1,
+            "acquisitionCount": 4,
+            "joinedAcquisitions": 4,
+            "compensationResolutions": null,
+            "authorizationCount": 108,
+            "currentYearAuthorizations": [
+              {
+                "teamId": 0,
+                "season": 2027,
+                "approvedManYen": 501336,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 1,
+                "season": 2027,
+                "approvedManYen": 827084,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 2,
+                "season": 2027,
+                "approvedManYen": 478152,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 3,
+                "season": 2027,
+                "approvedManYen": 695352,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 4,
+                "season": 2027,
+                "approvedManYen": 927961,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 5,
+                "season": 2027,
+                "approvedManYen": 330512,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 6,
+                "season": 2027,
+                "approvedManYen": 915069,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 7,
+                "season": 2027,
+                "approvedManYen": 499134,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 8,
+                "season": 2027,
+                "approvedManYen": 365376,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 9,
+                "season": 2027,
+                "approvedManYen": 282903,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 10,
+                "season": 2027,
+                "approvedManYen": 773697,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 11,
+                "season": 2027,
+                "approvedManYen": 517211,
+                "minimumRosterReserveManYen": 0
+              }
+            ],
+            "oneOffCostCount": 1,
+            "oneOffCostsByYear": {
+              "2026": 100000
+            },
+            "multiyearContractCount": 712,
+            "reservations": 0,
+            "resolutions": 1042,
+            "transitionReceipts": 14,
+            "staff": [
+              {
+                "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2026,
+                "salary": 800,
+                "ended": false
+              },
+              {
+                "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",192,2027,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2027,
+                "salary": 800,
+                "ended": false
+              }
+            ],
+            "stadiums": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                9,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                11,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "season": [
+        {
+          "id": 0,
+          "active": 28,
+          "farm": 51,
+          "wins": 70,
+          "losses": 67,
+          "draws": 6,
+          "noContests": 0,
+          "budget": 99476,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 1,
+          "active": 28,
+          "farm": 54,
+          "wins": 67,
+          "losses": 69,
+          "draws": 7,
+          "noContests": 0,
+          "budget": 462924,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 2,
+          "active": 28,
+          "farm": 51,
+          "wins": 73,
+          "losses": 67,
+          "draws": 3,
+          "noContests": 0,
+          "budget": 217762,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 3,
+          "active": 28,
+          "farm": 50,
+          "wins": 79,
+          "losses": 57,
+          "draws": 7,
+          "noContests": 0,
+          "budget": 278892,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 4,
+          "active": 28,
+          "farm": 80,
+          "wins": 69,
+          "losses": 70,
+          "draws": 4,
+          "noContests": 0,
+          "budget": 540021,
+          "stadium": 1,
+          "coaches": [
+            {
+              "type": "batting",
+              "typeName": "打撃コーチ",
+              "emoji": "🏏",
+              "grade": 1,
+              "label": "平凡",
+              "bonus": 1,
+              "name": "中島　颯",
+              "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+              "staffContractVersion": 1,
+              "staffContractId": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",192,2027,4,\"batting\"]",
+              "season": 2027,
+              "salary": 800
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "active": 28,
+          "farm": 53,
+          "wins": 64,
+          "losses": 73,
+          "draws": 6,
+          "noContests": 0,
+          "budget": 94496,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 6,
+          "active": 28,
+          "farm": 94,
+          "wins": 62,
+          "losses": 71,
+          "draws": 10,
+          "noContests": 0,
+          "budget": 258085,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 7,
+          "active": 28,
+          "farm": 53,
+          "wins": 52,
+          "losses": 84,
+          "draws": 7,
+          "noContests": 0,
+          "budget": 220494,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 8,
+          "active": 28,
+          "farm": 75,
+          "wins": 69,
+          "losses": 68,
+          "draws": 6,
+          "noContests": 0,
+          "budget": 46696,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 9,
+          "active": 28,
+          "farm": 60,
+          "wins": 69,
+          "losses": 69,
+          "draws": 5,
+          "noContests": 0,
+          "budget": 563,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 10,
+          "active": 28,
+          "farm": 56,
+          "wins": 75,
+          "losses": 63,
+          "draws": 5,
+          "noContests": 0,
+          "budget": 360387,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 11,
+          "active": 28,
+          "farm": 66,
+          "wins": 73,
+          "losses": 64,
+          "draws": 6,
+          "noContests": 0,
+          "budget": 210871,
+          "stadium": 0,
+          "coaches": []
+        }
+      ],
+      "gameBatches": {
+        "count": 6,
+        "records": [
+          {
+            "year": 2027,
+            "from": 3,
+            "to": 28,
+            "wallMs": 217267
+          },
+          {
+            "year": 2027,
+            "from": 28,
+            "to": 53,
+            "wallMs": 157357
+          },
+          {
+            "year": 2027,
+            "from": 53,
+            "to": 78,
+            "wallMs": 152749
+          },
+          {
+            "year": 2027,
+            "from": 78,
+            "to": 100,
+            "wallMs": 203366
+          },
+          {
+            "year": 2027,
+            "from": 100,
+            "to": 125,
+            "wallMs": 224286
+          },
+          {
+            "year": 2027,
+            "from": 125,
+            "to": 144,
+            "wallMs": 141170
+          }
+        ],
+        "wallMsSum": 1096195
+      },
+      "cpuContracts": [
+        {
+          "year": 2027,
+          "wallMs": 87136
+        }
+      ],
+      "replyTurns": [
+        {
+          "year": 2027,
+          "turn": 1,
+          "wallMs": 143732
+        },
+        {
+          "year": 2027,
+          "turn": 2,
+          "wallMs": 60332
+        },
+        {
+          "year": 2027,
+          "turn": 3,
+          "wallMs": 340295
+        },
+        {
+          "year": 2027,
+          "turn": 4,
+          "wallMs": 468457
+        },
+        {
+          "year": 2027,
+          "turn": 5,
+          "wallMs": 81527
+        },
+        {
+          "year": 2027,
+          "turn": 6,
+          "wallMs": 45282
+        },
+        {
+          "year": 2027,
+          "turn": 7,
+          "wallMs": 57071
+        },
+        {
+          "year": 2027,
+          "turn": 8,
+          "wallMs": 190708
+        },
+        {
+          "year": 2027,
+          "turn": 9,
+          "wallMs": 56778
+        },
+        {
+          "year": 2027,
+          "turn": 10,
+          "wallMs": 41632
+        },
+        {
+          "year": 2027,
+          "turn": 11,
+          "wallMs": 47684
+        },
+        {
+          "year": 2027,
+          "turn": 12,
+          "wallMs": 98483
+        },
+        {
+          "year": 2027,
+          "turn": 13,
+          "wallMs": 61628
+        },
+        {
+          "year": 2027,
+          "turn": 14,
+          "wallMs": 43084
+        },
+        {
+          "year": 2027,
+          "turn": 15,
+          "wallMs": 33709
+        },
+        {
+          "year": 2027,
+          "turn": 16,
+          "wallMs": 49801
+        },
+        {
+          "year": 2027,
+          "turn": 17,
+          "wallMs": 41725
+        },
+        {
+          "year": 2027,
+          "turn": 18,
+          "wallMs": 36256
+        },
+        {
+          "year": 2027,
+          "turn": 19,
+          "wallMs": 36017
+        },
+        {
+          "year": 2027,
+          "turn": 20,
+          "wallMs": 40463
+        },
+        {
+          "year": 2027,
+          "turn": 21,
+          "wallMs": 31505
+        },
+        {
+          "year": 2027,
+          "turn": 22,
+          "wallMs": 32597
+        },
+        {
+          "year": 2027,
+          "turn": 23,
+          "wallMs": 35560
+        },
+        {
+          "year": 2027,
+          "turn": 24,
+          "wallMs": 35472
+        },
+        {
+          "year": 2027,
+          "turn": 25,
+          "wallMs": 33624
+        },
+        {
+          "year": 2027,
+          "turn": 26,
+          "wallMs": 37991
+        },
+        {
+          "year": 2027,
+          "turn": 27,
+          "wallMs": 43102
+        },
+        {
+          "year": 2027,
+          "turn": 28,
+          "wallMs": 38708
+        },
+        {
+          "year": 2027,
+          "turn": 29,
+          "wallMs": 36135
+        },
+        {
+          "year": 2027,
+          "turn": 30,
+          "wallMs": 34302
+        },
+        {
+          "year": 2027,
+          "turn": 31,
+          "wallMs": 36132
+        },
+        {
+          "year": 2027,
+          "turn": 32,
+          "wallMs": 35395
+        },
+        {
+          "year": 2027,
+          "turn": 33,
+          "wallMs": 36249
+        },
+        {
+          "year": 2027,
+          "turn": 34,
+          "wallMs": 38220
+        },
+        {
+          "year": 2027,
+          "turn": 35,
+          "wallMs": 35003
+        },
+        {
+          "year": 2027,
+          "turn": 36,
+          "wallMs": 37890
+        },
+        {
+          "year": 2027,
+          "turn": 37,
+          "wallMs": 35468
+        }
+      ],
+      "spring": [
+        {
+          "year": 2027,
+          "wallMs": 67305
+        }
+      ],
+      "resources": {
+        "nodeRssBytes": {
+          "min": 134897664,
+          "max": 1818152960
+        },
+        "nodeCumulativeMaxRssKiB": 1881928,
+        "browserRssSumKiB": {
+          "min": 1024712,
+          "max": 3730228
+        }
+      },
+      "boundaries": [
+        {
+          "label": "2027-year-end",
+          "wallMs": 131922,
+          "coldHydrationWallMs": null,
+          "localStorageUtf16Bytes": 17810,
+          "stores": {
+            "batted_ball_aggregates": {
+              "count": 1036,
+              "hash": "197f89731babc49c630ad2df2b5515d86f99895d2ded4a359158fc25110c6d7f",
+              "logicalBytes": 2160461
+            },
+            "batted_ball_batches": {
+              "count": 31329,
+              "hash": "3a6873cd2e91fd9382156226924acdb1d14678c7bb495e88c2b4767002a69ed9",
+              "logicalBytes": 39766176
+            },
+            "batted_ball_meta": {
+              "count": 1,
+              "hash": "61b95a5ea7f5073064726f4b5822a3174d45dbfdce5d38e513a6ad28945b9b67",
+              "logicalBytes": 231
+            },
+            "career_logs": {
+              "count": 0,
+              "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+              "logicalBytes": 2
+            },
+            "save_chunks": {
+              "count": 382,
+              "hash": "d3d16c26a36c47bc4d0894418be28594b4ee392fa98330710f0227b3cc76345a",
+              "logicalBytes": 74695224
+            }
+          },
+          "totalStoreValueJsonBytes": 116622094,
+          "source": null
+        },
+        {
+          "label": "2027-spring",
+          "wallMs": 114075,
+          "coldHydrationWallMs": 7152,
+          "localStorageUtf16Bytes": 18100,
+          "stores": {
+            "batted_ball_aggregates": {
+              "count": 1036,
+              "hash": "197f89731babc49c630ad2df2b5515d86f99895d2ded4a359158fc25110c6d7f",
+              "logicalBytes": 2160461
+            },
+            "batted_ball_batches": {
+              "count": 31329,
+              "hash": "3a6873cd2e91fd9382156226924acdb1d14678c7bb495e88c2b4767002a69ed9",
+              "logicalBytes": 39766176
+            },
+            "batted_ball_meta": {
+              "count": 1,
+              "hash": "61b95a5ea7f5073064726f4b5822a3174d45dbfdce5d38e513a6ad28945b9b67",
+              "logicalBytes": 231
+            },
+            "career_logs": {
+              "count": 0,
+              "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+              "logicalBytes": 2
+            },
+            "save_chunks": {
+              "count": 382,
+              "hash": "bed4ea169043ce866ce90a1f049c6446fb1c70cba88440acf66bcc0f6e3560c1",
+              "logicalBytes": 63454823
+            }
+          },
+          "totalStoreValueJsonBytes": 105381693,
+          "source": {
+            "contracts": 2481,
+            "reservations": 0,
+            "resolutions": 1531,
+            "transactions": 4286,
+            "transitionReceipts": 25,
+            "authorizations": 120,
+            "oneOffCosts": 1,
+            "teamHistory": 203
+          }
+        },
+        {
+          "label": "2027-next-year-first-game",
+          "wallMs": 129582,
+          "coldHydrationWallMs": 9263,
+          "localStorageUtf16Bytes": 18096,
+          "stores": {
+            "batted_ball_aggregates": {
+              "count": 1144,
+              "hash": "b6aeb3cb717f458f0c8fce5b1a555ce07d8208a508a852416cea888a08a3309a",
+              "logicalBytes": 2379803
+            },
+            "batted_ball_batches": {
+              "count": 31437,
+              "hash": "f0236e999873633689ab3c00306a8cd79d797cfc7ae69dc164eba3f79479da16",
+              "logicalBytes": 39903758
+            },
+            "batted_ball_meta": {
+              "count": 1,
+              "hash": "2ce97888ef7c6ca9ef7eba3911a2bc07e1a3a2f43c058706339cab49a1f5e9e0",
+              "logicalBytes": 231
+            },
+            "career_logs": {
+              "count": 0,
+              "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+              "logicalBytes": 2
+            },
+            "save_chunks": {
+              "count": 385,
+              "hash": "79fecff3152056bc00f2a1b45fd6b5f5b8e07c0fdf41e332a578f9ddb18fd619",
+              "logicalBytes": 63598276
+            }
+          },
+          "totalStoreValueJsonBytes": 105882070,
+          "source": {
+            "contracts": 2481,
+            "reservations": 0,
+            "resolutions": 1531,
+            "transactions": 4287,
+            "transitionReceipts": 27,
+            "authorizations": 120,
+            "oneOffCosts": 1,
+            "teamHistory": 203
+          }
+        }
+      ],
+      "audits": [
+        {
+          "label": "2027-year-end",
+          "saveId": "budget-forecast",
+          "revision": 225,
+          "sourceLoadMs": 1742.9000000022352,
+          "formalSaveMs": 8901,
+          "formalLoadMs": 1827,
+          "historicalRows": 7553,
+          "archiveRows": 463,
+          "financialRows": 7090,
+          "careerRows": 4450,
+          "generations": [
+            {
+              "source": "primary",
+              "generation": "9e20fed9-019c-40ce-92cc-7070e989a34b",
+              "year": 2027,
+              "day": 144,
+              "revision": 225,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 31329,
+              "careerPlayers": 1059,
+              "careerEntries": 4450
+            },
+            {
+              "source": "backup-1",
+              "generation": "1eda2b8d-e0b1-4c43-b80f-39054c4468b7",
+              "year": 2027,
+              "day": 144,
+              "revision": 223,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 31329,
+              "careerPlayers": 1059,
+              "careerEntries": 4450
+            },
+            {
+              "source": "backup-2",
+              "generation": "ed1f2ea2-1ba3-4c95-951d-8a3e69e61fc0",
+              "year": 2027,
+              "day": 100,
+              "revision": 214,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 26512,
+              "careerPlayers": 1059,
+              "careerEntries": 4450
+            }
+          ],
+          "semantic": null,
+          "activity": {
+            "selectedMultiyearContracts": 2,
+            "departures": {
+              "2026:引退": 12,
+              "2026:ポスティング": 18,
+              "2026:戦力外": 51,
+              "2027:トレード": 4,
+              "2026:トレード": 4,
+              "2026:国内FA宣言": 1,
+              "2026:契約満了": 1
+            },
+            "ledgerRecords": 2099,
+            "transactions": 2729,
+            "decisions": {
+              "human-renewal:accepted": 96,
+              "cpu-acquisition:accepted": 4,
+              "cpu-acquisition:lost": 2
+            },
+            "faDeclarations": 1,
+            "acquisitionCount": 4,
+            "joinedAcquisitions": 4,
+            "compensationResolutions": null,
+            "authorizationCount": 108,
+            "currentYearAuthorizations": [
+              {
+                "teamId": 0,
+                "season": 2027,
+                "approvedManYen": 501336,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 1,
+                "season": 2027,
+                "approvedManYen": 827084,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 2,
+                "season": 2027,
+                "approvedManYen": 478152,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 3,
+                "season": 2027,
+                "approvedManYen": 695352,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 4,
+                "season": 2027,
+                "approvedManYen": 927961,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 5,
+                "season": 2027,
+                "approvedManYen": 330512,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 6,
+                "season": 2027,
+                "approvedManYen": 915069,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 7,
+                "season": 2027,
+                "approvedManYen": 499134,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 8,
+                "season": 2027,
+                "approvedManYen": 365376,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 9,
+                "season": 2027,
+                "approvedManYen": 282903,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 10,
+                "season": 2027,
+                "approvedManYen": 773697,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 11,
+                "season": 2027,
+                "approvedManYen": 517211,
+                "minimumRosterReserveManYen": 0
+              }
+            ],
+            "oneOffCostCount": 1,
+            "oneOffCostsByYear": {
+              "2026": 100000
+            },
+            "multiyearContractCount": 712,
+            "reservations": 0,
+            "resolutions": 1042,
+            "transitionReceipts": 23,
+            "staff": [
+              {
+                "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2026,
+                "salary": 800,
+                "ended": false
+              },
+              {
+                "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",192,2027,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2027,
+                "salary": 800,
+                "ended": false
+              }
+            ],
+            "stadiums": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                9,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                11,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "label": "2027-spring",
+          "saveId": "budget-forecast",
+          "revision": 388,
+          "sourceLoadMs": 2869.60000000149,
+          "formalSaveMs": 13171.800000000745,
+          "formalLoadMs": 3141.300000000745,
+          "historicalRows": 10860,
+          "archiveRows": 579,
+          "financialRows": 10281,
+          "careerRows": 5170,
+          "generations": [
+            {
+              "source": "primary",
+              "generation": "b8863944-e047-4d6d-9215-83d26b68304a",
+              "year": 2028,
+              "day": 1,
+              "revision": 388,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 31329,
+              "careerPlayers": 1150,
+              "careerEntries": 5170
+            },
+            {
+              "source": "backup-1",
+              "generation": "7918991c-8533-4a13-8d9f-b44121640a9d",
+              "year": 2027,
+              "day": 144,
+              "revision": 387,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 31329,
+              "careerPlayers": 1059,
+              "careerEntries": 4467
+            },
+            {
+              "source": "backup-2",
+              "generation": "d5f1b221-23eb-4c2f-a3d2-8cbae4dec0e1",
+              "year": 2027,
+              "day": 144,
+              "revision": 382,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 31329,
+              "careerPlayers": 1059,
+              "careerEntries": 4467
+            }
+          ],
+          "semantic": {
+            "pastCareerEntries": 4450,
+            "careerCount": 681,
+            "departureCount": 20,
+            "employed": 1054,
+            "standings": true,
+            "postseason": true,
+            "farmArchive": true,
+            "matchArchive": true
+          },
+          "activity": {
+            "selectedMultiyearContracts": 2,
+            "departures": {
+              "2026:引退": 12,
+              "2026:ポスティング": 18,
+              "2026:戦力外": 51,
+              "2027:トレード": 4,
+              "2027:引退": 17,
+              "2027:ポスティング": 20,
+              "2027:戦力外": 35,
+              "2026:トレード": 4,
+              "2027:契約満了": 34,
+              "2027:国内FA宣言": 6,
+              "2026:国内FA宣言": 1,
+              "2026:契約満了": 1
+            },
+            "ledgerRecords": 2481,
+            "transactions": 4286,
+            "decisions": {
+              "human-renewal:accepted": 199,
+              "cpu-acquisition:accepted": 16,
+              "cpu-acquisition:lost": 34,
+              "cpu-acquisition:rejected": 75
+            },
+            "faDeclarations": 7,
+            "acquisitionCount": 16,
+            "joinedAcquisitions": 16,
+            "compensationResolutions": null,
+            "authorizationCount": 120,
+            "currentYearAuthorizations": [
+              {
+                "teamId": 0,
+                "season": 2028,
+                "approvedManYen": 453859,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 1,
+                "season": 2028,
+                "approvedManYen": 854820,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 2,
+                "season": 2028,
+                "approvedManYen": 405743,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 3,
+                "season": 2028,
+                "approvedManYen": 860500,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 4,
+                "season": 2028,
+                "approvedManYen": 1050404,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 5,
+                "season": 2028,
+                "approvedManYen": 129403,
+                "minimumRosterReserveManYen": 10500
+              },
+              {
+                "teamId": 6,
+                "season": 2028,
+                "approvedManYen": 960094,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 7,
+                "season": 2028,
+                "approvedManYen": 344497,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 8,
+                "season": 2028,
+                "approvedManYen": 375236,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 9,
+                "season": 2028,
+                "approvedManYen": 154038,
+                "minimumRosterReserveManYen": 3360
+              },
+              {
+                "teamId": 10,
+                "season": 2028,
+                "approvedManYen": 754442,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 11,
+                "season": 2028,
+                "approvedManYen": 432396,
+                "minimumRosterReserveManYen": 0
+              }
+            ],
+            "oneOffCostCount": 1,
+            "oneOffCostsByYear": {
+              "2026": 100000
+            },
+            "multiyearContractCount": 792,
+            "reservations": 0,
+            "resolutions": 1531,
+            "transitionReceipts": 25,
+            "staff": [
+              {
+                "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2026,
+                "salary": 800,
+                "ended": false
+              },
+              {
+                "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",192,2027,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2027,
+                "salary": 800,
+                "ended": false
+              }
+            ],
+            "stadiums": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                9,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                11,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "label": "2027-next-year-first-game",
+          "saveId": "budget-forecast",
+          "revision": 391,
+          "sourceLoadMs": 2512.199999999255,
+          "formalSaveMs": 13742.900000002235,
+          "formalLoadMs": 2665,
+          "historicalRows": 10867,
+          "archiveRows": 582,
+          "financialRows": 10285,
+          "careerRows": 5170,
+          "generations": [
+            {
+              "source": "primary",
+              "generation": "6a9a53e7-728a-4caa-9ea2-49bb8fb1b99c",
+              "year": 2028,
+              "day": 2,
+              "revision": 391,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 31437,
+              "careerPlayers": 1150,
+              "careerEntries": 5170
+            },
+            {
+              "source": "backup-1",
+              "generation": "7918991c-8533-4a13-8d9f-b44121640a9d",
+              "year": 2027,
+              "day": 144,
+              "revision": 387,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 31329,
+              "careerPlayers": 1059,
+              "careerEntries": 4467
+            },
+            {
+              "source": "backup-2",
+              "generation": "d5f1b221-23eb-4c2f-a3d2-8cbae4dec0e1",
+              "year": 2027,
+              "day": 144,
+              "revision": 382,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 31329,
+              "careerPlayers": 1059,
+              "careerEntries": 4467
+            }
+          ],
+          "semantic": {
+            "pastCareerEntries": 4450,
+            "careerCount": 681,
+            "departureCount": 20,
+            "employed": 1054,
+            "standings": true,
+            "postseason": true,
+            "farmArchive": true,
+            "matchArchive": true
+          },
+          "activity": {
+            "selectedMultiyearContracts": 2,
+            "departures": {
+              "2026:引退": 12,
+              "2026:ポスティング": 18,
+              "2026:戦力外": 51,
+              "2027:トレード": 4,
+              "2027:引退": 17,
+              "2027:ポスティング": 20,
+              "2027:戦力外": 35,
+              "2026:トレード": 4,
+              "2027:契約満了": 34,
+              "2027:国内FA宣言": 6,
+              "2026:国内FA宣言": 1,
+              "2026:契約満了": 1
+            },
+            "ledgerRecords": 2481,
+            "transactions": 4287,
+            "decisions": {
+              "human-renewal:accepted": 199,
+              "cpu-acquisition:accepted": 16,
+              "cpu-acquisition:lost": 34,
+              "cpu-acquisition:rejected": 75
+            },
+            "faDeclarations": 7,
+            "acquisitionCount": 16,
+            "joinedAcquisitions": 16,
+            "compensationResolutions": null,
+            "authorizationCount": 120,
+            "currentYearAuthorizations": [
+              {
+                "teamId": 0,
+                "season": 2028,
+                "approvedManYen": 453859,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 1,
+                "season": 2028,
+                "approvedManYen": 854820,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 2,
+                "season": 2028,
+                "approvedManYen": 405743,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 3,
+                "season": 2028,
+                "approvedManYen": 860500,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 4,
+                "season": 2028,
+                "approvedManYen": 1050404,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 5,
+                "season": 2028,
+                "approvedManYen": 129403,
+                "minimumRosterReserveManYen": 10500
+              },
+              {
+                "teamId": 6,
+                "season": 2028,
+                "approvedManYen": 960094,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 7,
+                "season": 2028,
+                "approvedManYen": 344497,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 8,
+                "season": 2028,
+                "approvedManYen": 375236,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 9,
+                "season": 2028,
+                "approvedManYen": 154038,
+                "minimumRosterReserveManYen": 3360
+              },
+              {
+                "teamId": 10,
+                "season": 2028,
+                "approvedManYen": 754442,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 11,
+                "season": 2028,
+                "approvedManYen": 432396,
+                "minimumRosterReserveManYen": 0
+              }
+            ],
+            "oneOffCostCount": 1,
+            "oneOffCostsByYear": {
+              "2026": 100000
+            },
+            "multiyearContractCount": 792,
+            "reservations": 0,
+            "resolutions": 1531,
+            "transitionReceipts": 27,
+            "staff": [
+              {
+                "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2026,
+                "salary": 800,
+                "ended": false
+              },
+              {
+                "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",192,2027,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2027,
+                "salary": 800,
+                "ended": false
+              },
+              {
+                "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",388,2028,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2028,
+                "salary": 800,
+                "ended": false
+              }
+            ],
+            "stadiums": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                9,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                11,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "year": 2028,
+      "season": [
+        {
+          "id": 0,
+          "active": 28,
+          "farm": 51,
+          "wins": 71,
+          "losses": 64,
+          "draws": 8,
+          "noContests": 0,
+          "budget": 157999,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 1,
+          "active": 28,
+          "farm": 56,
+          "wins": 77,
+          "losses": 59,
+          "draws": 7,
+          "noContests": 0,
+          "budget": 557120,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 2,
+          "active": 28,
+          "farm": 54,
+          "wins": 72,
+          "losses": 62,
+          "draws": 9,
+          "noContests": 0,
+          "budget": 145973,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 3,
+          "active": 28,
+          "farm": 53,
+          "wins": 70,
+          "losses": 67,
+          "draws": 6,
+          "noContests": 0,
+          "budget": 463380,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 4,
+          "active": 28,
+          "farm": 82,
+          "wins": 64,
+          "losses": 70,
+          "draws": 9,
+          "noContests": 0,
+          "budget": 672164,
+          "stadium": 1,
+          "coaches": [
+            {
+              "type": "batting",
+              "typeName": "打撃コーチ",
+              "emoji": "🏏",
+              "grade": 1,
+              "label": "平凡",
+              "bonus": 1,
+              "name": "中島　颯",
+              "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+              "staffContractVersion": 1,
+              "staffContractId": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",388,2028,4,\"batting\"]",
+              "season": 2028,
+              "salary": 800
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "active": 28,
+          "farm": 25,
+          "wins": 49,
+          "losses": 79,
+          "draws": 15,
+          "noContests": 0,
+          "budget": -30377,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 6,
+          "active": 28,
+          "farm": 94,
+          "wins": 67,
+          "losses": 68,
+          "draws": 8,
+          "noContests": 0,
+          "budget": 401314,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 7,
+          "active": 28,
+          "farm": 51,
+          "wins": 72,
+          "losses": 66,
+          "draws": 5,
+          "noContests": 0,
+          "budget": 137757,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 8,
+          "active": 28,
+          "farm": 76,
+          "wins": 74,
+          "losses": 66,
+          "draws": 3,
+          "noContests": 0,
+          "budget": 81076,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 9,
+          "active": 28,
+          "farm": 50,
+          "wins": 52,
+          "losses": 83,
+          "draws": 8,
+          "noContests": 0,
+          "budget": 18,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 10,
+          "active": 28,
+          "farm": 57,
+          "wins": 63,
+          "losses": 71,
+          "draws": 9,
+          "noContests": 0,
+          "budget": 372872,
+          "stadium": 0,
+          "coaches": []
+        },
+        {
+          "id": 11,
+          "active": 28,
+          "farm": 69,
+          "wins": 81,
+          "losses": 57,
+          "draws": 5,
+          "noContests": 0,
+          "budget": 165556,
+          "stadium": 0,
+          "coaches": []
+        }
+      ],
+      "gameBatches": {
+        "count": 15,
+        "records": [
+          {
+            "year": 2028,
+            "from": 3,
+            "to": 13,
+            "wallMs": 100047
+          },
+          {
+            "year": 2028,
+            "from": 13,
+            "to": 23,
+            "wallMs": 233489
+          },
+          {
+            "year": 2028,
+            "from": 23,
+            "to": 33,
+            "wallMs": 148359
+          },
+          {
+            "year": 2028,
+            "from": 33,
+            "to": 43,
+            "wallMs": 255528
+          },
+          {
+            "year": 2028,
+            "from": 43,
+            "to": 53,
+            "wallMs": 139774
+          },
+          {
+            "year": 2028,
+            "from": 53,
+            "to": 63,
+            "wallMs": 218502
+          },
+          {
+            "year": 2028,
+            "from": 63,
+            "to": 73,
+            "wallMs": 199980
+          },
+          {
+            "year": 2028,
+            "from": 73,
+            "to": 83,
+            "wallMs": 211835
+          },
+          {
+            "year": 2028,
+            "from": 83,
+            "to": 93,
+            "wallMs": 164898
+          },
+          {
+            "year": 2028,
+            "from": 93,
+            "to": 94,
+            "wallMs": 83016
+          },
+          {
+            "year": 2028,
+            "from": 94,
+            "to": 104,
+            "wallMs": 233616
+          },
+          {
+            "year": 2028,
+            "from": 104,
+            "to": 114,
+            "wallMs": 194462
+          },
+          {
+            "year": 2028,
+            "from": 114,
+            "to": 124,
+            "wallMs": 174354
+          },
+          {
+            "year": 2028,
+            "from": 124,
+            "to": 134,
+            "wallMs": 193783
+          },
+          {
+            "year": 2028,
+            "from": 134,
+            "to": 144,
+            "wallMs": 184721
+          }
+        ],
+        "wallMsSum": 2736364
+      },
+      "cpuContracts": [
+        {
+          "year": 2028,
+          "wallMs": 180367
+        }
+      ],
+      "replyTurns": [
+        {
+          "year": 2028,
+          "turn": 1,
+          "wallMs": 181969
+        },
+        {
+          "year": 2028,
+          "turn": 2,
+          "wallMs": 72527
+        },
+        {
+          "year": 2028,
+          "turn": 3,
+          "wallMs": 410076
+        },
+        {
+          "year": 2028,
+          "turn": 4,
+          "wallMs": 108225
+        },
+        {
+          "year": 2028,
+          "turn": 5,
+          "wallMs": 86604
+        },
+        {
+          "year": 2028,
+          "turn": 6,
+          "wallMs": 60379
+        },
+        {
+          "year": 2028,
+          "turn": 7,
+          "wallMs": 49678
+        },
+        {
+          "year": 2028,
+          "turn": 8,
+          "wallMs": 69287
+        },
+        {
+          "year": 2028,
+          "turn": 9,
+          "wallMs": 75247
+        },
+        {
+          "year": 2028,
+          "turn": 10,
+          "wallMs": 55879
+        },
+        {
+          "year": 2028,
+          "turn": 11,
+          "wallMs": 49805
+        },
+        {
+          "year": 2028,
+          "turn": 12,
+          "wallMs": 63422
+        },
+        {
+          "year": 2028,
+          "turn": 13,
+          "wallMs": 84897
+        },
+        {
+          "year": 2028,
+          "turn": 14,
+          "wallMs": 61922
+        },
+        {
+          "year": 2028,
+          "turn": 15,
+          "wallMs": 47789
+        },
+        {
+          "year": 2028,
+          "turn": 16,
+          "wallMs": 62083
+        },
+        {
+          "year": 2028,
+          "turn": 17,
+          "wallMs": 68240
+        },
+        {
+          "year": 2028,
+          "turn": 18,
+          "wallMs": 66529
+        },
+        {
+          "year": 2028,
+          "turn": 19,
+          "wallMs": 48979
+        },
+        {
+          "year": 2028,
+          "turn": 20,
+          "wallMs": 60035
+        },
+        {
+          "year": 2028,
+          "turn": 21,
+          "wallMs": 69062
+        },
+        {
+          "year": 2028,
+          "turn": 22,
+          "wallMs": 57735
+        },
+        {
+          "year": 2028,
+          "turn": 23,
+          "wallMs": 57050
+        },
+        {
+          "year": 2028,
+          "turn": 24,
+          "wallMs": 60281
+        },
+        {
+          "year": 2028,
+          "turn": 25,
+          "wallMs": 70413
+        },
+        {
+          "year": 2028,
+          "turn": 26,
+          "wallMs": 56343
+        },
+        {
+          "year": 2028,
+          "turn": 27,
+          "wallMs": 47415
+        },
+        {
+          "year": 2028,
+          "turn": 28,
+          "wallMs": 67071
+        },
+        {
+          "year": 2028,
+          "turn": 29,
+          "wallMs": 71040
+        },
+        {
+          "year": 2028,
+          "turn": 30,
+          "wallMs": 56225
+        },
+        {
+          "year": 2028,
+          "turn": 31,
+          "wallMs": 51764
+        },
+        {
+          "year": 2028,
+          "turn": 32,
+          "wallMs": 57492
+        },
+        {
+          "year": 2028,
+          "turn": 33,
+          "wallMs": 51214
+        },
+        {
+          "year": 2028,
+          "turn": 34,
+          "wallMs": 47300
+        },
+        {
+          "year": 2028,
+          "turn": 35,
+          "wallMs": 45136
+        },
+        {
+          "year": 2028,
+          "turn": 36,
+          "wallMs": 46464
+        },
+        {
+          "year": 2028,
+          "turn": 37,
+          "wallMs": 47997
+        }
+      ],
+      "spring": [
+        {
+          "year": 2028,
+          "wallMs": 80868
+        }
+      ],
+      "resources": {
+        "nodeRssBytes": {
+          "min": 141447168,
+          "max": 1925148672
+        },
+        "nodeCumulativeMaxRssKiB": 2226120,
+        "browserRssSumKiB": {
+          "min": 1009756,
+          "max": 4817792
+        }
+      },
+      "boundaries": [
+        {
+          "label": "2028-year-end",
+          "wallMs": 180842,
+          "coldHydrationWallMs": 8956,
+          "localStorageUtf16Bytes": 17798,
+          "stores": {
+            "batted_ball_aggregates": {
+              "count": 1498,
+              "hash": "b0da4275f954e7069e39b6be28fcef799dc6d84c3bdea6e5ae62f9e853c536f6",
+              "logicalBytes": 3125040
+            },
+            "batted_ball_batches": {
+              "count": 46983,
+              "hash": "5cdd6bee034cc7f3d2f7e20b446920fefe4c00382054d849334b418608902165",
+              "logicalBytes": 59657475
+            },
+            "batted_ball_meta": {
+              "count": 1,
+              "hash": "4f01614015270db6c36e3d16ac634e2d3c9f00bec592225eb821ae62e823f358",
+              "logicalBytes": 232
+            },
+            "career_logs": {
+              "count": 0,
+              "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+              "logicalBytes": 2
+            },
+            "save_chunks": {
+              "count": 575,
+              "hash": "990502d26e41d088fa41814033ec2754dcbcacf400a29a9569b56a2263b420d8",
+              "logicalBytes": 105531425
+            }
+          },
+          "totalStoreValueJsonBytes": 168314174,
+          "source": {
+            "contracts": 2481,
+            "reservations": 0,
+            "resolutions": 1531,
+            "transactions": 4316,
+            "transitionReceipts": 45,
+            "authorizations": 120,
+            "oneOffCosts": 1,
+            "teamHistory": 203
+          }
+        },
+        {
+          "label": "2028-spring",
+          "wallMs": 158303,
+          "coldHydrationWallMs": 10873,
+          "localStorageUtf16Bytes": 18058,
+          "stores": {
+            "batted_ball_aggregates": {
+              "count": 1498,
+              "hash": "b0da4275f954e7069e39b6be28fcef799dc6d84c3bdea6e5ae62f9e853c536f6",
+              "logicalBytes": 3125040
+            },
+            "batted_ball_batches": {
+              "count": 46983,
+              "hash": "5cdd6bee034cc7f3d2f7e20b446920fefe4c00382054d849334b418608902165",
+              "logicalBytes": 59657475
+            },
+            "batted_ball_meta": {
+              "count": 1,
+              "hash": "4f01614015270db6c36e3d16ac634e2d3c9f00bec592225eb821ae62e823f358",
+              "logicalBytes": 232
+            },
+            "career_logs": {
+              "count": 0,
+              "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+              "logicalBytes": 2
+            },
+            "save_chunks": {
+              "count": 575,
+              "hash": "4c87e4f2ffac1e3ce721059b505608030b0c3a510688cf323169303b60a3cee6",
+              "logicalBytes": 88884885
+            }
+          },
+          "totalStoreValueJsonBytes": 151667634,
+          "source": {
+            "contracts": 3387,
+            "reservations": 0,
+            "resolutions": 2508,
+            "transactions": 6942,
+            "transitionReceipts": 47,
+            "authorizations": 132,
+            "oneOffCosts": 1,
+            "teamHistory": 334
+          }
+        },
+        {
+          "label": "2028-next-year-first-game",
+          "wallMs": 67646,
+          "coldHydrationWallMs": 10030,
+          "localStorageUtf16Bytes": 18168,
+          "stores": {
+            "batted_ball_aggregates": {
+              "count": 1604,
+              "hash": "0215b937ba0dd92eaf8e91b542e4a7067deec4737e2a72f8937074178f6f5333",
+              "logicalBytes": 3340026
+            },
+            "batted_ball_batches": {
+              "count": 47089,
+              "hash": "f705f7704a04946aac6c856685b675d3f4d26d55ddcd09b86d5ac1020219f19c",
+              "logicalBytes": 59787214
+            },
+            "batted_ball_meta": {
+              "count": 1,
+              "hash": "6957899c3c5a5889474dee12371741d917e2ac87a5a0f2d90e7f3f27b787cd25",
+              "logicalBytes": 232
+            },
+            "career_logs": {
+              "count": 0,
+              "hash": "643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
+              "logicalBytes": 2
+            },
+            "save_chunks": {
+              "count": 579,
+              "hash": "d2060b353187ee72252422c19ed4eda51c06cb3a4f58115c59603eb143b9de0b",
+              "logicalBytes": 98963736
+            }
+          },
+          "totalStoreValueJsonBytes": 162091210,
+          "source": {
+            "contracts": 3387,
+            "reservations": 0,
+            "resolutions": 2508,
+            "transactions": 6943,
+            "transitionReceipts": 49,
+            "authorizations": 132,
+            "oneOffCosts": 1,
+            "teamHistory": 334
+          }
+        }
+      ],
+      "audits": [
+        {
+          "label": "2028-year-end",
+          "saveId": "budget-forecast",
+          "revision": 438,
+          "sourceLoadMs": 3259.5,
+          "formalSaveMs": 16606.800000000745,
+          "formalLoadMs": 3218.5,
+          "historicalRows": 11105,
+          "archiveRows": 773,
+          "financialRows": 10332,
+          "careerRows": 5170,
+          "generations": [
+            {
+              "source": "primary",
+              "generation": "c99d0dd0-13a2-42d0-943d-5ccadcde6caf",
+              "year": 2028,
+              "day": 144,
+              "revision": 438,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 46983,
+              "careerPlayers": 1150,
+              "careerEntries": 5170
+            },
+            {
+              "source": "backup-1",
+              "generation": "0d8f5117-b60c-4e68-9a31-7d2e4d664484",
+              "year": 2028,
+              "day": 144,
+              "revision": 436,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 46983,
+              "careerPlayers": 1150,
+              "careerEntries": 5170
+            },
+            {
+              "source": "backup-2",
+              "generation": "8246a0be-344a-460b-beb4-6b9a63a2b236",
+              "year": 2028,
+              "day": 124,
+              "revision": 430,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 44790,
+              "careerPlayers": 1150,
+              "careerEntries": 5170
+            }
+          ],
+          "semantic": null,
+          "activity": {
+            "selectedMultiyearContracts": 2,
+            "departures": {
+              "2026:引退": 12,
+              "2026:ポスティング": 18,
+              "2026:戦力外": 51,
+              "2027:トレード": 4,
+              "2027:引退": 17,
+              "2027:ポスティング": 20,
+              "2027:戦力外": 35,
+              "2026:トレード": 4,
+              "2027:契約満了": 34,
+              "2027:国内FA宣言": 6,
+              "2026:国内FA宣言": 1,
+              "2026:契約満了": 1
+            },
+            "ledgerRecords": 2481,
+            "transactions": 4316,
+            "decisions": {
+              "human-renewal:accepted": 199,
+              "cpu-acquisition:accepted": 16,
+              "cpu-acquisition:lost": 34,
+              "cpu-acquisition:rejected": 75
+            },
+            "faDeclarations": 7,
+            "acquisitionCount": 16,
+            "joinedAcquisitions": 16,
+            "compensationResolutions": null,
+            "authorizationCount": 120,
+            "currentYearAuthorizations": [
+              {
+                "teamId": 0,
+                "season": 2028,
+                "approvedManYen": 453859,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 1,
+                "season": 2028,
+                "approvedManYen": 854820,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 2,
+                "season": 2028,
+                "approvedManYen": 405743,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 3,
+                "season": 2028,
+                "approvedManYen": 860500,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 4,
+                "season": 2028,
+                "approvedManYen": 1050404,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 5,
+                "season": 2028,
+                "approvedManYen": 129403,
+                "minimumRosterReserveManYen": 10500
+              },
+              {
+                "teamId": 6,
+                "season": 2028,
+                "approvedManYen": 960094,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 7,
+                "season": 2028,
+                "approvedManYen": 344497,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 8,
+                "season": 2028,
+                "approvedManYen": 375236,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 9,
+                "season": 2028,
+                "approvedManYen": 154038,
+                "minimumRosterReserveManYen": 3360
+              },
+              {
+                "teamId": 10,
+                "season": 2028,
+                "approvedManYen": 754442,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 11,
+                "season": 2028,
+                "approvedManYen": 432396,
+                "minimumRosterReserveManYen": 0
+              }
+            ],
+            "oneOffCostCount": 1,
+            "oneOffCostsByYear": {
+              "2026": 100000
+            },
+            "multiyearContractCount": 792,
+            "reservations": 0,
+            "resolutions": 1531,
+            "transitionReceipts": 45,
+            "staff": [
+              {
+                "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2026,
+                "salary": 800,
+                "ended": false
+              },
+              {
+                "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",192,2027,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2027,
+                "salary": 800,
+                "ended": false
+              },
+              {
+                "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",388,2028,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2028,
+                "salary": 800,
+                "ended": false
+              }
+            ],
+            "stadiums": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                9,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                11,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "label": "2028-spring",
+          "saveId": "budget-forecast",
+          "revision": 607,
+          "sourceLoadMs": 4542.300000000745,
+          "formalSaveMs": 22477.300000000745,
+          "formalLoadMs": 4419.699999999255,
+          "historicalRows": 16960,
+          "archiveRows": 908,
+          "financialRows": 16052,
+          "careerRows": 5825,
+          "generations": [
+            {
+              "source": "primary",
+              "generation": "ce4d750f-fd3f-4c14-a0e1-e4d6dad77020",
+              "year": 2029,
+              "day": 1,
+              "revision": 607,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 46983,
+              "careerPlayers": 1222,
+              "careerEntries": 5825
+            },
+            {
+              "source": "backup-1",
+              "generation": "a29b375e-633f-4a09-8a87-f1b719f4aacf",
+              "year": 2028,
+              "day": 144,
+              "revision": 605,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 46983,
+              "careerPlayers": 1150,
+              "careerEntries": 5178
+            },
+            {
+              "source": "backup-2",
+              "generation": "2de46177-6a97-4fb1-8a16-7eda66c34b92",
+              "year": 2028,
+              "day": 144,
+              "revision": 601,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 46983,
+              "careerPlayers": 1150,
+              "careerEntries": 5178
+            }
+          ],
+          "semantic": {
+            "pastCareerEntries": 5170,
+            "careerCount": 614,
+            "departureCount": 27,
+            "employed": 990,
+            "standings": true,
+            "postseason": true,
+            "farmArchive": true,
+            "matchArchive": true
+          },
+          "activity": {
+            "selectedMultiyearContracts": 2,
+            "departures": {
+              "2026:引退": 12,
+              "2026:ポスティング": 18,
+              "2026:戦力外": 51,
+              "2027:トレード": 4,
+              "2027:引退": 17,
+              "2027:ポスティング": 20,
+              "2027:戦力外": 35,
+              "2028:ポスティング": 32,
+              "2028:戦力外": 39,
+              "2026:トレード": 4,
+              "2028:引退": 8,
+              "2027:契約満了": 34,
+              "2027:国内FA宣言": 6,
+              "2028:契約満了": 51,
+              "2028:国内FA宣言": 1,
+              "2026:国内FA宣言": 1,
+              "2026:契約満了": 1
+            },
+            "ledgerRecords": 3387,
+            "transactions": 6942,
+            "decisions": {
+              "human-renewal:accepted": 307,
+              "cpu-acquisition:accepted": 23,
+              "cpu-acquisition:lost": 37,
+              "cpu-acquisition:rejected": 143
+            },
+            "faDeclarations": 8,
+            "acquisitionCount": 23,
+            "joinedAcquisitions": 23,
+            "compensationResolutions": null,
+            "authorizationCount": 132,
+            "currentYearAuthorizations": [
+              {
+                "teamId": 0,
+                "season": 2029,
+                "approvedManYen": 584104,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 1,
+                "season": 2029,
+                "approvedManYen": 879988,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 2,
+                "season": 2029,
+                "approvedManYen": 481348,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 3,
+                "season": 2029,
+                "approvedManYen": 930911,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 4,
+                "season": 2029,
+                "approvedManYen": 1046049,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 5,
+                "season": 2029,
+                "approvedManYen": 78094,
+                "minimumRosterReserveManYen": 13860
+              },
+              {
+                "teamId": 6,
+                "season": 2029,
+                "approvedManYen": 787034,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 7,
+                "season": 2029,
+                "approvedManYen": 216166,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 8,
+                "season": 2029,
+                "approvedManYen": 410585,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 9,
+                "season": 2029,
+                "approvedManYen": 139080,
+                "minimumRosterReserveManYen": 6300
+              },
+              {
+                "teamId": 10,
+                "season": 2029,
+                "approvedManYen": 782051,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 11,
+                "season": 2029,
+                "approvedManYen": 1113425,
+                "minimumRosterReserveManYen": 0
+              }
+            ],
+            "oneOffCostCount": 1,
+            "oneOffCostsByYear": {
+              "2026": 100000
+            },
+            "multiyearContractCount": 1140,
+            "reservations": 0,
+            "resolutions": 2508,
+            "transitionReceipts": 47,
+            "staff": [
+              {
+                "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2026,
+                "salary": 800,
+                "ended": false
+              },
+              {
+                "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",192,2027,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2027,
+                "salary": 800,
+                "ended": false
+              },
+              {
+                "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",388,2028,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2028,
+                "salary": 800,
+                "ended": false
+              }
+            ],
+            "stadiums": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                9,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                11,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "label": "2028-next-year-first-game",
+          "saveId": "budget-forecast",
+          "revision": 610,
+          "sourceLoadMs": 4620.699999999255,
+          "formalSaveMs": 20052.60000000149,
+          "formalLoadMs": 4710.10000000149,
+          "historicalRows": 16967,
+          "archiveRows": 911,
+          "financialRows": 16056,
+          "careerRows": 5825,
+          "generations": [
+            {
+              "source": "primary",
+              "generation": "81ee8e24-d9c3-40a0-9017-4b9419102571",
+              "year": 2029,
+              "day": 2,
+              "revision": 610,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 47089,
+              "careerPlayers": 1222,
+              "careerEntries": 5825
+            },
+            {
+              "source": "backup-1",
+              "generation": "ce4d750f-fd3f-4c14-a0e1-e4d6dad77020",
+              "year": 2029,
+              "day": 1,
+              "revision": 607,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 46983,
+              "careerPlayers": 1222,
+              "careerEntries": 5825
+            },
+            {
+              "source": "backup-2",
+              "generation": "a29b375e-633f-4a09-8a87-f1b719f4aacf",
+              "year": 2028,
+              "day": 144,
+              "revision": 605,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 46983,
+              "careerPlayers": 1150,
+              "careerEntries": 5178
+            }
+          ],
+          "semantic": {
+            "pastCareerEntries": 5170,
+            "careerCount": 614,
+            "departureCount": 27,
+            "employed": 990,
+            "standings": true,
+            "postseason": true,
+            "farmArchive": true,
+            "matchArchive": true
+          },
+          "activity": {
+            "selectedMultiyearContracts": 2,
+            "departures": {
+              "2026:引退": 12,
+              "2026:ポスティング": 18,
+              "2026:戦力外": 51,
+              "2027:トレード": 4,
+              "2027:引退": 17,
+              "2027:ポスティング": 20,
+              "2027:戦力外": 35,
+              "2028:ポスティング": 32,
+              "2028:戦力外": 39,
+              "2026:トレード": 4,
+              "2028:引退": 8,
+              "2027:契約満了": 34,
+              "2027:国内FA宣言": 6,
+              "2028:契約満了": 51,
+              "2028:国内FA宣言": 1,
+              "2026:国内FA宣言": 1,
+              "2026:契約満了": 1
+            },
+            "ledgerRecords": 3387,
+            "transactions": 6943,
+            "decisions": {
+              "human-renewal:accepted": 307,
+              "cpu-acquisition:accepted": 23,
+              "cpu-acquisition:lost": 37,
+              "cpu-acquisition:rejected": 143
+            },
+            "faDeclarations": 8,
+            "acquisitionCount": 23,
+            "joinedAcquisitions": 23,
+            "compensationResolutions": null,
+            "authorizationCount": 132,
+            "currentYearAuthorizations": [
+              {
+                "teamId": 0,
+                "season": 2029,
+                "approvedManYen": 584104,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 1,
+                "season": 2029,
+                "approvedManYen": 879988,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 2,
+                "season": 2029,
+                "approvedManYen": 481348,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 3,
+                "season": 2029,
+                "approvedManYen": 930911,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 4,
+                "season": 2029,
+                "approvedManYen": 1046049,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 5,
+                "season": 2029,
+                "approvedManYen": 78094,
+                "minimumRosterReserveManYen": 13860
+              },
+              {
+                "teamId": 6,
+                "season": 2029,
+                "approvedManYen": 787034,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 7,
+                "season": 2029,
+                "approvedManYen": 216166,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 8,
+                "season": 2029,
+                "approvedManYen": 410585,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 9,
+                "season": 2029,
+                "approvedManYen": 139080,
+                "minimumRosterReserveManYen": 6300
+              },
+              {
+                "teamId": 10,
+                "season": 2029,
+                "approvedManYen": 782051,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 11,
+                "season": 2029,
+                "approvedManYen": 1113425,
+                "minimumRosterReserveManYen": 0
+              }
+            ],
+            "oneOffCostCount": 1,
+            "oneOffCostsByYear": {
+              "2026": 100000
+            },
+            "multiyearContractCount": 1140,
+            "reservations": 0,
+            "resolutions": 2508,
+            "transitionReceipts": 49,
+            "staff": [
+              {
+                "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2026,
+                "salary": 800,
+                "ended": false
+              },
+              {
+                "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",192,2027,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2027,
+                "salary": 800,
+                "ended": false
+              },
+              {
+                "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",388,2028,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2028,
+                "salary": 800,
+                "ended": false
+              },
+              {
+                "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",607,2029,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2029,
+                "salary": 800,
+                "ended": false
+              }
+            ],
+            "stadiums": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                9,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                11,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "label": "2028-continued",
+          "saveId": "budget-forecast",
+          "revision": 611,
+          "sourceLoadMs": 4362.800000000745,
+          "formalSaveMs": 24443,
+          "formalLoadMs": 4027.099999997765,
+          "historicalRows": 16971,
+          "archiveRows": 914,
+          "financialRows": 16057,
+          "careerRows": 5825,
+          "generations": [
+            {
+              "source": "primary",
+              "generation": "3a8961ec-37db-4098-be54-15b7bcfe2328",
+              "year": 2029,
+              "day": 3,
+              "revision": 611,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 47203,
+              "careerPlayers": 1222,
+              "careerEntries": 5825
+            },
+            {
+              "source": "backup-1",
+              "generation": "81ee8e24-d9c3-40a0-9017-4b9419102571",
+              "year": 2029,
+              "day": 2,
+              "revision": 610,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 47089,
+              "careerPlayers": 1222,
+              "careerEntries": 5825
+            },
+            {
+              "source": "backup-2",
+              "generation": "ce4d750f-fd3f-4c14-a0e1-e4d6dad77020",
+              "year": 2029,
+              "day": 1,
+              "revision": 607,
+              "archiveStatus": "legacy_unverified",
+              "archiveRecords": 46983,
+              "careerPlayers": 1222,
+              "careerEntries": 5825
+            }
+          ],
+          "semantic": {
+            "pastCareerEntries": 5170,
+            "careerCount": 614,
+            "departureCount": 27,
+            "employed": 990,
+            "standings": true,
+            "postseason": true,
+            "farmArchive": true,
+            "matchArchive": true
+          },
+          "activity": {
+            "selectedMultiyearContracts": 2,
+            "departures": {
+              "2026:引退": 12,
+              "2026:ポスティング": 18,
+              "2026:戦力外": 51,
+              "2027:トレード": 4,
+              "2027:引退": 17,
+              "2027:ポスティング": 20,
+              "2027:戦力外": 35,
+              "2028:ポスティング": 32,
+              "2028:戦力外": 39,
+              "2026:トレード": 4,
+              "2028:引退": 8,
+              "2027:契約満了": 34,
+              "2027:国内FA宣言": 6,
+              "2028:契約満了": 51,
+              "2028:国内FA宣言": 1,
+              "2026:国内FA宣言": 1,
+              "2026:契約満了": 1
+            },
+            "ledgerRecords": 3387,
+            "transactions": 6943,
+            "decisions": {
+              "human-renewal:accepted": 307,
+              "cpu-acquisition:accepted": 23,
+              "cpu-acquisition:lost": 37,
+              "cpu-acquisition:rejected": 143
+            },
+            "faDeclarations": 8,
+            "acquisitionCount": 23,
+            "joinedAcquisitions": 23,
+            "compensationResolutions": null,
+            "authorizationCount": 132,
+            "currentYearAuthorizations": [
+              {
+                "teamId": 0,
+                "season": 2029,
+                "approvedManYen": 584104,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 1,
+                "season": 2029,
+                "approvedManYen": 879988,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 2,
+                "season": 2029,
+                "approvedManYen": 481348,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 3,
+                "season": 2029,
+                "approvedManYen": 930911,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 4,
+                "season": 2029,
+                "approvedManYen": 1046049,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 5,
+                "season": 2029,
+                "approvedManYen": 78094,
+                "minimumRosterReserveManYen": 13860
+              },
+              {
+                "teamId": 6,
+                "season": 2029,
+                "approvedManYen": 787034,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 7,
+                "season": 2029,
+                "approvedManYen": 216166,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 8,
+                "season": 2029,
+                "approvedManYen": 410585,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 9,
+                "season": 2029,
+                "approvedManYen": 139080,
+                "minimumRosterReserveManYen": 6300
+              },
+              {
+                "teamId": 10,
+                "season": 2029,
+                "approvedManYen": 782051,
+                "minimumRosterReserveManYen": 0
+              },
+              {
+                "teamId": 11,
+                "season": 2029,
+                "approvedManYen": 1113425,
+                "minimumRosterReserveManYen": 0
+              }
+            ],
+            "oneOffCostCount": 1,
+            "oneOffCostsByYear": {
+              "2026": 100000
+            },
+            "multiyearContractCount": 1140,
+            "reservations": 0,
+            "resolutions": 2508,
+            "transitionReceipts": 50,
+            "staff": [
+              {
+                "id": "[\"staff-contract\",\"hire-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",0,2026,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2026,
+                "salary": 800,
+                "ended": false
+              },
+              {
+                "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",192,2027,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2027,
+                "salary": 800,
+                "ended": false
+              },
+              {
+                "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",388,2028,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2028,
+                "salary": 800,
+                "ended": false
+              },
+              {
+                "id": "[\"staff-contract\",\"renew-coach\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",607,2029,4,\"batting\"]",
+                "teamId": 4,
+                "season": 2029,
+                "salary": 800,
+                "ended": false
+              }
+            ],
+            "stadiums": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                9,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                11,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
