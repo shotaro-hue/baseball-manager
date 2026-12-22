@@ -22,6 +22,8 @@ const {fingerprintWorld,assertSameWorld}=await vite.ssrLoadModule('/scripts/annu
 await vite.close();
 const report=resume?JSON.parse(await readFile(out+'/report.json','utf8')):{seed:20261129,policy:'awaiting explicit GM authorization',stages:[],pageErrors:[]};
 if(resume&&(report.years??1)!==years)throw Error('Resume run length/policy mismatch');
+const policy=years===3?'Delegated roster each spring; accept retirement; 100% demand single-year offers, two low-demand legal two-year offers in 2026; no optional FA/posting/trade; cash compensation; delegated draft; fixed rookie terms; batting Lv1 renewal; stadium Lv1. Refusals stop for diagnosis.':'One-time FULL roster plan and current-roster batch, accept retirement, 100% demand one-year renewals except one explicit farm expiry, no optional FA/posting, cash compensation, delegated draft, fixed rookie terms, batting Lv1 renew, stadium Lv1.';
+if(resume&&process.argv.includes('--gm-policy-approved')&&report.policy!=='awaiting explicit GM authorization'&&report.policy!==policy)throw Error('Resume GM policy mismatch');
 const priorBatchCap=report.batchCap??25;
 const batchCap=Number(process.argv.find(a=>a.startsWith('--batch-cap='))?.slice('--batch-cap='.length)??priorBatchCap);
 if(![5,10,15,20,25].includes(batchCap))throw Error('Batch cap must be an existing UI size: 5, 10, 15, 20 or 25');
@@ -113,8 +115,10 @@ async function waitForHub(){
 async function hub(){if(await button('ホームに戻る').isVisible())await button('ホームに戻る').click();if(await button('ホームへ戻る').isVisible())await button('ホームへ戻る').click();await waitForHub();await press();await interviews();}
 async function cold(label){const before=await snapshot(label+'-before');await context.close();await launch();await page.goto(url);await waitForHub();const after=await snapshot(label+'-cold');expect(after.hashes).toEqual(before.hashes);await hub();return after;}
 async function storageProof(){return page.evaluate(async()=>{
+ const {BASEBALL_MANAGER_DB_NAME,BASEBALL_MANAGER_DB_VERSION,BASEBALL_MANAGER_DB_STORES}=await import('/baseball-manager/src/engine/baseballManagerDb.js');
  const hash=async v=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v,(_,x)=>x instanceof ArrayBuffer?{buffer:[...new Uint8Array(x)]}:ArrayBuffer.isView(x)?{view:x.constructor.name,bytes:[...new Uint8Array(x.buffer,x.byteOffset,x.byteLength)]}:x))))].map(n=>n.toString(16).padStart(2,'0')).join('');
- const req=indexedDB.open('baseball_manager_storage');const db=await new Promise((r,j)=>{req.onsuccess=()=>r(req.result);req.onerror=()=>j(req.error);});
+ const req=indexedDB.open(BASEBALL_MANAGER_DB_NAME);const db=await new Promise((r,j)=>{req.onsuccess=()=>r(req.result);req.onerror=()=>j(req.error);});
+ if(db.version!==BASEBALL_MANAGER_DB_VERSION||JSON.stringify([...db.objectStoreNames].sort())!==JSON.stringify(Object.values(BASEBALL_MANAGER_DB_STORES).sort())){db.close();throw Error('Boundary DB version/store set mismatch');}
  const stores={};for(const name of db.objectStoreNames){const tx=db.transaction(name,'readonly'),st=tx.objectStore(name),k=st.getAllKeys(),v=st.getAll();await new Promise((r,j)=>{tx.oncomplete=r;tx.onerror=()=>j(tx.error);});stores[name]={count:k.result.length,hash:await hash([k.result,v.result]),logicalBytes:new TextEncoder().encode(JSON.stringify(v.result)).length};}
  db.close();return {version:db.version,stores,localStorage:await hash(Object.entries(localStorage).sort()),localStorageUtf16Bytes:Object.entries(localStorage).reduce((n,[k,v])=>n+2*(k.length+v.length),0)};
 });}
@@ -372,9 +376,8 @@ try{
  if(!report.restores?.length)await restoreCheckpoint('initial');
  if(!process.argv.includes('--gm-policy-approved')){await writeFile(out+'/report.json',JSON.stringify(report,null,2));console.log('Stopped before GM decisions; rerun with --resume --gm-policy-approved after authorization.');}
  else {
+  report.policy=policy;
   await hub();
-  const policy=years===3?'Delegated roster each spring; accept retirement; 100% demand single-year offers, two low-demand legal two-year offers in 2026; no optional FA/posting/trade; cash compensation; delegated draft; fixed rookie terms; batting Lv1 renewal; stadium Lv1. Refusals stop for diagnosis.':'One-time FULL roster plan and current-roster batch, accept retirement, 100% demand one-year renewals except one explicit farm expiry, no optional FA/posting, cash compensation, delegated draft, fixed rookie terms, batting Lv1 renew, stadium Lv1.';
-  if(resume&&report.policy!=='awaiting explicit GM authorization'&&report.policy!==policy)throw Error('Resume GM policy mismatch');report.policy=policy;
   // Additional stages intentionally added as the real UI is exercised.
   const native=await current();
   if(native.year===2026&&native.phase==='preseason'&&!native.started){

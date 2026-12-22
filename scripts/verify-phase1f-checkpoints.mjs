@@ -33,14 +33,17 @@ for(const {label,kind,year} of boundaries){
   await page.goto(base+'/phase1f-empty');
   const data=await page.evaluate(async({label,kind,year,baseline,selections})=>{
    const fail=message=>{throw Error(label+': '+message);};
+   const {BASEBALL_MANAGER_DB_NAME,BASEBALL_MANAGER_DB_VERSION,BASEBALL_MANAGER_DB_STORES}=await import('/baseball-manager/src/engine/baseballManagerDb.js');
    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
    const hash=async v=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v,(_,x)=>x instanceof ArrayBuffer?{buffer:[...new Uint8Array(x)]}:ArrayBuffer.isView(x)?{view:x.constructor.name,bytes:[...new Uint8Array(x.buffer,x.byteOffset,x.byteLength)]}:x))))].map(n=>n.toString(16).padStart(2,'0')).join('');
    const storage={databases:{},localStorage:await hash(Object.entries(localStorage).sort()),originEstimate:await navigator.storage.estimate()};
    for(const info of (await indexedDB.databases()).sort((a,b)=>a.name.localeCompare(b.name))){
     const request=indexedDB.open(info.name),db=await new Promise((r,j)=>{request.onsuccess=()=>r(request.result);request.onerror=()=>j(request.error);}),stores={};
+    if(info.name!==BASEBALL_MANAGER_DB_NAME||db.version!==BASEBALL_MANAGER_DB_VERSION||!same([...db.objectStoreNames].sort(),Object.values(BASEBALL_MANAGER_DB_STORES).sort())){db.close();fail('DB version/store set mismatch');}
     for(const name of db.objectStoreNames){const tx=db.transaction(name,'readonly'),st=tx.objectStore(name),k=st.getAllKeys(),v=st.getAll();await new Promise((r,j)=>{tx.oncomplete=r;tx.onerror=()=>j(tx.error);});stores[name]={count:k.result.length,hash:await hash([k.result,v.result]),logicalBytes:new TextEncoder().encode(JSON.stringify(v.result)).length};}
     storage.databases[info.name]={version:db.version,stores};db.close();
    }
+   if(!same(Object.keys(storage.databases),[BASEBALL_MANAGER_DB_NAME]))fail('missing expected database');
    const sl=await import('/baseball-manager/src/engine/saveload.js');
    const {compactCareerStats,getCareerEntryKey}=await import('/baseball-manager/src/engine/careerStats.js');
    const {readCareerGeneration}=await import('/baseball-manager/src/engine/saveGenerations.js');
