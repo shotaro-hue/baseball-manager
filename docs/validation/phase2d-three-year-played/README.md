@@ -37,7 +37,7 @@ node scripts/verify-phase1f-checkpoints.mjs /workspace/phase2d/browser
 
 同一saveId `budget-forecast` の2026/2027/2028各143試合・AS/PSと3回の年度移行を通過した。9境界で正式保存→process完全終了→復元→照合が成立し、2029年初戦610の復元後、次戦611・3日目を保存した。進行/監査ともexit0。監査10地点×3世代の正式load、全5store/DB5とlocalStorageのhash、既存fingerprint、全球歴・過年度archive・契約/金融の累積保全に重大不整合0件。
 
-各attemptのHEAD・runner SHAと、導入後のproduct tree/diff SHAを記録した。初期attempt1〜3のrunner本文は未保持で、本文も保持しているのは4〜17。初期3回のrunner本文を完全再取得できるとは扱わない。製品側の3修正は実入力の旧/新候補全world SHA一致と過去結果への非影響を確認して同じ正式保存から再開した。最終の検証コード・監査は `910750ea`。製品srcの最終変更は `ed389d8e`。PR最新HEADの必須CIと最終レビューはPRのValidation欄を正本とし、CI未成功を合格扱いにしない。
+各attemptのHEAD・runner SHAと、導入後のproduct tree/diff SHAを記録した。初期attempt1〜3のrunner本文は未保持で、本文も保持しているのは4〜17。初期3回のrunner本文を完全再取得できるとは扱わない。製品側の3修正は実入力の旧/新候補全world SHA一致と過去結果への非影響を確認して同じ正式保存から再開した。最終の検証コード・監査は `910750ea`。実3年進行時の製品srcの最終変更は `ed389d8e`。完走後のCIで検出した公開結果の可変性は `ca9d806e` で補修した（下記）。PR最新HEADの必須CIと最終レビューはPRのValidation欄を正本とし、CI未成功を合格扱いにしない。
 
 | 操業年 | 記録済みまとめ試合 (s) | CPU整理 (s) | 回答37ターン計 / 最大 (s) | 翌春移行 (s) |
 |---|---:|---:|---:|---:|
@@ -79,7 +79,7 @@ node scripts/verify-phase1f-checkpoints.mjs /workspace/phase2d/browser
 
 自然発生した退団・移籍、国内FA宣言8件とCPU市場加入23件（released）を記録した。引退履歴は2026年12名/2027年17名/2028年8名を含む。宣言FAの獲得・再取得、FA補償（台帳なし）は未発生・実経路では未検証。自球団の任意FA獲得/トレード/ポスティングは未実行。archiveの `legacy_unverified` は既存の未検証legacy由来表示を残すもので、今回の全30世代で必要receipt/chunkの `incomplete` は0件。
 
-想定外停止は累計7件を保持した。製品側3件、検証側3件を修正し、25試合候補の待機期限到達1件は既存の10試合単位を選ぶ例外判断で継続した。25試合単位の性能問題の解消や5年の安全性は主張しない。
+実ブラウザ進行の想定外停止は累計7件を保持した。製品側3件、検証側3件を修正し、25試合候補の待機期限到達1件は既存の10試合単位を選ぶ例外判断で継続した。25試合単位の性能問題の解消や5年の安全性は主張しない。
 
 画面確認: [2029春](./images/2029-spring.png)、[初戦結果](./images/2029-first-game.png)、[復元後の次戦保存](./images/2029-continued.png)。それ以前の必要境界画像もrawに保持し、確認済み。
 
@@ -122,6 +122,14 @@ Node候補は正式保存へ採用しない。互換修正・同一結果のレ�
 退避610のcopyを正式loaderで読み、ブラウザ側とNode側で全world69,865,504byte/全球歴4,670,428byteのSHA、保存済み主要13項目の一致を確認した。Node診断maxRSS922404KiB、追加OOMなし。これはcoldな診断copyの単一測定で、元のwarmな操作時とのメモリ改善率は主張しない。関連する既存comparison/checkpoint 2file33件も成功。初戦は再実行せず、正式610から9番目の境界と次戦保存を完了した。設計/コードの独立レビューでP0〜P2残件なし。
 
 最終成果物の独立レビューでも、9境界＋次戦・全30世代/5store・年度別集計・40ファイルのhash/byteを照合した。初期runner本文の保持範囲の記述を補正し、P0〜P2残件なし。
+
+## 完走後のCIで検出した公開結果の可変性
+
+初回CI846は19/20ジョブ成功、単体・統合だけが失敗した。既存 `tests/economy-save-migration.test.js` の24ケースが、保存審査へ改変を渡す前にreadonly例外で停止した。更改提示の私有snapshot共有が、公開戻り値のledgerへ凍結を持ち出していたためで、既存のwarm/cold callerの可変性を戻す必要があった。保存されたJSONに凍結descriptorは含まれず、実3年の保存・履歴欠落ではない。
+
+修正 `ca9d806e` は公開sync/asyncの新規・成功・非replayの自球団更改提示だけ、既存の全検査/投影が済んだ後にledger/reservations/resolvedReservationsをまとめて複製して返す。入力・拒否・replayの参照、私有CPU/回答batch、保存形式/条件/順序は維持する。テストの意図的改変や保存拒否assertは変えず、既存151件をRED24→GREEN、関連4file196件を確認した。公開戻り値の未知field/台帳/変更配列を呼出側が編集できることも既存回帰へ追加した。
+
+同じ実290入力の全候補55,919,886byteは従来とSHA256 `20ca8cd030bcc2a8beac0ebe2cda6f9d14b2adba94858b08ab6c4130d7e4de7c` が一致（Node計算10675ms、maxRSS1364388KiBの単一診断）。閉290の別copyを正式UIで操作し、既存30秒click期限のまま提示click10235msで291へ保存、主要13項目とcold復元を照合した。操作から追加読込/観測を含む全体は42467msで、click時間と混同しない。既存Chromium更改保存/失敗再試行/cold/確認応答5ケースも成功（23.8s）。候補は採用せず、3年本体611は操作しない。値・未知field・field順序が同一のdescriptor補修なので、成功済みの3年/10地点監査は再実行しない。設計/コードの独立レビューでP0〜P2残件なし。修正後最新HEADの全必須CIはPRのValidation欄を正本とする。
 
 ## 判定
 

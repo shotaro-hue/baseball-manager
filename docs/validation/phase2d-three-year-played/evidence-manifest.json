@@ -436,5 +436,57 @@
       "code": "ed389d8e"
     }
   ],
-  "largeData": "Closed profiles, source exports, candidates, CPU profiles and all screenshots stay under rawRoot. /workspace/phase2d-*.log holds run/test/audit logs. File content hashes of store data and localStorage generations are in the raw report and summary."
+  "largeData": "Closed profiles, source exports, candidates, CPU profiles and all screenshots stay under rawRoot. /workspace/phase2d-*.log holds run/test/audit logs. File content hashes of store data and localStorage generations are in the raw report and summary.",
+  "compatibilityFixAfterRun": {
+    "codeCommit": "ca9d806e",
+    "sourceFiles": {
+      "src/engine/contractEconomy.js": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c"
+    },
+    "initialCI": {
+      "run": 50980245545,
+      "result": "19 jobs passed, build-and-test failed 24 caller-mutability cases"
+    },
+    "sourceWorldSha256": "a4f723a518a69630638c3d414a65afbef72f91aa3d1112082f165f856b49eb60",
+    "candidateWorldSha256": "20ca8cd030bcc2a8beac0ebe2cda6f9d14b2adba94858b08ab6c4130d7e4de7c",
+    "candidateBytes": 55919886,
+    "nodeComputeMs": 10675.062820000001,
+    "browserConfirmClickMs": 10235,
+    "browserDefaultClickTimeoutMs": 30000,
+    "browserSavedRevision": 291,
+    "browserHashesMatched": 13,
+    "browserColdReadbackMatched": true,
+    "mainThreeYearSaveRemainsRevision": 611,
+    "localRegression": {
+      "migration": 151,
+      "relatedTotal": 196,
+      "existingChromium": 5
+    },
+    "files": [
+      {
+        "path": "profile-renewal-mutable.mjs",
+        "bytes": 3285,
+        "sha256": "1a03342bd88e141aab3792e48910911a0303397611d3dec04d46984c24cd4a79"
+      },
+      {
+        "path": "check-mutable-offer-r290-browser.mjs",
+        "bytes": 3841,
+        "sha256": "ff333b0f99d2d6bf897285a8f95845a6d8d9faff4ce1d242906f8a7f19366831"
+      },
+      {
+        "path": "mutable-offer-r290-profile.json",
+        "bytes": 974,
+        "sha256": "f069122e80418e8992cb2127981ecc4f33f1442d9af10bea465c8801c55217e2"
+      },
+      {
+        "path": "mutable-offer-r290-browser-result.json",
+        "bytes": 1440,
+        "sha256": "9ed9e5e8e91afc9685ba3b2ab580eabb837394332403bacf065dc4745f6f0375"
+      },
+      {
+        "path": "ci-846-unit-failure-excerpt.log",
+        "bytes": 13447,
+        "sha256": "70041837fc23e7e5c26d8f83a3879a1ae2f1c9b8c8c1a6bd167a7cf5ed6cbe4a"
+      }
+    ]
+  }
 }
