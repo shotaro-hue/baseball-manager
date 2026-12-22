@@ -13,8 +13,8 @@ import { inspectAnnualBudgetCoverage } from './annualBudgetPolicy';
 import { employmentContractId, projectEmploymentPlayer, validateAnnualEmploymentContract, normalizeEmploymentContract } from './seasonContract';
 import { createSeasonContract } from './seasonContract';
 import { createContractLedger, applyContractLedgerAction, contractEmploymentAt, validateContractLedger } from './contractLedger';
-import { applyAnnualTransactionAsync, applyAnnualTransaction, projectAnnualState } from './annualTransactions';
-import { quoteAnnualSpendingPlan } from './annualSpending';
+import { applyAnnualTransactionAsync, applyAnnualTransaction, projectAnnualState, createAnnualAcquisitionOfferBatch, createAnnualOffseasonReplyBatch } from './annualTransactions';
+import { quoteAnnualSpendingPlan, snapshotAnnualSpendingProposals } from './annualSpending';
 import { draftCapacityContext, isIkuseiPlayer } from './rosterCapacity';
 import { economyClockFor, validateEconomyClock } from './economyCalendar';
 import { inspectAnnualDepartureCalendar } from './annualDepartures';
@@ -178,7 +178,11 @@ export function fromAnnualState(world, input) {
 // Unpublished domain projection for the civil-day scheduler. Callers must
 // validate the final canonical world before exposing it to persistence.
 export function projectAnnualWorld(world, input) {
-  const state = projectAnnualState(input), rows = quoteAnnualSpendingPlan(state.spending);
+  return projectCheckedAnnualWorld(world, projectAnnualState(input));
+}
+
+function projectCheckedAnnualWorld(world, state) {
+  const rows = quoteAnnualSpendingPlan(state.spending);
   const rosterDate = state.phase === 'offseason' ? `${String(state.season).padStart(4, '0')}-11-30` : state.date;
   const employed = new Map(contractEmploymentAt(state.spending.ledger, rosterDate).map(e => [e.contract.playerId, e]));
   const projectPlayer = p => {
@@ -202,8 +206,8 @@ export function projectAnnualWorld(world, input) {
   return next;
 }
 
-function runCommand(world, command, apply = applyAnnualTransaction) {
-  const state = toAnnualState(world), current = identity(world);
+function runCommand(world, command, apply = applyAnnualTransaction, inspectedState) {
+  const state = inspectedState ?? toAnnualState(world), current = identity(world);
   if (!command || Object.keys(command).some(k => !['saveId', 'epoch', 'baseRevision', 'transaction'].includes(k))
     || command.saveId !== current.saveId || command.epoch !== current.epoch || !counter(command.baseRevision)
     || command.baseRevision > current.baseRevision || !command.transaction) fail('取引のsaveId・epoch・revisionが古いか未記録です。');
@@ -254,7 +258,17 @@ function runCommand(world, command, apply = applyAnnualTransaction) {
     if (!result.replayed && !counter(current.baseRevision + 1)) fail('契約revisionが安全な範囲を超えています。');
     return result;
   };
-  const result = apply(state, c);
+  let candidateState = state;
+  if (c.type === 'offer-renewal' && c.proposal?.teamId === world.myId
+    && command.baseRevision === current.baseRevision && !state.transactions.some(r => r.id === c.id)) {
+    // Initial admission above remains cold/full. Reuse the existing immutable
+    // ledger/terms only inside this one candidate; mutable budget/cost metadata
+    // and every derived plan still pass the ordinary transaction inspections.
+    const snapshot = snapshotAnnualSpendingProposals(state.spending);
+    candidateState = { ...state, spending: { ...state.spending, ledger: snapshot.ledger,
+      reservations: [...snapshot.reservations], resolvedReservations: [...snapshot.resolvedReservations] } };
+  }
+  const result = apply(candidateState, c);
   return result instanceof Promise ? result.then(checkResult) : checkResult(result);
 }
 
@@ -274,9 +288,9 @@ export function quoteEconomyCommand(world, command) {
   } catch (error) { return { ok: false, error: error.message }; }
 }
 
-function reducedWorld(world, result) {
+function reducedWorld(world, result, project = fromAnnualState) {
   if (result.replayed) return { ok: true, world, replayed: true };
-  let next = fromAnnualState(world, result.state);
+  let next = project(world, result.state);
   const cpu = result.state.transactions.find(t => t.cpuContracts?.season === world.year
     && !world.contractEconomy.engine.transactions.some(old => old.id === t.id));
   if(cpu && world.offseasonPlan?.draftEvaluation)next = { ...next, contractEconomy: { ...next.contractEconomy,
@@ -284,12 +298,77 @@ function reducedWorld(world, result) {
       t.id === cpu.id ? { ...t, draftPreparation: annualDraftClassProof(next) } : t) } } };
   return { ok: true, world: { ...next, contractEconomy: { ...next.contractEconomy, revision: world.contractEconomy.revision + 1 } }, replayed: false };
 }
+
+// Used only by the synchronous CPU-offer round, which owns the isolated world
+// and rolls back the whole candidate on failure. No caller-supplied validator
+// or skip flag enters the public single-command paths.
+export function createCpuAcquisitionEconomyBatch(world) {
+  let state = toAnnualState(world), finished = false;
+  const batch = createAnnualAcquisitionOfferBatch(state);
+  return {
+    apply(current, transaction) {
+      if (finished || transaction.type !== 'offer-fa') fail('CPU市場一括提示の子取引が不正です。');
+      state = { ...state, transactions: current.contractEconomy.engine.transactions,
+        economyIdentity: identity(current) };
+      const result = runCommand(current, { ...identity(current), transaction },
+        (input, c) => batch.apply(c, input.transactions), state);
+      const reduced = reducedWorld(current, result, projectCheckedAnnualWorld);
+      state = result.state;
+      return reduced;
+    },
+    finish(current) {
+      if (finished) fail('CPU市場一括提示は確定済みです。');
+      finished = true;
+      return fromAnnualState(current, { ...batch.finish(current.contractEconomy.engine.transactions),
+        economyIdentity: identity(current) });
+    }
+  };
+}
+
+// The reply controller owns this unpublished candidate. Failed acceptance must
+// leave both layers untouched so its existing cancellation fallback can run.
+export function createOffseasonReplyEconomyBatch(world) {
+  let state = toAnnualState(world), finished = false;
+  const batch = createAnnualOffseasonReplyBatch(state);
+  return {
+    apply(current, transaction) {
+      try {
+        if (finished) fail('回答一括処理は確定済みです。');
+        const before = {...state,transactions:current.contractEconomy.engine.transactions,economyIdentity:identity(current)};
+        const result = runCommand(current,{...identity(current),transaction},
+          (input,c)=>batch.prepare(c,input.transactions),before);
+        const reduced = reducedWorld(current,result,projectCheckedAnnualWorld);
+        // checkResult and projection may fail after engine preparation. Commit
+        // only after both succeed; a failed stage never consumes the reply ID.
+        batch.commit(result); state = result.state;
+        return reduced;
+      } catch (error) { return {ok:false,world:current,replayed:false,error:error.message}; }
+    },
+    finish(current) {
+      if (finished) fail('回答一括処理は確定済みです。');
+      finished = true;
+      return fromAnnualState(current,{...batch.finish(current.contractEconomy.engine.transactions),economyIdentity:identity(current)});
+    }
+  };
+}
+
+// Human offers share immutable evidence only while computing the candidate.
+// Public callers retain the mutable world contract, including nested history.
+function mutableHumanOfferResult(result, command) {
+  if (result.replayed || command?.transaction?.type !== 'offer-renewal'
+    || command.transaction.proposal?.teamId !== result.world.myId) return result;
+  const world = result.world, e = world.contractEconomy, spending = e.engine.spending;
+  const evidence = structuredClone({ ledger: spending.ledger, reservations: spending.reservations,
+    resolvedReservations: spending.resolvedReservations });
+  return { ...result, world: { ...world, contractEconomy: { ...e,
+    engine: { ...e.engine, spending: { ...spending, ...evidence } } } } };
+}
 export function reduceEconomyCommand(world, command) {
   const original = world;
   try {
     world = prepareCommandWorld(world, command);
   } catch (error) { return { ok: false, world: original, replayed: false, error: error.message }; }
-  try { return reducedWorld(world, runCommand(world, command)); }
+  try { return mutableHumanOfferResult(reducedWorld(world, runCommand(world, command)), command); }
   catch (error) { return { ok: false, world: original, replayed: false, error: error.message }; }
 }
 export async function reduceEconomyCommandAsync(world, command) {
@@ -297,7 +376,7 @@ export async function reduceEconomyCommandAsync(world, command) {
   try {
     world = prepareCommandWorld(world, command);
   } catch (error) { return { ok: false, world: original, replayed: false, error: error.message }; }
-  try { return reducedWorld(world, await runCommand(world, command, applyAnnualTransactionAsync)); }
+  try { return mutableHumanOfferResult(reducedWorld(world, await runCommand(world, command, applyAnnualTransactionAsync)), command); }
   catch (error) { return { ok: false, world: original, replayed: false, error: error.message }; }
 }
 

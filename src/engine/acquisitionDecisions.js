@@ -1,4 +1,4 @@
-import { contractEconomyMode, reduceEconomyCommand, toAnnualState } from './contractEconomy';
+import { contractEconomyMode, reduceEconomyCommand, toAnnualState, createCpuAcquisitionEconomyBatch } from './contractEconomy';
 import { createSeasonContract } from './seasonContract';
 import { isIkuseiPlayer } from './rosterCapacity';
 import { validateMarketPlayer, acquisitionDecisionPlayerIssue, evaluateAcquisitionOffer } from './annualAcquisitions';
@@ -150,10 +150,31 @@ export const reduceAcquisitionRequest = (world, request) => reduceRequest(world,
 // The actual request and every native transaction still use the latest candidate.
 export const reduceCpuAcquisitionOffer = (world, request, publicationRevision) => reduceRequest(world, request, true, publicationRevision);
 
-function reduceRequest(world, request, cpu, publicationRevision) {
+// The entire candidate stays private until its native/world inspections pass.
+// Existing single-offer APIs continue to use their full independent admission.
+export function reduceCpuAcquisitionOffers(world, actions) {
+  try {
+    if (!actions.length) return { ok: true, world, replayed: true };
+    let next = structuredClone(world);
+    validateAcquisitionDecisions(next);
+    const batch = createCpuAcquisitionEconomyBatch(next), root = world.contractEconomy.revision;
+    for (const action of actions) {
+      const r = reduceRequest(next, acquisitionRequest(next, action), true, root, batch);
+      if (!r.ok) fail(r.error);
+      next = r.world;
+    }
+    next = batch.finish(next);
+    next = { ...next, contractEconomy: { ...next.contractEconomy, revision: root + 1 } };
+    validateAcquisitionDecisions(next); toAnnualState(next);
+    return { ok: true, world: next, replayed: false };
+  } catch (error) { return { ok: false, world, replayed: false, error: error.message }; }
+}
+
+function reduceRequest(world, request, cpu, publicationRevision, batch) {
   try {
     if (contractEconomyMode(world) !== 'annual') fail('新契約制度の市場交渉が必要です。');
-    inspectRequest(request, cpu); validateAcquisitionDecisions(world); toAnnualState(world);
+    inspectRequest(request, cpu); validateAcquisitionDecisions(world);
+    if (!batch) toAnnualState(world);
     const e = world.contractEconomy, a = request.action;
     if (request.saveId !== world.saveId || request.epoch !== e.epoch || request.baseRevision > e.revision)
       fail('市場交渉のセーブ・世代が変更されています。');
@@ -204,7 +225,8 @@ function reduceRequest(world, request, cpu, publicationRevision) {
         next = withDecision(resultWorld(native(next, { id, type: 'cancel-fa', proposalId: existing.proposalId })),
           { ...existing, status: 'replaced', resolvedClock: { ...clock }, resolutionTransactionId: id });
       }
-      next = withDecision(resultWorld(native(next, { id: opKey('offer', proposalId), type: 'offer-fa', proposal })),
+      next = withDecision(resultWorld(batch ? batch.apply(next, { id: opKey('offer', proposalId), type: 'offer-fa', proposal })
+        : native(next, { id: opKey('offer', proposalId), type: 'offer-fa', proposal })),
         { version: 1, kind: decisionKind, proposalId, playerId: player.id, playerName: player.name ?? '選手', teamId,
           season: world.year, request: structuredClone(savedRequest), demand, evaluation, score, willAccept: evaluation.accepted,
           offeredClock: { ...clock }, ...replyTiming(clock, score), status: 'pending' });
@@ -221,7 +243,8 @@ function reduceRequest(world, request, cpu, publicationRevision) {
     // One human action is one published revision, including both replacement
     // transactions or a batch of replies. Intermediate worlds are never saved.
     next = { ...next, contractEconomy: { ...next.contractEconomy, revision: e.revision + 1 } };
-    validateAcquisitionDecisions(next); toAnnualState(next);
+    validateAcquisitionDecisions(next);
+    if (!batch) toAnnualState(next);
     return { ok: true, world: next, replayed: false };
   } catch (error) { return { ok: false, world, replayed: false, error: error.message }; }
 }

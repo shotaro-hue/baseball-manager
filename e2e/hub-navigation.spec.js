@@ -311,3 +311,23 @@ test('hub navigation new game exposes all five destinations', async ({ page }) =
     await expect(notifications(page)).toBeVisible();
   }
 });
+
+// Use the actual tab component: counts change its accessible name between years.
+test('hub navigation annual browser runner finds contract tab with pending badge', async ({ page }) => {
+  const [{ createServer }, React, { renderToStaticMarkup }, { contractMenuButton }] = await Promise.all([
+    import('vite'), import('react'), import('react-dom/server'), import('../scripts/annual-played/checkpoint.js'),
+  ]);
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
+  try {
+    const { default: HubTabsNav } = await vite.ssrLoadModule('/src/components/hub/HubTabsNav.jsx');
+    const { PRIMARY_SECTIONS } = await vite.ssrLoadModule('/src/components/hub/hubNavigation.js');
+    for (const count of [0, 7, 103]) {
+      await page.setContent(renderToStaticMarkup(React.createElement(HubTabsNav, {
+        activeSection: PRIMARY_SECTIONS.find(s => s.id === 'management'), tab: 'management',
+        tabBadges: count ? { contract: { n: count, label: '要対応' } } : {},
+      })));
+      await expect(contractMenuButton(page)).toHaveCount(1);
+      await expect(contractMenuButton(page)).toBeVisible();
+    }
+  } finally { await vite.close(); }
+});
