@@ -39,6 +39,12 @@ it('keeps raw legacy fields and quote/sync/async results without freezing caller
   expect(JSON.stringify(sync.world.contractEconomy.engine.spending.ledger.records[0])).toBe(recordJson);
   expect(world).toEqual(before);
   expect(Object.isFrozen(spending.ledger.records[0])).toBe(false);
+  for (const returned of [sync.world, asyncResult.world]) {
+    const ledger = returned.contractEconomy.engine.spending.ledger, record = ledger.records[0];
+    expect(() => { record.contract.legacyTerms.push('caller edit'); record.contract.legacyTerms.pop();
+      ledger.records.push(null); ledger.records.pop(); record.changes.push(null); record.changes.pop(); }).not.toThrow();
+    expect(JSON.stringify(record)).toBe(recordJson);
+  }
   validateEconomySave(sync.world);
   const replay = reduceEconomyCommand(sync.world, command);
   expect(replay).toMatchObject({ok:true,replayed:true});

@@ -351,12 +351,24 @@ export function createOffseasonReplyEconomyBatch(world) {
     }
   };
 }
+
+// Human offers share immutable evidence only while computing the candidate.
+// Public callers retain the mutable world contract, including nested history.
+function mutableHumanOfferResult(result, command) {
+  if (result.replayed || command?.transaction?.type !== 'offer-renewal'
+    || command.transaction.proposal?.teamId !== result.world.myId) return result;
+  const world = result.world, e = world.contractEconomy, spending = e.engine.spending;
+  const evidence = structuredClone({ ledger: spending.ledger, reservations: spending.reservations,
+    resolvedReservations: spending.resolvedReservations });
+  return { ...result, world: { ...world, contractEconomy: { ...e,
+    engine: { ...e.engine, spending: { ...spending, ...evidence } } } } };
+}
 export function reduceEconomyCommand(world, command) {
   const original = world;
   try {
     world = prepareCommandWorld(world, command);
   } catch (error) { return { ok: false, world: original, replayed: false, error: error.message }; }
-  try { return reducedWorld(world, runCommand(world, command)); }
+  try { return mutableHumanOfferResult(reducedWorld(world, runCommand(world, command)), command); }
   catch (error) { return { ok: false, world: original, replayed: false, error: error.message }; }
 }
 export async function reduceEconomyCommandAsync(world, command) {
@@ -364,7 +376,7 @@ export async function reduceEconomyCommandAsync(world, command) {
   try {
     world = prepareCommandWorld(world, command);
   } catch (error) { return { ok: false, world: original, replayed: false, error: error.message }; }
-  try { return reducedWorld(world, await runCommand(world, command, applyAnnualTransactionAsync)); }
+  try { return mutableHumanOfferResult(reducedWorld(world, await runCommand(world, command, applyAnnualTransactionAsync)), command); }
   catch (error) { return { ok: false, world: original, replayed: false, error: error.message }; }
 }
 
