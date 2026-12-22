@@ -31,7 +31,9 @@ for(const {label,kind,year} of boundaries){
   const page=await context.newPage();
   await page.route('**/phase1f-empty',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Checkpoint audit</title>'}));
   await page.goto(base+'/phase1f-empty');
-  const data=await page.evaluate(async({label,kind,year,baseline,selections})=>{
+  // Keep both complete worlds for the existing strict comparison, transported
+  // as JSON to avoid Playwright's much larger per-value serialization envelope.
+  const data=JSON.parse(await page.evaluate(async({label,kind,year,baseline,selections})=>{
    const fail=message=>{throw Error(label+': '+message);};
    const {BASEBALL_MANAGER_DB_NAME,BASEBALL_MANAGER_DB_VERSION,BASEBALL_MANAGER_DB_STORES}=await import('/baseball-manager/src/engine/baseballManagerDb.js');
    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -153,8 +155,8 @@ for(const {label,kind,year} of boundaries){
    const saveStarted=performance.now(),saveResult=await sl.saveGame(primary);const formalSaveMs=performance.now()-saveStarted;if(!saveResult.ok)fail('audit copy formal save failed: '+JSON.stringify(saveResult));
    const reloadStarted=performance.now();const roundtrip=await sl.loadGame();const formalLoadMs=performance.now()-reloadStarted;if(await hash(await readCareerGeneration(roundtrip))!==await hash(await readCareerGeneration(primary)))fail('audit copy full career readback');
    if(!roundtrip||roundtrip.saveId!==primary.saveId||roundtrip.contractEconomy.revision!==primary.contractEconomy.revision)fail('audit copy save readback');
-   return {sourceWorld:primary,roundtripWorld:roundtrip,sourceLoadMs,formalLoadMs,formalSaveMs,historical,archiveRows,financialRows,careerRows,saveId:primary.saveId,storage,label,year:primary.year,day:primary.gameDay,revision:e.revision,semantic,generations,activity,baseline:nextBaseline};
-  },{label,kind,year,baseline,selections:report.multiyearSelections??[]});
+   return JSON.stringify({sourceWorld:primary,roundtripWorld:roundtrip,sourceLoadMs,formalLoadMs,formalSaveMs,historical,archiveRows,financialRows,careerRows,saveId:primary.saveId,storage,label,year:primary.year,day:primary.gameDay,revision:e.revision,semantic,generations,activity,baseline:nextBaseline});
+  },{label,kind,year,baseline,selections:report.multiyearSelections??[]}));
   assertSameWorld(fingerprintWorld(data.sourceWorld),fingerprintWorld(data.roundtripWorld),label+'-audit-save');
   const e=data.sourceWorld.contractEconomy;
   if(previousDomain){expect(isContractLedgerExtension(previousDomain.ledger,e.engine.spending.ledger),label+' ledger extension').toBe(true);expect(preservesRenewalDecisions(previousDomain,e),label+' renewal promises').toBe(true);expect(preservesAcquisitionDecisions(previousDomain,e),label+' acquisition promises').toBe(true);}

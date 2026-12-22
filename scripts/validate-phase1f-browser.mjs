@@ -123,7 +123,9 @@ async function storageProof(){return page.evaluate(async()=>{
  db.close();return {version:db.version,stores,localStorage:await hash(Object.entries(localStorage).sort()),localStorageUtf16Bytes:Object.entries(localStorage).reduce((n,[k,v])=>n+2*(k.length+v.length),0)};
 });}
 async function domainProof(){
- const data=await page.evaluate(async()=>{const w=await(await import('/baseball-manager/src/engine/saveload.js')).loadGame();if(!w)throw Error('no valid boundary save');const careers=await(await import('/baseball-manager/src/engine/saveGenerations.js')).readCareerGeneration(w);return {w,careers};});
+ // Loaded saves are JSON data. A string avoids Playwright's per-value object
+ // envelope duplicating the entire world in both renderer and observer heaps.
+ const data=JSON.parse(await page.evaluate(async()=>{const w=await(await import('/baseball-manager/src/engine/saveload.js')).loadGame();if(!w)throw Error('no valid boundary save');const careers=await(await import('/baseball-manager/src/engine/saveGenerations.js')).readCareerGeneration(w);return JSON.stringify({w,careers});}));
  return {fingerprint:fingerprintWorld(data.w),careersHash:createHash('sha256').update(JSON.stringify(data.careers)).digest('hex'),saveId:data.w.saveId};
 }
 async function restoreCheckpoint(label){
