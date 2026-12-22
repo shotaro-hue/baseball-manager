@@ -13,7 +13,7 @@ import { inspectAnnualBudgetCoverage } from './annualBudgetPolicy';
 import { employmentContractId, projectEmploymentPlayer, validateAnnualEmploymentContract, normalizeEmploymentContract } from './seasonContract';
 import { createSeasonContract } from './seasonContract';
 import { createContractLedger, applyContractLedgerAction, contractEmploymentAt, validateContractLedger } from './contractLedger';
-import { applyAnnualTransactionAsync, applyAnnualTransaction, projectAnnualState, createAnnualAcquisitionOfferBatch } from './annualTransactions';
+import { applyAnnualTransactionAsync, applyAnnualTransaction, projectAnnualState, createAnnualAcquisitionOfferBatch, createAnnualOffseasonReplyBatch } from './annualTransactions';
 import { quoteAnnualSpendingPlan, snapshotAnnualSpendingProposals } from './annualSpending';
 import { draftCapacityContext, isIkuseiPlayer } from './rosterCapacity';
 import { economyClockFor, validateEconomyClock } from './economyCalendar';
@@ -321,6 +321,33 @@ export function createCpuAcquisitionEconomyBatch(world) {
       finished = true;
       return fromAnnualState(current, { ...batch.finish(current.contractEconomy.engine.transactions),
         economyIdentity: identity(current) });
+    }
+  };
+}
+
+// The reply controller owns this unpublished candidate. Failed acceptance must
+// leave both layers untouched so its existing cancellation fallback can run.
+export function createOffseasonReplyEconomyBatch(world) {
+  let state = toAnnualState(world), finished = false;
+  const batch = createAnnualOffseasonReplyBatch(state);
+  return {
+    apply(current, transaction) {
+      try {
+        if (finished) fail('回答一括処理は確定済みです。');
+        const before = {...state,transactions:current.contractEconomy.engine.transactions,economyIdentity:identity(current)};
+        const result = runCommand(current,{...identity(current),transaction},
+          (input,c)=>batch.prepare(c,input.transactions),before);
+        const reduced = reducedWorld(current,result,projectCheckedAnnualWorld);
+        // checkResult and projection may fail after engine preparation. Commit
+        // only after both succeed; a failed stage never consumes the reply ID.
+        batch.commit(result); state = result.state;
+        return reduced;
+      } catch (error) { return {ok:false,world:current,replayed:false,error:error.message}; }
+    },
+    finish(current) {
+      if (finished) fail('回答一括処理は確定済みです。');
+      finished = true;
+      return fromAnnualState(current,{...batch.finish(current.contractEconomy.engine.transactions),economyIdentity:identity(current)});
     }
   };
 }

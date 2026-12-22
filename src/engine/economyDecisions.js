@@ -1,8 +1,8 @@
 import { offerCpuMarket } from './annualCpuMarket';
-import { acquisitionRequest, reduceAcquisitionRequest, validateAcquisitionDecisions, dueAcquisitionDecisions } from './acquisitionDecisions';
-import { renewalRequest, reduceRenewalRequest, validateRenewalDecisions, dueRenewalDecisions } from './renewalDecisions';
+import { acquisitionRequest, reduceAcquisitionRequest, validateAcquisitionDecisions, dueAcquisitionDecisions, resolveMarketReplies } from './acquisitionDecisions';
+import { renewalRequest, reduceRenewalRequest, validateRenewalDecisions, dueRenewalDecisions, resolveRenewalReplies } from './renewalDecisions';
 import { validateEconomyClock } from './economyCalendar';
-import { contractEconomyMode, toAnnualState } from './contractEconomy';
+import { contractEconomyMode, toAnnualState, createOffseasonReplyEconomyBatch } from './contractEconomy';
 import { snapshotAnnualSpendingProposals } from './annualSpending';
 import { requiresYearEndGrowth } from './annualYearEndGrowth';
 
@@ -22,13 +22,24 @@ export function advanceEconomyDecisions(world, request) {
     if (!dueRenewalDecisions(world).length && !dueAcquisitionDecisions(world).length) return { ok: true, world, replayed: true };
     if (request.baseRevision !== e.revision) throw new Error('回答処理のrevisionが古くなっています。');
     let next = world;
-    for (const [reduce, envelope, due] of [[reduceRenewalRequest, renewalRequest, dueRenewalDecisions], [reduceAcquisitionRequest, acquisitionRequest, dueAcquisitionDecisions]]) {
+    const batch = e.clock.phase === 'offseason' ? createOffseasonReplyEconomyBatch(world) : null;
+    for (const [reduce, envelope, due, resolve] of [[reduceRenewalRequest, renewalRequest, dueRenewalDecisions, resolveRenewalReplies], [reduceAcquisitionRequest, acquisitionRequest, dueAcquisitionDecisions, resolveMarketReplies]]) {
       if (!due(next).length) continue;
+      if (batch) {
+        const before = next;
+        next = resolve(before,(source,command)=>batch.apply(source,command));
+        if (next !== before) {
+          next = {...next,contractEconomy:{...next.contractEconomy,revision:before.contractEconomy.revision+1}};
+          validateRenewalDecisions(next); validateAcquisitionDecisions(next);
+        }
+        continue;
+      }
       const r = reduce(next, envelope(next, { type: 'resolve-due' }));
       if (!r.ok) throw new Error(r.error);
       next = r.world;
     }
     if (next === world) return { ok: true, world, replayed: true };
+    if (batch) next = batch.finish(next);
     next = { ...next, contractEconomy: { ...next.contractEconomy, revision: e.revision + 1 } };
     validateRenewalDecisions(next); validateAcquisitionDecisions(next);
     return { ok: true, world: next, replayed: false };
