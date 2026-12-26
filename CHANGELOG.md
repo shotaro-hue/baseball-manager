@@ -1,5 +1,11 @@
 # 変更履歴
 
+## 2026-12-26 — 共通基盤の局所性能改善（5秒ゲート未達）
+
+- 保存世代cleanupが、別collectorの責務である打球archiveや未知namespaceを全件走査せずseekで飛ばす。削除対象・主予備世代の保護・archiveのpin/lock/cadenceは維持する。
+- 試合証跡checksumの4レーンを展開し、同じUTF-16コードを4回取得する内側ループを除去。JSON生成・保存済みproof・CASの全内容照合は変更しない。
+- 同一fixtureの処理結果と保存安全性、固定キー負荷の時間/訪問数/容量を比較。会見5秒検査は未達で、全体完成やマージ可能とは扱わない。[実測・未達条件](./docs/validation/long-term-foundation/implementation.md)。
+
 ## 2026-12-19 — Phase 2-B 回答ターンの重複処理削減
 
 - 回答ターンへ既存の支出snapshotを接続し、変更のない提示・解決履歴の正規化と台帳照合を再利用。新しいcache・取引基盤・保存形式を追加せず、個別予算審査・順序・乱数・CAS・cold再検証を維持。
