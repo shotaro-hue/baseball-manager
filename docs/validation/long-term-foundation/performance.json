@@ -1,0 +1,668 @@
+{
+  "baseline": "30345e27204f532b302609e790faf4be094243ff",
+  "inputSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+  "inputBytes": 33313071,
+  "productSourceSha256": {
+    "src/engine/annualGameEvidence.js": "efbde24e29d9ab88cd6da43172bf6b248ed091f05ea24e41da23764a2d8a1a1d",
+    "src/engine/saveGenerations.js": "b6e6bb32392e678febf2f3422496465addc738dd4ed5e5aedc3d11293d18b3cc"
+  },
+  "proofPairs": [
+    {
+      "before": {
+        "allStar": {
+          "proof": "82f14b14c3bccc0645a1c98e72bfaf02",
+          "samplesMs": [
+            349.25504599999977,
+            267.3709209999997,
+            225.6176989999999,
+            71.06945399999995,
+            64.85443600000008,
+            52.47101900000007
+          ]
+        },
+        "stats": {
+          "proof": "064788fdaff0df391d2f2adb0886ae89",
+          "samplesMs": [
+            598.373689,
+            483.4208599999997,
+            341.7042330000004,
+            309.22018899999966,
+            353.56456100000014,
+            346.39704899999924
+          ]
+        },
+        "vectors": [
+          [
+            null,
+            "77074ba42c70895ce19c770243900584"
+          ],
+          [
+            {},
+            "5465b82599125d5180ad3f930c750669"
+          ],
+          [
+            [
+              0,
+              -1,
+              1.5,
+              null,
+              true,
+              "\u7403\u6b74\ud800"
+            ],
+            "66746af28ea678980cbf5428f527e134"
+          ],
+          [
+            {
+              "b": 1,
+              "a": {
+                "z": 2,
+                "y": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "d975f4bb2e755f61ecf291813b76fe2d"
+          ]
+        ],
+        "maxRSSKiB": 456428
+      },
+      "after": {
+        "allStar": {
+          "proof": "82f14b14c3bccc0645a1c98e72bfaf02",
+          "samplesMs": [
+            60.00312599999995,
+            88.22136599999999,
+            63.262302999999974,
+            59.37357899999995,
+            37.93028699999991,
+            36.502662999999984
+          ]
+        },
+        "stats": {
+          "proof": "064788fdaff0df391d2f2adb0886ae89",
+          "samplesMs": [
+            255.93734600000005,
+            281.16712699999994,
+            232.28397799999993,
+            292.47650299999987,
+            266.53847700000006,
+            251.16760299999987
+          ]
+        },
+        "vectors": [
+          [
+            null,
+            "77074ba42c70895ce19c770243900584"
+          ],
+          [
+            {},
+            "5465b82599125d5180ad3f930c750669"
+          ],
+          [
+            [
+              0,
+              -1,
+              1.5,
+              null,
+              true,
+              "\u7403\u6b74\ud800"
+            ],
+            "66746af28ea678980cbf5428f527e134"
+          ],
+          [
+            {
+              "b": 1,
+              "a": {
+                "z": 2,
+                "y": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "d975f4bb2e755f61ecf291813b76fe2d"
+          ]
+        ],
+        "maxRSSKiB": 458468
+      }
+    },
+    {
+      "before": {
+        "allStar": {
+          "proof": "82f14b14c3bccc0645a1c98e72bfaf02",
+          "samplesMs": [
+            258.6357929999999,
+            122.92646500000001,
+            97.66567800000007,
+            61.975102000000106,
+            56.61759999999981,
+            66.3126850000001
+          ]
+        },
+        "stats": {
+          "proof": "064788fdaff0df391d2f2adb0886ae89",
+          "samplesMs": [
+            695.8144949999999,
+            642.9120909999997,
+            365.5140180000003,
+            397.2208440000004,
+            377.0172600000001,
+            480.00165000000015
+          ]
+        },
+        "vectors": [
+          [
+            null,
+            "77074ba42c70895ce19c770243900584"
+          ],
+          [
+            {},
+            "5465b82599125d5180ad3f930c750669"
+          ],
+          [
+            [
+              0,
+              -1,
+              1.5,
+              null,
+              true,
+              "\u7403\u6b74\ud800"
+            ],
+            "66746af28ea678980cbf5428f527e134"
+          ],
+          [
+            {
+              "b": 1,
+              "a": {
+                "z": 2,
+                "y": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "d975f4bb2e755f61ecf291813b76fe2d"
+          ]
+        ],
+        "maxRSSKiB": 457976
+      },
+      "after": {
+        "allStar": {
+          "proof": "82f14b14c3bccc0645a1c98e72bfaf02",
+          "samplesMs": [
+            134.21797000000004,
+            295.8411950000001,
+            129.69852600000013,
+            83.97173300000009,
+            66.25730299999987,
+            59.66213999999991
+          ]
+        },
+        "stats": {
+          "proof": "064788fdaff0df391d2f2adb0886ae89",
+          "samplesMs": [
+            553.3770680000002,
+            380.9072219999998,
+            303.74356599999965,
+            317.46928100000014,
+            300.9687789999998,
+            351.337317
+          ]
+        },
+        "vectors": [
+          [
+            null,
+            "77074ba42c70895ce19c770243900584"
+          ],
+          [
+            {},
+            "5465b82599125d5180ad3f930c750669"
+          ],
+          [
+            [
+              0,
+              -1,
+              1.5,
+              null,
+              true,
+              "\u7403\u6b74\ud800"
+            ],
+            "66746af28ea678980cbf5428f527e134"
+          ],
+          [
+            {
+              "b": 1,
+              "a": {
+                "z": 2,
+                "y": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "d975f4bb2e755f61ecf291813b76fe2d"
+          ]
+        ],
+        "maxRSSKiB": 429420
+      }
+    },
+    {
+      "before": {
+        "allStar": {
+          "proof": "82f14b14c3bccc0645a1c98e72bfaf02",
+          "samplesMs": [
+            132.96502499999997,
+            70.05263600000012,
+            90.41803200000004,
+            57.26402499999995,
+            60.48554600000011,
+            64.4674570000002
+          ]
+        },
+        "stats": {
+          "proof": "064788fdaff0df391d2f2adb0886ae89",
+          "samplesMs": [
+            395.84418099999994,
+            398.5037789999999,
+            386.46673899999996,
+            366.3873870000002,
+            343.79389600000013,
+            337.2260500000002
+          ]
+        },
+        "vectors": [
+          [
+            null,
+            "77074ba42c70895ce19c770243900584"
+          ],
+          [
+            {},
+            "5465b82599125d5180ad3f930c750669"
+          ],
+          [
+            [
+              0,
+              -1,
+              1.5,
+              null,
+              true,
+              "\u7403\u6b74\ud800"
+            ],
+            "66746af28ea678980cbf5428f527e134"
+          ],
+          [
+            {
+              "b": 1,
+              "a": {
+                "z": 2,
+                "y": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "d975f4bb2e755f61ecf291813b76fe2d"
+          ]
+        ],
+        "maxRSSKiB": 456656
+      },
+      "after": {
+        "allStar": {
+          "proof": "82f14b14c3bccc0645a1c98e72bfaf02",
+          "samplesMs": [
+            345.85956099999987,
+            158.2223489999999,
+            182.8857109999999,
+            35.68236700000011,
+            38.617917000000034,
+            37.23740299999986
+          ]
+        },
+        "stats": {
+          "proof": "064788fdaff0df391d2f2adb0886ae89",
+          "samplesMs": [
+            250.21265800000015,
+            209.70706300000006,
+            199.4069089999998,
+            228.6394519999999,
+            216.75381700000025,
+            207.89707099999987
+          ]
+        },
+        "vectors": [
+          [
+            null,
+            "77074ba42c70895ce19c770243900584"
+          ],
+          [
+            {},
+            "5465b82599125d5180ad3f930c750669"
+          ],
+          [
+            [
+              0,
+              -1,
+              1.5,
+              null,
+              true,
+              "\u7403\u6b74\ud800"
+            ],
+            "66746af28ea678980cbf5428f527e134"
+          ],
+          [
+            {
+              "b": 1,
+              "a": {
+                "z": 2,
+                "y": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "d975f4bb2e755f61ecf291813b76fe2d"
+          ]
+        ],
+        "maxRSSKiB": 457580
+      }
+    }
+  ],
+  "cleanupNative": [
+    {
+      "count": 0,
+      "pair": 0,
+      "mode": "before",
+      "ms": 1.8000000002793968,
+      "visited": 2,
+      "deleted": 2,
+      "retainedRows": 0,
+      "retainedBytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "count": 0,
+      "pair": 0,
+      "mode": "after",
+      "ms": 2.1000000000931323,
+      "visited": 2,
+      "deleted": 2,
+      "retainedRows": 0,
+      "retainedBytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "count": 0,
+      "pair": 1,
+      "mode": "after",
+      "ms": 1.5,
+      "visited": 2,
+      "deleted": 2,
+      "retainedRows": 0,
+      "retainedBytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "count": 0,
+      "pair": 1,
+      "mode": "before",
+      "ms": 1.2999999998137355,
+      "visited": 2,
+      "deleted": 2,
+      "retainedRows": 0,
+      "retainedBytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "count": 0,
+      "pair": 2,
+      "mode": "before",
+      "ms": 1.099999999627471,
+      "visited": 2,
+      "deleted": 2,
+      "retainedRows": 0,
+      "retainedBytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "count": 0,
+      "pair": 2,
+      "mode": "after",
+      "ms": 1.1999999997206032,
+      "visited": 2,
+      "deleted": 2,
+      "retainedRows": 0,
+      "retainedBytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "count": 1000,
+      "pair": 0,
+      "mode": "before",
+      "ms": 13.100000000093132,
+      "visited": 1002,
+      "deleted": 2,
+      "retainedRows": 1000,
+      "retainedBytes": 79781,
+      "sha256": "ec09eb6b2a2906b8b14e4ab3409688b96cfe966d61f2a528abef6d13b791f074"
+    },
+    {
+      "count": 1000,
+      "pair": 0,
+      "mode": "after",
+      "ms": 4.599999999627471,
+      "visited": 3,
+      "deleted": 2,
+      "retainedRows": 1000,
+      "retainedBytes": 79781,
+      "sha256": "ec09eb6b2a2906b8b14e4ab3409688b96cfe966d61f2a528abef6d13b791f074"
+    },
+    {
+      "count": 1000,
+      "pair": 1,
+      "mode": "after",
+      "ms": 2.6000000000931323,
+      "visited": 3,
+      "deleted": 2,
+      "retainedRows": 1000,
+      "retainedBytes": 79781,
+      "sha256": "ec09eb6b2a2906b8b14e4ab3409688b96cfe966d61f2a528abef6d13b791f074"
+    },
+    {
+      "count": 1000,
+      "pair": 1,
+      "mode": "before",
+      "ms": 21,
+      "visited": 1002,
+      "deleted": 2,
+      "retainedRows": 1000,
+      "retainedBytes": 79781,
+      "sha256": "ec09eb6b2a2906b8b14e4ab3409688b96cfe966d61f2a528abef6d13b791f074"
+    },
+    {
+      "count": 1000,
+      "pair": 2,
+      "mode": "before",
+      "ms": 29.899999999906868,
+      "visited": 1002,
+      "deleted": 2,
+      "retainedRows": 1000,
+      "retainedBytes": 79781,
+      "sha256": "ec09eb6b2a2906b8b14e4ab3409688b96cfe966d61f2a528abef6d13b791f074"
+    },
+    {
+      "count": 1000,
+      "pair": 2,
+      "mode": "after",
+      "ms": 3.2000000001862645,
+      "visited": 3,
+      "deleted": 2,
+      "retainedRows": 1000,
+      "retainedBytes": 79781,
+      "sha256": "ec09eb6b2a2906b8b14e4ab3409688b96cfe966d61f2a528abef6d13b791f074"
+    },
+    {
+      "count": 10000,
+      "pair": 0,
+      "mode": "before",
+      "ms": 136.3000000002794,
+      "visited": 10002,
+      "deleted": 2,
+      "retainedRows": 10000,
+      "retainedBytes": 817781,
+      "sha256": "1d61449b291bcc217210a98444a50e29eaa0ece12ed1da47a198d5ecda19f681"
+    },
+    {
+      "count": 10000,
+      "pair": 0,
+      "mode": "after",
+      "ms": 5.5,
+      "visited": 3,
+      "deleted": 2,
+      "retainedRows": 10000,
+      "retainedBytes": 817781,
+      "sha256": "1d61449b291bcc217210a98444a50e29eaa0ece12ed1da47a198d5ecda19f681"
+    },
+    {
+      "count": 10000,
+      "pair": 1,
+      "mode": "after",
+      "ms": 3.8999999999068677,
+      "visited": 3,
+      "deleted": 2,
+      "retainedRows": 10000,
+      "retainedBytes": 817781,
+      "sha256": "1d61449b291bcc217210a98444a50e29eaa0ece12ed1da47a198d5ecda19f681"
+    },
+    {
+      "count": 10000,
+      "pair": 1,
+      "mode": "before",
+      "ms": 136.1999999997206,
+      "visited": 10002,
+      "deleted": 2,
+      "retainedRows": 10000,
+      "retainedBytes": 817781,
+      "sha256": "1d61449b291bcc217210a98444a50e29eaa0ece12ed1da47a198d5ecda19f681"
+    },
+    {
+      "count": 10000,
+      "pair": 2,
+      "mode": "before",
+      "ms": 109.39999999990687,
+      "visited": 10002,
+      "deleted": 2,
+      "retainedRows": 10000,
+      "retainedBytes": 817781,
+      "sha256": "1d61449b291bcc217210a98444a50e29eaa0ece12ed1da47a198d5ecda19f681"
+    },
+    {
+      "count": 10000,
+      "pair": 2,
+      "mode": "after",
+      "ms": 3.900000000372529,
+      "visited": 3,
+      "deleted": 2,
+      "retainedRows": 10000,
+      "retainedBytes": 817781,
+      "sha256": "1d61449b291bcc217210a98444a50e29eaa0ece12ed1da47a198d5ecda19f681"
+    }
+  ],
+  "worldComparison": {
+    "before-1": {
+      "hash": "11d97d9863fd7f946a1626a649ccb5483707594d1013d14a1e4f8d9fec1fdd5b",
+      "continuationHash": "13d7a5631d1e11a07780b9a3802d0b633bc6666aa96a75978cc58e9c095d6442",
+      "componentCount": 575,
+      "changedStrictComponents": []
+    },
+    "after-1": {
+      "hash": "11d97d9863fd7f946a1626a649ccb5483707594d1013d14a1e4f8d9fec1fdd5b",
+      "continuationHash": "13d7a5631d1e11a07780b9a3802d0b633bc6666aa96a75978cc58e9c095d6442",
+      "componentCount": 575,
+      "changedStrictComponents": []
+    },
+    "after-2": {
+      "hash": "11d97d9863fd7f946a1626a649ccb5483707594d1013d14a1e4f8d9fec1fdd5b",
+      "continuationHash": "13d7a5631d1e11a07780b9a3802d0b633bc6666aa96a75978cc58e9c095d6442",
+      "componentCount": 575,
+      "changedStrictComponents": []
+    }
+  },
+  "browserDiagnostics": {
+    "before-1": {
+      "mode": "plain",
+      "dialogHiddenMs": 9848.399999999907,
+      "withinExisting5s": false,
+      "errors": [],
+      "beforeMetrics": {
+        "JSHeapUsedSize": 259295036,
+        "JSHeapTotalSize": 352223232,
+        "TaskDuration": 2e-05,
+        "ScriptDuration": 0
+      },
+      "afterMetrics": {
+        "JSHeapUsedSize": 432432580,
+        "JSHeapTotalSize": 525488128,
+        "TaskDuration": 10.281668,
+        "ScriptDuration": 1.1839
+      }
+    },
+    "after-1": {
+      "mode": "plain",
+      "dialogHiddenMs": 9305.600000000093,
+      "withinExisting5s": false,
+      "errors": [],
+      "beforeMetrics": {
+        "JSHeapUsedSize": 257420916,
+        "JSHeapTotalSize": 328613888,
+        "TaskDuration": 8.4e-05,
+        "ScriptDuration": 0
+      },
+      "afterMetrics": {
+        "JSHeapUsedSize": 435019004,
+        "JSHeapTotalSize": 531562496,
+        "TaskDuration": 9.605569,
+        "ScriptDuration": 1.093657
+      }
+    },
+    "after-2": {
+      "mode": "plain",
+      "dialogHiddenMs": 10180.30000000028,
+      "existing5sPassed": false,
+      "clickPromiseMs": 1539.2317039999998,
+      "errors": [],
+      "beforeMetrics": {
+        "JSHeapUsedSize": 255952404,
+        "JSHeapTotalSize": 345989120,
+        "TaskDuration": 5.1e-05,
+        "ScriptDuration": 0
+      },
+      "afterMetrics": {
+        "JSHeapUsedSize": 433925752,
+        "JSHeapTotalSize": 539488256,
+        "TaskDuration": 10.542622,
+        "ScriptDuration": 1.132187
+      }
+    }
+  },
+  "browserDiagnosticsNote": "dialogHiddenMs starts before the click; it is not the existing 5000ms assertion boundary. before-1/after-1 withinExisting5s is only a total-duration proxy; official before/after E2E both failed the original assertion. after-2 records that exact assertion too.",
+  "excludedExploratoryProof": {
+    "paths": [
+      "proof-before.json",
+      "proof-after.json",
+      "proof-before-2.json",
+      "proof-after-2.json"
+    ],
+    "reason": "Exploratory samples not combined with final sequential three process pairs; the second pair overlapped Vite dependency startup. Kept in raw evidence."
+  },
+  "measurementSourceSha256": {
+    "measure-proof.mjs": "d6e21c38ad667abe43f9ee5444a11f7134c5406048e4d1715e37f9eccc452fb0",
+    "measure-press.mjs": "de4d714ce512fbb72a34846ecc5df94f6e95deb0cba84174a1241577a7ad260d",
+    "measure-cleanup.mjs": "0b6226e4ec2ac104ee8d622f04b7f43063a7cbb8de0e39c068993f33753ba436"
+  },
+  "saveRoundTrip": {
+    "before": "main-save.json",
+    "after": "after-save.json",
+    "note": "Separate process diagnostics at different times, not stable full-save speed or memory improvement evidence."
+  }
+}

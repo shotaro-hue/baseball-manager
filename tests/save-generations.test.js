@@ -3,6 +3,7 @@ import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
 import { saveGame, loadGame, hasSave, enqueueSaveGame } from '../src/engine/saveload';
 import { openBaseballManagerDb } from '../src/engine/baseballManagerDb';
 import { startClubFinance, applyClubGameFinance } from '../src/engine/clubFinance';
+import { collectUnusedChunks } from '../src/engine/saveGenerations';
 const primary = 'baseball_manager_v1', bk1 = primary + '_bk1', bk2 = primary + '_bk2';
 let rows;
 const state = (day = 1, saveId = 'game-a') => ({ teams: [{ id: 0, name: '球団', players: [], farm: [] }], myId: 0,
@@ -14,6 +15,37 @@ beforeEach(() => {
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 const save = (s, opts = {}) => saveGame(s, { skipCompression: true, ...opts });
 const parsed = () => JSON.parse(rows.get(primary));
+
+it('generation cleanup skips unrelated archive keys while retaining saved chunks and unknown data', async () => {
+ await save(state(1));
+ const before = await chunks(), db = await openBaseballManagerDb();
+ const unknown = Array.from({ length: 1000 }, (_, i) => [`batted-ball-version:test-${i}`, { i }]);
+ unknown.push(['careerLogs-extra', { keep: true }], ['generation;', { keep: true }], ['root-body;', { keep: true }],
+   [0, { keep: true }], [['other', 1], { keep: true }]);
+ const garbage = ['generation:orphan', 'root-body:orphan', 'news', 'careerLogs'];
+ await new Promise((resolve, reject) => {
+  const tx = db.transaction('save_chunks', 'readwrite'), store = tx.objectStore('save_chunks');
+  for (const [key, value] of unknown) store.put(value, key);
+  for (const key of garbage) store.put({ unused: true }, key);
+  tx.oncomplete = resolve; tx.onabort = () => reject(tx.error);
+ }); db.close();
+ let visited = 0;
+ const open = IDBObjectStore.prototype.openKeyCursor;
+ vi.spyOn(IDBObjectStore.prototype, 'openKeyCursor').mockImplementation(function (...args) {
+  const request = open.apply(this, args);
+  request.addEventListener('success', () => { if (request.result) visited++; });
+  return request;
+ });
+ expect(await collectUnusedChunks([parsed()])).toBe(garbage.length);
+ expect(visited).toBeLessThan(30);
+ const stored = await chunks();
+ for (const [key, value] of before) expect(stored.get(key)).toEqual(value);
+ for (const [key, value] of unknown) {
+  const match = [...stored].find(([k]) => JSON.stringify(k) === JSON.stringify(key));
+  expect(match?.[1]).toEqual(value);
+ }
+ for (const key of garbage) expect(stored.has(key)).toBe(false);
+});
 
 it('persists new club receipts exactly and restores a valid backup on corrupt introduced finance', async () => {
  const s = state(2);
