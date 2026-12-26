@@ -1,0 +1,61 @@
+{
+  "rawDirectory": "/workspace/performance-evidence",
+  "retention": "Current Cloud disk lifetime only; original Cloud unpushed records not recovered",
+  "files": [
+    {
+      "path": "ci847-annual-progression.zip",
+      "bytes": 94801280,
+      "sha256": "1eb388bd157eea3c6c81103111b53a560e59db2122cf9ecc526f60f2640817ce"
+    },
+    {
+      "path": "final.json",
+      "bytes": 33313071,
+      "sha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9"
+    },
+    {
+      "path": "main-reproduction.log",
+      "bytes": 4516,
+      "sha256": "0f23ae85aada41c9b105e8c5b40f7407d789145edd8e7fcfa78935bc0985a4ce"
+    },
+    {
+      "path": "main-save.json",
+      "bytes": 1706,
+      "sha256": "d28899c67e7c2e6ae4e83a2d5fbac206b2b8313f9d9f62a1b916e1acca9cf056"
+    },
+    {
+      "path": "main-save.log",
+      "bytes": 1552,
+      "sha256": "e4e7a4d951585c90db257b175e0d327eca5cae9dc2c6e929f757098e6c424a12"
+    },
+    {
+      "path": "main-test-results/.last-run.json",
+      "bytes": 96,
+      "sha256": "50eed6d8b00601a969d300f165a6ac78a8f004cf890db92fd0417cd99d29555e"
+    },
+    {
+      "path": "main-test-results/annual-formal-progression--22abb-ame-and-PS-resume-at-1440px-chromium/error-context.md",
+      "bytes": 15230,
+      "sha256": "0d1d9b73a61728a4c2880fcbf4149b7cc2196358c3d24a82693a0cc13945d12e"
+    },
+    {
+      "path": "main-test-results/annual-formal-progression--22abb-ame-and-PS-resume-at-1440px-chromium/test-failed-1.png",
+      "bytes": 108171,
+      "sha256": "a775fd6f8840bd0c74b90fb771a2f3b4c23df623bce23364d7672b906c5ea63d"
+    },
+    {
+      "path": "main-test-results/annual-formal-progression--22abb-ame-and-PS-resume-at-1440px-chromium/trace.zip",
+      "bytes": 7105000,
+      "sha256": "dd55994529aea51c34f486ed09e7511946c3465f633b4b7e742f4b3d9dde698d"
+    },
+    {
+      "path": "main-test-results/annual-formal-progression--22abb-ame-and-PS-resume-at-1440px-chromium/video.webm",
+      "bytes": 1019771,
+      "sha256": "2c28bdee4fd6817f819156b50a711cee1eb1f8b8a9f23b4d04648147b5a960f3"
+    },
+    {
+      "path": "trace.zip",
+      "bytes": 7077116,
+      "sha256": "f6fa82d522072cdf8474040141382cd45195effa837b56c5e413a25a74947725"
+    }
+  ]
+}
