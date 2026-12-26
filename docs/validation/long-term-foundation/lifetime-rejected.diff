@@ -1,0 +1,24 @@
+diff --git a/src/engine/saveload.js b/src/engine/saveload.js
+index 5a4368ba..4537ae67 100644
+--- a/src/engine/saveload.js
++++ b/src/engine/saveload.js
+@@ -915,6 +915,9 @@ function saveOwnedSnapshot(snapshot, safeOptions, deletionEpoch = deletionEpochs
+         const archivePin = await retainBattedBallReceipt(snapshot.battedBallReceipt);
+         try {
+           const result = await saveGameImpl(snapshot, safeOptions, transaction?.published);
++          // Publication is settled. Readback/adoption owns its fresh world;
++          // the private input copy is no longer needed during that phase.
++          snapshot = null;
+           return result.ok && transaction?.after ? await transaction.after(result) : result;
+         }
+         finally { archivePin.release(); }
+@@ -1042,6 +1045,9 @@ export function commitEconomyCandidate(candidate, expected, bindings, options =
+             || adoptionContent(bindings.readCurrent().world) !== entry.baseContent) return economyCommitFailure('economy_candidate_stale');
+           validateEconomyClock(snapshot, base.world);
+           validateSpringYearChange(base.world, snapshot);
++          // The locked saver already owns this copy; only that owner needs it
++          // through publication, never the completed preflight closure.
++          snapshot = null;
+           return null;
+         },
+         published: raw => { entry.raw = raw; },
