@@ -79,6 +79,8 @@ Phase 1-D-3の追加レビューは[B〜Dの検証記録](./docs/validation/phas
 
 **2026-12-27 構造調査（#586マージ後85994b1起点）:** [データ分類・設計・隔離試作](./docs/validation/long-term-data-boundaries/README.md)。過年度試合履歴の年度別参照は重複保存を減らせるが、全検証/展開/clone/CASを維持すると通常処理の対象量は残るため、長期性能対策としての製品採用は見送る。製品コード/保存形式/正本/CAS/既存テスト/CIは未変更。確定詳細の所有元・互換性・全履歴保全の設計を次に進める場合も、開発者承認を先に得る。3/5/10年の再運営、実機/完全復元の受入を今回の試作で代替しない。
 
+**#588後の所有権設計（627bad3a起点）:** [同じ検証記録の続編](./docs/validation/long-term-data-boundaries/README.md)。過年度詳細を私有の確定payloadに保持し、実Worker/commit経路へ日程・要約・参照だけを渡す診断を追加する。旧形式writer/fresh readback/旧loaderは維持し、製品srcへ接続しない。次PRの限定候補は保存済みでdirtyのない年度集合不変のannual操作。autosave/dirty/旧可変APIは計算前に全copyして既存経路へ戻す。実storage/多tab/React採用/遅延閲覧/旧世代の受入と開発者承認前に製品へ実装しない。次の無上限データの優先対象は確定契約・取引の参照閉包設計であり、常駐archive/全比較文字列を汎用化しない。
+
 <details>
 <summary>#586分離・#587最終検証の履歴（旧待機条件）</summary>
 

@@ -1,5 +1,7 @@
 # 長期運営のデータ処理構造 — 調査・設計・隔離試作
 
+**続編:** #588後の所有権・実Worker/commit試作は末尾の「#588後の続編」を参照。以下の1〜5は#588の年度別保存調査として保持し、再測定していない。
+
 対象は#586マージ後main **`85994b1d25e637b7b14a6a95adbbe8641d26eebb`**。製品コード・保存形式・正本・CAS・既存テスト/CIは変更しない。3/5/10年連続運営は実施しない。一般annual公開OFFを維持する。
 
 ## 1. 長期負荷の原因
@@ -120,3 +122,107 @@ python docs/validation/long-term-data-boundaries/summarize.py RAW_DIRECTORY
 初回smoke2件はsandboxのNode→git子process呼出しで計測結果出力前に失敗。診断のrevision読出しをファイル参照に直し、最終標本と混ぜない。依存取得のsandboxネットワーク失敗は通常の承認付き再実行で解消した。ゲームのテスト/CI/assertion/timeoutは変更していない。
 
 独立レビューでP0/P1なし、P2は2点。閲覧計測はflatの署名計算2回/yearly1回と非対称なため、**viewReadMsを効果判断から除外**しI/O byteだけを使った。probeの`base`はorigin/main参照値なので、今回の実HEAD一致・製品差分ゼロ・対象source SHAを集計で別確認した。将来別checkoutで再測定する際は実HEADを外部から検証/記録する必要がある。レビューは診断・設計の範囲のみで、製品境界の受入ではない。
+
+## #588後の続編：所有する履歴を通常処理から分ける実経路試作
+
+起点は#588マージ後main `627bad3a305af846f25ea3c873e4abc963b1d0e4`。上記の年度別保存比較を繰り返さず、**同じ年度集合の通常試合・通常commit**でruntimeの処理範囲を変える。製品src/保存形式/正本/CAS/Worker protocol/一般annual公開状態は変更しない。[owned-path.mjs](./owned-path.mjs)は診断時だけVite SSRの読み込むsourceを変換し、実producer・Workerハンドラ・commit/回復・旧形式writer/loaderを使う。製品への導入とは別である。
+
+### 所有権と接続経路
+
+| 境界 | 候補の構造と確認した実コード経路 |
+|---|---|
+| 初期化/正本 | 旧形式の正式save→load→validateEconomySave後、限定経路の所有者closureが過年度entry全体を私有cloneしdeep freeze。固定の全内容期待値も所有。旧mutable worldから参照markerだけで自動昇格させない。現行永続正本は既存世代chunkのまま |
+| 現役データ | world.scheduleArchiveにはyear/日程/未知meta/結果要約を残す。過年度gameResultsMapのlog/inningSummary/oppTeamとmyTeamResultsMapの詳細を通常worldに渡さない。元entry全体を所有するため、未知field・非表示情報も保存/閲覧で復元する |
+| 更新入口 | 年度集合不変の間は過年度payloadを更新するAPIを作らない。marker/日程/要約/順序/年度/件数を所有者が固定projectionと全比較する。呼出元dirty/revision/ref署名だけは信用しない。正式な春の追加/5年sliceは今回の所有者では拒否、別のproducer境界設計が必要 |
+| Worker | useGameState.commitAnnualGameRequest → useSeasonFlow.runAnnualGames → seasonBatchWorker.START → validateSeasonProgressStart → produceAnnualGames → validateAnnualGameCandidate → DONE。小さいsnapshotを送り、既存task/session/save/revision protocolに加えmain所有者が返却projectionを完全比較。Workerへ私有詳細/更新権限は送らない |
+| clone/CAS | useGameState.commitEconomyOperationが渡すworldを所有projectionに限定し、commitEconomyCandidate入口clone・adoptionContent・adopt確認で小worldを処理。現在のmutable全world経路をこの方式へ無条件に置換しない。通常試合producer内部のstructuredClone(snapshot)も小さくなる |
+| 旧形式での保存 | 診断overlayのsaveGameImpl入口で所有者が詳細の**独立mutable copy**を渡す。以降sanitize/prepareGeneration/root公開/主予備/旧loaderをそのまま実行。markerは保存しない。互換性のためwriterコピー/全履歴書込を残す選択で、保存I/O削減の設計ではない |
+| fresh readback/回復 | readPublishedEconomyのstrict hydrateと既存validate後に、全過年度entryを**初期の固定期待値**と比較し、成功した時だけproject。readbackから期待値を再定義しない。実際のcommit/adopt/recoverEconomyCommitを通す。fresh root/chunk読込を省かない |
+| 参照/閲覧 | saveId/epoch/所有session/原rootと結び付いたclosureをmain側が選ぶ。public markerは権限ではない。閲覧とwriterへはcloneを返し、私有原本を外へ返さない。キャッシュ/新しい永続store/年度別保存形式は追加しない |
+| 失効 | base root → 自己公開pending root → fixed期待値でreadback確認 → adopt完了でbase更新。失敗後はpendingを固定して既存回復だけを許す。任意の新rootを許可しない。session/storage違い、削除、外部root変更、明示revokeで失効。診断では単調root/delete epochも照合し、削除→同raw復元のABAを拒否 |
+
+診断の単調epochはfake storage wrapperの観測であり、実ストレージ/複数タブへの失効接続が完成したという意味ではない。製品では既存deletionEpochs/progress session/save lock、外部変更観測、自己公開/回復との接続を実装して検証する必要がある。現役の試合詳細・AS証拠、退団/引退/収入の日程検査、契約/金融/年度移行証拠は変更しない。
+
+### 実行と測定の区別
+
+入力は既に回収済みのCI847 fixture（SHA256既往一致）。0年度は実入力そのもの、5年度は#588と同じ既存helperの142試合entryを繰り返す合成負荷。新しい実3年データを生成していない。0年度は各mode/操作1 processの制御確認、5年度は各3独立process、組ごと順序反転。1年度は安全性専用で、時間比較へ混ぜない。
+
+- Worker操作は実seasonBatchWorkerハンドラ・最終公式戦1試合・正式候補validator。既存seeded helper/固定観測時刻を使用。Node message shimで送受信をstructuredCloneし、postMessage引数のJSON相当byteを観測する。**native browser Workerの転送byte列/レイテンシ/別realm隔離は未測定**。
+- commit操作は実reduceAnnualPress→commitEconomyCandidate→旧形式save→fresh readback→adopt。会見のUI待ち時間ではなく、通常commit代表例として使用する。試合計算も別に検証し、会見CIだけを目的にしない。
+- 時間/メモリは計装なし、clone/CAS対象量・DB get/validate回数は別の計装付き実行。後者の時間を改善率へ使わない。cloneはglobal structuredClone（fake-IDB内部/ledgerを含む）への入力JSON相当量であり、実機の割当byteではない。CASは実adoptionContentの返す完全canonical値のUTF-8 byteを数える。
+- JSONの`counts:false`標本にあるclone/CAS/DB計数の空配列・0は計装OFFを表し、実測0回ではない。処理量の比較には`countRecords`だけを使う。
+- 私有archive/固定fullProof文字列の保持、保存展開時の全コピー、fresh readbackの全archive比較を残負荷へ含める。初期save/load・所有者構築時間、native browser操作、通常時peak heapは未測定。RSSは入力/初期化/最後のcold照合も含むprocess高水位、heapは操作後明示GCのcheckpointである。
+
+処理結果は既存fingerprintWorld（transport/世代metadataを除き既存保存仕様で正規化する全component）の一致で比較し、全過年度entryは別途canonicalHashを完全一致照合する。保存byte列やランダムな世代metadataの一致は主張しない。旧形式保存の容量削減は今回測定していない。
+
+| 5年度合成負荷・計装付き実経路 | flat | owned |
+|---|---:|---:|
+| 通常world / そのうち過年度情報 | 47.49 / 17.47 MB | 30.42 / 0.406 MB |
+| Worker要求 / DONEのJSON相当量 | 47.49 / 47.60 MB | 30.42 / 30.54 MB（各約35.9%減） |
+| Worker操作の全clone入力総量 / 回数 | 163.21 MB / 5193 | 112.02 MB / 5193（量31.4%減） |
+| commit入口の候補clone対象 | 47,487,784 byte | 30,423,209 byte |
+| commit操作の全clone入力総量 / 回数 | 216.93 MB / 6414 | 218.15 MB / 6417（量0.56%増） |
+| commitのadoptionContent完全CAS総量 / 回数 | 284.92 MB / 6 | 182.53 MB / 6（量35.9%減） |
+| 所有者による追加の全過年度readback比較 | なし | 34.94 MB / 2 |
+| 保存中matchHistoryのget / validateRow | 4 / 4 | 4 / 4 |
+
+MB=10^6 byte。Worker操作にcommit/CASは含めない（その経路のCASは対象外）。commitの新たなwriter全詳細copy（17.47MB）とreadback projection copy2回により、**commit全clone量は減らない**。従来chunk検査4回は維持し、所有者の全内容比較を追加している。局所projection比較の回数は未計装なので、CASだけを全検証量の改善率へ読み替えない。
+
+CAS6回は今回の同期bindingsを使うNode commit境界で前後同じ。実Hookの追加canAdopt/React観測を含む#587のUI観測7回とは区間が異なり、既存検査を6回へ削減したものではない。
+
+| 計装なし・5年度合成 | flat中央値（最小–最大） | owned中央値（最小–最大） |
+|---|---:|---:|
+| 実Worker通常試合+正式候補検証 ms | 7443（7255–7490） | 6468（6037–6674） |
+| 実reducer+commit/save/readback/adopt ms | 24714（22892–26817） | 23193（19407–24608） |
+| Worker操作後の保持heap MiB | 326.08 | 331.50 |
+| commit操作後の保持heap MiB | 370.81 | 376.32 |
+| Worker process最大RSS MiBの範囲 | 1186.7–1206.1 | 1166.9–1218.3 |
+| commit process最大RSS MiBの範囲 | 1257.4–1299.5 | 1139.6–1224.0 |
+
+Workerは全3組で短縮、中央値13.1%減。ただし合成負荷/Node handler shimの所見で実プレイ改善率ではない。commitは全3組で短縮したが範囲が重なり、安定した短縮率を確定しない。私有archive/期待文字列の常駐により保持heapは約5.4/5.5MiB増えた。process RSSとcheckpointから通常時peak改善・メモリ非悪化を主張しない。
+
+過年度0の制御（各1process）はWorker6632→6395ms、commit13640→14316ms。通常world量は前後同じ30,017,146 byte。少数標本なので改善/回帰の率は確定しない。全16時間標本、4計装標本で対応する既存fingerprintの576componentが一致し、全過年度entryのhashも一致。初期化/ブラウザ/実多年度の数値を補完していない。
+
+安全性の検証は、ref/日程/要約/Worker返却改変、全履歴worldのなりすまし、私有原本から独立した閲覧/writerコピー、foreign root、session、await中削除、非観測のdelete/root ABA、失効後再利用拒否を対象とする。実commitの公開後adopt応答失敗→既存回復、所有者を外した旧loaderによる破損primary/chunkからのbackup復元も別に確認する。直接owner.readbackへ改変値を渡す拒否試験と、保存中の破損注入は同一ではなく、後者は未実施。
+
+旧世代5/legacy形式の新しい境界試験、持出し保存、実ブラウザ主予備/多tab試験は未実施。既存reader/writerを変えずmarkerを保存しないことが互換性の設計根拠であり、それらの受入を免除するものではない。所有projectionの局所照合回数は未計装（実行は確認）、DB get/validateRowと全内容readbackの回数と分ける。
+
+独立レビューで指摘されたraw値pollのみのABA失効漏れを診断内の単調epochと拒否例で補修し、最初の計測開始分は除外保全した。修正後の再レビューで追加P0〜P2なし。製品境界の受入済みとは扱わない。
+
+最終独立レビューでも、16時間標本・4計装標本・2安全性標本、source/overlay hash、表とJSON、通常save前deopt・非同期閲覧・React採用待ち/remount回復の次PR条件を再確認し、追加P0〜P2なし。ローカルは診断の実行・構文・リンク・raw manifest・製品差分0を確認した。製品build/単体/E2Eのローカル反復は行わず、PRの自動CI結果は別途最新HEADで扱う。
+
+### 判断・次PRの限定範囲
+
+**判断: Worker/CASの処理範囲を縮める限定実装の設計として採用を推奨する。製品への導入は未承認・未着手。** 通常処理で詳細を本当に外せることと結果一致は確認できた。一方、全保存のclone/メモリ改善案としては採用しない。旧形式I/Oを残すため保存全体の効果は限定的で、常駐私有コピーにも費用がある。以下の限定範囲と未検証境界の受入を開発者が承認する前に製品へ接続しない。一般的な長期負荷対策の完成、複数タブ/React/実機の安全性確認済みとは扱わない。
+
+製品の限定実装を承認する場合の範囲は、**年度集合不変の内部annual通常操作の所有projection、通常試合Worker往復、同じownerを受け渡すcommit/readback、必要時の旧mutable経路への明示的な全詳細コピー**とする。製品に診断用global/transform/storage wrapperを持ち込まず、main側の限定contextで所有者を渡す。旧保存形式/世代5・6/主予備/career/打球pinを維持し、新store/汎用所有権基盤/キャッシュ/契約分離を追加しない。春追加の専用producerへ拡大する前は所有者を明示的に終了し既存経路へ戻す設計を先に確定する。
+
+具体的な接続範囲は、useGameStateの内部snapshot/commit bindingsとcold hydrate、useSeasonFlowのWorker要求/返却確認、saveloadの限定context受渡し、ScheduleTab/HubContentRouterの過去結果閲覧selectorとする。現在直接読む過去box/logをselector経由のcopy読込へ接続し、取得不能を空結果にしない。従来の公開mutable getter/汎用commit/任意setterは丸ごと小worldへ置換せず、旧契約が必要な時点で全詳細copyを明示的に戻してownerをrevokeする。以降は既存の全内容CASへ戻す。新経路のUI表示・React lifecycle・旧可変APIとの混用は今回のNode診断では未検証。
+
+最初のfast pathは**保存済みでdirtyのないbase、保存queue/他の処理が空の状態**に限る。commitEconomyOperationのflushPendingBase→queueSave(base)や通常autosave/enqueueSaveGameは今回のowner公開callbackへ未接続なので、新規の通常save開始/dirty検出時は**計算前に全詳細をcopyして旧経路へ戻す**方針を選ぶ。既存barrier内のpending owned commitは自己公開/採用/回復まで保持し、後続autosaveでそのrootを進めない。通常saveすべてにowner遷移を追加する拡大はしない。再昇格は新たなstrict cold load時だけ。dirty base flush・autosave重なり・Worker中のdeopt要求も次PRの必須受入とする。
+
+過去モーダルの読込中にセーブ/年度/session切替・削除/remountがあれば、遅延した詳細応答を表示しない。実HookのadoptはReact commitの観測待ち（既存10秒timeout）があるため、pending ownerをack回復まで保持する。remount後は旧ownerを使い回さず、recoverLoadedEconomyCommitのstrict load/handoffで新所有者を作る。これらも同期bindingsの今回試験では未検証。
+
+受入は、既存公開mutable full worldのnested改変検知を保ったまま新経路の不正ref/日程/要約/旧task/削除/remount/失効/複数タブ/公開前後変化を拒否すること、実storageで保存中破損readback/主予備回復/公開後ack回復を通すこと、旧readerに従来形式で完全復元できること、同一実入力で全結果一致と量削減を再確認し通常時peak/初期化費も評価すること。既存assertion/timeout/必須CIを削減しない。改善不足・安全性未成立なら製品採用しない。
+
+### 増え続けるデータへの適用と次の優先対象
+
+過年度試合詳細は最大5年度なので、今回の削減だけで10/20年の負荷を抑え切れるとは言わない。**次の優先対象は確定済み契約・取引履歴の参照閉包の設計**とする。実3年の春の取引2705→4286→6942件、台帳2099→2481→3387件と増え、#585/#586が全履歴反復を既存private snapshot/batchで抑えた根拠を再利用できる。今回その全面分離は実装しない。
+
+今回のclosureを無上限履歴へそのまま適用すると、私有payloadとfullProofの保持自体が年数に比例する。通常処理のclone/CAS対象を縮めても、長期メモリ使用量を一定にする設計にはならない。契約への適用には、必要な参照閉包/証拠だけを現役へ残し、確定payloadを常駐させない所有/検証契約を別途設計する必要がある。今回のin-memory保持を汎用基盤として展開しない。
+
+| データ | 適用の可能性と先に満たす条件 |
+|---|---|
+| 確定契約/取引 | private immutable recordの既存基盤を再利用しやすい。ただし有効/将来保証債務/未解決留保/replay・ID衝突/加入・退団の参照閉包を現役側へ保持する。単なるendSeason/closedThroughSeasonフィルタは禁止。初期/最終の全面審査を省く許可ではない |
+| 退団/引退選手 | 確定snapshot所有と閲覧copyは類似するが、現行validatorはreceipt/元契約/market/teams.historyと双方向に全内容照合する。小さな証拠への移行契約なしに閲覧専用化できない |
+| 金融/年度移行 | 年度payloadは固まりやすいが、spring finance/draft proof・収入補助枠/過去日程・二軍署名等の検証先がある。参照先の所有権とcold完全性を先に定義する必要があり、今回のmarker形式を汎用化しない |
+
+今回の大型raw/計測logは `/workspace/owned-past-evidence/`、保持はこのCloudディスク存続中のみ。前回のfixture/rawは保持したまま。結果・元source/overlay hash・全標本は[owned-results.json](./owned-results.json)へ集約する。実3/5/10年連続運営、一般annual公開、製品保存形式/正本変更、マージ/自動マージは行わない。
+
+```sh
+# 最新mainの依存を使い、ユーザーの保存とは別のfake-IDBで実行
+NODE_ENV=production node --expose-gc docs/validation/long-term-data-boundaries/owned-path.mjs \
+  /workspace/long-term-data-evidence/final.json out.json owned worker 5 0
+# flat|owned × worker|commit、5年度はpair0/1/2で順序反転。--countsは別実行。
+# --safetyは1年度で別実行。前回のprobe.mjsは再実行しない。
+```
