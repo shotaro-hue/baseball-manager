@@ -226,3 +226,7 @@ NODE_ENV=production node --expose-gc docs/validation/long-term-data-boundaries/o
 # flat|owned × worker|commit、5年度はpair0/1/2で順序反転。--countsは別実行。
 # --safetyは1年度で別実行。前回のprobe.mjsは再実行しない。
 ```
+
+## #589後の続編
+
+[Worker往復限定試作・採否](./worker-only-trial.md)：通信量は約36%減少したが、正式保存までの時間短縮は安定しなかったため製品採用を見送る。試作差分・診断・全標本を保持し、次は無上限の確定契約・取引履歴の残コストを優先する。
