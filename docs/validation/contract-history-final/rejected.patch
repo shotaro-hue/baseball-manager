@@ -1,0 +1,11 @@
+--- a/src/engine/annualSpending.js
++++ b/src/engine/annualSpending.js
+@@ -145,7 +145,7 @@
+       // Canonicalize its contract without reconstructing a second payroll
+       // ledger for every historical accepted proposal on every quote.
+       if (!record || JSON.stringify({ id: record.actionId, type: 'sign', teamId: record.initialTeamId,
+-        effectiveDate: record.effectiveDate, contract: normalizeEmploymentContract(record.contract), ...acquisitionOfferMetadata(accepted) }) !== proposalSignature(accepted)) fail('受諾履歴と確定契約が一致しません。');
++        effectiveDate: record.effectiveDate, contract: normalizeEmploymentContract(record.contract), ...acquisitionOfferMetadata(accepted) }) !== JSON.stringify(accepted)) fail('受諾履歴と確定契約が一致しません。');
+     } else if (appliedIds.has(proposal.id)) fail('解決済みオファーの取引IDを再利用できません。');
+     const value=resolutionFor({ kind: resolved.kind, proposal }, resolved.resolution, hasAccepted ? accepted : undefined, resolved.answeredDate);
+     if(snapshotHolds.has(resolved) && (resolved.resolution!=='accepted' || isContractLedgerSnapshotRecord(recordsByAction.get(proposal.id))))resolutionSnapshots.set(resolved,{value:freezeProposal(value),
