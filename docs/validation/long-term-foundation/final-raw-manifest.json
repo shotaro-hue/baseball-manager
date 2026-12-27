@@ -1,0 +1,261 @@
+{
+  "rawDirectory": "/workspace/pr587-evidence",
+  "retention": "Current Cloud disk lifetime only. Not a permanent external backup.",
+  "files": [
+    {
+      "path": "chromium-after-press.json",
+      "bytes": 56703,
+      "sha256": "eed594f28c625badb6c4e5146c3742d585d8f84a3bcb46b29867e815506d9acd"
+    },
+    {
+      "path": "chromium-complete.png",
+      "bytes": 316061,
+      "sha256": "28b72b4c0981d85f4a3cd9e52eae0dfb81ea97795df7ad636d2947e9ff8f3238"
+    },
+    {
+      "path": "chromium-final-cold.json",
+      "bytes": 59835,
+      "sha256": "1f5a7c543e0bf5a069513c8cf62d3529b0341d184c6769e7fce89ad8aecc6bc3"
+    },
+    {
+      "path": "chromium-final.json",
+      "bytes": 59830,
+      "sha256": "904b3e3be361b6d8d5a643f30061bf9d6e8e0453f4c247e33f4b1a30478fd666"
+    },
+    {
+      "path": "chromium-press-cold.json",
+      "bytes": 56702,
+      "sha256": "20f6312ea8925626e10aff1fbb2f46d4710d4ebf4c8280072b37370a5029f1da"
+    },
+    {
+      "path": "chromium-ps-complete-cold.json",
+      "bytes": 112750,
+      "sha256": "98ca7a7f8bd733eb4bc92da5f95e6737f69927146b723ad48b60fa996bccefac"
+    },
+    {
+      "path": "chromium-ps-complete.json",
+      "bytes": 112745,
+      "sha256": "e29238ef3d10c3df1c8d6392aafbc8c4fef0acdbc5a4daa30c27c0f97897cfdc"
+    },
+    {
+      "path": "chromium-ps-first-cold.json",
+      "bytes": 62213,
+      "sha256": "6ba5f0fbe7a7278ef77633ca10db3fc0b3e6760479d9c76cbf9d2caea72ba0d1"
+    },
+    {
+      "path": "chromium-ps-first.json",
+      "bytes": 62208,
+      "sha256": "4f7664328c3c99ea7f5e6a68ea3928d9289cc935e700e5c183510447b301b7b5"
+    },
+    {
+      "path": "chromium-ps-second-cold.json",
+      "bytes": 64360,
+      "sha256": "d650ff22e1afabd7e49ecf4e58e41687cf721bca657fa50cc376c42fc7a20bc7"
+    },
+    {
+      "path": "chromium-ps-second.json",
+      "bytes": 64355,
+      "sha256": "0518cce52b5683ee8e96dfb1bc73a1e2242735e5a8ba7f39b4e621bfd65d99ba"
+    },
+    {
+      "path": "chromium-result.json",
+      "bytes": 767208,
+      "sha256": "29a40a2135951406d9b9445889bdf37be7fba9bec74c1eaaf0da0b3e0fd16571"
+    },
+    {
+      "path": "chromium-trace.zip",
+      "bytes": 64879333,
+      "sha256": "73b376983162e3e4bf0057c5d8d3a7d08e2ffbe4d1c60076a681497d36e3ca41"
+    },
+    {
+      "path": "chromium.log",
+      "bytes": 1568,
+      "sha256": "3023810cae117d8a50681bccd7c2b2c09436e28f581dcc436f14ed264f51c245"
+    },
+    {
+      "path": "ci847-annual-formal.zip",
+      "bytes": 94801280,
+      "sha256": "1eb388bd157eea3c6c81103111b53a560e59db2122cf9ecc526f60f2640817ce"
+    },
+    {
+      "path": "ci847-final-trace.zip",
+      "bytes": 7077116,
+      "sha256": "f6fa82d522072cdf8474040141382cd45195effa837b56c5e413a25a74947725"
+    },
+    {
+      "path": "ci848-rerun-summary.json",
+      "bytes": 3358,
+      "sha256": "42a0ea2a48d2df1138c4dabc7c53035403bd12e53b9645992e057802192f1dad"
+    },
+    {
+      "path": "diagnose-continuation-chromium.mjs",
+      "bytes": 6638,
+      "sha256": "da7923fe47319886399e159891b7ad6709aa20517720f7d0d2744e4522172645"
+    },
+    {
+      "path": "diagnose-continuation-five-second-readiness.mjs",
+      "bytes": 6666,
+      "sha256": "a97b73cb8bc34587d57a5266dfe9e68b85ed9fb2d6bfa3a375b774c4f750d92a"
+    },
+    {
+      "path": "diagnose-continuation.mjs",
+      "bytes": 6984,
+      "sha256": "a63000c987bcc3c5c6c68b4ef69654ab270ad5c99c3097a608901daf4beb86fb"
+    },
+    {
+      "path": "final.json",
+      "bytes": 33313071,
+      "sha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9"
+    },
+    {
+      "path": "webkit-after-press.json",
+      "bytes": 56703,
+      "sha256": "eed594f28c625badb6c4e5146c3742d585d8f84a3bcb46b29867e815506d9acd"
+    },
+    {
+      "path": "webkit-browser-ubuntu.log",
+      "bytes": 4419,
+      "sha256": "a84f73b91f7eccc3f0a5b3f74926162229aa81ba839db4b8e07dc4c3567b0767"
+    },
+    {
+      "path": "webkit-complete.png",
+      "bytes": 432234,
+      "sha256": "09631e5dd74bd862b9ce52d2002e5621ec9ada262c278eed31fceffd9fd91ce0"
+    },
+    {
+      "path": "webkit-dependencies.log",
+      "bytes": 156448,
+      "sha256": "fbab9f8daf6ae3ce99b50ade27bb4183b744efb96b4dd05cd731a351bbf8ee39"
+    },
+    {
+      "path": "webkit-final-cold.json",
+      "bytes": 59835,
+      "sha256": "a4e96f5b2d89fe53c6243d7b8080c9622d0bb498d80587b130347c06de093c2d"
+    },
+    {
+      "path": "webkit-final.json",
+      "bytes": 59830,
+      "sha256": "609ccdf1e806805a646ff00871ed8b4420635037aafb8aa22a1a1e2f5db4cc9f"
+    },
+    {
+      "path": "webkit-five-second-readiness-attempt/webkit-after-press.json",
+      "bytes": 56703,
+      "sha256": "eed594f28c625badb6c4e5146c3742d585d8f84a3bcb46b29867e815506d9acd"
+    },
+    {
+      "path": "webkit-five-second-readiness-attempt/webkit-failure.png",
+      "bytes": 422255,
+      "sha256": "0fe665211bc4d81b2ab2b9f73e2418d2a629e8345ccb051b91956b7d7fcd9b99"
+    },
+    {
+      "path": "webkit-five-second-readiness-attempt/webkit-final-cold.json",
+      "bytes": 59835,
+      "sha256": "87660df5b00d9f75d521279e3f6a5d5feb12cda7de072a5c76deb4d1ad500d9f"
+    },
+    {
+      "path": "webkit-five-second-readiness-attempt/webkit-final.json",
+      "bytes": 59830,
+      "sha256": "79028278fe614aa36f9a65d2c3de96867c5bc23122f0fbd51fdca6e6109bab3a"
+    },
+    {
+      "path": "webkit-five-second-readiness-attempt/webkit-press-cold.json",
+      "bytes": 56702,
+      "sha256": "20f6312ea8925626e10aff1fbb2f46d4710d4ebf4c8280072b37370a5029f1da"
+    },
+    {
+      "path": "webkit-five-second-readiness-attempt/webkit-ps-first.json",
+      "bytes": 62208,
+      "sha256": "56e300392ba3e6a2ddaa0cf72256c114cfff9a5aed3da98db613ad6b3e62a00a"
+    },
+    {
+      "path": "webkit-five-second-readiness-attempt/webkit-result.json",
+      "bytes": 312999,
+      "sha256": "ca8b09994216b4b2461c2ee817b6124c70a72b110e100d782dab43b96f56fd4d"
+    },
+    {
+      "path": "webkit-five-second-readiness-attempt/webkit-trace.zip",
+      "bytes": 26820283,
+      "sha256": "965bb99a4620f3018e5d71461eaa72ab6adaec68ea147fdf1251c04fb8023c13"
+    },
+    {
+      "path": "webkit-five-second-readiness-attempt/webkit.log",
+      "bytes": 2525,
+      "sha256": "2aeca9a4e12d58f00ff79621c9691bc8cc1f9e977e24a2c5071d0b1b7566612d"
+    },
+    {
+      "path": "webkit-network-verification.log",
+      "bytes": 414,
+      "sha256": "75cc475ff12615b6c7240a65b9b22512cc714d2578308f58dbcb63a056a941bb"
+    },
+    {
+      "path": "webkit-press-cold.json",
+      "bytes": 56702,
+      "sha256": "20f6312ea8925626e10aff1fbb2f46d4710d4ebf4c8280072b37370a5029f1da"
+    },
+    {
+      "path": "webkit-ps-complete-cold.json",
+      "bytes": 112750,
+      "sha256": "eb9c09f50b787581662fed97957d34424e661aad4a6da498a24cb9de385e4356"
+    },
+    {
+      "path": "webkit-ps-complete.json",
+      "bytes": 112745,
+      "sha256": "376eedfd1f7c51c1f5713587ce9dea72a4bd0106dda3e77884858f9a94d3b126"
+    },
+    {
+      "path": "webkit-ps-first-cold.json",
+      "bytes": 62213,
+      "sha256": "481165412b349c40d63261f470864aace343d16c3f1371e00ec30ef59ef06ab4"
+    },
+    {
+      "path": "webkit-ps-first.json",
+      "bytes": 62208,
+      "sha256": "c032cf76c0b095c135cac9c1778d4517b389bf104a359cabde8eccb4bb636282"
+    },
+    {
+      "path": "webkit-ps-second-cold.json",
+      "bytes": 64360,
+      "sha256": "5edd28476f4f87cc33bae5f0d16b0d5e62137d3a8ef3039c9c8c541d28a2173f"
+    },
+    {
+      "path": "webkit-ps-second.json",
+      "bytes": 64355,
+      "sha256": "f915f60bad4e6fe00584a47a01342c8210e00ebfea01fdc9f9e6c79686c4471f"
+    },
+    {
+      "path": "webkit-result.json",
+      "bytes": 767687,
+      "sha256": "8ed28e4c9925da0bb7a6fb6c73827bbcc6e697fb3b58ea54d0e3a67572a8f5ec"
+    },
+    {
+      "path": "webkit-startup-attempt/webkit-failure.png",
+      "bytes": 448472,
+      "sha256": "d384a7d78a2454f0fe57feed71870c546b09efa40f97b91f59ad68be25eb1eac"
+    },
+    {
+      "path": "webkit-startup-attempt/webkit-result.json",
+      "bytes": 1020,
+      "sha256": "7f431bcb4bd5e23842fdaa6861372ea658c494e2d1aa7703593783af4b91f10e"
+    },
+    {
+      "path": "webkit-startup-attempt/webkit-trace.zip",
+      "bytes": 4272788,
+      "sha256": "eb43cc601c682290c18c4f65515d18183dd5d7f5aac56f18cc95215edae0aeb7"
+    },
+    {
+      "path": "webkit-startup-attempt/webkit.log",
+      "bytes": 1409,
+      "sha256": "431c03a187343c90dee4015e029140047ea12dd90e5d28699a0120b7b5413c9f"
+    },
+    {
+      "path": "webkit-trace.zip",
+      "bytes": 48590762,
+      "sha256": "c4c4097511cd9472df7473d0f9786edb333d0db55f92360a1e0ee4c88a8f0e17"
+    },
+    {
+      "path": "webkit.log",
+      "bytes": 1961,
+      "sha256": "f30df8a705cf4690f211835d4dcd2fd227b86f645da9e0778ae66687ceec12d1"
+    }
+  ]
+}

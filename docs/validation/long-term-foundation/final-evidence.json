@@ -1,0 +1,557 @@
+{
+  "source": "284b7236a6fc0c5318cf9706a6d591c37ed2214b",
+  "comparisonVersion": 2,
+  "ci": {
+    "run_id": 51945061817,
+    "run_number": 848,
+    "source": "284b7236a6fc0c5318cf9706a6d591c37ed2214b",
+    "manual_rerun_job": 160604049342,
+    "reexecuted_job": 160646419216,
+    "passed": 80,
+    "total": 80,
+    "workers": 1,
+    "retries": 0,
+    "test_minutes": 20.9,
+    "jobs": [
+      {
+        "id": 160646419216,
+        "name": "e2e-match-history",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646419350,
+        "name": "e2e-annual-management-costs",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646419466,
+        "name": "e2e-annual-unplayed-progression",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646420024,
+        "name": "e2e-initialization-and-progression",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646420070,
+        "name": "e2e-progression-roster-and-ui",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646420239,
+        "name": "e2e-save-integrity",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646420444,
+        "name": "e2e-hub-navigation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646420657,
+        "name": "e2e-posting-and-finance",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646420820,
+        "name": "e2e-save-capacity",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646420879,
+        "name": "e2e-league-and-farm-records",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646421035,
+        "name": "e2e-save-contract-transactions",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646421359,
+        "name": "e2e-offseason-save",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646421491,
+        "name": "e2e-save-portable-backup-probe",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646452396,
+        "name": "e2e-annual-formal-progression",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 160646460706,
+        "name": "e2e-management-ui",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646463150,
+        "name": "build-and-test",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646472736,
+        "name": "e2e-roster-settings",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646478279,
+        "name": "e2e-annual-and-extended",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160646481250,
+        "name": "e2e-qa-d1-draft-browser",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160654647327,
+        "name": "progression-e2e",
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ],
+    "counts": {
+      "success": 18,
+      "failure": 2
+    },
+    "run_conclusion": "failure",
+    "gate_job": 160654647327,
+    "gate_reason": "SMOKE_SUITE_RESULT: failure",
+    "original_annual_failure": {
+      "passed": 12,
+      "failed": 6,
+      "reason": "answerInterview expect(dialog).toBeHidden(), 5000ms"
+    }
+  },
+  "browsers": [
+    {
+      "kind": "chromium",
+      "browserVersion": "156.0.8078.4",
+      "viewport": {
+        "width": 1440,
+        "height": 844
+      },
+      "functionalOutcome": "passed",
+      "started": "2026-12-26T14:10:15.526Z",
+      "finished": "2026-12-26T14:21:11.742Z",
+      "press": [
+        {
+          "original5s": "failed",
+          "failure": "expect(locator).toBeHidden() failed\n\nLocator:  getByRole('dialog', { name: '記者会見', exact: true })\nExpected: hidden\nReceived: visible\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeHidden\" getByRole('dialog', { name: '記者会見', exact: true }) with timeout 5000ms\n  - waiting for getByRole('dialog', { name: '記者会見', exact: true })\n    8 × locator resolved to <div role=\"dialog\" aria-label=\"記者会見\" aria-modal=\"true\">…</div>\n      - unexpected value \"visible\"\n",
+          "clickToHiddenMs": 15233.720827000005,
+          "assertionStartToHiddenMs": 13054.255899000003
+        }
+      ],
+      "cold": [
+        {
+          "name": "press-cold",
+          "components": 575,
+          "hash": "11d97d9863fd7f946a1626a649ccb5483707594d1013d14a1e4f8d9fec1fdd5b",
+          "matched": true
+        },
+        {
+          "name": "final-cold",
+          "components": 577,
+          "hash": "a0a95555dd5ad7a81df7f3139e6ba98f9c5e993b26c6559b78b4ae516979129b",
+          "matched": true
+        },
+        {
+          "name": "ps-first-cold",
+          "components": 576,
+          "hash": "95c8d32661382fdf70f6452ddc4e22576dc903452c40d6ecb967164d493fe119",
+          "matched": true
+        },
+        {
+          "name": "ps-second-cold",
+          "components": 576,
+          "hash": "5638ecb361adc37338df9722c75366013b5cbbcd5bd478ce0f1b83cd240195ea",
+          "matched": true
+        },
+        {
+          "name": "ps-complete-cold",
+          "components": 576,
+          "hash": "310d8c2314cad4a452fa772263d85bd5fd739137635a1f901999a5b6de52e14d",
+          "matched": true
+        }
+      ],
+      "pageErrors": [],
+      "readiness": null,
+      "boundaries": [
+        {
+          "name": "after-press",
+          "day": 143,
+          "farm": 143,
+          "revision": 16,
+          "components": 575,
+          "hash": "11d97d9863fd7f946a1626a649ccb5483707594d1013d14a1e4f8d9fec1fdd5b",
+          "champion": null
+        },
+        {
+          "name": "press-cold",
+          "day": 143,
+          "farm": 143,
+          "revision": 16,
+          "components": 575,
+          "hash": "11d97d9863fd7f946a1626a649ccb5483707594d1013d14a1e4f8d9fec1fdd5b",
+          "champion": null
+        },
+        {
+          "name": "final",
+          "day": 144,
+          "farm": 144,
+          "revision": 17,
+          "components": 577,
+          "hash": "a0a95555dd5ad7a81df7f3139e6ba98f9c5e993b26c6559b78b4ae516979129b",
+          "champion": null
+        },
+        {
+          "name": "final-cold",
+          "day": 144,
+          "farm": 144,
+          "revision": 17,
+          "components": 577,
+          "hash": "a0a95555dd5ad7a81df7f3139e6ba98f9c5e993b26c6559b78b4ae516979129b",
+          "champion": null
+        },
+        {
+          "name": "ps-first",
+          "day": 144,
+          "farm": 144,
+          "revision": 18,
+          "components": 576,
+          "hash": "95c8d32661382fdf70f6452ddc4e22576dc903452c40d6ecb967164d493fe119",
+          "champion": null
+        },
+        {
+          "name": "ps-first-cold",
+          "day": 144,
+          "farm": 144,
+          "revision": 18,
+          "components": 576,
+          "hash": "95c8d32661382fdf70f6452ddc4e22576dc903452c40d6ecb967164d493fe119",
+          "champion": null
+        },
+        {
+          "name": "ps-second",
+          "day": 144,
+          "farm": 144,
+          "revision": 19,
+          "components": 576,
+          "hash": "5638ecb361adc37338df9722c75366013b5cbbcd5bd478ce0f1b83cd240195ea",
+          "champion": null
+        },
+        {
+          "name": "ps-second-cold",
+          "day": 144,
+          "farm": 144,
+          "revision": 19,
+          "components": 576,
+          "hash": "5638ecb361adc37338df9722c75366013b5cbbcd5bd478ce0f1b83cd240195ea",
+          "champion": null
+        },
+        {
+          "name": "ps-complete",
+          "day": 144,
+          "farm": 144,
+          "revision": 20,
+          "components": 576,
+          "hash": "310d8c2314cad4a452fa772263d85bd5fd739137635a1f901999a5b6de52e14d",
+          "champion": {
+            "id": 2,
+            "name": "広島東洋カープ",
+            "short": "広島",
+            "emoji": "🎏",
+            "color": "#ef4444",
+            "league": "セ",
+            "wins": 74,
+            "losses": 56,
+            "draws": 13,
+            "dhEnabled": false
+          }
+        },
+        {
+          "name": "ps-complete-cold",
+          "day": 144,
+          "farm": 144,
+          "revision": 20,
+          "components": 576,
+          "hash": "310d8c2314cad4a452fa772263d85bd5fd739137635a1f901999a5b6de52e14d",
+          "champion": {
+            "id": 2,
+            "name": "広島東洋カープ",
+            "short": "広島",
+            "emoji": "🎏",
+            "color": "#ef4444",
+            "league": "セ",
+            "wins": 74,
+            "losses": 56,
+            "draws": 13,
+            "dhEnabled": false
+          }
+        }
+      ]
+    },
+    {
+      "kind": "webkit",
+      "browserVersion": "27.2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "functionalOutcome": "passed",
+      "started": "2026-12-26T14:25:42.218Z",
+      "finished": "2026-12-26T14:30:18.826Z",
+      "press": [
+        {
+          "original5s": "failed",
+          "failure": "expect(locator).toBeHidden() failed\n\nLocator:  getByRole('dialog', { name: '記者会見', exact: true })\nExpected: hidden\nReceived: visible\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeHidden\" getByRole('dialog', { name: '記者会見', exact: true }) with timeout 5000ms\n  - waiting for getByRole('dialog', { name: '記者会見', exact: true })\n    8 × locator resolved to <div role=\"dialog\" aria-label=\"記者会見\" aria-modal=\"true\">…</div>\n      - unexpected value \"visible\"\n",
+          "clickToHiddenMs": 16251.432516,
+          "assertionStartToHiddenMs": 13994.859812999995
+        }
+      ],
+      "cold": [
+        {
+          "name": "press-cold",
+          "components": 575,
+          "hash": "11d97d9863fd7f946a1626a649ccb5483707594d1013d14a1e4f8d9fec1fdd5b",
+          "matched": true
+        },
+        {
+          "name": "final-cold",
+          "components": 577,
+          "hash": "e6e580ccd479a013bafd4a72a65d6ac5bfa3590cef2f87f3388d0b360eaaa23e",
+          "matched": true
+        },
+        {
+          "name": "ps-first-cold",
+          "components": 576,
+          "hash": "3d59e8449d799d03f52f7d7bbcd03585d9e82990e6a600ed21f4d55e710b163c",
+          "matched": true
+        },
+        {
+          "name": "ps-second-cold",
+          "components": 576,
+          "hash": "f8a25ffebc738611a14468ce8aa5eabdc82295f59703b12448474abd7b2253c6",
+          "matched": true
+        },
+        {
+          "name": "ps-complete-cold",
+          "components": 576,
+          "hash": "fee283100ce6a74a518b90071ce450ea742b0b30fb5cea6e78cf04767ee4a9eb",
+          "matched": true
+        }
+      ],
+      "pageErrors": [],
+      "readiness": [
+        {
+          "name": "boot",
+          "visibleMs": 3526.994859999999
+        },
+        {
+          "name": "press-cold",
+          "visibleMs": 2622.466862000001
+        },
+        {
+          "name": "final-cold",
+          "visibleMs": 5695.14856099998
+        },
+        {
+          "name": "ps-first-cold",
+          "visibleMs": 3558.664427999989
+        },
+        {
+          "name": "ps-second-cold",
+          "visibleMs": 3130.410250999994
+        },
+        {
+          "name": "ps-complete-cold",
+          "visibleMs": 2819.3367150000413
+        }
+      ],
+      "boundaries": [
+        {
+          "name": "after-press",
+          "day": 143,
+          "farm": 143,
+          "revision": 16,
+          "components": 575,
+          "hash": "11d97d9863fd7f946a1626a649ccb5483707594d1013d14a1e4f8d9fec1fdd5b",
+          "champion": null
+        },
+        {
+          "name": "press-cold",
+          "day": 143,
+          "farm": 143,
+          "revision": 16,
+          "components": 575,
+          "hash": "11d97d9863fd7f946a1626a649ccb5483707594d1013d14a1e4f8d9fec1fdd5b",
+          "champion": null
+        },
+        {
+          "name": "final",
+          "day": 144,
+          "farm": 144,
+          "revision": 17,
+          "components": 577,
+          "hash": "e6e580ccd479a013bafd4a72a65d6ac5bfa3590cef2f87f3388d0b360eaaa23e",
+          "champion": null
+        },
+        {
+          "name": "final-cold",
+          "day": 144,
+          "farm": 144,
+          "revision": 17,
+          "components": 577,
+          "hash": "e6e580ccd479a013bafd4a72a65d6ac5bfa3590cef2f87f3388d0b360eaaa23e",
+          "champion": null
+        },
+        {
+          "name": "ps-first",
+          "day": 144,
+          "farm": 144,
+          "revision": 18,
+          "components": 576,
+          "hash": "3d59e8449d799d03f52f7d7bbcd03585d9e82990e6a600ed21f4d55e710b163c",
+          "champion": null
+        },
+        {
+          "name": "ps-first-cold",
+          "day": 144,
+          "farm": 144,
+          "revision": 18,
+          "components": 576,
+          "hash": "3d59e8449d799d03f52f7d7bbcd03585d9e82990e6a600ed21f4d55e710b163c",
+          "champion": null
+        },
+        {
+          "name": "ps-second",
+          "day": 144,
+          "farm": 144,
+          "revision": 19,
+          "components": 576,
+          "hash": "f8a25ffebc738611a14468ce8aa5eabdc82295f59703b12448474abd7b2253c6",
+          "champion": null
+        },
+        {
+          "name": "ps-second-cold",
+          "day": 144,
+          "farm": 144,
+          "revision": 19,
+          "components": 576,
+          "hash": "f8a25ffebc738611a14468ce8aa5eabdc82295f59703b12448474abd7b2253c6",
+          "champion": null
+        },
+        {
+          "name": "ps-complete",
+          "day": 144,
+          "farm": 144,
+          "revision": 20,
+          "components": 576,
+          "hash": "fee283100ce6a74a518b90071ce450ea742b0b30fb5cea6e78cf04767ee4a9eb",
+          "champion": {
+            "id": 2,
+            "name": "広島東洋カープ",
+            "short": "広島",
+            "emoji": "🎏",
+            "color": "#ef4444",
+            "league": "セ",
+            "wins": 74,
+            "losses": 56,
+            "draws": 13,
+            "dhEnabled": false
+          }
+        },
+        {
+          "name": "ps-complete-cold",
+          "day": 144,
+          "farm": 144,
+          "revision": 20,
+          "components": 576,
+          "hash": "fee283100ce6a74a518b90071ce450ea742b0b30fb5cea6e78cf04767ee4a9eb",
+          "champion": {
+            "id": 2,
+            "name": "広島東洋カープ",
+            "short": "広島",
+            "emoji": "🎏",
+            "color": "#ef4444",
+            "league": "セ",
+            "wins": 74,
+            "losses": 56,
+            "draws": 13,
+            "dhEnabled": false
+          }
+        }
+      ]
+    }
+  ],
+  "preservedStoppedDiagnostics": [
+    {
+      "path": "webkit-startup-attempt",
+      "kind": "webkit",
+      "functionalOutcome": "failed",
+      "started": "2026-12-26T14:19:56.625Z",
+      "finished": "2026-12-26T14:20:58.500Z",
+      "press": [],
+      "cold": [],
+      "pageErrors": [],
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('.topbar')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('.topbar') with timeout 5000ms\n  - waiting for locator('.topbar')\n\n    at captureRawStack (/workspace/baseball-manager/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/workspace/baseball-manager/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBeVisible (/workspace/baseball-manager/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /workspace/pr587-evidence/diagnose-continuation.mjs:51:109"
+    },
+    {
+      "path": "webkit-five-second-readiness-attempt",
+      "kind": "webkit",
+      "functionalOutcome": "failed",
+      "started": "2026-12-26T14:21:57.053Z",
+      "finished": "2026-12-26T14:24:52.310Z",
+      "press": [
+        {
+          "original5s": "failed",
+          "failure": "expect(locator).toBeHidden() failed\n\nLocator:  getByRole('dialog', { name: '記者会見', exact: true })\nExpected: hidden\nReceived: visible\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeHidden\" getByRole('dialog', { name: '記者会見', exact: true }) with timeout 5000ms\n  - waiting for getByRole('dialog', { name: '記者会見', exact: true })\n    10 × locator resolved to <div role=\"dialog\" aria-label=\"記者会見\" aria-modal=\"true\">…</div>\n       - unexpected value \"visible\"\n",
+          "clickToHiddenMs": 13251.238974999993,
+          "assertionStartToHiddenMs": 11064.719951
+        }
+      ],
+      "cold": [
+        {
+          "name": "press-cold",
+          "components": 575,
+          "hash": "11d97d9863fd7f946a1626a649ccb5483707594d1013d14a1e4f8d9fec1fdd5b",
+          "matched": true
+        },
+        {
+          "name": "final-cold",
+          "components": 577,
+          "hash": "78af6023385d930eb4cd2dd3c193c25dd78049dabd097eb1f4eeac4434618d5c",
+          "matched": true
+        }
+      ],
+      "pageErrors": [],
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('.topbar')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('.topbar') with timeout 5000ms\n  - waiting for locator('.topbar')\n\n    at captureRawStack (/workspace/baseball-manager/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/workspace/baseball-manager/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBeVisible (/workspace/baseball-manager/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at cold (/workspace/pr587-evidence/diagnose-continuation.mjs:41:40)\n    at async file:///workspace/pr587-evidence/diagnose-continuation.mjs:68:52"
+    }
+  ],
+  "rawDirectory": "/workspace/pr587-evidence",
+  "retention": "Current Cloud disk lifetime only. Not a permanent external backup."
+}
