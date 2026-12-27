@@ -6,6 +6,62 @@ import statistics
 import subprocess
 import sys
 
+if sys.argv[1] == '--owned':
+    raw = pathlib.Path(sys.argv[2])
+    dest = pathlib.Path(__file__).parent
+    records = [json.loads((raw / f'{mode}-{op}-{past}-{pair}.json').read_text())
+               for past, pairs in ((0, 1), (5, 3)) for op in ('worker', 'commit')
+               for pair in range(pairs) for mode in ('flat', 'owned')]
+    counts = [json.loads((raw / f'counts-{mode}-{op}-5-0.json').read_text())
+              for op in ('worker', 'commit') for mode in ('flat', 'owned')]
+    safety = [json.loads((raw / f'safety-owned-{op}-1-0.json').read_text()) for op in ('worker', 'commit')]
+    source_hash = hashlib.sha256((dest / 'owned-path.mjs').read_bytes()).hexdigest()
+    assert all(r['probeSha256'] == source_hash for r in records + counts + safety)
+    repo = dest.parents[2]
+    base = '627bad3a305af846f25ea3c873e4abc963b1d0e4'
+    head = subprocess.check_output(['git', '-C', str(repo), 'rev-parse', 'HEAD'], text=True).strip()
+    subprocess.run(['git', '-C', str(repo), 'diff', '--exit-code', base, '--',
+                    'src', 'scripts', 'tests', 'e2e', '.github', 'package.json', 'package-lock.json'], check=True)
+    groups = []
+    for past in (0, 5):
+        for op in ('worker', 'commit'):
+            subset = [r for r in records if r['past'] == past and r['op'] == op]
+            assert len({r['fullBefore'] for r in subset}) == len({r['resultHash'] for r in subset}) == 1
+            g = {'past': past, 'op': op, 'resultHash': subset[0]['resultHash'], 'modes': {}}
+            for mode in ('flat', 'owned'):
+                rows = [r for r in subset if r['mode'] == mode]
+                m = {'operationMs': [r['quantities']['operationMs'] for r in rows],
+                     'maxRSSKiB': [r['maxRSSKiB'] for r in rows],
+                     'retainedHeapBytes': [r['retainedHeapBytes'] for r in rows],
+                     'runtimeWorldBytes': rows[0]['quantities']['runtimeWorldBytes'],
+                     'runtimeArchiveBytes': rows[0]['quantities']['runtimeArchiveBytes'],
+                     'workerInputJsonBytes': rows[0]['workerInputJsonBytes'],
+                     'workerOutputJsonBytes': rows[0]['workerOutputJsonBytes']}
+                m['medianMs'] = statistics.median(m['operationMs'])
+                g['modes'][mode] = m
+            groups.append(g)
+    for record in counts:
+        expected = next(g for g in groups if g['past'] == record['past'] and g['op'] == record['op'])
+        assert record['resultHash'] == expected['resultHash']
+    result = {'base': base, 'observedHeadAtSummary': head, 'productDiffFromBase': 'empty',
+              'probeSha256': source_hash, 'groups': groups, 'countRecords': counts,
+              'safetyRecords': safety, 'timingRecords': records,
+              'sourceSha256': {p: hashlib.sha256((repo / p).read_bytes()).hexdigest() for p in (
+                  'src/engine/saveload.js', 'src/engine/saveGenerations.js', 'src/engine/annualGameProgress.js',
+                  'src/workers/seasonBatchWorker.js', 'src/workers/seasonProgressProtocol.js',
+                  'scripts/annual-played/worldComparison.js', 'package-lock.json')},
+              'rawLocation': str(raw), 'retention': 'Cloud disk lifetime only',
+              'rawManifest': [{'name': p.name, 'bytes': p.stat().st_size,
+                               'sha256': hashlib.sha256(p.read_bytes()).hexdigest()}
+                              for p in sorted(raw.glob('*')) if p.is_file()],
+              'unmeasured': ['native Worker transfer bytes/latency/realm isolation', 'browser normal peak heap',
+                             'owner construction/initial hydration time', 'live multitab storage epoch integration',
+                             'in-flight corruption injection during owned commit', 'projection-check call count']}
+    (dest / 'owned-results.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+    for g in groups:
+        print(g['past'], g['op'], json.dumps(g['modes']))
+    sys.exit()
+
 raw = pathlib.Path(sys.argv[1])
 dest = pathlib.Path(__file__).parent
 records = [json.loads((raw / f'{mode}-{past}-{pair}.json').read_text())

@@ -1,0 +1,2019 @@
+{
+  "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+  "observedHeadAtSummary": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+  "productDiffFromBase": "empty",
+  "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+  "groups": [
+    {
+      "past": 0,
+      "op": "worker",
+      "resultHash": "bbcdd7f02f25d1cf41a3437cb774911ff8798afc5c34d396bafacae2075b72f5",
+      "modes": {
+        "flat": {
+          "operationMs": [
+            6631.794718000001
+          ],
+          "maxRSSKiB": [
+            1101192
+          ],
+          "retainedHeapBytes": [
+            251993080
+          ],
+          "runtimeWorldBytes": 30017146,
+          "runtimeArchiveBytes": 2,
+          "workerInputJsonBytes": 30017508,
+          "workerOutputJsonBytes": 30132927,
+          "medianMs": 6631.794718000001
+        },
+        "owned": {
+          "operationMs": [
+            6395.485410000001
+          ],
+          "maxRSSKiB": [
+            1063816
+          ],
+          "retainedHeapBytes": [
+            252064648
+          ],
+          "runtimeWorldBytes": 30017146,
+          "runtimeArchiveBytes": 2,
+          "workerInputJsonBytes": 30017508,
+          "workerOutputJsonBytes": 30132927,
+          "medianMs": 6395.485410000001
+        }
+      }
+    },
+    {
+      "past": 0,
+      "op": "commit",
+      "resultHash": "9b93475d35216559b5a782ec899166514289d62c77615c2d943e0c0f6856d7e7",
+      "modes": {
+        "flat": {
+          "operationMs": [
+            13640.159533
+          ],
+          "maxRSSKiB": [
+            1098840
+          ],
+          "retainedHeapBytes": [
+            269082320
+          ],
+          "runtimeWorldBytes": 30017146,
+          "runtimeArchiveBytes": 2,
+          "workerInputJsonBytes": null,
+          "workerOutputJsonBytes": null,
+          "medianMs": 13640.159533
+        },
+        "owned": {
+          "operationMs": [
+            14316.268972
+          ],
+          "maxRSSKiB": [
+            1002460
+          ],
+          "retainedHeapBytes": [
+            269040760
+          ],
+          "runtimeWorldBytes": 30017146,
+          "runtimeArchiveBytes": 2,
+          "workerInputJsonBytes": null,
+          "workerOutputJsonBytes": null,
+          "medianMs": 14316.268972
+        }
+      }
+    },
+    {
+      "past": 5,
+      "op": "worker",
+      "resultHash": "ae18c26c3f4edc0519c1e70cea840c7d4f34f3fccf190917bf135a05fa54ea90",
+      "modes": {
+        "flat": {
+          "operationMs": [
+            7490.024162999998,
+            7442.967914999997,
+            7254.942106000002
+          ],
+          "maxRSSKiB": [
+            1230992,
+            1215200,
+            1235032
+          ],
+          "retainedHeapBytes": [
+            341932232,
+            341898400,
+            341923672
+          ],
+          "runtimeWorldBytes": 47487435,
+          "runtimeArchiveBytes": 17470291,
+          "workerInputJsonBytes": 47487797,
+          "workerOutputJsonBytes": 47603216,
+          "medianMs": 7442.967914999997
+        },
+        "owned": {
+          "operationMs": [
+            6037.005205000001,
+            6468.211200000002,
+            6673.887585
+          ],
+          "maxRSSKiB": [
+            1247568,
+            1197268,
+            1194884
+          ],
+          "retainedHeapBytes": [
+            347705368,
+            347523280,
+            347602696
+          ],
+          "runtimeWorldBytes": 30422860,
+          "runtimeArchiveBytes": 405716,
+          "workerInputJsonBytes": 30423222,
+          "workerOutputJsonBytes": 30538641,
+          "medianMs": 6468.211200000002
+        }
+      }
+    },
+    {
+      "past": 5,
+      "op": "commit",
+      "resultHash": "27a8810a85f48a3a20732fa1a74816b3511830b8059f387dff8377fbe09cbe53",
+      "modes": {
+        "flat": {
+          "operationMs": [
+            24714.120852,
+            26816.902962999997,
+            22892.211528999997
+          ],
+          "maxRSSKiB": [
+            1297772,
+            1330680,
+            1287544
+          ],
+          "retainedHeapBytes": [
+            388769248,
+            388824784,
+            388836672
+          ],
+          "runtimeWorldBytes": 47487435,
+          "runtimeArchiveBytes": 17470291,
+          "workerInputJsonBytes": null,
+          "workerOutputJsonBytes": null,
+          "medianMs": 24714.120852
+        },
+        "owned": {
+          "operationMs": [
+            24608.407846,
+            23193.376839,
+            19407.089810999998
+          ],
+          "maxRSSKiB": [
+            1185860,
+            1167000,
+            1253340
+          ],
+          "retainedHeapBytes": [
+            394612848,
+            394602904,
+            394466424
+          ],
+          "runtimeWorldBytes": 30422860,
+          "runtimeArchiveBytes": 405716,
+          "workerInputJsonBytes": null,
+          "workerOutputJsonBytes": null,
+          "medianMs": 23193.376839
+        }
+      }
+    }
+  ],
+  "countRecords": [
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "flat",
+      "op": "worker",
+      "past": 5,
+      "pair": 0,
+      "counts": true,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 47487435,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 17470291,
+        "operationMs": 9446.170102
+      },
+      "workerInputJsonBytes": 47487797,
+      "workerOutputJsonBytes": 47603216,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "ae18c26c3f4edc0519c1e70cea840c7d4f34f3fccf190917bf135a05fa54ea90",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": null,
+      "metrics": {
+        "clones": {
+          "count": 5193,
+          "totalJsonBytes": 163212182,
+          "largeJsonBytes": [
+            47487797,
+            47487435,
+            17743998,
+            1025856,
+            47603216
+          ]
+        },
+        "cas": [],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 914993152,
+        "heapTotal": 291143680,
+        "heapUsed": 266427896,
+        "external": 10796239,
+        "arrayBuffers": 519533
+      },
+      "afterMemory": {
+        "rss": 1030131712,
+        "heapTotal": 776278016,
+        "heapUsed": 636729536,
+        "external": 10817991,
+        "arrayBuffers": 343643
+      },
+      "retainedHeapBytes": 341924648,
+      "maxRSSKiB": 1216860,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "owned",
+      "op": "worker",
+      "past": 5,
+      "pair": 0,
+      "counts": true,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 30422860,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 405716,
+        "operationMs": 7367.131394
+      },
+      "workerInputJsonBytes": 30423222,
+      "workerOutputJsonBytes": 30538641,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "ae18c26c3f4edc0519c1e70cea840c7d4f34f3fccf190917bf135a05fa54ea90",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": null,
+      "metrics": {
+        "clones": {
+          "count": 5193,
+          "totalJsonBytes": 112018457,
+          "largeJsonBytes": [
+            30423222,
+            30422860,
+            17743998,
+            1025856,
+            30538641
+          ]
+        },
+        "cas": [],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 939671552,
+        "heapTotal": 469409792,
+        "heapUsed": 331765232,
+        "external": 10730695,
+        "arrayBuffers": 343651
+      },
+      "afterMemory": {
+        "rss": 1005522944,
+        "heapTotal": 701235200,
+        "heapUsed": 564390704,
+        "external": 10817999,
+        "arrayBuffers": 343651
+      },
+      "retainedHeapBytes": 347764960,
+      "maxRSSKiB": 1202164,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "flat",
+      "op": "commit",
+      "past": 5,
+      "pair": 0,
+      "counts": true,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 47487435,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 17470291,
+        "operationMs": 23057.840285000002
+      },
+      "workerInputJsonBytes": null,
+      "workerOutputJsonBytes": null,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "27a8810a85f48a3a20732fa1a74816b3511830b8059f387dff8377fbe09cbe53",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": {
+        "ok": true,
+        "generation": "074927b4-4a29-4180-8b6a-2023340aed67",
+        "warnings": [],
+        "committed": {
+          "saveId": "budget-forecast",
+          "epoch": "[\"new-game\",\"budget-forecast\"]",
+          "revision": 16,
+          "rootSignature": "a6fda9b1f8e433e1c78a7fbdcdb872c9d45b53a2e6c92c78aa78d8e49eca4523",
+          "receiptIds": [
+            "[\"annual-cpu-trade\",2026,88,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,97,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,101,\"daily\"]",
+            "[\"annual-press\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",2026,143]"
+          ]
+        }
+      },
+      "metrics": {
+        "clones": {
+          "count": 6414,
+          "totalJsonBytes": 216930231,
+          "largeJsonBytes": [
+            47487784,
+            3663146,
+            27941520,
+            27941522,
+            3663322,
+            3663322,
+            3663322,
+            27941522,
+            3663146,
+            27941520,
+            3663146,
+            3663322,
+            27941522
+          ]
+        },
+        "cas": [
+          47486359,
+          47486359,
+          47486708,
+          47486359,
+          47486359,
+          47486708
+        ],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {
+          "save_chunks": 6,
+          "seasonHistory": 4,
+          "news": 4,
+          "mailbox": 4,
+          "matchHistory": 4,
+          "careerLogs": 5
+        },
+        "rowValidations": {
+          "seasonHistory": 4,
+          "news": 4,
+          "mailbox": 4,
+          "matchHistory": 4,
+          "careerLogs": 5
+        },
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 887529472,
+        "heapTotal": 272007168,
+        "heapUsed": 266390072,
+        "external": 10730695,
+        "arrayBuffers": 343651
+      },
+      "afterMemory": {
+        "rss": 1218576384,
+        "heapTotal": 882888704,
+        "heapUsed": 789302120,
+        "external": 10730759,
+        "arrayBuffers": 519525
+      },
+      "retainedHeapBytes": 388852160,
+      "maxRSSKiB": 1280496,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "owned",
+      "op": "commit",
+      "past": 5,
+      "pair": 0,
+      "counts": true,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 30422860,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 405716,
+        "operationMs": 21381.606766999997
+      },
+      "workerInputJsonBytes": null,
+      "workerOutputJsonBytes": null,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "27a8810a85f48a3a20732fa1a74816b3511830b8059f387dff8377fbe09cbe53",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": {
+        "ok": true,
+        "generation": "a7beacac-f162-4a48-87d2-db64885c1bb8",
+        "warnings": [],
+        "committed": {
+          "saveId": "budget-forecast",
+          "epoch": "[\"new-game\",\"budget-forecast\"]",
+          "revision": 16,
+          "rootSignature": "061a5c207ddae635c08651bb36d48acdd9255c63743a0f6e66a97775e9ee5453",
+          "receiptIds": [
+            "[\"annual-cpu-trade\",2026,88,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,97,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,101,\"daily\"]",
+            "[\"annual-press\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",2026,143]"
+          ]
+        }
+      },
+      "metrics": {
+        "clones": {
+          "count": 6417,
+          "totalJsonBytes": 218147423,
+          "largeJsonBytes": [
+            30423209,
+            3663150,
+            27941520,
+            17470291,
+            27941522,
+            3663330,
+            3663330,
+            3663330,
+            27941522,
+            3663150,
+            27941520,
+            3663150,
+            3663330,
+            27941522
+          ]
+        },
+        "cas": [
+          30421784,
+          30421784,
+          30422133,
+          30421784,
+          30421784,
+          30422133
+        ],
+        "ownerReads": 2,
+        "ownerReadBytes": 34940582,
+        "rowGets": {
+          "save_chunks": 6,
+          "seasonHistory": 4,
+          "news": 4,
+          "mailbox": 4,
+          "matchHistory": 4,
+          "careerLogs": 5
+        },
+        "rowValidations": {
+          "seasonHistory": 4,
+          "news": 4,
+          "mailbox": 4,
+          "matchHistory": 4,
+          "careerLogs": 5
+        },
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 976781312,
+        "heapTotal": 478322688,
+        "heapUsed": 331798416,
+        "external": 10730695,
+        "arrayBuffers": 343651
+      },
+      "afterMemory": {
+        "rss": 1183928320,
+        "heapTotal": 763359232,
+        "heapUsed": 636057760,
+        "external": 10730759,
+        "arrayBuffers": 519525
+      },
+      "retainedHeapBytes": 394707992,
+      "maxRSSKiB": 1229436,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    }
+  ],
+  "safetyRecords": [
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "owned",
+      "op": "worker",
+      "past": 1,
+      "pair": 0,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 1,
+        "fullWorldBytes": 33511204,
+        "runtimeWorldBytes": 30098289,
+        "fullArchiveBytes": 3494059,
+        "runtimeArchiveBytes": 81144,
+        "operationMs": 6548.2948149999975
+      },
+      "workerInputJsonBytes": 30098651,
+      "workerOutputJsonBytes": 30214070,
+      "fullBefore": "1b5d57a33f5a1f5ea817c8a2dff21677279ad876d8772507f1bc02c15dda894f",
+      "resultHash": "da015c411dc585054049a13dbf74b9e1ec667f78f02b5fa008220f42b1e1508a",
+      "fingerprintComponents": 576,
+      "archiveBefore": "f26dc12856ebb05866f69a8abe8d16e755190ec793bbbef038d9e517ef778a17",
+      "committed": null,
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 902074368,
+        "heapTotal": 638365696,
+        "heapUsed": 484732312,
+        "external": 10730695,
+        "arrayBuffers": 343651
+      },
+      "afterMemory": {
+        "rss": 1126031360,
+        "heapTotal": 876142592,
+        "heapUsed": 793904776,
+        "external": 10817999,
+        "arrayBuffers": 343651
+      },
+      "retainedHeapBytes": 283447536,
+      "maxRSSKiB": 1166780,
+      "safetyChecks": [
+        "forged reference rejected",
+        "mutable full world cannot impersonate owned view",
+        "public result summary mutation rejected",
+        "calendar mutation rejected",
+        "fresh detail corruption rejected against original expectation",
+        "missing archive rejected",
+        "mutable view copy isolated",
+        "remount session permanently invalidates owner",
+        "foreign root permanently invalidates owner",
+        "deletion across await permanently invalidates owner",
+        "delete-restore ABA rejected without intervening check",
+        "root-restore ABA rejected without intervening check",
+        "writer expansion is isolated mutable copy",
+        "worker result ref substitution rejected",
+        "stale worker protocol rejected",
+        "explicit revoke rejected"
+      ],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "owned",
+      "op": "commit",
+      "past": 1,
+      "pair": 0,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 1,
+        "fullWorldBytes": 33511204,
+        "runtimeWorldBytes": 30098289,
+        "fullArchiveBytes": 3494059,
+        "runtimeArchiveBytes": 81144,
+        "operationMs": 17862.816925
+      },
+      "workerInputJsonBytes": null,
+      "workerOutputJsonBytes": null,
+      "fullBefore": "1b5d57a33f5a1f5ea817c8a2dff21677279ad876d8772507f1bc02c15dda894f",
+      "resultHash": "a6269a7fcaf27aeb7bd017ff4190a97774f2240bdbd28e20db8e3bd7ca906a48",
+      "fingerprintComponents": 576,
+      "archiveBefore": "f26dc12856ebb05866f69a8abe8d16e755190ec793bbbef038d9e517ef778a17",
+      "committed": {
+        "ok": true,
+        "committed": {
+          "saveId": "budget-forecast",
+          "epoch": "[\"new-game\",\"budget-forecast\"]",
+          "revision": 16,
+          "rootSignature": "8964733ecd87a0de2d124a2a9c397df1b15a1fcdec3d99261bd231f19b767380",
+          "receiptIds": [
+            "[\"annual-cpu-trade\",2026,88,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,97,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,101,\"daily\"]",
+            "[\"annual-press\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",2026,143]"
+          ]
+        }
+      },
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 3,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 972529664,
+        "heapTotal": 694980608,
+        "heapUsed": 539904504,
+        "external": 10730695,
+        "arrayBuffers": 343651
+      },
+      "afterMemory": {
+        "rss": 1264943104,
+        "heapTotal": 785289216,
+        "heapUsed": 711611104,
+        "external": 10730759,
+        "arrayBuffers": 519525
+      },
+      "retainedHeapBytes": 361496968,
+      "maxRSSKiB": 1292520,
+      "safetyChecks": [
+        "forged reference rejected",
+        "mutable full world cannot impersonate owned view",
+        "public result summary mutation rejected",
+        "calendar mutation rejected",
+        "fresh detail corruption rejected against original expectation",
+        "missing archive rejected",
+        "mutable view copy isolated",
+        "remount session permanently invalidates owner",
+        "foreign root permanently invalidates owner",
+        "deletion across await permanently invalidates owner",
+        "delete-restore ABA rejected without intervening check",
+        "root-restore ABA rejected without intervening check",
+        "writer expansion is isolated mutable copy",
+        "real commit post-publication lost-ack recovery succeeded without second reducer",
+        "old-format corrupt-primary fallback retains full archive",
+        "old-format corrupt-match-chunk fallback uses intact backup",
+        "explicit revoke rejected"
+      ],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    }
+  ],
+  "timingRecords": [
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "flat",
+      "op": "worker",
+      "past": 0,
+      "pair": 0,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 0,
+        "fullWorldBytes": 30017146,
+        "runtimeWorldBytes": 30017146,
+        "fullArchiveBytes": 2,
+        "runtimeArchiveBytes": 2,
+        "operationMs": 6631.794718000001
+      },
+      "workerInputJsonBytes": 30017508,
+      "workerOutputJsonBytes": 30132927,
+      "fullBefore": "300803f59f8978127d8431162aff56d915849c010add4dfee4be0b05ddd59110",
+      "resultHash": "bbcdd7f02f25d1cf41a3437cb774911ff8798afc5c34d396bafacae2075b72f5",
+      "fingerprintComponents": 576,
+      "archiveBefore": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "committed": null,
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 854200320,
+        "heapTotal": 352223232,
+        "heapUsed": 206549104,
+        "external": 10796239,
+        "arrayBuffers": 519533
+      },
+      "afterMemory": {
+        "rss": 949260288,
+        "heapTotal": 584667136,
+        "heapUsed": 447394608,
+        "external": 10817991,
+        "arrayBuffers": 343643
+      },
+      "retainedHeapBytes": 251993080,
+      "maxRSSKiB": 1101192,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "owned",
+      "op": "worker",
+      "past": 0,
+      "pair": 0,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 0,
+        "fullWorldBytes": 30017146,
+        "runtimeWorldBytes": 30017146,
+        "fullArchiveBytes": 2,
+        "runtimeArchiveBytes": 2,
+        "operationMs": 6395.485410000001
+      },
+      "workerInputJsonBytes": 30017508,
+      "workerOutputJsonBytes": 30132927,
+      "fullBefore": "300803f59f8978127d8431162aff56d915849c010add4dfee4be0b05ddd59110",
+      "resultHash": "bbcdd7f02f25d1cf41a3437cb774911ff8798afc5c34d396bafacae2075b72f5",
+      "fingerprintComponents": 576,
+      "archiveBefore": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "committed": null,
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 859078656,
+        "heapTotal": 356417536,
+        "heapUsed": 206817480,
+        "external": 10796239,
+        "arrayBuffers": 519533
+      },
+      "afterMemory": {
+        "rss": 921460736,
+        "heapTotal": 581193728,
+        "heapUsed": 444152176,
+        "external": 10817991,
+        "arrayBuffers": 343643
+      },
+      "retainedHeapBytes": 252064648,
+      "maxRSSKiB": 1063816,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "flat",
+      "op": "commit",
+      "past": 0,
+      "pair": 0,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 0,
+        "fullWorldBytes": 30017146,
+        "runtimeWorldBytes": 30017146,
+        "fullArchiveBytes": 2,
+        "runtimeArchiveBytes": 2,
+        "operationMs": 13640.159533
+      },
+      "workerInputJsonBytes": null,
+      "workerOutputJsonBytes": null,
+      "fullBefore": "300803f59f8978127d8431162aff56d915849c010add4dfee4be0b05ddd59110",
+      "resultHash": "9b93475d35216559b5a782ec899166514289d62c77615c2d943e0c0f6856d7e7",
+      "fingerprintComponents": 576,
+      "archiveBefore": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "committed": {
+        "ok": true,
+        "generation": "6e5148b7-b8a8-4ac1-bd2b-84674491f3f1",
+        "warnings": [],
+        "committed": {
+          "saveId": "budget-forecast",
+          "epoch": "[\"new-game\",\"budget-forecast\"]",
+          "revision": 16,
+          "rootSignature": "65a7ddae498f898667fae12b4fd427cfa2166fc3359834ced5c2e945d1eec0aa",
+          "receiptIds": [
+            "[\"annual-cpu-trade\",2026,88,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,97,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,101,\"daily\"]",
+            "[\"annual-press\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",2026,143]"
+          ]
+        }
+      },
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 811814912,
+        "heapTotal": 351436800,
+        "heapUsed": 206557824,
+        "external": 10796239,
+        "arrayBuffers": 519533
+      },
+      "afterMemory": {
+        "rss": 1066573824,
+        "heapTotal": 628834304,
+        "heapUsed": 547495992,
+        "external": 56157145,
+        "arrayBuffers": 3508410
+      },
+      "retainedHeapBytes": 269082320,
+      "maxRSSKiB": 1098840,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "owned",
+      "op": "commit",
+      "past": 0,
+      "pair": 0,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 0,
+        "fullWorldBytes": 30017146,
+        "runtimeWorldBytes": 30017146,
+        "fullArchiveBytes": 2,
+        "runtimeArchiveBytes": 2,
+        "operationMs": 14316.268972
+      },
+      "workerInputJsonBytes": null,
+      "workerOutputJsonBytes": null,
+      "fullBefore": "300803f59f8978127d8431162aff56d915849c010add4dfee4be0b05ddd59110",
+      "resultHash": "9b93475d35216559b5a782ec899166514289d62c77615c2d943e0c0f6856d7e7",
+      "fingerprintComponents": 576,
+      "archiveBefore": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "committed": {
+        "ok": true,
+        "generation": "66f660ae-04fe-47fe-ae68-b2a3dde4d221",
+        "warnings": [],
+        "committed": {
+          "saveId": "budget-forecast",
+          "epoch": "[\"new-game\",\"budget-forecast\"]",
+          "revision": 16,
+          "rootSignature": "064aeb85a1f303256694fb80b62d8e17010113aeabcbd7f87fd53f40530d398e",
+          "receiptIds": [
+            "[\"annual-cpu-trade\",2026,88,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,97,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,101,\"daily\"]",
+            "[\"annual-press\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",2026,143]"
+          ]
+        }
+      },
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 2,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 660631552,
+        "heapTotal": 369000448,
+        "heapUsed": 206755904,
+        "external": 10796239,
+        "arrayBuffers": 519533
+      },
+      "afterMemory": {
+        "rss": 967901184,
+        "heapTotal": 627785728,
+        "heapUsed": 547412880,
+        "external": 56157145,
+        "arrayBuffers": 3508408
+      },
+      "retainedHeapBytes": 269040760,
+      "maxRSSKiB": 1002460,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "flat",
+      "op": "worker",
+      "past": 5,
+      "pair": 0,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 47487435,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 17470291,
+        "operationMs": 7490.024162999998
+      },
+      "workerInputJsonBytes": 47487797,
+      "workerOutputJsonBytes": 47603216,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "ae18c26c3f4edc0519c1e70cea840c7d4f34f3fccf190917bf135a05fa54ea90",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": null,
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 929230848,
+        "heapTotal": 271482880,
+        "heapUsed": 266428760,
+        "external": 10730695,
+        "arrayBuffers": 343651
+      },
+      "afterMemory": {
+        "rss": 1059434496,
+        "heapTotal": 773394432,
+        "heapUsed": 636785832,
+        "external": 10817999,
+        "arrayBuffers": 343651
+      },
+      "retainedHeapBytes": 341932232,
+      "maxRSSKiB": 1230992,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "owned",
+      "op": "worker",
+      "past": 5,
+      "pair": 0,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 30422860,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 405716,
+        "operationMs": 6037.005205000001
+      },
+      "workerInputJsonBytes": 30423222,
+      "workerOutputJsonBytes": 30538641,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "ae18c26c3f4edc0519c1e70cea840c7d4f34f3fccf190917bf135a05fa54ea90",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": null,
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 986161152,
+        "heapTotal": 469147648,
+        "heapUsed": 331753624,
+        "external": 10730695,
+        "arrayBuffers": 343651
+      },
+      "afterMemory": {
+        "rss": 1054760960,
+        "heapTotal": 704950272,
+        "heapUsed": 567695784,
+        "external": 10817999,
+        "arrayBuffers": 343651
+      },
+      "retainedHeapBytes": 347705368,
+      "maxRSSKiB": 1247568,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "flat",
+      "op": "worker",
+      "past": 5,
+      "pair": 1,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 47487435,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 17470291,
+        "operationMs": 7442.967914999997
+      },
+      "workerInputJsonBytes": 47487797,
+      "workerOutputJsonBytes": 47603216,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "ae18c26c3f4edc0519c1e70cea840c7d4f34f3fccf190917bf135a05fa54ea90",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": null,
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 872800256,
+        "heapTotal": 290881536,
+        "heapUsed": 266419656,
+        "external": 10796239,
+        "arrayBuffers": 519533
+      },
+      "afterMemory": {
+        "rss": 994304000,
+        "heapTotal": 770838528,
+        "heapUsed": 630380408,
+        "external": 10817991,
+        "arrayBuffers": 343643
+      },
+      "retainedHeapBytes": 341898400,
+      "maxRSSKiB": 1215200,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "owned",
+      "op": "worker",
+      "past": 5,
+      "pair": 1,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 30422860,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 405716,
+        "operationMs": 6468.211200000002
+      },
+      "workerInputJsonBytes": 30423222,
+      "workerOutputJsonBytes": 30538641,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "ae18c26c3f4edc0519c1e70cea840c7d4f34f3fccf190917bf135a05fa54ea90",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": null,
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 975630336,
+        "heapTotal": 475701248,
+        "heapUsed": 331726976,
+        "external": 10730695,
+        "arrayBuffers": 343651
+      },
+      "afterMemory": {
+        "rss": 1040125952,
+        "heapTotal": 668778496,
+        "heapUsed": 531262592,
+        "external": 10846654,
+        "arrayBuffers": 372306
+      },
+      "retainedHeapBytes": 347523280,
+      "maxRSSKiB": 1197268,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "flat",
+      "op": "worker",
+      "past": 5,
+      "pair": 2,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 47487435,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 17470291,
+        "operationMs": 7254.942106000002
+      },
+      "workerInputJsonBytes": 47487797,
+      "workerOutputJsonBytes": 47603216,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "ae18c26c3f4edc0519c1e70cea840c7d4f34f3fccf190917bf135a05fa54ea90",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": null,
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 933470208,
+        "heapTotal": 289308672,
+        "heapUsed": 266447160,
+        "external": 10796239,
+        "arrayBuffers": 519533
+      },
+      "afterMemory": {
+        "rss": 1044013056,
+        "heapTotal": 772169728,
+        "heapUsed": 630779696,
+        "external": 10817991,
+        "arrayBuffers": 343643
+      },
+      "retainedHeapBytes": 341923672,
+      "maxRSSKiB": 1235032,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "owned",
+      "op": "worker",
+      "past": 5,
+      "pair": 2,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 30422860,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 405716,
+        "operationMs": 6673.887585
+      },
+      "workerInputJsonBytes": 30423222,
+      "workerOutputJsonBytes": 30538641,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "ae18c26c3f4edc0519c1e70cea840c7d4f34f3fccf190917bf135a05fa54ea90",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": null,
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 966225920,
+        "heapTotal": 481992704,
+        "heapUsed": 331785016,
+        "external": 10730695,
+        "arrayBuffers": 343651
+      },
+      "afterMemory": {
+        "rss": 1031086080,
+        "heapTotal": 672526336,
+        "heapUsed": 535210216,
+        "external": 10846654,
+        "arrayBuffers": 372306
+      },
+      "retainedHeapBytes": 347602696,
+      "maxRSSKiB": 1194884,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "flat",
+      "op": "commit",
+      "past": 5,
+      "pair": 0,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 47487435,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 17470291,
+        "operationMs": 24714.120852
+      },
+      "workerInputJsonBytes": null,
+      "workerOutputJsonBytes": null,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "27a8810a85f48a3a20732fa1a74816b3511830b8059f387dff8377fbe09cbe53",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": {
+        "ok": true,
+        "generation": "68364025-d995-4c7c-9adc-9cd72c384b4b",
+        "warnings": [],
+        "committed": {
+          "saveId": "budget-forecast",
+          "epoch": "[\"new-game\",\"budget-forecast\"]",
+          "revision": 16,
+          "rootSignature": "27c044b3a86b6b9326e8be149e41e880552014755191721389797c5793f8bf8f",
+          "receiptIds": [
+            "[\"annual-cpu-trade\",2026,88,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,97,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,101,\"daily\"]",
+            "[\"annual-press\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",2026,143]"
+          ]
+        }
+      },
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 923840512,
+        "heapTotal": 290619392,
+        "heapUsed": 266433064,
+        "external": 10796239,
+        "arrayBuffers": 519533
+      },
+      "afterMemory": {
+        "rss": 1236484096,
+        "heapTotal": 887869440,
+        "heapUsed": 786372208,
+        "external": 10730759,
+        "arrayBuffers": 519525
+      },
+      "retainedHeapBytes": 388769248,
+      "maxRSSKiB": 1297772,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "owned",
+      "op": "commit",
+      "past": 5,
+      "pair": 0,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 30422860,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 405716,
+        "operationMs": 24608.407846
+      },
+      "workerInputJsonBytes": null,
+      "workerOutputJsonBytes": null,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "27a8810a85f48a3a20732fa1a74816b3511830b8059f387dff8377fbe09cbe53",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": {
+        "ok": true,
+        "generation": "a1b8251c-70bd-4fc9-90be-e47fb09b1d33",
+        "warnings": [],
+        "committed": {
+          "saveId": "budget-forecast",
+          "epoch": "[\"new-game\",\"budget-forecast\"]",
+          "revision": 16,
+          "rootSignature": "059da59937bbb732a4c8ba02042cc15c788c1fd6c81328237a30bca6345d7436",
+          "receiptIds": [
+            "[\"annual-cpu-trade\",2026,88,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,97,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,101,\"daily\"]",
+            "[\"annual-press\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",2026,143]"
+          ]
+        }
+      },
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 2,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 957411328,
+        "heapTotal": 486449152,
+        "heapUsed": 331791032,
+        "external": 10730695,
+        "arrayBuffers": 343651
+      },
+      "afterMemory": {
+        "rss": 1146253312,
+        "heapTotal": 763621376,
+        "heapUsed": 626549456,
+        "external": 10730759,
+        "arrayBuffers": 519525
+      },
+      "retainedHeapBytes": 394612848,
+      "maxRSSKiB": 1185860,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "flat",
+      "op": "commit",
+      "past": 5,
+      "pair": 1,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 47487435,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 17470291,
+        "operationMs": 26816.902962999997
+      },
+      "workerInputJsonBytes": null,
+      "workerOutputJsonBytes": null,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "27a8810a85f48a3a20732fa1a74816b3511830b8059f387dff8377fbe09cbe53",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": {
+        "ok": true,
+        "generation": "45620acc-77bc-44ec-b56d-2d7ed88d5472",
+        "warnings": [],
+        "committed": {
+          "saveId": "budget-forecast",
+          "epoch": "[\"new-game\",\"budget-forecast\"]",
+          "revision": 16,
+          "rootSignature": "afd1e0e06114119c71caa71ed76b6b44fcbd3656c8236a4b081c1a408b4ac726",
+          "receiptIds": [
+            "[\"annual-cpu-trade\",2026,88,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,97,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,101,\"daily\"]",
+            "[\"annual-press\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",2026,143]"
+          ]
+        }
+      },
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 970403840,
+        "heapTotal": 294289408,
+        "heapUsed": 266471536,
+        "external": 10796239,
+        "arrayBuffers": 519533
+      },
+      "afterMemory": {
+        "rss": 1270181888,
+        "heapTotal": 886558720,
+        "heapUsed": 791302440,
+        "external": 10730759,
+        "arrayBuffers": 519525
+      },
+      "retainedHeapBytes": 388824784,
+      "maxRSSKiB": 1330680,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "owned",
+      "op": "commit",
+      "past": 5,
+      "pair": 1,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 30422860,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 405716,
+        "operationMs": 23193.376839
+      },
+      "workerInputJsonBytes": null,
+      "workerOutputJsonBytes": null,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "27a8810a85f48a3a20732fa1a74816b3511830b8059f387dff8377fbe09cbe53",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": {
+        "ok": true,
+        "generation": "ed857bc5-119a-4a49-85e5-384475cedfc2",
+        "warnings": [],
+        "committed": {
+          "saveId": "budget-forecast",
+          "epoch": "[\"new-game\",\"budget-forecast\"]",
+          "revision": 16,
+          "rootSignature": "fbc213faeaaac9f32a096811b5cf743244c1dbbb4033d271b829f14680517273",
+          "receiptIds": [
+            "[\"annual-cpu-trade\",2026,88,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,97,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,101,\"daily\"]",
+            "[\"annual-press\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",2026,143]"
+          ]
+        }
+      },
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 2,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 937963520,
+        "heapTotal": 478846976,
+        "heapUsed": 331793840,
+        "external": 10730695,
+        "arrayBuffers": 343651
+      },
+      "afterMemory": {
+        "rss": 1124450304,
+        "heapTotal": 764407808,
+        "heapUsed": 635898424,
+        "external": 10730759,
+        "arrayBuffers": 519525
+      },
+      "retainedHeapBytes": 394602904,
+      "maxRSSKiB": 1167000,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "flat",
+      "op": "commit",
+      "past": 5,
+      "pair": 2,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 47487435,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 17470291,
+        "operationMs": 22892.211528999997
+      },
+      "workerInputJsonBytes": null,
+      "workerOutputJsonBytes": null,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "27a8810a85f48a3a20732fa1a74816b3511830b8059f387dff8377fbe09cbe53",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": {
+        "ok": true,
+        "generation": "edf098ab-9ce3-408e-9385-8e8667ae4546",
+        "warnings": [],
+        "committed": {
+          "saveId": "budget-forecast",
+          "epoch": "[\"new-game\",\"budget-forecast\"]",
+          "revision": 16,
+          "rootSignature": "20c17b8854d26c120ca7914410d32226ff12baf342b3db194fbdd0ca7852b142",
+          "receiptIds": [
+            "[\"annual-cpu-trade\",2026,88,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,97,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,101,\"daily\"]",
+            "[\"annual-press\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",2026,143]"
+          ]
+        }
+      },
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 0,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 908718080,
+        "heapTotal": 289308672,
+        "heapUsed": 266446480,
+        "external": 10796239,
+        "arrayBuffers": 519533
+      },
+      "afterMemory": {
+        "rss": 1226010624,
+        "heapTotal": 882888704,
+        "heapUsed": 794475656,
+        "external": 10730759,
+        "arrayBuffers": 519525
+      },
+      "retainedHeapBytes": 388836672,
+      "maxRSSKiB": 1287544,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    },
+    {
+      "base": "627bad3a305af846f25ea3c873e4abc963b1d0e4",
+      "mode": "owned",
+      "op": "commit",
+      "past": 5,
+      "pair": 2,
+      "counts": false,
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "probeSha256": "d88cab4b3121d2d952508fcd9b719c0b75969148c76e025f3d2e9768f9517a65",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "fixture": "Recovered first-year final-game fixture + repeated existing helper archives; not played multiyear state",
+      "quantities": {
+        "sourceBytes": 33313071,
+        "past": 5,
+        "fullWorldBytes": 47487435,
+        "runtimeWorldBytes": 30422860,
+        "fullArchiveBytes": 17470291,
+        "runtimeArchiveBytes": 405716,
+        "operationMs": 19407.089810999998
+      },
+      "workerInputJsonBytes": null,
+      "workerOutputJsonBytes": null,
+      "fullBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "27a8810a85f48a3a20732fa1a74816b3511830b8059f387dff8377fbe09cbe53",
+      "fingerprintComponents": 576,
+      "archiveBefore": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "committed": {
+        "ok": true,
+        "generation": "42b0ba36-b579-49e3-9159-97e819d44833",
+        "warnings": [],
+        "committed": {
+          "saveId": "budget-forecast",
+          "epoch": "[\"new-game\",\"budget-forecast\"]",
+          "revision": 16,
+          "rootSignature": "6b397969ad79621a3f94b0e4d7ae6a1e216cf73ea49823d897accc47db750262",
+          "receiptIds": [
+            "[\"annual-cpu-trade\",2026,88,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,97,\"daily\"]",
+            "[\"annual-cpu-trade\",2026,101,\"daily\"]",
+            "[\"annual-press\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",2026,143]"
+          ]
+        }
+      },
+      "metrics": {
+        "clones": {
+          "count": 0,
+          "totalJsonBytes": 0,
+          "largeJsonBytes": []
+        },
+        "cas": [],
+        "ownerReads": 2,
+        "ownerReadBytes": 0,
+        "rowGets": {},
+        "rowValidations": {},
+        "overlay": [
+          "41bfc4bc8695c2cadf236506cc1ffa6a8390d4d806152b4484c047e61e95a2ee"
+        ]
+      },
+      "beforeMemory": {
+        "rss": 920129536,
+        "heapTotal": 479895552,
+        "heapUsed": 331807360,
+        "external": 10730695,
+        "arrayBuffers": 343651
+      },
+      "afterMemory": {
+        "rss": 1224015872,
+        "heapTotal": 788606976,
+        "heapUsed": 657323144,
+        "external": 95927423,
+        "arrayBuffers": 43278684
+      },
+      "retainedHeapBytes": 394466424,
+      "maxRSSKiB": 1253340,
+      "safetyChecks": [],
+      "limitations": "SSR experiment overlay, real engine/Worker handler/commit+old-format save/load, fake-IDB and message shim; native Worker latency, browser peak and actual multiyear rates unmeasured"
+    }
+  ],
+  "sourceSha256": {
+    "src/engine/saveload.js": "97afdb415b06fc42548151a160cc6e8f65704efb0e79cf2509cb3c71f8f18e49",
+    "src/engine/saveGenerations.js": "b6e6bb32392e678febf2f3422496465addc738dd4ed5e5aedc3d11293d18b3cc",
+    "src/engine/annualGameProgress.js": "f456a58437bea553aa95a6b8ba61dd240e89e7b1dd4aa01a4746cb56ae9aa915",
+    "src/workers/seasonBatchWorker.js": "0fb78b3c276f47c99c6b493f10b30216ba405d7fac74b08c60a030b3afb49f4d",
+    "src/workers/seasonProgressProtocol.js": "adf2803513c8cdc6d606ccea173f2adb3550ad86e193668ea71ed7c9127b44eb",
+    "scripts/annual-played/worldComparison.js": "56d94c57bd7e7c3c206f956ab5c06933cacf1e898449f5f4865f0ded2d1bc153",
+    "package-lock.json": "b702afccb513f78441a29d29e12204b0a3d9a66cc9f88a623a1e1cc0d6cd6854"
+  },
+  "rawLocation": "/workspace/owned-past-evidence",
+  "retention": "Cloud disk lifetime only",
+  "rawManifest": [
+    {
+      "name": "counts-flat-commit-5-0.json",
+      "bytes": 3229,
+      "sha256": "c25e2f7e4fcfe4a1dbaa109e70981617baae8532c59c19e42e0bb783b92f792a"
+    },
+    {
+      "name": "counts-flat-worker-5-0.json",
+      "bytes": 2125,
+      "sha256": "78dafaa6985be2445ce19db38f023c9ad9308a7dc43dd9e9672d657183ed984e"
+    },
+    {
+      "name": "counts-owned-commit-5-0.json",
+      "bytes": 3253,
+      "sha256": "691f628e9350ee1d7aec5aacb27e718fd32ae1ac86b04edb5c601cf44bd50846"
+    },
+    {
+      "name": "counts-owned-worker-5-0.json",
+      "bytes": 2124,
+      "sha256": "356bd193e6721a82afc361c283052e7226c7bc0966722d737b407dc298b7c1c8"
+    },
+    {
+      "name": "excluded-pre-epoch-flat-worker-0-0.json",
+      "bytes": 2011,
+      "sha256": "c290b4d880ea4fb6db222b73f3d31005dfd019afa4243d5d3ba6895e67295380"
+    },
+    {
+      "name": "excluded-pre-epoch-measure.log",
+      "bytes": 495,
+      "sha256": "f07dc02b19a8914b078d5dc33ae4bc7cbba011d24d95865998985839fb3405e2"
+    },
+    {
+      "name": "flat-commit-0-0.json",
+      "bytes": 2613,
+      "sha256": "5e46cc6df675c19f2dfc16592a55893a5d21afb884cd5619adb2ee7f732d3d3b"
+    },
+    {
+      "name": "flat-commit-5-0.json",
+      "bytes": 2626,
+      "sha256": "355e5b5602c6760209c8745fc9206d9e85478ba2e7e05a3cc4dfbcf7646dea45"
+    },
+    {
+      "name": "flat-commit-5-1.json",
+      "bytes": 2632,
+      "sha256": "672ca7cb9d26447a4ab785abd1c26fba497149d26f3bf397be605b9b78a7c3bf"
+    },
+    {
+      "name": "flat-commit-5-2.json",
+      "bytes": 2632,
+      "sha256": "66f349e0ffe5c5e8a1ee56df3c41a54e5429adc7123ef9ae6eab9f7a34664150"
+    },
+    {
+      "name": "flat-worker-0-0.json",
+      "bytes": 2011,
+      "sha256": "1a9800d4e35ff7db402a947315ee5c2bbab3c1bddb52c27bf3ac4bf7e88f189b"
+    },
+    {
+      "name": "flat-worker-5-0.json",
+      "bytes": 2026,
+      "sha256": "49399facbeee53be59a8181e83682fda4c50645ac4383d3fd5e4ed47716ff391"
+    },
+    {
+      "name": "flat-worker-5-1.json",
+      "bytes": 2025,
+      "sha256": "529819b754246e97d6e36ec8468457217a4d19b8bc65c61a587ca04bfebe3a7d"
+    },
+    {
+      "name": "flat-worker-5-2.json",
+      "bytes": 2026,
+      "sha256": "57ab46333757d4d19ec1e62b3c4240ee0f49e5b5b8725b802d4e081afe79acfb"
+    },
+    {
+      "name": "measure.log",
+      "bytes": 7248,
+      "sha256": "858aeecb0cbc80645234ba53adb6046cddae028d581c2019ff57d0d3dd631dbf"
+    },
+    {
+      "name": "owned-commit-0-0.json",
+      "bytes": 2613,
+      "sha256": "6d8abbcc85aebfeee1797bd6815a0fd0e1c1d36a63753aee63c5102cfbb52cb6"
+    },
+    {
+      "name": "owned-commit-5-0.json",
+      "bytes": 2625,
+      "sha256": "c0fbd437b864b7f8b6d83af33120eee3c7b7a974b94e9698be581b663b195cc4"
+    },
+    {
+      "name": "owned-commit-5-1.json",
+      "bytes": 2625,
+      "sha256": "70a7f1657deecf93232e73be110f7e69ff971708366d04c7fd8f0e675eeea8b2"
+    },
+    {
+      "name": "owned-commit-5-2.json",
+      "bytes": 2633,
+      "sha256": "3a815400cf96737ae0810403706e75ee28dcd5715e286f1b91ed06a3c6fbd66c"
+    },
+    {
+      "name": "owned-worker-0-0.json",
+      "bytes": 2012,
+      "sha256": "14700d5baf8485e039466a08d04b742b2bc13b11d83c7c99e9dbab051ae73f42"
+    },
+    {
+      "name": "owned-worker-5-0.json",
+      "bytes": 2025,
+      "sha256": "cc44846cc20e21682819afee37df9aee37e5e54060aae24e6ffd5d591153f250"
+    },
+    {
+      "name": "owned-worker-5-1.json",
+      "bytes": 2025,
+      "sha256": "eac529156dd12764cfd614e4ff04ef39d9c5701ab0182d9b07e2305883adb00c"
+    },
+    {
+      "name": "owned-worker-5-2.json",
+      "bytes": 2019,
+      "sha256": "801187984c626bc2bcbb3c1b4d3f5391c19e5df66179f2f352cc2aa3e4083deb"
+    },
+    {
+      "name": "safety-owned-commit-1-0.json",
+      "bytes": 3432,
+      "sha256": "51f30087ccc7be96d327006f25dc39b3e67f0711ad5e5625769bff0389d704e7"
+    },
+    {
+      "name": "safety-owned-commit.json",
+      "bytes": 3182,
+      "sha256": "ca413d0058446a8b23ce216abd071aa34ae0b8df29c3a102166b3296a2ac2750"
+    },
+    {
+      "name": "safety-owned-commit.log",
+      "bytes": 1633,
+      "sha256": "1437fa710d04b10a99874935d1728d5b53826939fb7f8e1d25ddd44e9bf424e0"
+    },
+    {
+      "name": "safety-owned-worker-1-0.json",
+      "bytes": 2779,
+      "sha256": "d33d2a48ef48ec68db24a37a9e19e50d696a37061016b656c33e7e41ef7ba2c9"
+    },
+    {
+      "name": "smoke-owned.json",
+      "bytes": 85360,
+      "sha256": "aeb53b4786601d80b44d80b80b5f8b239cf368e1bbc7ee0917065bfa9c286236"
+    },
+    {
+      "name": "smoke-worker-owned.json",
+      "bytes": 59472,
+      "sha256": "b00ee008b40f9d5ad6cc038bc14bf7ba09708805b56ee7b60dcb6143b3445694"
+    },
+    {
+      "name": "summary-check.log",
+      "bytes": 2388,
+      "sha256": "b17908c108568d82643e0d433602359b9a499d488e6e2381247b88eae4d7c4a3"
+    }
+  ],
+  "unmeasured": [
+    "native Worker transfer bytes/latency/realm isolation",
+    "browser normal peak heap",
+    "owner construction/initial hydration time",
+    "live multitab storage epoch integration",
+    "in-flight corruption injection during owned commit",
+    "projection-check call count"
+  ]
+}
