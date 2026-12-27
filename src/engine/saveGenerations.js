@@ -11,6 +11,7 @@ export const GENERATION_VERSION = 6;
 const scopesFor = version => version === LEGACY_GENERATION_VERSION ? CHUNK_SCOPES.slice(0,4) : CHUNK_SCOPES;
 const STORE = BASEBALL_MANAGER_DB_STORES.chunks;
 const PREFIX = 'generation:';
+const cleanupStarts = [...CHUNK_SCOPES, PREFIX, ROOT_BODY_PREFIX].sort();
 
 // A checksum detects truncated/accidentally modified rows; this is not a security signature.
 function signature(data) {
@@ -169,9 +170,16 @@ export async function collectUnusedChunks(roots, options) {
     const req = store.openKeyCursor(); let deleted = 0;
     req.onsuccess = () => {
       const cursor = req.result; if (!cursor) return;
-      if (typeof cursor.key === 'string' && (cursor.key.startsWith(PREFIX) || cursor.key.startsWith(ROOT_BODY_PREFIX) || CHUNK_SCOPES.includes(cursor.key))
-          && !protectedKeys.has(cursor.key)) { store.delete(cursor.key); deleted++; }
-      cursor.continue();
+      if (typeof cursor.key === 'string' && (cursor.key.startsWith(PREFIX) || cursor.key.startsWith(ROOT_BODY_PREFIX) || CHUNK_SCOPES.includes(cursor.key))) {
+        if (!protectedKeys.has(cursor.key)) { store.delete(cursor.key); deleted++; }
+        cursor.continue();
+      } else {
+        // Archive versions have their own pin-aware collector and cadence.
+        // Seek past unrelated namespaces instead of visiting every retained run
+        // on each save. IndexedDB's key ordering also handles non-string keys.
+        const next = cleanupStarts.find(key => indexedDB.cmp(key, cursor.key) > 0);
+        if (next !== undefined) cursor.continue(next);
+      }
     };
     tx.oncomplete = () => { db.close(); resolve(deleted); };
     tx.onabort = tx.onerror = () => { db.close(); reject(tx.error || new Error('cleanup_failed')); };

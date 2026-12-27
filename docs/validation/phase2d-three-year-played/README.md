@@ -1,5 +1,7 @@
 # Phase 2-D — 同一セーブの実3年連続運営
 
+**2026-12-27 再統合:** main `0699ee4` と#587の最新記録を取り込み、[変更影響・局所再検証・既存3年結果の継承判定](./reintegration.md)を追加した。以下の既存3年結果・欠測/保持制約は履歴として維持する。統合後HEADの必須CI・性能例外・最終マージ判断は#586本文を参照する。
+
 開始mainは `30345e27204f532b302609e790faf4be094243ff`（PR #585のmerge commit）、開始時の未マージPRは0件。ブランチは `test/phase2d-three-year-played`。AGENTS/ROADMAPと既存1-F/2-Bの関連箇所だけを確認した。一般annual公開OFF、schemaVersion1/DB5、既存セーブ互換、Hook/Worker/共通取引/CAS/保存後採用を維持する。
 
 ## 範囲・再現

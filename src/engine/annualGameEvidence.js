@@ -12,9 +12,15 @@ export function annualGameStatsProof(world) {
 export function annualGameEvidenceProof(value) {
   const json=JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)
     ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
-  const words=[2166136261,3335557771,1234567891,2246822519];
-  for(let i=0;i<json.length;i++)for(let j=0;j<words.length;j++)words[j]=Math.imul(words[j]^json.charCodeAt(i),16777619+j*2)>>>0;
-  return words.map(n=>n.toString(16).padStart(8,'0')).join('');
+  let a=2166136261,b=3335557771,c=1234567891,d=2246822519;
+  for(let i=0;i<json.length;i++) {
+    const code=json.charCodeAt(i);
+    a=Math.imul(a^code,16777619);
+    b=Math.imul(b^code,16777621);
+    c=Math.imul(c^code,16777623);
+    d=Math.imul(d^code,16777625);
+  }
+  return [a,b,c,d].map(n=>(n>>>0).toString(16).padStart(8,'0')).join('');
 }
 
 export function annualUnplayedProof(world,start,end) {
