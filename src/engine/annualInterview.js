@@ -24,6 +24,17 @@ export function reduceAnnualInterview(world,request){
  }catch(error){return {ok:false,world,replayed:false,error:error.message};}
 }
 
+// A due annual question is determined by the committed game cursor; do not
+// persist a new, unanswered UI hint just to show it. Preserve old saved events.
+export function annualPressEventForWorld(world) {
+  if (world.pressEvent != null) return world.pressEvent;
+  const day = world.gameDay, last = world.lastPressDay ?? 0;
+  if (world.contractEconomy?.mode !== 'annual' || world.contractEconomy.clock?.phase !== 'season'
+    || world.myId == null || !Number.isSafeInteger(day) || day <= 1 || day > SEASON_GAMES
+    || !Number.isSafeInteger(last) || last < 0 || day - last < PRESS_CONFERENCE_INTERVAL) return null;
+  return pickQuestion(day);
+}
+
 export const annualPressRequest=(world,choiceIndex)=>({saveId:world.saveId,epoch:world.contractEconomy?.epoch,
   baseRevision:world.contractEconomy?.revision,season:world.year,teamId:world.myId,day:world.gameDay,
   lastPressDay:world.lastPressDay??0,questionId:(world.pressEvent??pickQuestion(world.gameDay)).id,choiceIndex});

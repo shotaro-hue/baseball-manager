@@ -21,15 +21,16 @@ afterEach(async () => {
   vi.restoreAllMocks(); vi.unstubAllGlobals();
 });
 const realWorld = () => ({ ...initialWorld(20261129), myId: 1 });
-async function setup(world = realWorld()) {
+async function setup(world = realWorld(), {screen='hub',cold=false} = {}) {
   expect((await saveGame(world, { skipCompression: true })).ok).toBe(true);
   function Harness() {
     gs = useGameState();
     return null;
   }
   await act(async () => { view = create(React.createElement(Harness)); });
-  act(() => expect(gs.hydrateSavedWorld(world, { progressToken: gs.getProgressToken(), sessionToken: gs.getProgressSessionToken() })).toBe(true));
-  act(() => gs.setScreen('hub'));
+  const hydrated=cold?await loadGame():world;
+  act(() => expect(gs.hydrateSavedWorld(hydrated, { progressToken: gs.getProgressToken(), sessionToken: gs.getProgressSessionToken() })).toBe(true));
+  if(screen!=='title')act(() => gs.setScreen(screen));
 }
 async function run(operation) {
   let result, done = false, task;
@@ -170,4 +171,53 @@ it('recovers a published monthly press answer without applying its effects twice
  localStorage.getItem=key=>{if(key===primary&&gs.contractEconomy?.revision===1&&!interrupted){interrupted=true;throw Error('ack');}return read(key);};
  expect(await run(()=>gs.handlePressAnswer(2))).toBe(false);expect(gs.isEconomyRecoveryPending).toBe(true);localStorage.getItem=read;const root=storage.get(primary);
  expect(await run(()=>gs.recoverEconomyCommand())).toMatchObject({ok:true});expect(storage.get(primary)).toBe(root);expect(gs.pressEvent).toBe(null);expect(gs.myTeam.popularity).toBe(52);expect((await loadGame()).lastPressDay).toBe(27);
+},60000);
+
+it('shows an annual due question on clean hydration without dirtying or publishing, then saves its answer once',async()=>{
+ const {economyFixture}=await import('../engine/__tests__/fixtures/economyWorld');const {pickQuestion}=await import('../engine/pressConference');
+ const w=economyFixture();w.gameDay=27;w.schedule[27]=w.schedule[1];w.lastPressDay=0;w.pressEvent=null;
+ await setup(w,{cold:true});
+ for(let i=0;i<50&&!gs.pressEvent;i++)await act(async()=>{await new Promise(r=>setTimeout(r,10));});
+ expect(gs.pressEvent).toEqual(pickQuestion(27));
+ expect(gs.getMatchHistorySnapshot().pressEvent).toBeNull();
+ expect(gs.saveDirty).toBe(false);
+ const root=storage.get(primary),write=localStorage.setItem;let writes=0;
+ localStorage.setItem=(k,v)=>{if(k===primary)writes++;write(k,v);};
+ const callback=gs.handlePressAnswer;
+ expect(await run(()=>callback(2))).toBe(true);
+ expect(writes).toBe(1);expect(storage.get(primary)).not.toBe(root);
+ const cold=await loadGame();expect(cold.pressEvent).toBeNull();expect(cold.lastPressDay).toBe(27);expect(cold.teams[0].popularity).toBe(52);
+ expect(gs.pressEvent).toBeNull();expect(await run(()=>callback(2))).toBe(false);expect(writes).toBe(1);
+},60000);
+
+it('keeps unrelated dirty data in a separate base save and recovers a derived answer without replay',async()=>{
+ const {economyFixture}=await import('../engine/__tests__/fixtures/economyWorld');
+ const w=economyFixture();w.gameDay=27;w.schedule[27]=w.schedule[1];w.lastPressDay=0;w.pressEvent=null;
+ await setup(w,{screen:'title'});expect(gs.pressEvent).toBeTruthy();
+ const news={id:'unsaved-news',type:'game',headline:'保持するニュース'};
+ act(()=>gs.setNews([news]));expect(gs.saveDirty).toBe(true);expect(gs.news).toContainEqual(news);
+ const answerRevision=gs.contractEconomy.revision+1;
+ const write=localStorage.setItem,read=localStorage.getItem;let writes=0,interrupted=false;
+ localStorage.setItem=(k,v)=>{if(k===primary)writes++;write(k,v);};
+ localStorage.getItem=k=>{if(k===primary&&gs.contractEconomy?.revision===answerRevision&&!interrupted){interrupted=true;throw Error('ack');}return read(k);};
+ const callback=gs.handlePressAnswer;
+ expect(await run(()=>callback(2))).toBe(false);expect(interrupted).toBe(true);
+ expect(gs.isEconomyRecoveryPending).toBe(true);expect(writes).toBe(2);
+ localStorage.getItem=read;const published=storage.get(primary);
+ expect(await run(()=>gs.recoverEconomyCommand())).toMatchObject({ok:true});
+ expect(storage.get(primary)).toBe(published);expect(writes).toBe(2);
+ const cold=await loadGame();expect(cold.news).toContainEqual(news);expect(cold.lastPressDay).toBe(27);
+ expect(cold.teams[0].popularity).toBe(52);expect(gs.pressEvent).toBeNull();
+},60000);
+
+it('honors an exact old stored question and rejects a stale or altered display choice',async()=>{
+ const {economyFixture}=await import('../engine/__tests__/fixtures/economyWorld');
+ const w=economyFixture();w.gameDay=27;w.schedule[27]=w.schedule[1];w.lastPressDay=0;
+ w.pressEvent={id:'old-question',question:'保存済みの質問',choices:[{label:'旧回答',text:'旧回答',popMod:3,moraleMod:1}]};
+ await setup(w,{screen:'title'});expect(gs.pressEvent).toEqual(w.pressEvent);
+ const old=gs.handlePressAnswer;act(()=>gs.setPressEvent({...w.pressEvent, choices:[{...w.pressEvent.choices[0],popMod:5}]}));
+ const root=storage.get(primary);expect(await run(()=>old(0))).toBe(false);expect(storage.get(primary)).toBe(root);
+ act(()=>gs.setPressEvent(w.pressEvent));
+ expect(await run(()=>gs.handlePressAnswer(0))).toBe(true);
+ const cold=await loadGame();expect(cold.teams[0].popularity).toBe(53);expect(cold.lastPressDay).toBe(27);
 },60000);
