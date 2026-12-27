@@ -1,0 +1,204 @@
+{
+  "base": "b138c30ff10fc34f00af64cf8b7dc87c6438d90c",
+  "nodeVersion": "v24.24.0",
+  "nodeEnv": "development (React act)",
+  "fixtureSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+  "probeSha256": "d1cb4d1fb7c8c6c107daf56ac2f9873ac3f14d710929a2fee86d77f57e3b6b7c",
+  "sourceSha256": {
+    "src/hooks/useGameState.js": "657a0f45fd56bdda4824a0a91d5cfa5145a2f15ed99528c2748d22554468a3b3",
+    "src/engine/annualInterview.js": "23abeda35c447aa2a2940e6e265fe86fe73670497367a95bcebcdf964977d4a9"
+  },
+  "sampleOrder": [
+    "hub-baseline-0.json",
+    "hub-trial-0.json",
+    "hub-trial-1.json",
+    "hub-baseline-1.json"
+  ],
+  "rawSha256": {
+    "hub-baseline-0.json": "dfa7ee8b275b8a3e72cb0f624e598fe45e90105bf7cebebf6c99d32dce1c328c",
+    "hub-trial-0.json": "aaa2e4b6334d2ecda0690f702c710fa8a22482741e543798f8f12fb1885c93fe",
+    "hub-trial-1.json": "bbe4b7020b2e3b84bd53a652f3acc0abed001d6297917d14ad58a4437b935061",
+    "hub-baseline-1.json": "1e5e0a4703637c552a0be0e4c9e08848683c3029f51895a8ac65feac1515693d"
+  },
+  "aggregates": {
+    "baseline": {
+      "readyMs": {
+        "median": 12691.6305685,
+        "min": 10991.540692,
+        "max": 14391.720445
+      },
+      "answerMs": {
+        "median": 12017.6018725,
+        "min": 11760.682312,
+        "max": 12274.521432999998
+      },
+      "totalMs": {
+        "median": 24709.232441,
+        "min": 22752.223004,
+        "max": 26666.241878
+      },
+      "writes": {
+        "median": 3.0,
+        "min": 3,
+        "max": 3
+      },
+      "preAnswerWrites": {
+        "median": 2.0,
+        "min": 2,
+        "max": 2
+      },
+      "hydrateToQuestionMs": {
+        "median": 2616.636197500001,
+        "min": 2146.6429180000014,
+        "max": 3086.6294770000004
+      },
+      "maxRSSKiB": {
+        "median": 1105118.0,
+        "min": 1099064,
+        "max": 1111172
+      }
+    },
+    "trial": {
+      "readyMs": {
+        "median": 1019.8859639999991,
+        "min": 1008.089351999999,
+        "max": 1031.6825759999992
+      },
+      "answerMs": {
+        "median": 13115.8378725,
+        "min": 12383.917883,
+        "max": 13847.757862
+      },
+      "totalMs": {
+        "median": 14135.7238365,
+        "min": 13415.600459,
+        "max": 14855.847214
+      },
+      "writes": {
+        "median": 1.0,
+        "min": 1,
+        "max": 1
+      },
+      "preAnswerWrites": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "hydrateToQuestionMs": {
+        "median": 1019.8526620000002,
+        "min": 1008.0692579999995,
+        "max": 1031.636066000001
+      },
+      "maxRSSKiB": {
+        "median": 1043126.0,
+        "min": 1025748,
+        "max": 1060504
+      }
+    }
+  },
+  "samples": [
+    {
+      "mode": "baseline",
+      "kind": "derived",
+      "route": "hub",
+      "fixtureSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "startFingerprint": "300803f59f8978127d8431162aff56d915849c010add4dfee4be0b05ddd59110",
+      "dirty": true,
+      "persistedPending": true,
+      "writes": 3,
+      "preAnswerWrites": 2,
+      "answerMs": 11760.682312,
+      "readyMs": 10991.540692,
+      "hydrateToQuestionMs": 2146.6429180000014,
+      "totalMs": 22752.223004,
+      "resultHash": "959bd73d6b98349c22ea72186150f3d96843ccdd583bc9bdc3e83f51a5f9a560",
+      "saveRevision": 16,
+      "economyRevision": 16,
+      "maxRSSKiB": 1111172,
+      "componentCount": 575
+    },
+    {
+      "mode": "trial",
+      "kind": "derived",
+      "route": "hub",
+      "fixtureSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "startFingerprint": "300803f59f8978127d8431162aff56d915849c010add4dfee4be0b05ddd59110",
+      "dirty": false,
+      "persistedPending": false,
+      "writes": 1,
+      "preAnswerWrites": 0,
+      "answerMs": 12383.917883,
+      "readyMs": 1031.6825759999992,
+      "hydrateToQuestionMs": 1031.636066000001,
+      "totalMs": 13415.600459,
+      "resultHash": "183675d1e89a36b215fdb3ccb1a187dcce7faf68a6fe751d560e1bb74d081622",
+      "saveRevision": 15,
+      "economyRevision": 16,
+      "maxRSSKiB": 1025748,
+      "componentCount": 575
+    },
+    {
+      "mode": "trial",
+      "kind": "derived",
+      "route": "hub",
+      "fixtureSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "startFingerprint": "300803f59f8978127d8431162aff56d915849c010add4dfee4be0b05ddd59110",
+      "dirty": false,
+      "persistedPending": false,
+      "writes": 1,
+      "preAnswerWrites": 0,
+      "answerMs": 13847.757862,
+      "readyMs": 1008.089351999999,
+      "hydrateToQuestionMs": 1008.0692579999995,
+      "totalMs": 14855.847214,
+      "resultHash": "183675d1e89a36b215fdb3ccb1a187dcce7faf68a6fe751d560e1bb74d081622",
+      "saveRevision": 15,
+      "economyRevision": 16,
+      "maxRSSKiB": 1060504,
+      "componentCount": 575
+    },
+    {
+      "mode": "baseline",
+      "kind": "derived",
+      "route": "hub",
+      "fixtureSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "startFingerprint": "300803f59f8978127d8431162aff56d915849c010add4dfee4be0b05ddd59110",
+      "dirty": true,
+      "persistedPending": true,
+      "writes": 3,
+      "preAnswerWrites": 2,
+      "answerMs": 12274.521432999998,
+      "readyMs": 14391.720445,
+      "hydrateToQuestionMs": 3086.6294770000004,
+      "totalMs": 26666.241878,
+      "resultHash": "959bd73d6b98349c22ea72186150f3d96843ccdd583bc9bdc3e83f51a5f9a560",
+      "saveRevision": 16,
+      "economyRevision": 16,
+      "maxRSSKiB": 1099064,
+      "componentCount": 575
+    }
+  ],
+  "componentComparison": {
+    "sharedCount": 574,
+    "sharedDigestSha256": "94bc60a7b1ff5330dd2bc77f1e9004ab38b5676c6237cbed70014e282a51f3b6",
+    "differentComponents": {
+      "world.saveRevision": [
+        "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+        "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb",
+        "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb",
+        "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9"
+      ]
+    }
+  },
+  "excluded": {
+    "file": "excluded-first-baseline-0.log",
+    "sha256": "62cc5b08feae7216898c08066e75ceb1ec38b9194e1a23d3d919ccc9b1a22635",
+    "reason": "diagnostic asserted exactly one pre-answer write but observed two; no complete time sample, preserved separately"
+  },
+  "tests": {
+    "files": 6,
+    "passed": 50,
+    "logSha256": "b049329bd5f7052488e35db2be2b93fb2cd72b27b6f6b94b18c480fe4febc32b",
+    "log": "final-tests.log"
+  }
+}

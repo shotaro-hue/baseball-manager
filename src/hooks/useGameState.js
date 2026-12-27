@@ -1,4 +1,4 @@
-import { annualInterviewRequest, reduceAnnualInterview, annualPressRequest, reduceAnnualPress } from '../engine/annualInterview';
+import { annualInterviewRequest, reduceAnnualInterview, annualPressRequest, reduceAnnualPress, annualPressEventForWorld } from '../engine/annualInterview';
 import { staffRequest, reduceStaffRequest, staffView } from '../engine/annualStaff';
 import { stadiumInvestmentRequest, reduceStadiumInvestment } from '../engine/annualClubCosts';
 import { reduceSpringTransitionRequestAsync, reduceStartAnnualSeasonRequest } from '../engine/annualSpring';
@@ -914,11 +914,17 @@ export function useGameState() {
     return result;
   }, [economyCommitBindings, finalizeEconomyCommit, refreshSaveQueueState, setScreen]);
 
-  // gameDay が進んだとき、記者会見インターバルを超えていれば会見イベントをセット
+  // The annual question is a display-only projection of the adopted world.
+  // Keep the actual persisted field unchanged (including old pending events).
+  // Do not hide it during saving: the existing modal owns wait/recovery UI.
+  const visiblePressEvent = useMemo(() => {
+    if (contractEconomy?.mode !== 'annual' || pressEvent != null) return pressEvent;
+    const due = annualPressEventForWorld({ contractEconomy, myId, gameDay, lastPressDay });
+    return due == null ? null : structuredClone(due);
+  }, [contractEconomy?.mode, contractEconomy?.clock?.phase, myId, gameDay, lastPressDay, pressEvent]);
+  // Legacy alone persists the generated pending event.
   useEffect(()=>{
-    // An offseason save retains the final regular-season cursor. It must not
-    // start a new in-season interview (and dirty/save the base) on hydration.
-    if(contractEconomy?.mode === 'annual' && (contractEconomy.clock.phase !== 'season' || saveQueueState.isSaving)) return;
+    if(contractEconomy?.mode === 'annual') return;
     if(!isTeamIdSet(myId) || gameDay <= 1 || gameDay > 143) return;
     if(pressEvent) return; // 既にイベント表示中
     let current = true;
@@ -1555,7 +1561,15 @@ export function useGameState() {
   const handlePressAnswer = useCallback((choiceIdx) => {
     if(pressSession!==getProgressSessionToken())return false;
     const current={...rosterCommandRef.current,...getMatchHistorySnapshot()};
-    if(current.contractEconomy?.mode==='annual')return commitEconomyOperation(annualPressRequest(current,choiceIdx),reduceAnnualPress,pressSession,{flushPendingBase:true}).then(r=>r.ok);
+    if(current.contractEconomy?.mode==='annual'){
+      const base=economySnapshotRef.current?.world;
+      if(!base || !visiblePressEvent || base.year!==year || base.myId!==myId || base.gameDay!==gameDay || (base.lastPressDay??0)!==lastPressDay
+        || !Number.isSafeInteger(choiceIdx) || choiceIdx<0) return false;
+      const actual=annualPressEventForWorld(base);
+      if(!actual || actual.id!==visiblePressEvent.id || actual.question!==visiblePressEvent.question
+        || !actual.choices?.[choiceIdx] || JSON.stringify(actual.choices[choiceIdx])!==JSON.stringify(visiblePressEvent.choices?.[choiceIdx])) return false;
+      return commitEconomyOperation(annualPressRequest(base,choiceIdx),reduceAnnualPress,pressSession,{flushPendingBase:true}).then(r=>r.ok);
+    }
     if (economyCommitRef.current) return false;
     if (!pressEvent) return;
     const choice = pressEvent.choices[choiceIdx];
@@ -1571,7 +1585,7 @@ export function useGameState() {
     }).catch((error) => {
       console.error('Failed to resolve press conference choice:', error);
     });
-  }, [pressEvent, upd, myId, notify, gameDay,pressSession,getProgressSessionToken,getMatchHistorySnapshot,commitEconomyOperation]);
+  }, [pressEvent, visiblePressEvent, lastPressDay, upd, myId, notify, year, gameDay,pressSession,getProgressSessionToken,getMatchHistorySnapshot,commitEconomyOperation]);
 
   const clubCostSession = getProgressSessionToken();
   const handleStadiumUpgrade = useCallback(()=>{
@@ -1632,7 +1646,7 @@ export function useGameState() {
     gameResultsMap, setGameResultsMap,
     scheduleArchive, setScheduleArchive,
     cpuTradeOffers, setCpuTradeOffers,
-    pressEvent, setPressEvent,
+    pressEvent: visiblePressEvent, setPressEvent,
     lastPressDay, setLastPressDay,
     allStarDone, setAllStarDone,
     allStarResult, setAllStarResult,

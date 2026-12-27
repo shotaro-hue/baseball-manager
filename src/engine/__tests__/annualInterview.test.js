@@ -30,3 +30,15 @@ it('saves the monthly answer and effects together, with replay and no skipped ne
  expect(reduceAnnualPress({...result.world,pressEvent:pickQuestion(27)},annualPressRequest(result.world,2))).toMatchObject({ok:false});
  for(const patch of [{choiceIndex:99},{teamId:1},{lastPressDay:15},{day:28},{baseRevision:1}])expect(reduceAnnualPress(w,{...r,...patch})).toMatchObject({ok:false,world:w});
 });
+
+it('derives a due annual question from the cursor without persisting or changing the answer',async()=>{
+ const {annualPressEventForWorld}=await import('../annualInterview');
+ const saved=pressWorld(),due={...saved,pressEvent:null};
+ expect(annualPressEventForWorld(due)).toEqual(saved.pressEvent);expect(due.pressEvent).toBeNull();
+ expect(annualPressRequest(due,2)).toEqual(annualPressRequest(saved,2));
+ expect(reduceAnnualPress(due,annualPressRequest(due,2))).toEqual(reduceAnnualPress(saved,annualPressRequest(saved,2)));
+ for(const w of [{...due,gameDay:1},{...due,gameDay:144},{...due,lastPressDay:27},{...due,myId:null},
+   {...due,contractEconomy:{...due.contractEconomy,clock:{...due.contractEconomy.clock,phase:'offseason'}}}])
+   expect(annualPressEventForWorld(w)).toBeNull();
+ expect(annualPressEventForWorld({...saved,pressEvent:{id:'old',question:'旧質問'}})).toEqual({id:'old',question:'旧質問'});
+});
