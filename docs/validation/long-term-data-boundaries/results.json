@@ -1,0 +1,4041 @@
+{
+  "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+  "baseFieldMeaning": "origin/main marker read by probe, not independently resolved execution HEAD",
+  "observedHeadAtSummary": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+  "productDiffFromBase": "empty (checked with git diff, including uncommitted changes)",
+  "loadedSourceSha256": {
+    "src/engine/matchHistory.js": "2f90a41fddf62139ece85a26e31fd67481c6e2d1dd054308464d8df1d473be5d",
+    "scripts/annual-played/worldComparison.js": "56d94c57bd7e7c3c206f956ab5c06933cacf1e898449f5f4865f0ded2d1bc153",
+    "src/engine/careerStats.js": "ba76c609aff86d669e291d1df77e4824f44e1996d9dfd1230f7c723aa516888a",
+    "src/constants.js": "9cbabe19cde0de6651c34df6613315ef3f1f834a21f7c7f8f958d1e745051a23",
+    "package-lock.json": "b702afccb513f78441a29d29e12204b0a3d9a66cc9f88a623a1e1cc0d6cd6854"
+  },
+  "viewTimingExcluded": "flat computes two full-payload signatures; yearly computes one per-season signature; compare only I/O bytes, not viewReadMs",
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+  "groups": [
+    {
+      "pastBlocks": 0,
+      "flat": {
+        "prepareWriteMs": {
+          "processMedians": [
+            389.48061400000006,
+            386.28640799999994,
+            421.2903240000005
+          ],
+          "median": 389.48061400000006,
+          "min": 386.28640799999994,
+          "max": 421.2903240000005
+        },
+        "freshReadValidateMs": {
+          "processMedians": [
+            382.1027530000001,
+            412.3003860000008,
+            422.223113
+          ],
+          "median": 412.3003860000008,
+          "min": 382.1027530000001,
+          "max": 422.223113
+        },
+        "cloneMs": {
+          "processMedians": [
+            277.4658450000002,
+            338.2825860000012,
+            349.9089269999995
+          ],
+          "median": 338.2825860000012,
+          "min": 277.4658450000002,
+          "max": 349.9089269999995
+        },
+        "fullCompareMs": {
+          "processMedians": [
+            555.4594460000008,
+            776.2476939999997,
+            675.2389800000001
+          ],
+          "median": 675.2389800000001,
+          "min": 555.4594460000008,
+          "max": 776.2476939999997
+        },
+        "totalMs": {
+          "processMedians": [
+            1613.5022390000008,
+            1756.666948,
+            2091.8349489999982
+          ],
+          "median": 1756.666948,
+          "min": 1613.5022390000008,
+          "max": 2091.8349489999982
+        },
+        "materializedHeapBytes": {
+          "processMedians": [
+            100316712,
+            100309704,
+            100315928
+          ],
+          "median": 100315928,
+          "min": 100309704,
+          "max": 100316712
+        },
+        "storeValueJsonBytes": {
+          "values": [
+            31413583,
+            31413583,
+            31413583
+          ],
+          "median": 31413583
+        },
+        "maxRSSKiB": {
+          "values": [
+            528844,
+            521224,
+            531908
+          ],
+          "median": 528844
+        },
+        "setupArchiveWriteMs": {
+          "values": [
+            2.163634000000002,
+            0.9164580000006026,
+            0.22887599999967279
+          ],
+          "median": 0.9164580000006026
+        },
+        "setupArchiveWriteBytes": {
+          "values": [
+            0,
+            0,
+            0
+          ],
+          "median": 0
+        },
+        "viewReadMs": {
+          "values": [
+            0.0037819999997736886,
+            0.0028139999994891696,
+            0.011413000000175089
+          ],
+          "median": 0.0037819999997736886
+        },
+        "countsAndVolumes": {
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471108,
+          "readPayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471193,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108
+        },
+        "storedRows": 3,
+        "viewReadPayloadBytes": 0,
+        "fixture": {
+          "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+          "sourceBytes": 33313071,
+          "currentGames": 142,
+          "pastBlocks": 0,
+          "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+          "historyBytes": 10471108,
+          "fields": {
+            "gameResultsMap": 3410590,
+            "allTeamResultsMap": 225102,
+            "allTeamBoxScoresMap": 5091711,
+            "scheduleArchive": 2,
+            "recentResults": 494,
+            "allStarDone": 4,
+            "allStarResult": 1743039,
+            "lastPressDay": 1,
+            "pressEvent": 4
+          },
+          "archiveBytes": [],
+          "expectedSha256": "27e98de586a330a4edf7fee3ca4cc2d35c562c59cb1db190fcc3ba43b3a16331"
+        }
+      },
+      "yearly": {
+        "prepareWriteMs": {
+          "processMedians": [
+            369.5276990000002,
+            403.73019900000054,
+            365.8370130000003
+          ],
+          "median": 369.5276990000002,
+          "min": 365.8370130000003,
+          "max": 403.73019900000054
+        },
+        "freshReadValidateMs": {
+          "processMedians": [
+            470.0368389999994,
+            403.44441599999936,
+            445.8554380000005
+          ],
+          "median": 445.8554380000005,
+          "min": 403.44441599999936,
+          "max": 470.0368389999994
+        },
+        "cloneMs": {
+          "processMedians": [
+            333.3148739999997,
+            384.2352499999997,
+            297.240804
+          ],
+          "median": 333.3148739999997,
+          "min": 297.240804,
+          "max": 384.2352499999997
+        },
+        "fullCompareMs": {
+          "processMedians": [
+            788.1510470000003,
+            933.7940139999992,
+            610.1209260000005
+          ],
+          "median": 788.1510470000003,
+          "min": 610.1209260000005,
+          "max": 933.7940139999992
+        },
+        "totalMs": {
+          "processMedians": [
+            1971.1371069999996,
+            2196.536655,
+            1738.9383640000015
+          ],
+          "median": 1971.1371069999996,
+          "min": 1738.9383640000015,
+          "max": 2196.536655
+        },
+        "materializedHeapBytes": {
+          "processMedians": [
+            100351824,
+            100351272,
+            100347928
+          ],
+          "median": 100351272,
+          "min": 100347928,
+          "max": 100351824
+        },
+        "storeValueJsonBytes": {
+          "values": [
+            31413571,
+            31413571,
+            31413571
+          ],
+          "median": 31413571
+        },
+        "maxRSSKiB": {
+          "values": [
+            517604,
+            528516,
+            517580
+          ],
+          "median": 517604
+        },
+        "setupArchiveWriteMs": {
+          "values": [
+            0.3342370000000301,
+            0.19143400000029942,
+            2.151864999999816
+          ],
+          "median": 0.3342370000000301
+        },
+        "setupArchiveWriteBytes": {
+          "values": [
+            2,
+            2,
+            2
+          ],
+          "median": 2
+        },
+        "viewReadMs": {
+          "values": [
+            0.003762000000278931,
+            0.0035570000000006985,
+            0.0033769999990909128
+          ],
+          "median": 0.0035570000000006985
+        },
+        "countsAndVolumes": {
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471104,
+          "readPayloadJsonBytes": 10471104,
+          "rowWriteBytes": 10471189,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108
+        },
+        "storedRows": 3,
+        "viewReadPayloadBytes": 0,
+        "fixture": {
+          "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+          "sourceBytes": 33313071,
+          "currentGames": 142,
+          "pastBlocks": 0,
+          "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+          "historyBytes": 10471108,
+          "fields": {
+            "gameResultsMap": 3410590,
+            "allTeamResultsMap": 225102,
+            "allTeamBoxScoresMap": 5091711,
+            "scheduleArchive": 2,
+            "recentResults": 494,
+            "allStarDone": 4,
+            "allStarResult": 1743039,
+            "lastPressDay": 1,
+            "pressEvent": 4
+          },
+          "archiveBytes": [],
+          "expectedSha256": "27e98de586a330a4edf7fee3ca4cc2d35c562c59cb1db190fcc3ba43b3a16331"
+        }
+      }
+    },
+    {
+      "pastBlocks": 1,
+      "flat": {
+        "prepareWriteMs": {
+          "processMedians": [
+            558.921848,
+            562.367236,
+            507.5197669999998
+          ],
+          "median": 558.921848,
+          "min": 507.5197669999998,
+          "max": 562.367236
+        },
+        "freshReadValidateMs": {
+          "processMedians": [
+            586.7970289999998,
+            574.5871709999997,
+            577.0581170000005
+          ],
+          "median": 577.0581170000005,
+          "min": 574.5871709999997,
+          "max": 586.7970289999998
+        },
+        "cloneMs": {
+          "processMedians": [
+            475.8311169999997,
+            357.612846,
+            445.61994100000084
+          ],
+          "median": 445.61994100000084,
+          "min": 357.612846,
+          "max": 475.8311169999997
+        },
+        "fullCompareMs": {
+          "processMedians": [
+            880.3163059999988,
+            724.6773169999997,
+            704.026734
+          ],
+          "median": 724.6773169999997,
+          "min": 704.026734,
+          "max": 880.3163059999988
+        },
+        "totalMs": {
+          "processMedians": [
+            2471.981660999998,
+            2219.2445699999994,
+            2208.1563680000017
+          ],
+          "median": 2219.2445699999994,
+          "min": 2208.1563680000017,
+          "max": 2471.981660999998
+        },
+        "materializedHeapBytes": {
+          "processMedians": [
+            130255176,
+            130248080,
+            130246776
+          ],
+          "median": 130248080,
+          "min": 130246776,
+          "max": 130255176
+        },
+        "storeValueJsonBytes": {
+          "values": [
+            41895757,
+            41895757,
+            41895757
+          ],
+          "median": 41895757
+        },
+        "maxRSSKiB": {
+          "values": [
+            583396,
+            598636,
+            605264
+          ],
+          "median": 598636
+        },
+        "setupArchiveWriteMs": {
+          "values": [
+            0.22584599999981947,
+            0.229385000000093,
+            0.1999839999998585
+          ],
+          "median": 0.22584599999981947
+        },
+        "setupArchiveWriteBytes": {
+          "values": [
+            0,
+            0,
+            0
+          ],
+          "median": 0
+        },
+        "viewReadMs": {
+          "values": [
+            859.4161640000002,
+            675.200401,
+            838.8823799999991
+          ],
+          "median": 838.8823799999991
+        },
+        "countsAndVolumes": {
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 13965165,
+          "readPayloadJsonBytes": 13965165,
+          "rowWriteBytes": 13965251,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165
+        },
+        "storedRows": 3,
+        "viewReadPayloadBytes": 13965165,
+        "fixture": {
+          "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+          "sourceBytes": 33313071,
+          "currentGames": 142,
+          "pastBlocks": 1,
+          "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+          "historyBytes": 13965165,
+          "fields": {
+            "gameResultsMap": 3410590,
+            "allTeamResultsMap": 225102,
+            "allTeamBoxScoresMap": 5091711,
+            "scheduleArchive": 3494059,
+            "recentResults": 494,
+            "allStarDone": 4,
+            "allStarResult": 1743039,
+            "lastPressDay": 1,
+            "pressEvent": 4
+          },
+          "archiveBytes": [
+            3494057
+          ],
+          "expectedSha256": "609b5405f2b0bb29d92a5700b3664b931b0e2410008954b9b14c37afd5837b4e"
+        }
+      },
+      "yearly": {
+        "prepareWriteMs": {
+          "processMedians": [
+            600.9195220000001,
+            466.30747900000006,
+            648.7805060000001
+          ],
+          "median": 600.9195220000001,
+          "min": 466.30747900000006,
+          "max": 648.7805060000001
+        },
+        "freshReadValidateMs": {
+          "processMedians": [
+            559.3406279999999,
+            568.8449030000002,
+            700.5462179999995
+          ],
+          "median": 568.8449030000002,
+          "min": 559.3406279999999,
+          "max": 700.5462179999995
+        },
+        "cloneMs": {
+          "processMedians": [
+            399.39640900000086,
+            441.98338800000056,
+            360.7883689999999
+          ],
+          "median": 399.39640900000086,
+          "min": 360.7883689999999,
+          "max": 441.98338800000056
+        },
+        "fullCompareMs": {
+          "processMedians": [
+            818.6765129999994,
+            716.7151720000002,
+            832.2218460000004
+          ],
+          "median": 818.6765129999994,
+          "min": 716.7151720000002,
+          "max": 832.2218460000004
+        },
+        "totalMs": {
+          "processMedians": [
+            2397.1190149999993,
+            2198.651774000001,
+            2874.2354819999973
+          ],
+          "median": 2397.1190149999993,
+          "min": 2198.651774000001,
+          "max": 2874.2354819999973
+        },
+        "materializedHeapBytes": {
+          "processMedians": [
+            130315320,
+            130316016,
+            130315688
+          ],
+          "median": 130315688,
+          "min": 130315320,
+          "max": 130316016
+        },
+        "storeValueJsonBytes": {
+          "values": [
+            34907982,
+            34907982,
+            34907982
+          ],
+          "median": 34907982
+        },
+        "maxRSSKiB": {
+          "values": [
+            571360,
+            583788,
+            573832
+          ],
+          "median": 573832
+        },
+        "setupArchiveWriteMs": {
+          "values": [
+            92.0003270000002,
+            91.04250700000011,
+            94.49398599999995
+          ],
+          "median": 92.0003270000002
+        },
+        "setupArchiveWriteBytes": {
+          "values": [
+            3494154,
+            3494154,
+            3494154
+          ],
+          "median": 3494154
+        },
+        "viewReadMs": {
+          "values": [
+            109.21178399999917,
+            120.51601499999924,
+            136.9775150000005
+          ],
+          "median": 120.51601499999924
+        },
+        "countsAndVolumes": {
+          "getRequests": 3,
+          "rowValidations": 3,
+          "validatedPayloadJsonBytes": 17459305,
+          "readPayloadJsonBytes": 17459305,
+          "rowWriteBytes": 10471275,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165
+        },
+        "storedRows": 4,
+        "viewReadPayloadBytes": 3494057,
+        "fixture": {
+          "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+          "sourceBytes": 33313071,
+          "currentGames": 142,
+          "pastBlocks": 1,
+          "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+          "historyBytes": 13965165,
+          "fields": {
+            "gameResultsMap": 3410590,
+            "allTeamResultsMap": 225102,
+            "allTeamBoxScoresMap": 5091711,
+            "scheduleArchive": 3494059,
+            "recentResults": 494,
+            "allStarDone": 4,
+            "allStarResult": 1743039,
+            "lastPressDay": 1,
+            "pressEvent": 4
+          },
+          "archiveBytes": [
+            3494057
+          ],
+          "expectedSha256": "609b5405f2b0bb29d92a5700b3664b931b0e2410008954b9b14c37afd5837b4e"
+        }
+      }
+    },
+    {
+      "pastBlocks": 3,
+      "flat": {
+        "prepareWriteMs": {
+          "processMedians": [
+            985.0161420000004,
+            1156.8442329999998,
+            913.1623150000014
+          ],
+          "median": 985.0161420000004,
+          "min": 913.1623150000014,
+          "max": 1156.8442329999998
+        },
+        "freshReadValidateMs": {
+          "processMedians": [
+            1057.175867,
+            1175.771182999999,
+            1071.2183379999988
+          ],
+          "median": 1071.2183379999988,
+          "min": 1057.175867,
+          "max": 1175.771182999999
+        },
+        "cloneMs": {
+          "processMedians": [
+            626.579651,
+            552.2817680000007,
+            594.9215149999982
+          ],
+          "median": 594.9215149999982,
+          "min": 552.2817680000007,
+          "max": 626.579651
+        },
+        "fullCompareMs": {
+          "processMedians": [
+            1154.6119399999989,
+            1327.3854829999982,
+            1275.4371979999996
+          ],
+          "median": 1275.4371979999996,
+          "min": 1154.6119399999989,
+          "max": 1327.3854829999982
+        },
+        "totalMs": {
+          "processMedians": [
+            3801.885000999997,
+            4212.282666999998,
+            4215.166782999997
+          ],
+          "median": 4212.282666999998,
+          "min": 3801.885000999997,
+          "max": 4215.166782999997
+        },
+        "materializedHeapBytes": {
+          "processMedians": [
+            190129480,
+            190130064,
+            190126280
+          ],
+          "median": 190129480,
+          "min": 190126280,
+          "max": 190130064
+        },
+        "storeValueJsonBytes": {
+          "values": [
+            62860102,
+            62860102,
+            62860102
+          ],
+          "median": 62860102
+        },
+        "maxRSSKiB": {
+          "values": [
+            815088,
+            813632,
+            755704
+          ],
+          "median": 813632
+        },
+        "setupArchiveWriteMs": {
+          "values": [
+            2.594003000000157,
+            0.5837809999998171,
+            0.22980199999983597
+          ],
+          "median": 0.5837809999998171
+        },
+        "setupArchiveWriteBytes": {
+          "values": [
+            0,
+            0,
+            0
+          ],
+          "median": 0
+        },
+        "viewReadMs": {
+          "values": [
+            1842.608444999998,
+            1704.8534099999997,
+            1844.6407279999985
+          ],
+          "median": 1842.608444999998
+        },
+        "countsAndVolumes": {
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 20953281,
+          "readPayloadJsonBytes": 20953281,
+          "rowWriteBytes": 20953366,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281
+        },
+        "storedRows": 3,
+        "viewReadPayloadBytes": 20953281,
+        "fixture": {
+          "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+          "sourceBytes": 33313071,
+          "currentGames": 142,
+          "pastBlocks": 3,
+          "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+          "historyBytes": 20953281,
+          "fields": {
+            "gameResultsMap": 3410590,
+            "allTeamResultsMap": 225102,
+            "allTeamBoxScoresMap": 5091711,
+            "scheduleArchive": 10482175,
+            "recentResults": 494,
+            "allStarDone": 4,
+            "allStarResult": 1743039,
+            "lastPressDay": 1,
+            "pressEvent": 4
+          },
+          "archiveBytes": [
+            3494057,
+            3494057,
+            3494057
+          ],
+          "expectedSha256": "ee5208c791909b1664d81ed09be6bf7fae928ea063a9032962409277f471c674"
+        }
+      },
+      "yearly": {
+        "prepareWriteMs": {
+          "processMedians": [
+            739.95082,
+            732.8729510000012,
+            1041.8926260000007
+          ],
+          "median": 739.95082,
+          "min": 732.8729510000012,
+          "max": 1041.8926260000007
+        },
+        "freshReadValidateMs": {
+          "processMedians": [
+            988.7133699999995,
+            1133.346356,
+            1306.1192740000006
+          ],
+          "median": 1133.346356,
+          "min": 988.7133699999995,
+          "max": 1306.1192740000006
+        },
+        "cloneMs": {
+          "processMedians": [
+            534.2413259999994,
+            763.8426770000024,
+            706.0318980000011
+          ],
+          "median": 706.0318980000011,
+          "min": 534.2413259999994,
+          "max": 763.8426770000024
+        },
+        "fullCompareMs": {
+          "processMedians": [
+            1060.0061700000006,
+            1802.7068160000017,
+            1419.0205209999986
+          ],
+          "median": 1419.0205209999986,
+          "min": 1060.0061700000006,
+          "max": 1802.7068160000017
+        },
+        "totalMs": {
+          "processMedians": [
+            3547.1662749999996,
+            4511.345052000001,
+            4607.054852000002
+          ],
+          "median": 4511.345052000001,
+          "min": 3547.1662749999996,
+          "max": 4607.054852000002
+        },
+        "materializedHeapBytes": {
+          "processMedians": [
+            178244888,
+            178243256,
+            178243592
+          ],
+          "median": 178243592,
+          "min": 178243256,
+          "max": 178244888
+        },
+        "storeValueJsonBytes": {
+          "values": [
+            41896816,
+            41896816,
+            41896816
+          ],
+          "median": 41896816
+        },
+        "maxRSSKiB": {
+          "values": [
+            642360,
+            641216,
+            635132
+          ],
+          "median": 641216
+        },
+        "setupArchiveWriteMs": {
+          "values": [
+            352.68208799999957,
+            205.40647799999988,
+            374.75588699999935
+          ],
+          "median": 352.68208799999957
+        },
+        "setupArchiveWriteBytes": {
+          "values": [
+            10482460,
+            10482460,
+            10482460
+          ],
+          "median": 10482460
+        },
+        "viewReadMs": {
+          "values": [
+            102.67225300000064,
+            129.15659500000038,
+            121.06937099999777
+          ],
+          "median": 121.06937099999777
+        },
+        "countsAndVolumes": {
+          "getRequests": 7,
+          "rowValidations": 7,
+          "validatedPayloadJsonBytes": 31435709,
+          "readPayloadJsonBytes": 31435709,
+          "rowWriteBytes": 10471451,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281
+        },
+        "storedRows": 6,
+        "viewReadPayloadBytes": 3494057,
+        "fixture": {
+          "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+          "sourceBytes": 33313071,
+          "currentGames": 142,
+          "pastBlocks": 3,
+          "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+          "historyBytes": 20953281,
+          "fields": {
+            "gameResultsMap": 3410590,
+            "allTeamResultsMap": 225102,
+            "allTeamBoxScoresMap": 5091711,
+            "scheduleArchive": 10482175,
+            "recentResults": 494,
+            "allStarDone": 4,
+            "allStarResult": 1743039,
+            "lastPressDay": 1,
+            "pressEvent": 4
+          },
+          "archiveBytes": [
+            3494057,
+            3494057,
+            3494057
+          ],
+          "expectedSha256": "ee5208c791909b1664d81ed09be6bf7fae928ea063a9032962409277f471c674"
+        }
+      }
+    },
+    {
+      "pastBlocks": 5,
+      "flat": {
+        "prepareWriteMs": {
+          "processMedians": [
+            1902.6999109999997,
+            1699.9713460000003,
+            1930.5283600000002
+          ],
+          "median": 1902.6999109999997,
+          "min": 1699.9713460000003,
+          "max": 1930.5283600000002
+        },
+        "freshReadValidateMs": {
+          "processMedians": [
+            1773.462862999997,
+            1505.2041559999998,
+            1717.422027999999
+          ],
+          "median": 1717.422027999999,
+          "min": 1505.2041559999998,
+          "max": 1773.462862999997
+        },
+        "cloneMs": {
+          "processMedians": [
+            999.6884180000015,
+            1206.7972779999982,
+            1041.3103090000004
+          ],
+          "median": 1041.3103090000004,
+          "min": 999.6884180000015,
+          "max": 1206.7972779999982
+        },
+        "fullCompareMs": {
+          "processMedians": [
+            1533.521831,
+            1855.5547370000022,
+            1662.568059000001
+          ],
+          "median": 1662.568059000001,
+          "min": 1533.521831,
+          "max": 1855.5547370000022
+        },
+        "totalMs": {
+          "processMedians": [
+            6640.304411000003,
+            6151.752577000001,
+            6460.896628000003
+          ],
+          "median": 6460.896628000003,
+          "min": 6151.752577000001,
+          "max": 6640.304411000003
+        },
+        "materializedHeapBytes": {
+          "processMedians": [
+            250007960,
+            250004936,
+            250007056
+          ],
+          "median": 250007056,
+          "min": 250004936,
+          "max": 250007960
+        },
+        "storeValueJsonBytes": {
+          "values": [
+            83824450,
+            83824450,
+            83824450
+          ],
+          "median": 83824450
+        },
+        "maxRSSKiB": {
+          "values": [
+            976764,
+            1001500,
+            977468
+          ],
+          "median": 977468
+        },
+        "setupArchiveWriteMs": {
+          "values": [
+            0.3168390000000727,
+            0.26891799999975774,
+            0.3684320000002117
+          ],
+          "median": 0.3168390000000727
+        },
+        "setupArchiveWriteBytes": {
+          "values": [
+            0,
+            0,
+            0
+          ],
+          "median": 0
+        },
+        "viewReadMs": {
+          "values": [
+            2421.8539869999986,
+            3176.4105119999986,
+            2722.310841999999
+          ],
+          "median": 2722.310841999999
+        },
+        "countsAndVolumes": {
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 27941397,
+          "readPayloadJsonBytes": 27941397,
+          "rowWriteBytes": 27941482,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397
+        },
+        "storedRows": 3,
+        "viewReadPayloadBytes": 27941397,
+        "fixture": {
+          "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+          "sourceBytes": 33313071,
+          "currentGames": 142,
+          "pastBlocks": 5,
+          "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+          "historyBytes": 27941397,
+          "fields": {
+            "gameResultsMap": 3410590,
+            "allTeamResultsMap": 225102,
+            "allTeamBoxScoresMap": 5091711,
+            "scheduleArchive": 17470291,
+            "recentResults": 494,
+            "allStarDone": 4,
+            "allStarResult": 1743039,
+            "lastPressDay": 1,
+            "pressEvent": 4
+          },
+          "archiveBytes": [
+            3494057,
+            3494057,
+            3494057,
+            3494057,
+            3494057
+          ],
+          "expectedSha256": "054d5a0470a6bca1b8b21fe368c82c0dd1fca78d8626c52693b4824207cf7974"
+        }
+      },
+      "yearly": {
+        "prepareWriteMs": {
+          "processMedians": [
+            1024.659592,
+            1166.6301679999997,
+            1123.8652360000015
+          ],
+          "median": 1123.8652360000015,
+          "min": 1024.659592,
+          "max": 1166.6301679999997
+        },
+        "freshReadValidateMs": {
+          "processMedians": [
+            1366.771353,
+            1513.301954999999,
+            1469.6296189999994
+          ],
+          "median": 1469.6296189999994,
+          "min": 1366.771353,
+          "max": 1513.301954999999
+        },
+        "cloneMs": {
+          "processMedians": [
+            853.9076959999984,
+            1135.2418429999998,
+            1027.4168149999987
+          ],
+          "median": 1027.4168149999987,
+          "min": 853.9076959999984,
+          "max": 1135.2418429999998
+        },
+        "fullCompareMs": {
+          "processMedians": [
+            1433.0690650000015,
+            1690.9742370000022,
+            1217.5720599999986
+          ],
+          "median": 1433.0690650000015,
+          "min": 1217.5720599999986,
+          "max": 1690.9742370000022
+        },
+        "totalMs": {
+          "processMedians": [
+            4967.746930000001,
+            5575.997208999997,
+            4863.310834999997
+          ],
+          "median": 4967.746930000001,
+          "min": 4863.310834999997,
+          "max": 5575.997208999997
+        },
+        "materializedHeapBytes": {
+          "processMedians": [
+            226171648,
+            226167832,
+            226160192
+          ],
+          "median": 226167832,
+          "min": 226160192,
+          "max": 226171648
+        },
+        "storeValueJsonBytes": {
+          "values": [
+            48885653,
+            48885653,
+            48885653
+          ],
+          "median": 48885653
+        },
+        "maxRSSKiB": {
+          "values": [
+            729876,
+            746424,
+            766008
+          ],
+          "median": 746424
+        },
+        "setupArchiveWriteMs": {
+          "values": [
+            714.2407199999998,
+            689.6792720000003,
+            560.6403750000009
+          ],
+          "median": 689.6792720000003
+        },
+        "setupArchiveWriteBytes": {
+          "values": [
+            17470766,
+            17470766,
+            17470766
+          ],
+          "median": 17470766
+        },
+        "viewReadMs": {
+          "values": [
+            131.55710499999986,
+            143.09763799999928,
+            130.20034300000043
+          ],
+          "median": 131.55710499999986
+        },
+        "countsAndVolumes": {
+          "getRequests": 11,
+          "rowValidations": 11,
+          "validatedPayloadJsonBytes": 45412113,
+          "readPayloadJsonBytes": 45412113,
+          "rowWriteBytes": 10471628,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397
+        },
+        "storedRows": 8,
+        "viewReadPayloadBytes": 3494057,
+        "fixture": {
+          "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+          "sourceBytes": 33313071,
+          "currentGames": 142,
+          "pastBlocks": 5,
+          "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+          "historyBytes": 27941397,
+          "fields": {
+            "gameResultsMap": 3410590,
+            "allTeamResultsMap": 225102,
+            "allTeamBoxScoresMap": 5091711,
+            "scheduleArchive": 17470291,
+            "recentResults": 494,
+            "allStarDone": 4,
+            "allStarResult": 1743039,
+            "lastPressDay": 1,
+            "pressEvent": 4
+          },
+          "archiveBytes": [
+            3494057,
+            3494057,
+            3494057,
+            3494057,
+            3494057
+          ],
+          "expectedSha256": "054d5a0470a6bca1b8b21fe368c82c0dd1fca78d8626c52693b4824207cf7974"
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "flat",
+      "pair": 0,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 0,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 10471108,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 2,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [],
+        "expectedSha256": "27e98de586a330a4edf7fee3ca4cc2d35c562c59cb1db190fcc3ba43b3a16331"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 2.163634000000002,
+      "setupArchiveWriteBytes": 0,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 398.4741949999998,
+          "freshReadValidateMs": 382.1027530000001,
+          "cloneMs": 277.4658450000002,
+          "fullCompareMs": 555.4594460000008,
+          "totalMs": 1613.5022390000008,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471108,
+          "readPayloadJsonBytes": 10471108,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471193,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 82626024
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 389.48061400000006,
+          "freshReadValidateMs": 442.04949600000054,
+          "cloneMs": 319.28000599999996,
+          "fullCompareMs": 941.8028619999995,
+          "totalMs": 2092.612978,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471108,
+          "readPayloadJsonBytes": 10471108,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471193,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 100316712
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 310.5990389999988,
+          "freshReadValidateMs": 379.12508700000035,
+          "cloneMs": 272.51052099999833,
+          "fullCompareMs": 500.0889819999993,
+          "totalMs": 1462.3236289999968,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471108,
+          "readPayloadJsonBytes": 10471108,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471193,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 117983472
+        }
+      ],
+      "viewReadMs": 0.0037819999997736886,
+      "viewReadPayloadBytes": 0,
+      "storedRows": 3,
+      "storeValueJsonBytes": 31413583,
+      "readyMemory": {
+        "rss": 284016640,
+        "heapTotal": 172654592,
+        "heapUsed": 29545648,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 482287616,
+        "heapTotal": 361332736,
+        "heapUsed": 231562552,
+        "external": 8846583,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 528844,
+      "checks": [],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "yearly",
+      "pair": 0,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 0,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 10471108,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 2,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [],
+        "expectedSha256": "27e98de586a330a4edf7fee3ca4cc2d35c562c59cb1db190fcc3ba43b3a16331"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 0.3342370000000301,
+      "setupArchiveWriteBytes": 2,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 366.17394399999966,
+          "freshReadValidateMs": 386.99362900000006,
+          "cloneMs": 316.33621300000004,
+          "fullCompareMs": 788.1510470000003,
+          "totalMs": 1857.654833,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471104,
+          "readPayloadJsonBytes": 10471104,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471189,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 82666624
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 369.5276990000002,
+          "freshReadValidateMs": 470.0368389999994,
+          "cloneMs": 362.4727920000005,
+          "fullCompareMs": 804.5982800000002,
+          "totalMs": 2006.6356100000003,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471104,
+          "readPayloadJsonBytes": 10471104,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471189,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 100351824
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 415.9094960000002,
+          "freshReadValidateMs": 492.53719399999954,
+          "cloneMs": 333.3148739999997,
+          "fullCompareMs": 729.3755430000001,
+          "totalMs": 1971.1371069999996,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471104,
+          "readPayloadJsonBytes": 10471104,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471189,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 118018608
+        }
+      ],
+      "viewReadMs": 0.003762000000278931,
+      "viewReadPayloadBytes": 0,
+      "storedRows": 3,
+      "storeValueJsonBytes": 31413571,
+      "readyMemory": {
+        "rss": 249143296,
+        "heapTotal": 171081728,
+        "heapUsed": 29557864,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 470777856,
+        "heapTotal": 361594880,
+        "heapUsed": 231537008,
+        "external": 8878055,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 517604,
+      "checks": [],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "flat",
+      "pair": 1,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 0,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 10471108,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 2,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [],
+        "expectedSha256": "27e98de586a330a4edf7fee3ca4cc2d35c562c59cb1db190fcc3ba43b3a16331"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 0.9164580000006026,
+      "setupArchiveWriteBytes": 0,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 1061.6033699999998,
+          "freshReadValidateMs": 1556.345816,
+          "cloneMs": 1213.3584359999995,
+          "fullCompareMs": 2155.5926999999992,
+          "totalMs": 5986.900321999999,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471108,
+          "readPayloadJsonBytes": 10471108,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471193,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 82618848
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 369.8786249999994,
+          "freshReadValidateMs": 343.17309000000023,
+          "cloneMs": 267.36753900000076,
+          "fullCompareMs": 776.2476939999997,
+          "totalMs": 1756.666948,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471108,
+          "readPayloadJsonBytes": 10471108,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471193,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 100309704
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 386.28640799999994,
+          "freshReadValidateMs": 412.3003860000008,
+          "cloneMs": 338.2825860000012,
+          "fullCompareMs": 610.7859639999988,
+          "totalMs": 1747.6553440000007,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471108,
+          "readPayloadJsonBytes": 10471108,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471193,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 117976392
+        }
+      ],
+      "viewReadMs": 0.0028139999994891696,
+      "viewReadPayloadBytes": 0,
+      "storedRows": 3,
+      "storeValueJsonBytes": 31413583,
+      "readyMemory": {
+        "rss": 284811264,
+        "heapTotal": 172130304,
+        "heapUsed": 29865576,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 474484736,
+        "heapTotal": 361594880,
+        "heapUsed": 231477080,
+        "external": 8846583,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 521224,
+      "checks": [],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "yearly",
+      "pair": 1,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 0,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 10471108,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 2,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [],
+        "expectedSha256": "27e98de586a330a4edf7fee3ca4cc2d35c562c59cb1db190fcc3ba43b3a16331"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 0.19143400000029942,
+      "setupArchiveWriteBytes": 2,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 387.69504400000005,
+          "freshReadValidateMs": 384.5743990000001,
+          "cloneMs": 330.38857599999983,
+          "fullCompareMs": 650.1499489999997,
+          "totalMs": 1752.8079679999996,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471104,
+          "readPayloadJsonBytes": 10471104,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471189,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 82666104
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 403.73019900000054,
+          "freshReadValidateMs": 403.44441599999936,
+          "cloneMs": 390.332214,
+          "fullCompareMs": 999.029826,
+          "totalMs": 2196.536655,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471104,
+          "readPayloadJsonBytes": 10471104,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471189,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 100351272
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 422.0794229999992,
+          "freshReadValidateMs": 509.33678900000086,
+          "cloneMs": 384.2352499999997,
+          "fullCompareMs": 933.7940139999992,
+          "totalMs": 2249.445475999999,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471104,
+          "readPayloadJsonBytes": 10471104,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471189,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 118018152
+        }
+      ],
+      "viewReadMs": 0.0035570000000006985,
+      "viewReadPayloadBytes": 0,
+      "storedRows": 3,
+      "storeValueJsonBytes": 31413571,
+      "readyMemory": {
+        "rss": 284758016,
+        "heapTotal": 171081728,
+        "heapUsed": 29808744,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 481951744,
+        "heapTotal": 361594880,
+        "heapUsed": 231593752,
+        "external": 8878055,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 528516,
+      "checks": [],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "flat",
+      "pair": 2,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 0,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 10471108,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 2,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [],
+        "expectedSha256": "27e98de586a330a4edf7fee3ca4cc2d35c562c59cb1db190fcc3ba43b3a16331"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 0.22887599999967279,
+      "setupArchiveWriteBytes": 0,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 414.79032800000004,
+          "freshReadValidateMs": 405.70684299999994,
+          "cloneMs": 349.9089269999995,
+          "fullCompareMs": 647.5393399999994,
+          "totalMs": 1817.9454379999988,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471108,
+          "readPayloadJsonBytes": 10471108,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471193,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 82625240
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 421.2903240000005,
+          "freshReadValidateMs": 422.223113,
+          "cloneMs": 432.08517699999993,
+          "fullCompareMs": 1143.8388560000003,
+          "totalMs": 2419.4374700000008,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471108,
+          "readPayloadJsonBytes": 10471108,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471193,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 100315928
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 518.2311519999985,
+          "freshReadValidateMs": 623.5579639999996,
+          "cloneMs": 274.80685300000005,
+          "fullCompareMs": 675.2389800000001,
+          "totalMs": 2091.8349489999982,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471108,
+          "readPayloadJsonBytes": 10471108,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471193,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 117982784
+        }
+      ],
+      "viewReadMs": 0.011413000000175089,
+      "viewReadPayloadBytes": 0,
+      "storedRows": 3,
+      "storeValueJsonBytes": 31413583,
+      "readyMemory": {
+        "rss": 283586560,
+        "heapTotal": 168722432,
+        "heapUsed": 29544448,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 485425152,
+        "heapTotal": 365527040,
+        "heapUsed": 231561864,
+        "external": 8846583,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 531908,
+      "checks": [],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "yearly",
+      "pair": 2,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 0,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 10471108,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 2,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [],
+        "expectedSha256": "27e98de586a330a4edf7fee3ca4cc2d35c562c59cb1db190fcc3ba43b3a16331"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 2.151864999999816,
+      "setupArchiveWriteBytes": 2,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 895.486523,
+          "freshReadValidateMs": 514.4737260000002,
+          "cloneMs": 297.240804,
+          "fullCompareMs": 612.8552930000005,
+          "totalMs": 2320.0563460000008,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471104,
+          "readPayloadJsonBytes": 10471104,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471189,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 82662560
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 365.8370130000003,
+          "freshReadValidateMs": 445.8554380000005,
+          "cloneMs": 317.12498700000015,
+          "fullCompareMs": 610.1209260000005,
+          "totalMs": 1738.9383640000015,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471104,
+          "readPayloadJsonBytes": 10471104,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471189,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 100347928
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 351.7824700000001,
+          "freshReadValidateMs": 399.9609679999994,
+          "cloneMs": 280.09967700000016,
+          "fullCompareMs": 598.0483060000006,
+          "totalMs": 1629.8914210000003,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 10471104,
+          "readPayloadJsonBytes": 10471104,
+          "fullClonePayloadJsonBytes": 10471108,
+          "fullComparePayloadJsonBytes": 10471108,
+          "rowWriteBytes": 10471189,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 118014584
+        }
+      ],
+      "viewReadMs": 0.0033769999990909128,
+      "viewReadPayloadBytes": 0,
+      "storedRows": 3,
+      "storeValueJsonBytes": 31413571,
+      "readyMemory": {
+        "rss": 282206208,
+        "heapTotal": 168722432,
+        "heapUsed": 29545696,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 470753280,
+        "heapTotal": 361594880,
+        "heapUsed": 231533040,
+        "external": 8878055,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 517580,
+      "checks": [],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "flat",
+      "pair": 0,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 1,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 13965165,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 3494059,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057
+        ],
+        "expectedSha256": "609b5405f2b0bb29d92a5700b3664b931b0e2410008954b9b14c37afd5837b4e"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 0.22584599999981947,
+      "setupArchiveWriteBytes": 0,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 558.921848,
+          "freshReadValidateMs": 586.7970289999998,
+          "cloneMs": 475.8311169999997,
+          "fullCompareMs": 744.419398,
+          "totalMs": 2365.9693919999995,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 13965165,
+          "readPayloadJsonBytes": 13965165,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 13965251,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 106581880
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 514.123482,
+          "freshReadValidateMs": 485.0875299999998,
+          "cloneMs": 684.6934979999996,
+          "fullCompareMs": 896.1391119999998,
+          "totalMs": 2580.0436219999992,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 13965165,
+          "readPayloadJsonBytes": 13965165,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 13965251,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 130255176
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 564.0553089999994,
+          "freshReadValidateMs": 627.099400000001,
+          "cloneMs": 400.5106459999988,
+          "fullCompareMs": 880.3163059999988,
+          "totalMs": 2471.981660999998,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 13965165,
+          "readPayloadJsonBytes": 13965165,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 13965251,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 153911440
+        }
+      ],
+      "viewReadMs": 859.4161640000002,
+      "viewReadPayloadBytes": 13965165,
+      "storedRows": 3,
+      "storeValueJsonBytes": 41895757,
+      "readyMemory": {
+        "rss": 290525184,
+        "heapTotal": 175800320,
+        "heapUsed": 35677320,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 517795840,
+        "heapTotal": 446832640,
+        "heapUsed": 304683928,
+        "external": 8846583,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 583396,
+      "checks": [],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "yearly",
+      "pair": 0,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 1,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 13965165,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 3494059,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057
+        ],
+        "expectedSha256": "609b5405f2b0bb29d92a5700b3664b931b0e2410008954b9b14c37afd5837b4e"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 92.0003270000002,
+      "setupArchiveWriteBytes": 3494154,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 632.0370419999999,
+          "freshReadValidateMs": 559.3406279999999,
+          "cloneMs": 387.064832,
+          "fullCompareMs": 818.6765129999994,
+          "totalMs": 2397.1190149999993,
+          "getRequests": 3,
+          "rowValidations": 3,
+          "validatedPayloadJsonBytes": 17459305,
+          "readPayloadJsonBytes": 17459305,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 10471275,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 112633592
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 600.9195220000001,
+          "freshReadValidateMs": 631.4767890000003,
+          "cloneMs": 462.4104290000005,
+          "fullCompareMs": 925.2164470000007,
+          "totalMs": 2620.0231870000016,
+          "getRequests": 3,
+          "rowValidations": 3,
+          "validatedPayloadJsonBytes": 17459305,
+          "readPayloadJsonBytes": 17459305,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 10471275,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 130315320
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 498.2060659999988,
+          "freshReadValidateMs": 499.44729000000007,
+          "cloneMs": 399.39640900000086,
+          "fullCompareMs": 723.2328579999994,
+          "totalMs": 2120.282622999999,
+          "getRequests": 3,
+          "rowValidations": 3,
+          "validatedPayloadJsonBytes": 17459305,
+          "readPayloadJsonBytes": 17459305,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 10471275,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 147987800
+        }
+      ],
+      "viewReadMs": 109.21178399999917,
+      "viewReadPayloadBytes": 3494057,
+      "storedRows": 4,
+      "storeValueJsonBytes": 34907982,
+      "readyMemory": {
+        "rss": 291794944,
+        "heapTotal": 182353920,
+        "heapUsed": 41560032,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 519012352,
+        "heapTotal": 418238464,
+        "heapUsed": 286457224,
+        "external": 8878055,
+        "arrayBuffers": 289143
+      },
+      "maxRSSKiB": 571360,
+      "checks": [
+        "missing rejected",
+        "stale reference rejected",
+        "content mutation rejected",
+        "year mismatch rejected",
+        "unknown fields retained",
+        "calendar included in exact full-content hash"
+      ],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "flat",
+      "pair": 1,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 1,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 13965165,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 3494059,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057
+        ],
+        "expectedSha256": "609b5405f2b0bb29d92a5700b3664b931b0e2410008954b9b14c37afd5837b4e"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 0.229385000000093,
+      "setupArchiveWriteBytes": 0,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 562.367236,
+          "freshReadValidateMs": 574.5871709999997,
+          "cloneMs": 357.612846,
+          "fullCompareMs": 724.6773169999997,
+          "totalMs": 2219.2445699999994,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 13965165,
+          "readPayloadJsonBytes": 13965165,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 13965251,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 106574768
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 449.01197200000024,
+          "freshReadValidateMs": 556.1600060000001,
+          "cloneMs": 419.2282869999999,
+          "fullCompareMs": 748.8018600000005,
+          "totalMs": 2173.2021250000007,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 13965165,
+          "readPayloadJsonBytes": 13965165,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 13965251,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 130248080
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 583.2209649999986,
+          "freshReadValidateMs": 729.039952000001,
+          "cloneMs": 266.22518800000034,
+          "fullCompareMs": 680.6192620000002,
+          "totalMs": 2259.105367,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 13965165,
+          "readPayloadJsonBytes": 13965165,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 13965251,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 153904176
+        }
+      ],
+      "viewReadMs": 675.200401,
+      "viewReadPayloadBytes": 13965165,
+      "storedRows": 3,
+      "storeValueJsonBytes": 41895757,
+      "readyMemory": {
+        "rss": 290783232,
+        "heapTotal": 173441024,
+        "heapUsed": 35533032,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 530731008,
+        "heapTotal": 452861952,
+        "heapUsed": 304659888,
+        "external": 8846583,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 598636,
+      "checks": [],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "yearly",
+      "pair": 1,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 1,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 13965165,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 3494059,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057
+        ],
+        "expectedSha256": "609b5405f2b0bb29d92a5700b3664b931b0e2410008954b9b14c37afd5837b4e"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 91.04250700000011,
+      "setupArchiveWriteBytes": 3494154,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 466.30747900000006,
+          "freshReadValidateMs": 670.242749,
+          "cloneMs": 443.0996519999999,
+          "fullCompareMs": 910.0037570000004,
+          "totalMs": 2489.6536370000003,
+          "getRequests": 3,
+          "rowValidations": 3,
+          "validatedPayloadJsonBytes": 17459305,
+          "readPayloadJsonBytes": 17459305,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 10471275,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 112634352
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 471.10831099999996,
+          "freshReadValidateMs": 568.8449030000002,
+          "cloneMs": 441.98338800000056,
+          "fullCompareMs": 716.7151720000002,
+          "totalMs": 2198.651774000001,
+          "getRequests": 3,
+          "rowValidations": 3,
+          "validatedPayloadJsonBytes": 17459305,
+          "readPayloadJsonBytes": 17459305,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 10471275,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 130316016
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 419.3074029999989,
+          "freshReadValidateMs": 461.04648199999974,
+          "cloneMs": 313.1274889999986,
+          "fullCompareMs": 703.5922159999991,
+          "totalMs": 1897.0735899999963,
+          "getRequests": 3,
+          "rowValidations": 3,
+          "validatedPayloadJsonBytes": 17459305,
+          "readPayloadJsonBytes": 17459305,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 10471275,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 147988496
+        }
+      ],
+      "viewReadMs": 120.51601499999924,
+      "viewReadPayloadBytes": 3494057,
+      "storedRows": 4,
+      "storeValueJsonBytes": 34907982,
+      "readyMemory": {
+        "rss": 289587200,
+        "heapTotal": 181043200,
+        "heapUsed": 41560656,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 531738624,
+        "heapTotal": 417976320,
+        "heapUsed": 286448360,
+        "external": 8878055,
+        "arrayBuffers": 289143
+      },
+      "maxRSSKiB": 583788,
+      "checks": [
+        "missing rejected",
+        "stale reference rejected",
+        "content mutation rejected",
+        "year mismatch rejected",
+        "unknown fields retained",
+        "calendar included in exact full-content hash"
+      ],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "flat",
+      "pair": 2,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 1,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 13965165,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 3494059,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057
+        ],
+        "expectedSha256": "609b5405f2b0bb29d92a5700b3664b931b0e2410008954b9b14c37afd5837b4e"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 0.1999839999998585,
+      "setupArchiveWriteBytes": 0,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 456.2834579999999,
+          "freshReadValidateMs": 550.7777330000004,
+          "cloneMs": 447.59619499999917,
+          "fullCompareMs": 704.026734,
+          "totalMs": 2158.6841199999994,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 13965165,
+          "readPayloadJsonBytes": 13965165,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 13965251,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 106573248
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 507.5197669999998,
+          "freshReadValidateMs": 596.5198999999993,
+          "cloneMs": 445.61994100000084,
+          "fullCompareMs": 775.0663519999998,
+          "totalMs": 2324.7259599999998,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 13965165,
+          "readPayloadJsonBytes": 13965165,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 13965251,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 130246776
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 526.3989110000002,
+          "freshReadValidateMs": 577.0581170000005,
+          "cloneMs": 402.37803200000053,
+          "fullCompareMs": 702.3213080000005,
+          "totalMs": 2208.1563680000017,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 13965165,
+          "readPayloadJsonBytes": 13965165,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 13965251,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 153902944
+        }
+      ],
+      "viewReadMs": 838.8823799999991,
+      "viewReadPayloadBytes": 13965165,
+      "storedRows": 3,
+      "storeValueJsonBytes": 41895757,
+      "readyMemory": {
+        "rss": 290308096,
+        "heapTotal": 178159616,
+        "heapUsed": 35531752,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 537481216,
+        "heapTotal": 446832640,
+        "heapUsed": 304667608,
+        "external": 8846583,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 605264,
+      "checks": [],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "yearly",
+      "pair": 2,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 1,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 13965165,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 3494059,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057
+        ],
+        "expectedSha256": "609b5405f2b0bb29d92a5700b3664b931b0e2410008954b9b14c37afd5837b4e"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 94.49398599999995,
+      "setupArchiveWriteBytes": 3494154,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 648.7805060000001,
+          "freshReadValidateMs": 1149.498517,
+          "cloneMs": 356.8686779999998,
+          "fullCompareMs": 832.2218460000004,
+          "totalMs": 2987.3695470000002,
+          "getRequests": 3,
+          "rowValidations": 3,
+          "validatedPayloadJsonBytes": 17459305,
+          "readPayloadJsonBytes": 17459305,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 10471275,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 112634192
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 808.2274790000001,
+          "freshReadValidateMs": 700.5462179999995,
+          "cloneMs": 405.76048399999854,
+          "fullCompareMs": 959.7013009999991,
+          "totalMs": 2874.2354819999973,
+          "getRequests": 3,
+          "rowValidations": 3,
+          "validatedPayloadJsonBytes": 17459305,
+          "readPayloadJsonBytes": 17459305,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 10471275,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 130315688
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 469.42397300000084,
+          "freshReadValidateMs": 562.6456710000002,
+          "cloneMs": 360.7883689999999,
+          "fullCompareMs": 721.0421929999993,
+          "totalMs": 2113.9002060000003,
+          "getRequests": 3,
+          "rowValidations": 3,
+          "validatedPayloadJsonBytes": 17459305,
+          "readPayloadJsonBytes": 17459305,
+          "fullClonePayloadJsonBytes": 13965165,
+          "fullComparePayloadJsonBytes": 13965165,
+          "rowWriteBytes": 10471275,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 147988272
+        }
+      ],
+      "viewReadMs": 136.9775150000005,
+      "viewReadPayloadBytes": 3494057,
+      "storedRows": 4,
+      "storeValueJsonBytes": 34907982,
+      "readyMemory": {
+        "rss": 290955264,
+        "heapTotal": 181829632,
+        "heapUsed": 41560496,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 521543680,
+        "heapTotal": 418238464,
+        "heapUsed": 286435480,
+        "external": 8878055,
+        "arrayBuffers": 289143
+      },
+      "maxRSSKiB": 573832,
+      "checks": [
+        "missing rejected",
+        "stale reference rejected",
+        "content mutation rejected",
+        "year mismatch rejected",
+        "unknown fields retained",
+        "calendar included in exact full-content hash"
+      ],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "flat",
+      "pair": 0,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 3,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 20953281,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 10482175,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057,
+          3494057,
+          3494057
+        ],
+        "expectedSha256": "ee5208c791909b1664d81ed09be6bf7fae928ea063a9032962409277f471c674"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 2.594003000000157,
+      "setupArchiveWriteBytes": 0,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 928.4583169999996,
+          "freshReadValidateMs": 1057.175867,
+          "cloneMs": 712.3797279999999,
+          "fullCompareMs": 1271.9136390000003,
+          "totalMs": 3969.9275509999998,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 20953281,
+          "readPayloadJsonBytes": 20953281,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 20953366,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 154482984
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 1211.6683699999994,
+          "freshReadValidateMs": 965.3674059999994,
+          "cloneMs": 470.23728499999925,
+          "fullCompareMs": 1154.6119399999989,
+          "totalMs": 3801.885000999997,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 20953281,
+          "readPayloadJsonBytes": 20953281,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 20953366,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 190129480
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 985.0161420000004,
+          "freshReadValidateMs": 1076.0917499999996,
+          "cloneMs": 626.579651,
+          "fullCompareMs": 1094.4935960000003,
+          "totalMs": 3782.1811390000003,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 20953281,
+          "readPayloadJsonBytes": 20953281,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 20953366,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 225766536
+        }
+      ],
+      "viewReadMs": 1842.608444999998,
+      "viewReadPayloadBytes": 20953281,
+      "storedRows": 3,
+      "storeValueJsonBytes": 62860102,
+      "readyMemory": {
+        "rss": 302059520,
+        "heapTotal": 185761792,
+        "heapUsed": 47514064,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 714510336,
+        "heapTotal": 594382848,
+        "heapUsed": 499685696,
+        "external": 8846583,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 815088,
+      "checks": [],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "yearly",
+      "pair": 0,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 3,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 20953281,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 10482175,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057,
+          3494057,
+          3494057
+        ],
+        "expectedSha256": "ee5208c791909b1664d81ed09be6bf7fae928ea063a9032962409277f471c674"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 352.68208799999957,
+      "setupArchiveWriteBytes": 10482460,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 1139.4983869999996,
+          "freshReadValidateMs": 938.9988839999996,
+          "cloneMs": 534.2413259999994,
+          "fullCompareMs": 1145.5957829999988,
+          "totalMs": 3758.3343799999975,
+          "getRequests": 7,
+          "rowValidations": 7,
+          "validatedPayloadJsonBytes": 31435709,
+          "readPayloadJsonBytes": 31435709,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 10471451,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 160556360
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 678.0089059999991,
+          "freshReadValidateMs": 1181.9438109999992,
+          "cloneMs": 627.2073880000007,
+          "fullCompareMs": 1060.0061700000006,
+          "totalMs": 3547.1662749999996,
+          "getRequests": 7,
+          "rowValidations": 7,
+          "validatedPayloadJsonBytes": 31435709,
+          "readPayloadJsonBytes": 31435709,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 10471451,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 178244888
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 739.95082,
+          "freshReadValidateMs": 988.7133699999995,
+          "cloneMs": 448.65830599999936,
+          "fullCompareMs": 1052.8234979999997,
+          "totalMs": 3230.1459939999986,
+          "getRequests": 7,
+          "rowValidations": 7,
+          "validatedPayloadJsonBytes": 31435709,
+          "readPayloadJsonBytes": 31435709,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 10471451,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 195916632
+        }
+      ],
+      "viewReadMs": 102.67225300000064,
+      "viewReadPayloadBytes": 3494057,
+      "storedRows": 6,
+      "storeValueJsonBytes": 41896816,
+      "readyMemory": {
+        "rss": 286212096,
+        "heapTotal": 202539008,
+        "heapUsed": 53545208,
+        "external": 8781634,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 578187264,
+        "heapTotal": 452861952,
+        "heapUsed": 285695648,
+        "external": 8878055,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 642360,
+      "checks": [
+        "missing rejected",
+        "stale reference rejected",
+        "content mutation rejected",
+        "year mismatch rejected",
+        "unknown fields retained",
+        "calendar included in exact full-content hash"
+      ],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "flat",
+      "pair": 1,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 3,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 20953281,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 10482175,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057,
+          3494057,
+          3494057
+        ],
+        "expectedSha256": "ee5208c791909b1664d81ed09be6bf7fae928ea063a9032962409277f471c674"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 0.5837809999998171,
+      "setupArchiveWriteBytes": 0,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 879.8381060000002,
+          "freshReadValidateMs": 1548.8641529999995,
+          "cloneMs": 586.948762,
+          "fullCompareMs": 1416.576892,
+          "totalMs": 4432.227913,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 20953281,
+          "readPayloadJsonBytes": 20953281,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 20953366,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 154483808
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 1190.2854800000005,
+          "freshReadValidateMs": 879.9180969999998,
+          "cloneMs": 513.4506460000011,
+          "fullCompareMs": 1258.3056500000002,
+          "totalMs": 3841.9598730000016,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 20953281,
+          "readPayloadJsonBytes": 20953281,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 20953366,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 190130064
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 1156.8442329999998,
+          "freshReadValidateMs": 1175.771182999999,
+          "cloneMs": 552.2817680000007,
+          "fullCompareMs": 1327.3854829999982,
+          "totalMs": 4212.282666999998,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 20953281,
+          "readPayloadJsonBytes": 20953281,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 20953366,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 225767224
+        }
+      ],
+      "viewReadMs": 1704.8534099999997,
+      "viewReadPayloadBytes": 20953281,
+      "storedRows": 3,
+      "storeValueJsonBytes": 62860102,
+      "readyMemory": {
+        "rss": 267640832,
+        "heapTotal": 189693952,
+        "heapUsed": 47508128,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 713019392,
+        "heapTotal": 592809984,
+        "heapUsed": 499668104,
+        "external": 8846583,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 813632,
+      "checks": [],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "yearly",
+      "pair": 1,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 3,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 20953281,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 10482175,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057,
+          3494057,
+          3494057
+        ],
+        "expectedSha256": "ee5208c791909b1664d81ed09be6bf7fae928ea063a9032962409277f471c674"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 205.40647799999988,
+      "setupArchiveWriteBytes": 10482460,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 719.5379749999997,
+          "freshReadValidateMs": 1133.346356,
+          "cloneMs": 523.0471610000004,
+          "fullCompareMs": 1330.5576849999998,
+          "totalMs": 3706.489177,
+          "getRequests": 7,
+          "rowValidations": 7,
+          "validatedPayloadJsonBytes": 31435709,
+          "readPayloadJsonBytes": 31435709,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 10471451,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 160554824
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 732.8729510000012,
+          "freshReadValidateMs": 1046.8596319999997,
+          "cloneMs": 843.5574980000001,
+          "fullCompareMs": 1888.0549709999996,
+          "totalMs": 4511.345052000001,
+          "getRequests": 7,
+          "rowValidations": 7,
+          "validatedPayloadJsonBytes": 31435709,
+          "readPayloadJsonBytes": 31435709,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 10471451,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 178243256
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 897.2394789999998,
+          "freshReadValidateMs": 1162.3628410000001,
+          "cloneMs": 763.8426770000024,
+          "fullCompareMs": 1802.7068160000017,
+          "totalMs": 4626.151813000004,
+          "getRequests": 7,
+          "rowValidations": 7,
+          "validatedPayloadJsonBytes": 31435709,
+          "readPayloadJsonBytes": 31435709,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 10471451,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 195915272
+        }
+      ],
+      "viewReadMs": 129.15659500000038,
+      "viewReadPayloadBytes": 3494057,
+      "storedRows": 6,
+      "storeValueJsonBytes": 41896816,
+      "readyMemory": {
+        "rss": 301596672,
+        "heapTotal": 197296128,
+        "heapUsed": 53551232,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 577015808,
+        "heapTotal": 447881216,
+        "heapUsed": 285690136,
+        "external": 8878055,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 641216,
+      "checks": [
+        "missing rejected",
+        "stale reference rejected",
+        "content mutation rejected",
+        "year mismatch rejected",
+        "unknown fields retained",
+        "calendar included in exact full-content hash"
+      ],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "flat",
+      "pair": 2,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 3,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 20953281,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 10482175,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057,
+          3494057,
+          3494057
+        ],
+        "expectedSha256": "ee5208c791909b1664d81ed09be6bf7fae928ea063a9032962409277f471c674"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 0.22980199999983597,
+      "setupArchiveWriteBytes": 0,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 907.6798009999993,
+          "freshReadValidateMs": 1212.9569970000002,
+          "cloneMs": 925.2565299999997,
+          "fullCompareMs": 1275.4371979999996,
+          "totalMs": 4321.330525999999,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 20953281,
+          "readPayloadJsonBytes": 20953281,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 20953366,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 154479864
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 913.1623150000014,
+          "freshReadValidateMs": 977.2538910000003,
+          "cloneMs": 521.8704909999997,
+          "fullCompareMs": 944.2149599999993,
+          "totalMs": 3356.5016570000007,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 20953281,
+          "readPayloadJsonBytes": 20953281,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 20953366,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 190126280
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 929.445162,
+          "freshReadValidateMs": 1071.2183379999988,
+          "cloneMs": 594.9215149999982,
+          "fullCompareMs": 1619.581768,
+          "totalMs": 4215.166782999997,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 20953281,
+          "readPayloadJsonBytes": 20953281,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 20953366,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 225763272
+        }
+      ],
+      "viewReadMs": 1844.6407279999985,
+      "viewReadPayloadBytes": 20953281,
+      "storedRows": 3,
+      "storeValueJsonBytes": 62860102,
+      "readyMemory": {
+        "rss": 301735936,
+        "heapTotal": 189956096,
+        "heapUsed": 47504512,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 653701120,
+        "heapTotal": 581451776,
+        "heapUsed": 457715320,
+        "external": 8846583,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 755704,
+      "checks": [],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "yearly",
+      "pair": 2,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 3,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 20953281,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 10482175,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057,
+          3494057,
+          3494057
+        ],
+        "expectedSha256": "ee5208c791909b1664d81ed09be6bf7fae928ea063a9032962409277f471c674"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 374.75588699999935,
+      "setupArchiveWriteBytes": 10482460,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 1111.3311590000003,
+          "freshReadValidateMs": 1234.0370280000006,
+          "cloneMs": 987.589594000001,
+          "fullCompareMs": 1274.0970710000001,
+          "totalMs": 4607.054852000002,
+          "getRequests": 7,
+          "rowValidations": 7,
+          "validatedPayloadJsonBytes": 31435709,
+          "readPayloadJsonBytes": 31435709,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 10471451,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 160555232
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 1041.8926260000007,
+          "freshReadValidateMs": 1581.6837680000008,
+          "cloneMs": 625.8830990000006,
+          "fullCompareMs": 1419.0205209999986,
+          "totalMs": 4668.480014000001,
+          "getRequests": 7,
+          "rowValidations": 7,
+          "validatedPayloadJsonBytes": 31435709,
+          "readPayloadJsonBytes": 31435709,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 10471451,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 178243592
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 927.6060929999985,
+          "freshReadValidateMs": 1306.1192740000006,
+          "cloneMs": 706.0318980000011,
+          "fullCompareMs": 1476.8749299999981,
+          "totalMs": 4416.632194999998,
+          "getRequests": 7,
+          "rowValidations": 7,
+          "validatedPayloadJsonBytes": 31435709,
+          "readPayloadJsonBytes": 31435709,
+          "fullClonePayloadJsonBytes": 20953281,
+          "fullComparePayloadJsonBytes": 20953281,
+          "rowWriteBytes": 10471451,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 195915568
+        }
+      ],
+      "viewReadMs": 121.06937099999777,
+      "viewReadPayloadBytes": 3494057,
+      "storedRows": 6,
+      "storeValueJsonBytes": 41896816,
+      "readyMemory": {
+        "rss": 305102848,
+        "heapTotal": 199655424,
+        "heapUsed": 53544080,
+        "external": 8781634,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 570785792,
+        "heapTotal": 459153408,
+        "heapUsed": 285627488,
+        "external": 8878055,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 635132,
+      "checks": [
+        "missing rejected",
+        "stale reference rejected",
+        "content mutation rejected",
+        "year mismatch rejected",
+        "unknown fields retained",
+        "calendar included in exact full-content hash"
+      ],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "flat",
+      "pair": 0,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 5,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 27941397,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 17470291,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057,
+          3494057,
+          3494057,
+          3494057,
+          3494057
+        ],
+        "expectedSha256": "054d5a0470a6bca1b8b21fe368c82c0dd1fca78d8626c52693b4824207cf7974"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 0.3168390000000727,
+      "setupArchiveWriteBytes": 0,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 1404.9957190000005,
+          "freshReadValidateMs": 2138.150199999999,
+          "cloneMs": 987.564323999999,
+          "fullCompareMs": 1533.521831,
+          "totalMs": 6064.232073999999,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 27941397,
+          "readPayloadJsonBytes": 27941397,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 27941482,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 202388688
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 1902.6999109999997,
+          "freshReadValidateMs": 1682.834456999999,
+          "cloneMs": 999.6884180000015,
+          "fullCompareMs": 2055.0816250000025,
+          "totalMs": 6640.304411000003,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 27941397,
+          "readPayloadJsonBytes": 27941397,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 27941482,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 250007960
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 2438.358715999999,
+          "freshReadValidateMs": 1773.462862999997,
+          "cloneMs": 1017.2725350000001,
+          "fullCompareMs": 1486.4857440000014,
+          "totalMs": 6715.579857999997,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 27941397,
+          "readPayloadJsonBytes": 27941397,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 27941482,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 296006064
+        }
+      ],
+      "viewReadMs": 2421.8539869999986,
+      "viewReadPayloadBytes": 27941397,
+      "storedRows": 3,
+      "storeValueJsonBytes": 83824450,
+      "readyMemory": {
+        "rss": 314527744,
+        "heapTotal": 197033984,
+        "heapUsed": 59485600,
+        "external": 8781634,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 839385088,
+        "heapTotal": 722403328,
+        "heapUsed": 608606048,
+        "external": 8841154,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 976764,
+      "checks": [],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "yearly",
+      "pair": 0,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 5,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 27941397,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 17470291,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057,
+          3494057,
+          3494057,
+          3494057,
+          3494057
+        ],
+        "expectedSha256": "054d5a0470a6bca1b8b21fe368c82c0dd1fca78d8626c52693b4824207cf7974"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 714.2407199999998,
+      "setupArchiveWriteBytes": 17470766,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 1127.8115289999996,
+          "freshReadValidateMs": 1534.6456609999996,
+          "cloneMs": 872.2206750000005,
+          "fullCompareMs": 1433.0690650000015,
+          "totalMs": 4967.746930000001,
+          "getRequests": 11,
+          "rowValidations": 11,
+          "validatedPayloadJsonBytes": 45412113,
+          "readPayloadJsonBytes": 45412113,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 10471628,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 208485704
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 1024.659592,
+          "freshReadValidateMs": 1366.771353,
+          "cloneMs": 832.2784969999993,
+          "fullCompareMs": 1767.6943759999995,
+          "totalMs": 4991.403817999999,
+          "getRequests": 11,
+          "rowValidations": 11,
+          "validatedPayloadJsonBytes": 45412113,
+          "readPayloadJsonBytes": 45412113,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 10471628,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 226171648
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 821.6604310000002,
+          "freshReadValidateMs": 1356.8245370000004,
+          "cloneMs": 853.9076959999984,
+          "fullCompareMs": 1300.357509999998,
+          "totalMs": 4332.750173999997,
+          "getRequests": 11,
+          "rowValidations": 11,
+          "validatedPayloadJsonBytes": 45412113,
+          "readPayloadJsonBytes": 45412113,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 10471628,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 243843552
+        }
+      ],
+      "viewReadMs": 131.55710499999986,
+      "viewReadPayloadBytes": 3494057,
+      "storedRows": 8,
+      "storeValueJsonBytes": 48885653,
+      "readyMemory": {
+        "rss": 315351040,
+        "heapTotal": 211714048,
+        "heapUsed": 65546296,
+        "external": 8781634,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 654200832,
+        "heapTotal": 488148992,
+        "heapUsed": 323113512,
+        "external": 8878055,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 729876,
+      "checks": [
+        "missing rejected",
+        "stale reference rejected",
+        "content mutation rejected",
+        "year mismatch rejected",
+        "unknown fields retained",
+        "calendar included in exact full-content hash"
+      ],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "flat",
+      "pair": 1,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 5,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 27941397,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 17470291,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057,
+          3494057,
+          3494057,
+          3494057,
+          3494057
+        ],
+        "expectedSha256": "054d5a0470a6bca1b8b21fe368c82c0dd1fca78d8626c52693b4824207cf7974"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 0.26891799999975774,
+      "setupArchiveWriteBytes": 0,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 1575.5407680000008,
+          "freshReadValidateMs": 1505.2041559999998,
+          "cloneMs": 1211.500145,
+          "fullCompareMs": 1859.5075080000006,
+          "totalMs": 6151.752577000001,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 27941397,
+          "readPayloadJsonBytes": 27941397,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 27941482,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 202385712
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 1699.9713460000003,
+          "freshReadValidateMs": 1349.0954920000004,
+          "cloneMs": 1206.7972779999982,
+          "fullCompareMs": 1819.7630940000017,
+          "totalMs": 6075.627210000001,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 27941397,
+          "readPayloadJsonBytes": 27941397,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 27941482,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 250004936
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 1890.6803469999977,
+          "freshReadValidateMs": 2079.857873000001,
+          "cloneMs": 1137.165785000001,
+          "fullCompareMs": 1855.5547370000022,
+          "totalMs": 6963.258742000002,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 27941397,
+          "readPayloadJsonBytes": 27941397,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 27941482,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 296003208
+        }
+      ],
+      "viewReadMs": 3176.4105119999986,
+      "viewReadPayloadBytes": 27941397,
+      "storedRows": 3,
+      "storeValueJsonBytes": 83824450,
+      "readyMemory": {
+        "rss": 318009344,
+        "heapTotal": 218267648,
+        "heapUsed": 59466304,
+        "external": 8781634,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 864710656,
+        "heapTotal": 738406400,
+        "heapUsed": 605472664,
+        "external": 8841154,
+        "arrayBuffers": 289143
+      },
+      "maxRSSKiB": 1001500,
+      "checks": [],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "yearly",
+      "pair": 1,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 5,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 27941397,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 17470291,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057,
+          3494057,
+          3494057,
+          3494057,
+          3494057
+        ],
+        "expectedSha256": "054d5a0470a6bca1b8b21fe368c82c0dd1fca78d8626c52693b4824207cf7974"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 689.6792720000003,
+      "setupArchiveWriteBytes": 17470766,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 1166.6301679999997,
+          "freshReadValidateMs": 1513.301954999999,
+          "cloneMs": 1135.2418429999998,
+          "fullCompareMs": 1760.823242999999,
+          "totalMs": 5575.997208999997,
+          "getRequests": 11,
+          "rowValidations": 11,
+          "validatedPayloadJsonBytes": 45412113,
+          "readPayloadJsonBytes": 45412113,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 10471628,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 208481496
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 1211.6587910000017,
+          "freshReadValidateMs": 1713.911963999999,
+          "cloneMs": 1282.386195000001,
+          "fullCompareMs": 1690.9742370000022,
+          "totalMs": 5898.931187000004,
+          "getRequests": 11,
+          "rowValidations": 11,
+          "validatedPayloadJsonBytes": 45412113,
+          "readPayloadJsonBytes": 45412113,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 10471628,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 226167832
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 1024.0641419999993,
+          "freshReadValidateMs": 1493.6191529999996,
+          "cloneMs": 784.8656139999985,
+          "fullCompareMs": 1291.9084089999997,
+          "totalMs": 4594.457317999997,
+          "getRequests": 11,
+          "rowValidations": 11,
+          "validatedPayloadJsonBytes": 45412113,
+          "readPayloadJsonBytes": 45412113,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 10471628,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 243839632
+        }
+      ],
+      "viewReadMs": 143.09763799999928,
+      "viewReadPayloadBytes": 3494057,
+      "storedRows": 8,
+      "storeValueJsonBytes": 48885653,
+      "readyMemory": {
+        "rss": 315031552,
+        "heapTotal": 214597632,
+        "heapUsed": 65541904,
+        "external": 8781634,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 671150080,
+        "heapTotal": 524070912,
+        "heapUsed": 357029488,
+        "external": 8878055,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 746424,
+      "checks": [
+        "missing rejected",
+        "stale reference rejected",
+        "content mutation rejected",
+        "year mismatch rejected",
+        "unknown fields retained",
+        "calendar included in exact full-content hash"
+      ],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "flat",
+      "pair": 2,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 5,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 27941397,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 17470291,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057,
+          3494057,
+          3494057,
+          3494057,
+          3494057
+        ],
+        "expectedSha256": "054d5a0470a6bca1b8b21fe368c82c0dd1fca78d8626c52693b4824207cf7974"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 0.3684320000002117,
+      "setupArchiveWriteBytes": 0,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 1322.3979480000007,
+          "freshReadValidateMs": 2383.5014260000007,
+          "cloneMs": 679.2521420000012,
+          "fullCompareMs": 2075.7451120000005,
+          "totalMs": 6460.896628000003,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 27941397,
+          "readPayloadJsonBytes": 27941397,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 27941482,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 202388000
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 1930.5283600000002,
+          "freshReadValidateMs": 1717.422027999999,
+          "cloneMs": 1041.3103090000004,
+          "fullCompareMs": 1462.403330000001,
+          "totalMs": 6151.664027000001,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 27941397,
+          "readPayloadJsonBytes": 27941397,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 27941482,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 250007056
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 1949.9746290000003,
+          "freshReadValidateMs": 1716.2183120000009,
+          "cloneMs": 1196.3250600000028,
+          "fullCompareMs": 1662.568059000001,
+          "totalMs": 6525.086060000005,
+          "getRequests": 1,
+          "rowValidations": 1,
+          "validatedPayloadJsonBytes": 27941397,
+          "readPayloadJsonBytes": 27941397,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 27941482,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 297623456
+        }
+      ],
+      "viewReadMs": 2722.310841999999,
+      "viewReadPayloadBytes": 27941397,
+      "storedRows": 3,
+      "storeValueJsonBytes": 83824450,
+      "readyMemory": {
+        "rss": 313503744,
+        "heapTotal": 198082560,
+        "heapUsed": 59480672,
+        "external": 9306073,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 840105984,
+        "heapTotal": 722141184,
+        "heapUsed": 608698712,
+        "external": 8846583,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 977468,
+      "checks": [],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    },
+    {
+      "base": "85994b1d25e637b7b14a6a95adbbe8641d26eebb",
+      "node": "v24.22.3",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "mode": "yearly",
+      "pair": 2,
+      "fixture": {
+        "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+        "sourceBytes": 33313071,
+        "currentGames": 142,
+        "pastBlocks": 5,
+        "blockNote": "Repeated recovered 142-game payload with distinct year labels; not valid played-world fixtures",
+        "historyBytes": 27941397,
+        "fields": {
+          "gameResultsMap": 3410590,
+          "allTeamResultsMap": 225102,
+          "allTeamBoxScoresMap": 5091711,
+          "scheduleArchive": 17470291,
+          "recentResults": 494,
+          "allStarDone": 4,
+          "allStarResult": 1743039,
+          "lastPressDay": 1,
+          "pressEvent": 4
+        },
+        "archiveBytes": [
+          3494057,
+          3494057,
+          3494057,
+          3494057,
+          3494057
+        ],
+        "expectedSha256": "054d5a0470a6bca1b8b21fe368c82c0dd1fca78d8626c52693b4824207cf7974"
+      },
+      "probeSha256": "dd3fdc886ad81dbf766e4bc243b53e0c743902e0a5f1a61454ac7c2504c49cbe",
+      "setupArchiveWriteMs": 560.6403750000009,
+      "setupArchiveWriteBytes": 17470766,
+      "samples": [
+        {
+          "generation": 0,
+          "prepareWriteMs": 1253.0473769999999,
+          "freshReadValidateMs": 1342.1328049999993,
+          "cloneMs": 1082.6486889999996,
+          "fullCompareMs": 1645.8387269999985,
+          "totalMs": 5323.667597999997,
+          "getRequests": 11,
+          "rowValidations": 11,
+          "validatedPayloadJsonBytes": 45412113,
+          "readPayloadJsonBytes": 45412113,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 10471628,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 208474096
+        },
+        {
+          "generation": 1,
+          "prepareWriteMs": 902.0455590000001,
+          "freshReadValidateMs": 1716.2764009999992,
+          "cloneMs": 1027.4168149999987,
+          "fullCompareMs": 1217.5720599999986,
+          "totalMs": 4863.310834999997,
+          "getRequests": 11,
+          "rowValidations": 11,
+          "validatedPayloadJsonBytes": 45412113,
+          "readPayloadJsonBytes": 45412113,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 10471628,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 226160192
+        },
+        {
+          "generation": 2,
+          "prepareWriteMs": 1123.8652360000015,
+          "freshReadValidateMs": 1469.6296189999994,
+          "cloneMs": 974.7983310000018,
+          "fullCompareMs": 1209.177598000002,
+          "totalMs": 4777.470784000005,
+          "getRequests": 11,
+          "rowValidations": 11,
+          "validatedPayloadJsonBytes": 45412113,
+          "readPayloadJsonBytes": 45412113,
+          "fullClonePayloadJsonBytes": 27941397,
+          "fullComparePayloadJsonBytes": 27941397,
+          "rowWriteBytes": 10471628,
+          "explicitFullClones": 1,
+          "fullComparisons": 1,
+          "materializedHeapBytes": 243832064
+        }
+      ],
+      "viewReadMs": 130.20034300000043,
+      "viewReadPayloadBytes": 3494057,
+      "storedRows": 8,
+      "storeValueJsonBytes": 48885653,
+      "readyMemory": {
+        "rss": 296898560,
+        "heapTotal": 216956928,
+        "heapUsed": 65534920,
+        "external": 8781634,
+        "arrayBuffers": 278091
+      },
+      "endMemory": {
+        "rss": 691204096,
+        "heapTotal": 526430208,
+        "heapUsed": 357029984,
+        "external": 8878055,
+        "arrayBuffers": 343000
+      },
+      "maxRSSKiB": 766008,
+      "checks": [
+        "missing rejected",
+        "stale reference rejected",
+        "content mutation rejected",
+        "year mismatch rejected",
+        "unknown fields retained",
+        "calendar included in exact full-content hash"
+      ],
+      "limitations": "fake-indexeddb; full history read/validate/clone/compare retained. Node process RSS includes setup/input/JIT/GC/correctness. Not game saving, CAS, browser, peak heap, physical storage or played-year extrapolation."
+    }
+  ],
+  "rawLocation": "/workspace/long-term-data-evidence",
+  "retention": "Cloud disk lifetime only; source ZIP/fixture not included in Git",
+  "rawManifest": [
+    {
+      "name": "ci847-original.zip",
+      "bytes": 94801280,
+      "sha256": "1eb388bd157eea3c6c81103111b53a560e59db2122cf9ecc526f60f2640817ce"
+    },
+    {
+      "name": "excluded-overlap-flat-5-1.json",
+      "bytes": 3651,
+      "sha256": "c9c1f68f0cacfa67a52af9e5c73f222e89d8977f056bc94e3a3ab403ead45a91"
+    },
+    {
+      "name": "excluded-overlap-yearly-5-1.json",
+      "bytes": 3876,
+      "sha256": "9c7b49cd645cc2c6299a204005d534eee64861b271a7ba7941a4339008327961"
+    },
+    {
+      "name": "final.json",
+      "bytes": 33313071,
+      "sha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9"
+    },
+    {
+      "name": "flat-0-0.json",
+      "bytes": 3566,
+      "sha256": "e04374b914fa36a4c1e560757b8c9c05db4e06f29774c3f80a9361b429ff2cee"
+    },
+    {
+      "name": "flat-0-1.json",
+      "bytes": 3561,
+      "sha256": "a2db356221875f99fa0972b6d94c75dd084cafed5ea7d73842c24ffcf5e59a6d"
+    },
+    {
+      "name": "flat-0-2.json",
+      "bytes": 3567,
+      "sha256": "6f3c1a06152ed9aa7ac04776b85446356ed4491d154a9e47bf3df02aba5501e4"
+    },
+    {
+      "name": "flat-1-0.json",
+      "bytes": 3576,
+      "sha256": "470ad3c3b151d3c3e79a862c45e63869304f1fb76cf2432f454e77e80dfe5da0"
+    },
+    {
+      "name": "flat-1-1.json",
+      "bytes": 3570,
+      "sha256": "ae7de21ff4e4cfeead87811edbcad607e60da26a4f68e0cf03c723750bae7594"
+    },
+    {
+      "name": "flat-1-2.json",
+      "bytes": 3594,
+      "sha256": "df127a4dc650f247f6ca5b1323d7a64c9b8d76939c32d62f8c03c4ca18ef79fd"
+    },
+    {
+      "name": "flat-3-0.json",
+      "bytes": 3620,
+      "sha256": "0334090b4403dfe4fdeb7bedf91808bcbe0f3c207e77e118e06b0bd8eac6ed66"
+    },
+    {
+      "name": "flat-3-1.json",
+      "bytes": 3614,
+      "sha256": "ec062394a3093fe94833763a696d6ad23804009364a790f433031f6c48ba1125"
+    },
+    {
+      "name": "flat-3-2.json",
+      "bytes": 3619,
+      "sha256": "48a7bdb60535031bfe6b8835d310a373a998a21f52ca9235b3b5005390eca304"
+    },
+    {
+      "name": "flat-5-0.json",
+      "bytes": 3655,
+      "sha256": "7d1dab363268b677315955016959ba394975639ee0db4042bd9c0bc4efd13dde"
+    },
+    {
+      "name": "flat-5-1.json",
+      "bytes": 3662,
+      "sha256": "b11798eb169bd430901e0baf494daf12659305944ab5d417a7ff60af05a50edc"
+    },
+    {
+      "name": "flat-5-2.json",
+      "bytes": 3664,
+      "sha256": "53868442b99e3bb293ef2375a5a506e5d2f14e543f97659f9eef7449d68e31b9"
+    },
+    {
+      "name": "inventory-reproduced.json",
+      "bytes": 2835,
+      "sha256": "ed860467866fcaf38ee1443055a00f4c184d6cfcec2e734d2fca2b56ccd4b57e"
+    },
+    {
+      "name": "inventory.json",
+      "bytes": 2835,
+      "sha256": "ed860467866fcaf38ee1443055a00f4c184d6cfcec2e734d2fca2b56ccd4b57e"
+    },
+    {
+      "name": "pair1-recheck.log",
+      "bytes": 143,
+      "sha256": "6cc19afb2ead2114d4454ce81d319d8367eabb4e1fcb222c3d0e1d9fbf646d89"
+    },
+    {
+      "name": "probe-run.log",
+      "bytes": 1704,
+      "sha256": "5611bd1a22bb0a3dd96f6c420dd5ac12e861a9eb38f2a0b53f37d53b475d46df"
+    },
+    {
+      "name": "recovered-check.json",
+      "bytes": 33313071,
+      "sha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9"
+    },
+    {
+      "name": "yearly-0-0.json",
+      "bytes": 3567,
+      "sha256": "d758acd918e8b5234f29d580029b8cf15d7e3a5bf969a60f506eff592263f532"
+    },
+    {
+      "name": "yearly-0-1.json",
+      "bytes": 3555,
+      "sha256": "741a649c3fe12b7d32369ed8031c2d26e81b6f5b6dc19884cfc3ab84a71247b2"
+    },
+    {
+      "name": "yearly-0-2.json",
+      "bytes": 3558,
+      "sha256": "99ceeece5ce61694a45e98c49eeeb01db89030a2827017217c9e8601769d9712"
+    },
+    {
+      "name": "yearly-1-0.json",
+      "bytes": 3802,
+      "sha256": "7b0e947e110a5177ebf3e5e3b3f7137eb56c58b160073d5312d92da110e49eae"
+    },
+    {
+      "name": "yearly-1-1.json",
+      "bytes": 3805,
+      "sha256": "58532c1ddfe6ca604ec51d6029066cc72e2f87a1e2c3dc4f8e0cecfc239a4ff2"
+    },
+    {
+      "name": "yearly-1-2.json",
+      "bytes": 3804,
+      "sha256": "7b84f6f4056289517cb9200708674de1bbb80c5bf5c39e4a6b84851f17dc2242"
+    },
+    {
+      "name": "yearly-3-0.json",
+      "bytes": 3840,
+      "sha256": "ea455633c98d8eb06bbe00d988d4942c74484f3dd1d9e4e01c7fd393dc1f2ea8"
+    },
+    {
+      "name": "yearly-3-1.json",
+      "bytes": 3832,
+      "sha256": "d5316f1607111a26ee61375fbab4c28a5025bb8af2367fb1707da39a4dc2d4bf"
+    },
+    {
+      "name": "yearly-3-2.json",
+      "bytes": 3846,
+      "sha256": "b02366aa79c4f5a2c5532f48ae91aa05b1fc675c02264301cdd80e9e1e33b612"
+    },
+    {
+      "name": "yearly-5-0.json",
+      "bytes": 3867,
+      "sha256": "68067f50a1048092af3148be043615f8892495d5a00f9630a19eda426b28bab4"
+    },
+    {
+      "name": "yearly-5-1.json",
+      "bytes": 3881,
+      "sha256": "3148010cc40cf522a8e7ac9d58b3820f70fdc58d0175c5fa324f91347c0f80ca"
+    },
+    {
+      "name": "yearly-5-2.json",
+      "bytes": 3883,
+      "sha256": "d578ea45d14ce13d0c86c30be5a7fd03d47998d339c3f577e9b9c80c4eebc007"
+    }
+  ]
+}
