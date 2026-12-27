@@ -1,0 +1,274 @@
+diff --git a/src/engine/annualGameProgress.js b/src/engine/annualGameProgress.js
+index 5b688c9..ac9b506 100644
+--- a/src/engine/annualGameProgress.js
++++ b/src/engine/annualGameProgress.js
+@@ -232,6 +232,8 @@ export function validateAnnualGameCandidate(base, request, result) {
+     || w.contractEconomy?.epoch !== base.contractEconomy.epoch || w.contractEconomy.revision !== base.contractEconomy.revision+1
+     || !Number.isInteger(w.gameDay) || w.gameDay <= base.gameDay || w.gameDay > base.gameDay+count
+     || !same(w.schedule,base.schedule)) fail('正式試合候補の識別・進行位置が一致しません。');
++  if (Array.isArray(base.scheduleArchive) && base.scheduleArchive.length && !same(w.scheduleArchive, base.scheduleArchive))
++    fail('過年度の試合履歴が変更されています。');
+   validateEconomySave(w);
+   validateAnnualSpecialSchedule(base, w);
+   if(w.gameDay===SEASON_GAMES+1) {
+diff --git a/src/hooks/useGameState.annualGames.test.js b/src/hooks/useGameState.annualGames.test.js
+index 394c234..370f531 100644
+--- a/src/hooks/useGameState.annualGames.test.js
++++ b/src/hooks/useGameState.annualGames.test.js
+@@ -109,3 +109,20 @@ it('publishes an admitted CPU exchange through the common CAS and cold-loads con
+  expect(restored.teams.map(t=>[t.id,t.players.map(p=>p.id),t.farm.map(p=>p.id),t.budget])).toEqual(admitted.world.teams.map(t=>[t.id,t.players.map(p=>p.id),t.farm.map(p=>p.id),t.budget]));
+  expect(restored.seasonHistory.transfers.at(-1)).toEqual(admitted.world.seasonHistory.transfers.at(-1));
+ });
++
++it('flushes a dirty full base, saves the restored Worker candidate and cold-loads all prior detail',async()=>{
++ const {prepareAnnualWorkerHistory}=await import('../workers/annualWorkerHistory');
++ const history=[{year:prepared.year-1,schedule:prepared.schedule,
++  gameResultsMap:{1:{myScore:2,oppScore:1,log:[{text:'historical hit'}],inningSummary:[2]}},
++  myTeamResultsMap:{1:{box:{hits:2}}},unknown:{keep:true}}];
++ const expected=structuredClone(history);
++ act(()=>gs.setScheduleArchive(history));
++ expect(gs.saveDirty).toBe(true);
++ const task=start(annualGameRequest(prepared,1),async(base,request)=>{
++  const plan=prepareAnnualWorkerHistory(base);expect(plan).not.toBeNull();
++  const r=await calculate(plan.snapshot,request);plan.verify(r);return plan.restore(r);
++ });
++ expect(await settle(task)).toMatchObject({ok:true});
++ expect(gs.scheduleArchive).toEqual(expected);expect(gs.gameDay).toBe(2);
++ const loaded=await loadGame();expect(loaded.scheduleArchive).toEqual(expected);expect(loaded.gameDay).toBe(2);
++});
+diff --git a/src/hooks/useSeasonFlow.js b/src/hooks/useSeasonFlow.js
+index 2266c5d..b3e6dc3 100644
+--- a/src/hooks/useSeasonFlow.js
++++ b/src/hooks/useSeasonFlow.js
+@@ -1,4 +1,5 @@
+ import { annualGameCount, annualGameRequest, annualGameStopMessage } from '../engine/annualGameProgress';
++import { prepareAnnualWorkerHistory } from '../workers/annualWorkerHistory';
+ import { assertSeasonProgressSupported, createSeasonProgressProtocol, validateSeasonProgressReply } from '../workers/seasonProgressProtocol';
+ import {prepareFarmProgress,finishFarmProgress} from '../engine/farmProgression';
+ import {selectFarmUsage} from '../engine/farmSelectors';
+@@ -398,6 +399,7 @@ export function useSeasonFlow(gs) {
+         archiveRun = createBattedBallReceiptRun({ saveId: base.saveId, runId: archiveRunId, previousReceipt: base.battedBallReceipt ?? null });
+         activeArchiveRunRef.current = archiveRun;
+         const protocol = createSeasonProgressProtocol(base, { taskId, sessionToken: session });
++        const history = prepareAnnualWorkerHistory(base);
+         const worker = new SeasonBatchWorker();
+         seasonProgressWorkerRef.current = worker;
+         result = await new Promise((resolve, reject) => {
+@@ -421,14 +423,16 @@ export function useSeasonFlow(gs) {
+               else if (type === 'ERROR' || type === 'CANCEL') finish(new Error(payload.message ?? '試合候補を破棄しました。'));
+             } catch (error) { finish(error); }
+           };
+-          worker.postMessage({ type: 'START', payload: { taskId, protocol, snapshot: base, archiveRunId,
++          worker.postMessage({ type: 'START', payload: { taskId, protocol, snapshot: history?.snapshot ?? base, archiveRunId,
+             mode: single ? 'singleDay' : 'batch', count: command.count } });
+         });
+         worker.terminate(); seasonProgressWorkerRef.current = null;
+         if (!result || !canAdopt(baseToken) || session !== gs.getProgressSessionToken()) throw Error('古い試合候補を破棄しました。');
++        history?.verify(result);
+         result.nextState.battedBallReceipt = await archiveRun.seal(result.archiveRun);
+         if (!canAdopt(baseToken) || session !== gs.getProgressSessionToken()) throw Error('履歴待機中に状態が変更されました。');
+         if (result.nextState.battedBallReceipt.coverage === 'incomplete') throw Error('打球履歴を確認できないため正式試合を保存しませんでした。');
++        if (history) result = history.restore(result);
+         setBatchProgress(prev => ({ ...prev, phase: '正式保存・採用確認' }));
+         // Ownership passes to the existing commit context before persistence.
+         // Flow cleanup/unmount must never delete a published history head.
+diff --git a/src/hooks/useSeasonFlow.protocol.test.js b/src/hooks/useSeasonFlow.protocol.test.js
+index fe72001..07ec68f 100644
+--- a/src/hooks/useSeasonFlow.protocol.test.js
++++ b/src/hooks/useSeasonFlow.protocol.test.js
+@@ -185,3 +185,42 @@ it('calculates the formerly blocked special boundary through the formal Worker',
+  const h=annualHarness(world);act(()=>api.handleBatchSim(5));
+  expect(h.commit).toHaveBeenCalledTimes(1);expect(workers.at(-1).message.payload.count).toBe(5);
+ });
++
++function pastWorld() {
++ const w=initialWorld(20261129);
++ w.scheduleArchive=[{year:w.year-1,schedule:[null,{date:{month:4,day:1}}],
++  gameResultsMap:{1:{myScore:2,oppScore:1,log:[{text:'past'}],inningSummary:[2],oppTeam:{id:1}}},
++  myTeamResultsMap:{1:{box:{hits:2}}},unknown:{keep:true}}];
++ return w;
++}
++function projectedDone(worker) {
++ return {...result({gs:worker.message.payload.snapshot}), nextState:{...worker.message.payload.snapshot,
++  gameDay:2,scheduleArchive:structuredClone(worker.message.payload.snapshot.scheduleArchive)}};
++}
++it('restores all prior detail before handing a regular candidate to the formal commit',async()=>{
++ const world=pastWorld(), before=structuredClone(world.scheduleArchive), h=annualHarness(world);let handedOff;
++ h.commit.mockImplementationOnce(async(request,calculate)=>{handedOff=await calculate(world,request);return {ok:true};});
++ const worker=h.start(), projected=worker.message.payload.snapshot.scheduleArchive[0];
++ expect(projected.gameResultsMap[1]).toEqual({myScore:2,oppScore:1});
++ expect(projected).not.toHaveProperty('myTeamResultsMap');expect(projected.unknown).toEqual({keep:true});
++ await act(async()=>send(worker,'DONE',{result:projectedDone(worker)}));
++ expect(handedOff.nextState.scheduleArchive).toEqual(before);
++ expect(handedOff.nextState.scheduleArchive).not.toBe(world.scheduleArchive);
++ expect(world.scheduleArchive).toEqual(before);expect(archive.seal).toHaveBeenCalledTimes(1);
++});
++it('rejects tampered prior summaries before sealing or handing off the archive run',async()=>{
++ const h=annualHarness(pastWorld()),worker=h.start(),candidate=projectedDone(worker);
++ candidate.nextState.scheduleArchive[0].gameResultsMap[1].myScore++;
++ await act(async()=>send(worker,'DONE',{result:candidate}));
++ expect(archive.seal).not.toHaveBeenCalled();expect(archive.discard).toHaveBeenCalled();
++ expect(h.gs.setScreen).toHaveBeenCalledWith('hub');expect(h.gs.setScreen).not.toHaveBeenCalledWith('batch_result');
++});
++it('refuses a nested live history edit while sealing the projected Worker result',async()=>{
++ const world=pastWorld(),h=annualHarness(world),worker=h.start();let release;
++ archive.seal.mockImplementationOnce(()=>new Promise(r=>{release=r;}));
++ await act(async()=>send(worker,'DONE',{result:projectedDone(worker)}));
++ world.scheduleArchive[0].gameResultsMap[1].log[0].text='changed while sealing';
++ await act(async()=>release({version:1,saveId:world.saveId,coverage:'complete',head:null}));
++ expect(archive.discard).toHaveBeenCalled();expect(h.gs.setScreen).toHaveBeenCalledWith('hub');
++ expect(h.gs.setScreen).not.toHaveBeenCalledWith('batch_result');
++});
+diff --git a/src/workers/__tests__/annualWorkerHistory.test.js b/src/workers/__tests__/annualWorkerHistory.test.js
+new file mode 100644
+index 0000000..d6d88f6
+--- /dev/null
++++ b/src/workers/__tests__/annualWorkerHistory.test.js
+@@ -0,0 +1,59 @@
++import { describe, expect, it } from 'vitest';
++import { prepareAnnualWorkerHistory } from '../annualWorkerHistory';
++
++const archive = () => [{ year: 2026, schedule: [null, { date: { month: 4, day: 1 } }],
++  gameResultsMap: { 1: { myScore: 2, oppScore: 1, won: true, log: [{ text: 'hit' }],
++    inningSummary: [2], oppTeam: { players: [{ id: 1 }] }, unknown: { value: 3 } } },
++  myTeamResultsMap: { 1: { hits: [{ player: 1 }] } }, unknownEntry: { detail: 'preserve' } }];
++const base = () => ({ year: 2027, gameDay: 1, contractEconomy: { mode: 'annual' }, scheduleArchive: archive() });
++const done = plan => ({ nextState: { ...structuredClone(plan.snapshot), gameDay: 2 } });
++
++describe('one-operation annual Worker history boundary', () => {
++  it('sends only past summaries/calendar and transfers the independent full copy once', () => {
++    const w = base(), before = structuredClone(w), plan = prepareAnnualWorkerHistory(w);
++    expect(plan.snapshot.scheduleArchive[0]).toEqual({ year: 2026, schedule: before.scheduleArchive[0].schedule,
++      gameResultsMap: { 1: { myScore: 2, oppScore: 1, won: true, unknown: { value: 3 } } }, unknownEntry: { detail: 'preserve' } });
++    const r = done(plan); plan.verify(r);
++    const restored = plan.restore(r);
++    expect(restored.nextState.scheduleArchive).toEqual(before.scheduleArchive);
++    expect(restored.nextState.scheduleArchive).not.toBe(w.scheduleArchive);
++    restored.nextState.scheduleArchive[0].gameResultsMap[1].log[0].text = 'changed';
++    expect(w).toEqual(before);
++    expect(() => plan.restore(r)).toThrow();
++  });
++  it.each([
++    r => { delete r.nextState.scheduleArchive; },
++    r => { r.nextState.scheduleArchive.push(r.nextState.scheduleArchive[0]); },
++    r => { r.nextState.scheduleArchive[0].year--; },
++    r => { r.nextState.scheduleArchive[0].schedule[1].date.day++; },
++    r => { r.nextState.scheduleArchive[0].gameResultsMap[1].myScore++; },
++    r => { r.nextState.scheduleArchive[0].gameResultsMap[1].unknown.value++; },
++    r => { r.nextState.scheduleArchive[0].gameResultsMap[1].log = []; },
++    r => { r.nextState.scheduleArchive[0].unknownEntry.extra = undefined; },
++  ])('rejects a modified returned projection', mutate => {
++    const plan = prepareAnnualWorkerHistory(base()), r = done(plan); mutate(r);
++    expect(() => plan.verify(r)).toThrow();
++    expect(() => plan.restore(r)).toThrow();
++  });
++  it('does not let projection mutation change the private proof or captured detail', () => {
++    const w = base(), plan = prepareAnnualWorkerHistory(w);
++    plan.snapshot.scheduleArchive[0].schedule[1].date.day++;
++    expect(() => plan.verify(done(plan))).toThrow();
++    expect(w.scheduleArchive[0].schedule[1].date.day).toBe(1);
++  });
++  it('rejects a nested live archive mutation between dispatch and restore', () => {
++    const w = base(), plan = prepareAnnualWorkerHistory(w), r = done(plan); plan.verify(r);
++    w.scheduleArchive[0].gameResultsMap[1].log[0].text = 'edited';
++    expect(() => plan.restore(r)).toThrow();
++  });
++  it.each([
++    w => { delete w.scheduleArchive; }, w => { w.scheduleArchive = null; }, w => { w.scheduleArchive = []; },
++    w => { w.scheduleArchive[0].schedule = null; }, w => { w.scheduleArchive[0].gameResultsMap = null; },
++    w => { w.scheduleArchive[0].gameResultsMap[1] = null; }, w => { w.scheduleArchive.push(structuredClone(w.scheduleArchive[0])); },
++    w => { w.scheduleArchive[0].year = w.year; }, w => { w.contractEconomy.mode = 'legacy'; }, w => { w.gameDay = 144; },
++    w => { w.scheduleArchive[0].unknownEntry = new Date(); },
++  ])('leaves unsupported/legacy/empty inputs on the unchanged full path', change => {
++    const w = base(); change(w); const before = structuredClone(w);
++    expect(prepareAnnualWorkerHistory(w)).toBeNull(); expect(w).toEqual(before);
++  });
++});
+diff --git a/src/workers/__tests__/seasonBatchWorker.protocol.test.js b/src/workers/__tests__/seasonBatchWorker.protocol.test.js
+index f40873d..2145a48 100644
+--- a/src/workers/__tests__/seasonBatchWorker.protocol.test.js
++++ b/src/workers/__tests__/seasonBatchWorker.protocol.test.js
+@@ -62,3 +62,24 @@ it.each(['batch', 'singleDay'])('produces formal real annual %s with no legacy f
+   expect(w.teams.every(t=>t.wins+t.losses+t.draws===1)).toBe(true);
+   expect(snapshot).toEqual(before);
+ });
++
++it.each(['batch','singleDay'])('preserves the complete annual %s outcome with the smaller past-history message', async mode => {
++  const { prepareAnnualWorkerHistory } = await import('../annualWorkerHistory');
++  const { annualGameRequest, validateAnnualGameCandidate } = await import('../../engine/annualGameProgress');
++  const snapshot = initialWorld(20261129);
++  snapshot.scheduleArchive = [{year: snapshot.year-1, schedule: snapshot.schedule,
++    gameResultsMap: {1: {myScore:2, oppScore:1, log:[{text:'previous game'}], inningSummary:[2], oppTeam:{id:1}}},
++    myTeamResultsMap:{1:{box:{hits:2}}}, unknown:{keep:true}}];
++  const before = structuredClone(snapshot);
++  const plan = prepareAnnualWorkerHistory(snapshot);
++  const payload = { taskId:'annual-past-archive', mode, snapshot, count:mode==='batch'?2:1, archiveRunId:'annual-past-run',
++    protocol:createSeasonProgressProtocol(snapshot,{taskId:'annual-past-archive',sessionToken:3}) };
++  const flat = run(payload).at(-1); expect(flat.type).toBe('DONE');
++  const projected = run({...payload,snapshot:plan.snapshot}).at(-1); expect(projected.type).toBe('DONE');
++  const restored = plan.restore(projected.payload.result);
++  expect(restored).toEqual(flat.payload.result);
++  expect(validateAnnualGameCandidate(snapshot,annualGameRequest(snapshot,payload.count),restored)).toBe(true);
++  expect(snapshot).toEqual(before);
++  restored.nextState.scheduleArchive[0].gameResultsMap[1].log[0].text='corrupt';
++  expect(()=>validateAnnualGameCandidate(snapshot,annualGameRequest(snapshot,payload.count),restored)).toThrow(/過年度/);
++});
+diff --git a/src/workers/annualWorkerHistory.js b/src/workers/annualWorkerHistory.js
+new file mode 100644
+index 0000000..4b89eda
+--- /dev/null
++++ b/src/workers/annualWorkerHistory.js
+@@ -0,0 +1,53 @@
++import { SEASON_GAMES } from '../constants';
++
++const plain = value => value !== null && typeof value === 'object'
++  && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
++
++// Compare all own enumerable data, including undefined/array holes and key
++// order. Unsupported exotic values fall back to the unchanged full path.
++function sameData(a, b) {
++  if (Object.is(a, b)) return true;
++  if (Array.isArray(a) !== Array.isArray(b)) return false;
++  if (Array.isArray(a) ? a.length !== b.length : !plain(a) || !plain(b)) return false;
++  const keys = Object.keys(a), other = Object.keys(b);
++  return keys.length === other.length
++    && keys.every((key, i) => key === other[i] && sameData(a[key], b[key]));
++}
++
++// A private copy for ONE regular-season operation, not a new persistent or UI
++// state owner. Prior calendars and summaries are still inputs to validators.
++export function prepareAnnualWorkerHistory(base) {
++  const source = base.scheduleArchive;
++  if (base.contractEconomy?.mode !== 'annual' || !Number.isInteger(base.gameDay)
++    || base.gameDay < 1 || base.gameDay > SEASON_GAMES || !Array.isArray(source) || !source.length) return null;
++  const years = new Set();
++  for (const entry of source) {
++    if (!plain(entry) || !Number.isInteger(entry.year) || entry.year >= base.year || years.has(entry.year)
++      || !Array.isArray(entry.schedule) || !plain(entry.gameResultsMap)
++      || Object.values(entry.gameResultsMap).some(row => !plain(row))) return null;
++    years.add(entry.year);
++  }
++  // Preserve unknown fields and the full archive independently; never borrow
++  // mutable history from the live world when the Worker returns.
++  let full, projection, snapshot;
++  try {
++    full = structuredClone(source);
++    if (!sameData(source, full)) return null;
++    projection = full.map(({ myTeamResultsMap, gameResultsMap, ...entry }) => ({ ...entry,
++      gameResultsMap: Object.fromEntries(Object.entries(gameResultsMap).map(([day, { log, inningSummary, oppTeam, ...score }]) => [day, score])) }));
++    snapshot = { ...base, scheduleArchive: structuredClone(projection) };
++  } catch { return null; } // Unusual/old shapes retain the original Worker behavior.
++  const verify = result => {
++    if (!full || !sameData(projection, result?.nextState?.scheduleArchive))
++      throw Error('過年度の試合履歴が変更されたため、試合候補を破棄しました。');
++  };
++  return { snapshot, verify, restore(result) {
++    verify(result);
++    if (!sameData(full, base.scheduleArchive)) throw Error('試合計算中に過年度の試合履歴が変更されました。');
++    const restored = { ...result, nextState: { ...result.nextState, scheduleArchive: full } };
++    // Transfer the independent full copy once; no private owner outlives the
++    // calculation or reaches normal save/readback/adoption in projected form.
++    full = null; projection = null;
++    return restored;
++  } };
++}

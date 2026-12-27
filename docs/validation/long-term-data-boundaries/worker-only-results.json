@@ -1,0 +1,415 @@
+{
+  "decision": "reject production integration: no reproducible overall time reduction; preserve experiment only",
+  "base": "b138c30ff10fc34f00af64cf8b7dc87c6438d90c",
+  "node": "v24.24.0",
+  "architecture": "x86_64",
+  "sourcePatchSha256": "5a593fc2bd81dd62a7d93e78b18b0d2ad6ca250c4ded012c95016ce7039ea306",
+  "probeSha256": "3cfc635c4024aa6c46c77eb9a983742239fe29923a643728c8b32ff7d3878deb",
+  "fixtureSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+  "artifactSha256": "1eb388bd157eea3c6c81103111b53a560e59db2122cf9ecc526f60f2640817ce",
+  "artifactBytes": 94801280,
+  "tests": {
+    "files": 6,
+    "passed": 108,
+    "logSha256": "23465b848af71295bfb469f82b6660bc5fedf278710e73298d15f622b35b0714",
+    "scope": "experimental product patch, not final docs-only HEAD"
+  },
+  "sampleOrder": [
+    "5-flat-0",
+    "5-worker-only-0",
+    "5-worker-only-1",
+    "5-flat-1",
+    "5-flat-2",
+    "5-worker-only-2",
+    "0-flat-0",
+    "0-worker-only-0"
+  ],
+  "aggregates": {
+    "0": {
+      "flat": {
+        "n": 1,
+        "workerInputJsonBytes": {
+          "median": 30017515,
+          "min": 30017515,
+          "max": 30017515
+        },
+        "workerReplyJsonBytes": {
+          "median": 30132934,
+          "min": 30132934,
+          "max": 30132934
+        },
+        "workerMs": {
+          "median": 4877.567519,
+          "min": 4877.567519,
+          "max": 4877.567519
+        },
+        "sealAndValidationMs": {
+          "median": 1064.7254349999985,
+          "min": 1064.7254349999985,
+          "max": 1064.7254349999985
+        },
+        "commitAndFlushMs": {
+          "median": 11508.184559000001,
+          "min": 11508.184559000001,
+          "max": 11508.184559000001
+        },
+        "totalMs": {
+          "median": 17450.477512999998,
+          "min": 17450.477512999998,
+          "max": 17450.477512999998
+        },
+        "retainedHeap": {
+          "median": 314480768,
+          "min": 314480768,
+          "max": 314480768
+        },
+        "maxRSSKiB": {
+          "median": 1080916,
+          "min": 1080916,
+          "max": 1080916
+        }
+      },
+      "worker-only": {
+        "n": 1,
+        "workerInputJsonBytes": {
+          "median": 30017515,
+          "min": 30017515,
+          "max": 30017515
+        },
+        "workerReplyJsonBytes": {
+          "median": 30132934,
+          "min": 30132934,
+          "max": 30132934
+        },
+        "workerMs": {
+          "median": 4656.266352000001,
+          "min": 4656.266352000001,
+          "max": 4656.266352000001
+        },
+        "sealAndValidationMs": {
+          "median": 1093.1969169999993,
+          "min": 1093.1969169999993,
+          "max": 1093.1969169999993
+        },
+        "commitAndFlushMs": {
+          "median": 15176.640926000002,
+          "min": 15176.640926000002,
+          "max": 15176.640926000002
+        },
+        "totalMs": {
+          "median": 20926.104195,
+          "min": 20926.104195,
+          "max": 20926.104195
+        },
+        "retainedHeap": {
+          "median": 314492056,
+          "min": 314492056,
+          "max": 314492056
+        },
+        "maxRSSKiB": {
+          "median": 1107056,
+          "min": 1107056,
+          "max": 1107056
+        }
+      }
+    },
+    "5": {
+      "flat": {
+        "n": 3,
+        "workerInputJsonBytes": {
+          "median": 47487804,
+          "min": 47487804,
+          "max": 47487804
+        },
+        "workerReplyJsonBytes": {
+          "median": 47603223,
+          "min": 47603223,
+          "max": 47603223
+        },
+        "workerMs": {
+          "median": 4340.301923999999,
+          "min": 3659.829039,
+          "max": 4416.877708000002
+        },
+        "sealAndValidationMs": {
+          "median": 775.7689930000015,
+          "min": 746.1855219999998,
+          "max": 785.1172640000004
+        },
+        "commitAndFlushMs": {
+          "median": 17422.49546,
+          "min": 14127.223534,
+          "max": 20099.966182
+        },
+        "totalMs": {
+          "median": 22538.566377000003,
+          "min": 18572.169837,
+          "max": 25263.029412000004
+        },
+        "retainedHeap": {
+          "median": 464232280,
+          "min": 464205624,
+          "max": 464407592
+        },
+        "maxRSSKiB": {
+          "median": 1420128,
+          "min": 1414876,
+          "max": 1467000
+        }
+      },
+      "worker-only": {
+        "n": 3,
+        "workerInputJsonBytes": {
+          "median": 30422259,
+          "min": 30422259,
+          "max": 30422259
+        },
+        "workerReplyJsonBytes": {
+          "median": 30537678,
+          "min": 30537678,
+          "max": 30537678
+        },
+        "workerMs": {
+          "median": 3417.3495330000005,
+          "min": 3318.48863,
+          "max": 5088.220747999998
+        },
+        "sealAndValidationMs": {
+          "median": 1020.893673999999,
+          "min": 926.5816310000009,
+          "max": 1473.7891400000008
+        },
+        "commitAndFlushMs": {
+          "median": 18100.801039,
+          "min": 17161.630994999996,
+          "max": 21030.937102
+        },
+        "totalMs": {
+          "median": 22539.044246,
+          "min": 21406.701255999997,
+          "max": 27592.946989999997
+        },
+        "retainedHeap": {
+          "median": 465516608,
+          "min": 465311256,
+          "max": 465550768
+        },
+        "maxRSSKiB": {
+          "median": 1347968,
+          "min": 1316532,
+          "max": 1404056
+        }
+      }
+    }
+  },
+  "samples": [
+    {
+      "sample": "5-flat-0",
+      "mode": "flat",
+      "years": 5,
+      "fixtureSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "snapshotBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "e784604c32305760e28d839ad4ce37bc4dbf772114fd82c904ac01fce99f9e56",
+      "components": 577,
+      "archiveHash": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "workerInputJsonBytes": 47487804,
+      "workerReplyJsonBytes": 47603223,
+      "workerMs": 3659.829039,
+      "sealAndValidationMs": 785.1172640000004,
+      "commitAndFlushMs": 14127.223534,
+      "totalMs": 18572.169837,
+      "retainedHeap": 464232280,
+      "afterMemory": {
+        "rss": 1356177408,
+        "heapTotal": 966770688,
+        "heapUsed": 835415360,
+        "external": 56218391,
+        "arrayBuffers": 3445714
+      },
+      "maxRSSKiB": 1414876,
+      "limitations": "Actual final-round fixture + repeated (synthetic) past seasons. Node transport and fake-IDB, synchronous adoption bindings, not native browser or real multi-year play."
+    },
+    {
+      "sample": "5-worker-only-0",
+      "mode": "worker-only",
+      "years": 5,
+      "fixtureSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "snapshotBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "e784604c32305760e28d839ad4ce37bc4dbf772114fd82c904ac01fce99f9e56",
+      "components": 577,
+      "archiveHash": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "workerInputJsonBytes": 30422259,
+      "workerReplyJsonBytes": 30537678,
+      "workerMs": 3417.3495330000005,
+      "sealAndValidationMs": 1020.893673999999,
+      "commitAndFlushMs": 18100.801039,
+      "totalMs": 22539.044246,
+      "retainedHeap": 465516608,
+      "afterMemory": {
+        "rss": 1287663616,
+        "heapTotal": 961032192,
+        "heapUsed": 867743088,
+        "external": 10740637,
+        "arrayBuffers": 454277
+      },
+      "maxRSSKiB": 1347968,
+      "limitations": "Actual final-round fixture + repeated (synthetic) past seasons. Node transport and fake-IDB, synchronous adoption bindings, not native browser or real multi-year play."
+    },
+    {
+      "sample": "5-worker-only-1",
+      "mode": "worker-only",
+      "years": 5,
+      "fixtureSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "snapshotBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "e784604c32305760e28d839ad4ce37bc4dbf772114fd82c904ac01fce99f9e56",
+      "components": 577,
+      "archiveHash": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "workerInputJsonBytes": 30422259,
+      "workerReplyJsonBytes": 30537678,
+      "workerMs": 5088.220747999998,
+      "sealAndValidationMs": 1473.7891400000008,
+      "commitAndFlushMs": 21030.937102,
+      "totalMs": 27592.946989999997,
+      "retainedHeap": 465311256,
+      "afterMemory": {
+        "rss": 1255473152,
+        "heapTotal": 963129344,
+        "heapUsed": 863664392,
+        "external": 10740637,
+        "arrayBuffers": 454277
+      },
+      "maxRSSKiB": 1316532,
+      "limitations": "Actual final-round fixture + repeated (synthetic) past seasons. Node transport and fake-IDB, synchronous adoption bindings, not native browser or real multi-year play."
+    },
+    {
+      "sample": "5-flat-1",
+      "mode": "flat",
+      "years": 5,
+      "fixtureSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "snapshotBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "e784604c32305760e28d839ad4ce37bc4dbf772114fd82c904ac01fce99f9e56",
+      "components": 577,
+      "archiveHash": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "workerInputJsonBytes": 47487804,
+      "workerReplyJsonBytes": 47603223,
+      "workerMs": 4340.301923999999,
+      "sealAndValidationMs": 775.7689930000015,
+      "commitAndFlushMs": 17422.49546,
+      "totalMs": 22538.566377000003,
+      "retainedHeap": 464407592,
+      "afterMemory": {
+        "rss": 1409552384,
+        "heapTotal": 975683584,
+        "heapUsed": 835813288,
+        "external": 56218391,
+        "arrayBuffers": 3445712
+      },
+      "maxRSSKiB": 1467000,
+      "limitations": "Actual final-round fixture + repeated (synthetic) past seasons. Node transport and fake-IDB, synchronous adoption bindings, not native browser or real multi-year play."
+    },
+    {
+      "sample": "5-flat-2",
+      "mode": "flat",
+      "years": 5,
+      "fixtureSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "snapshotBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "e784604c32305760e28d839ad4ce37bc4dbf772114fd82c904ac01fce99f9e56",
+      "components": 577,
+      "archiveHash": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "workerInputJsonBytes": 47487804,
+      "workerReplyJsonBytes": 47603223,
+      "workerMs": 4416.877708000002,
+      "sealAndValidationMs": 746.1855219999998,
+      "commitAndFlushMs": 20099.966182,
+      "totalMs": 25263.029412000004,
+      "retainedHeap": 464205624,
+      "afterMemory": {
+        "rss": 1361555456,
+        "heapTotal": 972300288,
+        "heapUsed": 846861856,
+        "external": 10740637,
+        "arrayBuffers": 454277
+      },
+      "maxRSSKiB": 1420128,
+      "limitations": "Actual final-round fixture + repeated (synthetic) past seasons. Node transport and fake-IDB, synchronous adoption bindings, not native browser or real multi-year play."
+    },
+    {
+      "sample": "5-worker-only-2",
+      "mode": "worker-only",
+      "years": 5,
+      "fixtureSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "snapshotBefore": "7d2e39f5ef411aca8ab55b3a9df28ab4ad91b182d7e3d2ec70116d105289d1b9",
+      "resultHash": "e784604c32305760e28d839ad4ce37bc4dbf772114fd82c904ac01fce99f9e56",
+      "components": 577,
+      "archiveHash": "056eff0cff920d62b4944e1fc5457911ac0ac175f959f621e85538a3cac60450",
+      "workerInputJsonBytes": 30422259,
+      "workerReplyJsonBytes": 30537678,
+      "workerMs": 3318.48863,
+      "sealAndValidationMs": 926.5816310000009,
+      "commitAndFlushMs": 17161.630994999996,
+      "totalMs": 21406.701255999997,
+      "retainedHeap": 465550768,
+      "afterMemory": {
+        "rss": 1345228800,
+        "heapTotal": 970706944,
+        "heapUsed": 837079360,
+        "external": 56218391,
+        "arrayBuffers": 519829
+      },
+      "maxRSSKiB": 1404056,
+      "limitations": "Actual final-round fixture + repeated (synthetic) past seasons. Node transport and fake-IDB, synchronous adoption bindings, not native browser or real multi-year play."
+    },
+    {
+      "sample": "0-flat-0",
+      "mode": "flat",
+      "years": 0,
+      "fixtureSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "snapshotBefore": "300803f59f8978127d8431162aff56d915849c010add4dfee4be0b05ddd59110",
+      "resultHash": "f2f0a54073a4e367dfe016d8a61e73c53d4245d1e0e56a3c08c5a3b29dbd7ab0",
+      "components": 577,
+      "archiveHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "workerInputJsonBytes": 30017515,
+      "workerReplyJsonBytes": 30132934,
+      "workerMs": 4877.567519,
+      "sealAndValidationMs": 1064.7254349999985,
+      "commitAndFlushMs": 11508.184559000001,
+      "totalMs": 17450.477512999998,
+      "retainedHeap": 314480768,
+      "afterMemory": {
+        "rss": 1048014848,
+        "heapTotal": 674729984,
+        "heapUsed": 595611704,
+        "external": 56218389,
+        "arrayBuffers": 3445714
+      },
+      "maxRSSKiB": 1080916,
+      "limitations": "Actual final-round fixture + repeated (synthetic) past seasons. Node transport and fake-IDB, synchronous adoption bindings, not native browser or real multi-year play."
+    },
+    {
+      "sample": "0-worker-only-0",
+      "mode": "worker-only",
+      "years": 0,
+      "fixtureSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "snapshotBefore": "300803f59f8978127d8431162aff56d915849c010add4dfee4be0b05ddd59110",
+      "resultHash": "f2f0a54073a4e367dfe016d8a61e73c53d4245d1e0e56a3c08c5a3b29dbd7ab0",
+      "components": 577,
+      "archiveHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "workerInputJsonBytes": 30017515,
+      "workerReplyJsonBytes": 30132934,
+      "workerMs": 4656.266352000001,
+      "sealAndValidationMs": 1093.1969169999993,
+      "commitAndFlushMs": 15176.640926000002,
+      "totalMs": 20926.104195,
+      "retainedHeap": 314492056,
+      "afterMemory": {
+        "rss": 1074786304,
+        "heapTotal": 676069376,
+        "heapUsed": 585036136,
+        "external": 10740637,
+        "arrayBuffers": 454277
+      },
+      "maxRSSKiB": 1107056,
+      "limitations": "Actual final-round fixture + repeated (synthetic) past seasons. Node transport and fake-IDB, synchronous adoption bindings, not native browser or real multi-year play."
+    }
+  ]
+}

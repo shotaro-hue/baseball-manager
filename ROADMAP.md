@@ -81,6 +81,8 @@ Phase 1-D-3の追加レビューは[B〜Dの検証記録](./docs/validation/phas
 
 **#588後の所有権設計（627bad3a起点）:** [同じ検証記録の続編](./docs/validation/long-term-data-boundaries/README.md)。過年度詳細を私有の確定payloadに保持し、実Worker/commit経路へ日程・要約・参照だけを渡す診断を追加する。旧形式writer/fresh readback/旧loaderは維持し、製品srcへ接続しない。次PRの限定候補は保存済みでdirtyのない年度集合不変のannual操作。autosave/dirty/旧可変APIは計算前に全copyして既存経路へ戻す。実storage/多tab/React採用/遅延閲覧/旧世代の受入と開発者承認前に製品へ実装しない。次の無上限データの優先対象は確定契約・取引の参照閉包設計であり、常駐archive/全比較文字列を汎用化しない。
 
+**#589後のWorker限定試作（b138c30起点）:** [検証記録・採否](./docs/validation/long-term-data-boundaries/worker-only-trial.md)。過年度5年度合成負荷でWorker往復のJSON量は約36%減ったが、通常1試合の正式保存までの中央値は22.54→22.54秒で改善しなかった。長寿命owner/製品接続は行わず、試作差分と全計測を保全する。前段の所有権実装候補より、無上限の確定契約・取引履歴の残負荷と参照閉包の絞り込みを次の優先対象とする。実3年25試合profile・実機・5/10年は未検証のまま。
+
 <details>
 <summary>#586分離・#587最終検証の履歴（旧待機条件）</summary>
 
