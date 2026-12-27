@@ -1,0 +1,42 @@
+import {createServer} from '/workspace/baseball-manager/node_modules/vite/dist/node/index.js';
+import {IDBFactory} from '/workspace/baseball-manager/node_modules/fake-indexeddb/build/esm/index.js';
+import {readFile,writeFile} from 'node:fs/promises';
+const [root,out]=process.argv.slice(2);
+if(typeof global.gc!=='function')throw Error('--expose-gc required for retained-heap diagnostic');
+const vite=await createServer({root,configFile:false,optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,watch:null},logLevel:'error',plugins:[{name:'no-listener',configureServer(s){s.ws.listen=()=>{};}}]});
+try {
+ globalThis.indexedDB=new IDBFactory();
+ const rows=new Map();globalThis.localStorage={getItem:k=>rows.get(k)??null,setItem:(k,v)=>rows.set(k,String(v)),removeItem:k=>rows.delete(k)};
+ Object.defineProperty(globalThis,'navigator',{configurable:true,value:{locks:{request:(_n,fn)=>Promise.resolve().then(fn)}}});
+ const saves=await vite.ssrLoadModule('/src/engine/saveload.js');
+ const {gameStateReducer,G}=await vite.ssrLoadModule('/src/hooks/gameStateReducer.js');
+ const {fingerprintWorld}=await vite.ssrLoadModule('/scripts/annual-played/worldComparison.js');
+ const input=JSON.parse(await readFile('/workspace/performance-evidence/final.json','utf8'));
+ if(!(await saves.saveGame(input)).ok)throw Error('initial save');
+ let current={world:await saves.loadGame(),progressToken:3,sessionToken:7};
+ // Isolate the commit ownership boundary: a valid revision-only candidate,
+ // not a gameplay performance or annual-progression acceptance test.
+ const candidate={...current.world,contractEconomy:{...current.world.contractEconomy,revision:current.world.contractEconomy.revision+1}};
+ const expected={saveId:current.world.saveId,epoch:current.world.contractEconomy.epoch,baseRevision:current.world.contractEconomy.revision,progressToken:3,sessionToken:7};
+ let release,entered,privateRef;
+ const gate=new Promise(r=>release=r),inside=new Promise(r=>entered=r);
+ const bindings={readCurrent:()=>current,adopt:async(world,ack,canAdopt)=>{
+  entered();await gate;
+  if(!canAdopt())return false;
+  current={...current,world:gameStateReducer(current.world,{type:G.APPLY_ECONOMY_WORLD,world,expected}),progressToken:4};return true;
+ }};
+ const nativeClone=globalThis.structuredClone;
+ globalThis.structuredClone=value=>{const clone=nativeClone(value);if(value===candidate)privateRef=new WeakRef(clone);return clone;};
+ const start=performance.now(),pending=saves.commitEconomyCandidate(candidate,expected,bindings);
+ globalThis.structuredClone=nativeClone;
+ await inside;const untilAdoptMs=performance.now()-start;
+ // Diagnostic only: never turn GC timing into a product/CI assertion.
+ for(let i=0;i<3;i++){await new Promise(r=>setImmediate(r));global.gc();}
+ const retainedHeap=process.memoryUsage().heapUsed,privateCandidateAlive=Boolean(privateRef?.deref());
+ release();const result=await pending;
+ if(!result.ok)throw Error(JSON.stringify(result));
+ const world=await saves.loadGame();if(!world)throw Error('readback');
+ const record={root,untilAdoptMs,retainedHeap,privateCandidateAlive,maxRSSKiB:process.resourceUsage().maxRSS,
+  resultHash:fingerprintWorld(world).hash,candidateBytes:Buffer.byteLength(JSON.stringify(candidate)),mode:'revision-only held-adoption, forced-GC diagnostic; not peak memory or gameplay timing'};
+ await writeFile(out,JSON.stringify(record,null,2));console.log(JSON.stringify(record));
+}finally{await vite.close();}

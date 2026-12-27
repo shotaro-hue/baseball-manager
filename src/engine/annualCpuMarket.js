@@ -1,6 +1,6 @@
 import { toAnnualState } from './contractEconomy';
 import { evaluateCpuReinforcements } from './annualCpuReinforcement';
-import { acquisitionRequest, reduceCpuAcquisitionOffer, validateAcquisitionDecisions } from './acquisitionDecisions';
+import { reduceCpuAcquisitionOffers } from './acquisitionDecisions';
 
 // Bounded derived memo for an entirely unchanged no-bid round. The key is
 // content, never mutable object identity, and no successful bid is cached.
@@ -30,19 +30,12 @@ export function offerCpuMarket(world) {
     const report = evaluateCpuReinforcements(state, { humanTeamId: world.myId, teamIds: eligibleIds, excludedPlayerIdsByTeam });
     if (!report.ok) throw Error(report.error);
     if (report.teams.every(t => !t.plan.proposals.length)) lastPassKey = passKey;
-    let next = world;
-    for (const team of report.teams) for (const p of team.plan.proposals) {
-      const result = reduceCpuAcquisitionOffer(next, acquisitionRequest(next, { type: 'offer', teamId: team.teamId,
-        playerId: p.contract.playerId, salary: p.contract.annualSalaryManYen, years: p.contract.termYears }), e.revision);
-      // A stale preview is never admission. A refused official offer leaves no
-      // reservation; the next round may evaluate other attainable candidates.
-      if (result.ok) next = result.world;
-      else throw Error(result.error);
-    }
-    if (next !== world) {
-      next = { ...next, contractEconomy: { ...next.contractEconomy, revision: e.revision + 1 } };
-      validateAcquisitionDecisions(next); toAnnualState(next);
-    }
+    const result = reduceCpuAcquisitionOffers(world, report.teams.flatMap(team => team.plan.proposals.map(p =>
+      ({ type: 'offer', teamId: team.teamId, playerId: p.contract.playerId,
+        salary: p.contract.annualSalaryManYen, years: p.contract.termYears }))));
+    // A stale preview is never admission; one failed child rolls back the round.
+    if (!result.ok) throw Error(result.error);
+    const next = result.world;
     return { ok: true, world: next, replayed: next === world, report };
   } catch (error) { return { ok: false, world, replayed: false, error: error.message }; }
 }

@@ -1,0 +1,207 @@
+{
+  "head": "284b7236a6fc0c5318cf9706a6d591c37ed2214b",
+  "productChangeAdopted": false,
+  "canonicalInput": {
+    "source": "existing saved world after-2.world.json",
+    "chars": 29345699,
+    "utf8Bytes": 30016419,
+    "sevenObservedPassesChars": 205419893,
+    "componentJsonBytes": {
+      "teams": 17744004,
+      "matchHistory": 10471110,
+      "contractEconomy": 687754
+    }
+  },
+  "lifetime": {
+    "note": "Final simplified candidate, two null assignments. Forced-GC retained heap at held adoption, not peak or gameplay timing. Baseline samples taken before final candidate samples; do not infer stable timing rate.",
+    "patchSha256": "7de311950cba77997bde54177c97a0011325d51921897e4f4399a0598cab983f",
+    "before": [
+      {
+        "root": "/workspace/foundation-284b-before",
+        "untilAdoptMs": 7215.433536999999,
+        "retainedHeap": 463647656,
+        "privateCandidateAlive": true,
+        "maxRSSKiB": 1018840,
+        "resultHash": "1557d40e0a26a9e16c7450e34272d8a441abefbbd2fb6974c4ff4f280935c1a1",
+        "candidateBytes": 30017146,
+        "mode": "revision-only held-adoption, forced-GC diagnostic; not peak memory or gameplay timing"
+      },
+      {
+        "root": "/workspace/foundation-284b-before",
+        "untilAdoptMs": 7168.250330000003,
+        "retainedHeap": 463644048,
+        "privateCandidateAlive": true,
+        "maxRSSKiB": 1117400,
+        "resultHash": "1557d40e0a26a9e16c7450e34272d8a441abefbbd2fb6974c4ff4f280935c1a1",
+        "candidateBytes": 30017146,
+        "mode": "revision-only held-adoption, forced-GC diagnostic; not peak memory or gameplay timing"
+      },
+      {
+        "root": "/workspace/foundation-284b-before",
+        "untilAdoptMs": 6784.594018,
+        "retainedHeap": 463665792,
+        "privateCandidateAlive": true,
+        "maxRSSKiB": 1117140,
+        "resultHash": "1557d40e0a26a9e16c7450e34272d8a441abefbbd2fb6974c4ff4f280935c1a1",
+        "candidateBytes": 30017146,
+        "mode": "revision-only held-adoption, forced-GC diagnostic; not peak memory or gameplay timing"
+      }
+    ],
+    "candidate": [
+      {
+        "root": "/workspace/baseball-manager",
+        "untilAdoptMs": 8543.108697,
+        "retainedHeap": 421175864,
+        "privateCandidateAlive": false,
+        "maxRSSKiB": 1156968,
+        "resultHash": "1557d40e0a26a9e16c7450e34272d8a441abefbbd2fb6974c4ff4f280935c1a1",
+        "candidateBytes": 30017146,
+        "mode": "revision-only held-adoption, forced-GC diagnostic; not peak memory or gameplay timing"
+      },
+      {
+        "root": "/workspace/baseball-manager",
+        "untilAdoptMs": 7813.9217100000005,
+        "retainedHeap": 421210104,
+        "privateCandidateAlive": false,
+        "maxRSSKiB": 1097448,
+        "resultHash": "1557d40e0a26a9e16c7450e34272d8a441abefbbd2fb6974c4ff4f280935c1a1",
+        "candidateBytes": 30017146,
+        "mode": "revision-only held-adoption, forced-GC diagnostic; not peak memory or gameplay timing"
+      },
+      {
+        "root": "/workspace/baseball-manager",
+        "untilAdoptMs": 8433.645934,
+        "retainedHeap": 421155040,
+        "privateCandidateAlive": false,
+        "maxRSSKiB": 1123284,
+        "resultHash": "1557d40e0a26a9e16c7450e34272d8a441abefbbd2fb6974c4ff4f280935c1a1",
+        "candidateBytes": 30017146,
+        "mode": "revision-only held-adoption, forced-GC diagnostic; not peak memory or gameplay timing"
+      }
+    ],
+    "native": {
+      "structural-press-before": {
+        "dialogHiddenMs": 7435.699999999255,
+        "existing5sPassed": false,
+        "clickPromiseMs": 1325.9902829999992,
+        "errors": [],
+        "beforeHeapBytes": 184945280,
+        "afterHeapBytes": 357270600
+      },
+      "structural-press-after-isolated": {
+        "dialogHiddenMs": 7229.199999999255,
+        "existing5sPassed": false,
+        "clickPromiseMs": 1345.8859730000004,
+        "errors": [],
+        "beforeHeapBytes": 199091540,
+        "afterHeapBytes": 280933272
+      }
+    },
+    "worldComparison": {
+      "before": "11d97d9863fd7f946a1626a649ccb5483707594d1013d14a1e4f8d9fec1fdd5b",
+      "after": "11d97d9863fd7f946a1626a649ccb5483707594d1013d14a1e4f8d9fec1fdd5b",
+      "components": 575,
+      "changedComponents": []
+    }
+  },
+  "codec": {
+    "note": "Isolated alternate row-representation feasibility in separate database; no product save format changed; full-game timing and peak memory not measured",
+    "samples": [
+      {
+        "pair": 0,
+        "mode": "plain",
+        "stageMs": 134.40000000223517,
+        "readMs": [
+          129.69999999925494,
+          136.30000000074506,
+          132.60000000149012
+        ],
+        "inputJsonBytes": 10471108,
+        "storedJsonBytes": 10471108,
+        "resultSha256": "b9629d5f69deaa45bc5c0f715f66a88d88f21ad06a5a16be5d0b2a837b8b56d6"
+      },
+      {
+        "pair": 0,
+        "mode": "encoded",
+        "stageMs": 211.19999999925494,
+        "readMs": [
+          84,
+          90.10000000149012,
+          117.10000000149012
+        ],
+        "inputJsonBytes": 10471108,
+        "storedJsonBytes": 1174090,
+        "resultSha256": "b9629d5f69deaa45bc5c0f715f66a88d88f21ad06a5a16be5d0b2a837b8b56d6"
+      },
+      {
+        "pair": 1,
+        "mode": "encoded",
+        "stageMs": 229.89999999850988,
+        "readMs": [
+          82.10000000149012,
+          89.39999999850988,
+          94.60000000149012
+        ],
+        "inputJsonBytes": 10471108,
+        "storedJsonBytes": 1174090,
+        "resultSha256": "b9629d5f69deaa45bc5c0f715f66a88d88f21ad06a5a16be5d0b2a837b8b56d6"
+      },
+      {
+        "pair": 1,
+        "mode": "plain",
+        "stageMs": 150.19999999925494,
+        "readMs": [
+          135.80000000074506,
+          136.5,
+          141.19999999925494
+        ],
+        "inputJsonBytes": 10471108,
+        "storedJsonBytes": 10471108,
+        "resultSha256": "b9629d5f69deaa45bc5c0f715f66a88d88f21ad06a5a16be5d0b2a837b8b56d6"
+      },
+      {
+        "pair": 2,
+        "mode": "plain",
+        "stageMs": 129.89999999850988,
+        "readMs": [
+          187.80000000074506,
+          133.89999999850988,
+          134.40000000223517
+        ],
+        "inputJsonBytes": 10471108,
+        "storedJsonBytes": 10471108,
+        "resultSha256": "b9629d5f69deaa45bc5c0f715f66a88d88f21ad06a5a16be5d0b2a837b8b56d6"
+      },
+      {
+        "pair": 2,
+        "mode": "encoded",
+        "stageMs": 202.89999999850988,
+        "readMs": [
+          95.80000000074506,
+          93.19999999925494,
+          77.5
+        ],
+        "inputJsonBytes": 10471108,
+        "storedJsonBytes": 1174090,
+        "resultSha256": "b9629d5f69deaa45bc5c0f715f66a88d88f21ad06a5a16be5d0b2a837b8b56d6"
+      }
+    ],
+    "timingScope": "matchHistoryForSave and initial JSON.stringify(data) are before the timer; encoded stage excludes that initial serialization. Each read verifies outer checksum; only the third read in each mode/pair sample is compared byte-for-byte and SHA256 hashed."
+  },
+  "diagnosticSha256": {
+    "measure-lifetime.mjs": "fec2afa4b8c501ac12bf095c563b6fc87e523e0d3e7e758f724c8b51f6da6d27",
+    "measure-history-codec.mjs": "dd433454ee00fc0466704c72e8ac930e6afb55a7bb1e91061caac9ad608524fc",
+    "measure-press.mjs": "aba0c2f9275f1ea344afec3ca0f48b244e2dc2c2a89285a0544353cd5de281f6"
+  },
+  "ci848": {
+    "runId": 51945061817,
+    "head": "284b7236a6fc0c5318cf9706a6d591c37ed2214b",
+    "success": 17,
+    "failure": 2,
+    "cancelled": 1,
+    "annualFormalFailedCases": 6,
+    "annualFormalPassedCases": 12,
+    "rerun": false
+  },
+  "diagnosticHashScope": "Final retained script versions. Press wrapper gained failure capture after the native baseline run; successful browser actions and timed success path were unchanged. Baseline wrapper hash is retained in performance.json from HEAD284b7236."
+}

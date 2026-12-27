@@ -1,0 +1,11 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+  "logicalCpuCount": 3,
+  "totalMemoryBytes": 10452434944,
+  "cgroupMemoryMax": "8589934592",
+  "playwright": "1.64.0",
+  "chromium": "Google Chrome for Testing 156.0.8078.4"
+}

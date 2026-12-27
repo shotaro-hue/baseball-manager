@@ -20,3 +20,29 @@ export function writeCheckpoint(file, result, world) {
   renameSync(file + '.tmp', file);
   return statSync(file).size;
 }
+
+// Browser acceptance identity, separate from game state and its formal loader.
+export function browserRunYears(value = 1) {
+  const years = Number(value);
+  if (![1, 3].includes(years)) throw Error('browser acceptance supports 1 or 3 years');
+  return years;
+}
+export function browserBoundary(year, label, years = 1) {
+  return years === 1 ? label : `${year}-${label}`;
+}
+export function assertBrowserCompletion(report, state, years = 1) {
+  if (state.year !== 2026 + years || state.day !== 3) throw Error('incomplete consecutive play');
+  for (let year = 2026; year < 2026 + years; year++) {
+    for (const label of ['year-end', 'spring', 'next-year-first-game']) {
+      if (!report.restores?.some(r => r.label === browserBoundary(year, label, years)
+          && (years === 1 || (report.saveId && r.domain?.saveId === report.saveId))))
+        throw Error(`missing restored boundary:${year}:${label}`);
+    }
+  }
+}
+
+// The public tab's accessible name includes its pending-count badge.
+export function contractMenuButton(page) {
+  return page.getByRole('navigation', { name: '経営メニュー' })
+    .getByRole('button', { name: /^契約(?:\s*要対応\s*\d+)?$/ });
+}

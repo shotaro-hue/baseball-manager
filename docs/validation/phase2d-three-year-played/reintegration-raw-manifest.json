@@ -1,0 +1,115 @@
+{
+  "root": "/workspace/pr586-evidence",
+  "files": [
+    {
+      "path": "browser-continuation.mjs",
+      "bytes": 6639,
+      "sha256": "2d21ba1f408401409dc1ebacfe17ca6362a94004ea16cd072b2c467cc26a6f9d"
+    },
+    {
+      "path": "browser.log",
+      "bytes": 1470,
+      "sha256": "c1f4905a7aefc73e6515fcb2e7173e8f8865798ecc3b4993fe27a7fe92dbb6a3"
+    },
+    {
+      "path": "chromium-after-press.json",
+      "bytes": 56703,
+      "sha256": "eed594f28c625badb6c4e5146c3742d585d8f84a3bcb46b29867e815506d9acd"
+    },
+    {
+      "path": "chromium-complete.png",
+      "bytes": 315141,
+      "sha256": "1811e5aed1fa100152183365ce224a2f330ca7eb249eb6c2ab357fff963c44e7"
+    },
+    {
+      "path": "chromium-final-cold.json",
+      "bytes": 59835,
+      "sha256": "977558cee113e2ed055cd51cf76741c28489c8147db921ff3db0b03ed1d7fbb8"
+    },
+    {
+      "path": "chromium-final.json",
+      "bytes": 59830,
+      "sha256": "b149197143922f0b2ed63f86ee46addd87f1e357f8139b5879292a856563e4a9"
+    },
+    {
+      "path": "chromium-press-cold.json",
+      "bytes": 56702,
+      "sha256": "20f6312ea8925626e10aff1fbb2f46d4710d4ebf4c8280072b37370a5029f1da"
+    },
+    {
+      "path": "chromium-ps-first-cold.json",
+      "bytes": 62213,
+      "sha256": "30771a7690d55f9f058dfea7edd7635ec6aba7bbf00fd94643f24fc511a8ef32"
+    },
+    {
+      "path": "chromium-ps-first.json",
+      "bytes": 62208,
+      "sha256": "5fc115cd5c9ef7738264e775ed75608b438588b7a5b8b0f69eca293bb6253a1a"
+    },
+    {
+      "path": "chromium-result.json",
+      "bytes": 378665,
+      "sha256": "0c32fc81a42dff0b4e0f6c2389e11a09f38af789a9ef21117f7518536bcd36c2"
+    },
+    {
+      "path": "chromium-trace.zip",
+      "bytes": 30416951,
+      "sha256": "041b5b4a7de21767f1d376f3b342982c2cb6df77d023388f74f01e759b0f2201"
+    },
+    {
+      "path": "compare-game.mjs",
+      "bytes": 2487,
+      "sha256": "f991718d5b438fac3333c2429e81e1558e5b12a5310341e3f7ba8389d9b7117c"
+    },
+    {
+      "path": "focused-vitest.log",
+      "bytes": 174129,
+      "sha256": "902eee8d4299424b52cd9c7f7c689cfa1ddf49298d67e4200ed79a572d9b8a42"
+    },
+    {
+      "path": "game-after.json",
+      "bytes": 117464,
+      "sha256": "3de29ac37264f83eff438edefa31eac6670ff36683198456ffbf0d23ef5840c4"
+    },
+    {
+      "path": "game-after.log",
+      "bytes": 175,
+      "sha256": "6ffcdfc1e4bb98e51b345e9a88010db4d408d34fa92f2b641a3fdb4b51688f8e"
+    },
+    {
+      "path": "game-before.json",
+      "bytes": 117461,
+      "sha256": "912f3dfd0d3b0e9e30d9540fc9fa97ce05dc986aa1115fa51b0cb9653f66794a"
+    },
+    {
+      "path": "game-before.log",
+      "bytes": 175,
+      "sha256": "6ffcdfc1e4bb98e51b345e9a88010db4d408d34fa92f2b641a3fdb4b51688f8e"
+    },
+    {
+      "path": "save-after.json",
+      "bytes": 1713,
+      "sha256": "e80ec88894910055dd2a65d6c684ca9201b7054381bac18488be12122ee934dd"
+    },
+    {
+      "path": "save-after.log",
+      "bytes": 8522,
+      "sha256": "7bc1313fded77f632b3fc13de530c0fd3a481b40b1b9b59f3b562fea25db701e"
+    },
+    {
+      "path": "save-before.json",
+      "bytes": 1705,
+      "sha256": "7255ac160b5d7bd0882f527b0320906877d969b15a2677b9e5c70c72b8b37a8f"
+    },
+    {
+      "path": "save-before.log",
+      "bytes": 8655,
+      "sha256": "eba229767d8ddf72eccb5bae1775f84e774b421d56d2a001722bd62ab0d9f077"
+    },
+    {
+      "path": "source-provenance.json",
+      "bytes": 460,
+      "sha256": "ca78126a3b1a344eba26f3c8e3ef54a62e05ace01acdc11b9a1812a34c2a3e2f"
+    }
+  ]
+}

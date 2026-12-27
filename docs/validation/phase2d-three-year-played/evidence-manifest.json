@@ -1,0 +1,492 @@
+{
+  "rawRoot": "/workspace/phase2d",
+  "retention": "Only while this Cloud disk exists; not a portable backup. Existing evidence was not deleted.",
+  "baseline": "30345e27204f532b302609e790faf4be094243ff",
+  "verificationCodeCommit": "910750ea02559982e3f50659d6654733b54937f6",
+  "sourceProductTree": "f015e914ced1b7799ad660fd77e7457f13cc51a9",
+  "runnerSourceRetention": {
+    "missingBodyAttempts": [
+      1,
+      2,
+      3
+    ],
+    "retainedBodyAttempts": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "note": "Initial three attempts retain HEAD and runner SHA only; their exact source bodies cannot be recovered."
+  },
+  "formalRunAttemptHeads": [
+    {
+      "attempt": 1,
+      "head": "30345e27204f532b302609e790faf4be094243ff",
+      "productTree": null,
+      "runnerSha256": "68497e74151b3bd9a75601c20edc8590ff447a19ee03310da75afee00ab45e81",
+      "review": null
+    },
+    {
+      "attempt": 2,
+      "head": "30345e27204f532b302609e790faf4be094243ff",
+      "productTree": null,
+      "runnerSha256": "f3627b971ee5f7eae088e267bfe8e8c1b43556e934d37e5743eb2e76a248647a",
+      "review": null
+    },
+    {
+      "attempt": 3,
+      "head": "30345e27204f532b302609e790faf4be094243ff",
+      "productTree": null,
+      "runnerSha256": "4783e415925a9914c63b6fe471678b5c2fd8f482c96977906480a60c48ae76c4",
+      "review": null
+    },
+    {
+      "attempt": 4,
+      "head": "30345e27204f532b302609e790faf4be094243ff",
+      "productTree": null,
+      "runnerSha256": "794a68b591b5c8b3020e37d961ea13e8d41a1dd6c0c68f4eb47191cb3e930601",
+      "review": null
+    },
+    {
+      "attempt": 5,
+      "head": "1a7b768b706902d64df32f5de882577dd3feb298",
+      "productTree": "9b63f4c62b5d5310a44bb2a357fda1d8446af664",
+      "runnerSha256": "22651096d5ed8f5627bc1c5eb5a813d34dd27aa8c3ad5b259bb407c0ce9e7c60",
+      "review": null
+    },
+    {
+      "attempt": 6,
+      "head": "b22ae0835d5cd91851c8e51e24ceaf5282a99f66",
+      "productTree": "9b63f4c62b5d5310a44bb2a357fda1d8446af664",
+      "runnerSha256": "129786eaeb28c3cc2c63e92fefb9152d23c8fc40fe7a9c22b6ce9e526d1e5e60",
+      "review": null
+    },
+    {
+      "attempt": 7,
+      "head": "9a9a88f0593632bd2f2508b7ceefdd88db0cd88e",
+      "productTree": "9b63f4c62b5d5310a44bb2a357fda1d8446af664",
+      "runnerSha256": "b2a1aae8e26c7b63ef9b37010292959ad62872812f4a056def46c00067d40f59",
+      "review": null
+    },
+    {
+      "attempt": 8,
+      "head": "c97f5fdee8d99310be35b10f7a734f86c4fb4f3e",
+      "productTree": "931b26443092d13698c855d04254f530330ca78e",
+      "runnerSha256": "55caba3f756b6e3f3b3738125c0a3ba3ca34759c23646b4e126faa85a7fda710",
+      "review": "offer-snapshot-r290-reviewed-identical-world-no-prior-outcome-change"
+    },
+    {
+      "attempt": 9,
+      "head": "c97f5fdee8d99310be35b10f7a734f86c4fb4f3e",
+      "productTree": "931b26443092d13698c855d04254f530330ca78e",
+      "runnerSha256": "55caba3f756b6e3f3b3738125c0a3ba3ca34759c23646b4e126faa85a7fda710",
+      "review": null
+    },
+    {
+      "attempt": 10,
+      "head": "6487a75acef846b2c5fdeb3c94181f1682f3ae0d",
+      "productTree": "23836a02b20d9010e547dcbf3c51e8229f1e3309",
+      "runnerSha256": "55caba3f756b6e3f3b3738125c0a3ba3ca34759c23646b4e126faa85a7fda710",
+      "review": "cpu-offer-batch-r343-reviewed-identical-world-no-prior-outcome-change"
+    },
+    {
+      "attempt": 11,
+      "head": "6487a75acef846b2c5fdeb3c94181f1682f3ae0d",
+      "productTree": "23836a02b20d9010e547dcbf3c51e8229f1e3309",
+      "runnerSha256": "55caba3f756b6e3f3b3738125c0a3ba3ca34759c23646b4e126faa85a7fda710",
+      "review": null
+    },
+    {
+      "attempt": 12,
+      "head": "d7013b3c3febab678e44aa68d99fb55faf6989cb",
+      "productTree": "23836a02b20d9010e547dcbf3c51e8229f1e3309",
+      "runnerSha256": "1ff2c3ee800485707e681b424396092109f296feca07cf2d3c302b8d9737f6e0",
+      "review": null
+    },
+    {
+      "attempt": 13,
+      "head": "d7013b3c3febab678e44aa68d99fb55faf6989cb",
+      "productTree": "23836a02b20d9010e547dcbf3c51e8229f1e3309",
+      "runnerSha256": "1ff2c3ee800485707e681b424396092109f296feca07cf2d3c302b8d9737f6e0",
+      "review": null
+    },
+    {
+      "attempt": 14,
+      "head": "d7013b3c3febab678e44aa68d99fb55faf6989cb",
+      "productTree": "23836a02b20d9010e547dcbf3c51e8229f1e3309",
+      "runnerSha256": "1ff2c3ee800485707e681b424396092109f296feca07cf2d3c302b8d9737f6e0",
+      "review": null
+    },
+    {
+      "attempt": 15,
+      "head": "d2af0d4183f1dea19b37f423f8800110fd4bca95",
+      "productTree": "23836a02b20d9010e547dcbf3c51e8229f1e3309",
+      "runnerSha256": "1ff2c3ee800485707e681b424396092109f296feca07cf2d3c302b8d9737f6e0",
+      "review": null
+    },
+    {
+      "attempt": 16,
+      "head": "ed389d8e6c3332d7122bff1415bfd29c9e9fe2aa",
+      "productTree": "f015e914ced1b7799ad660fd77e7457f13cc51a9",
+      "runnerSha256": "1ff2c3ee800485707e681b424396092109f296feca07cf2d3c302b8d9737f6e0",
+      "review": "offseason-reply-batch-r567-reviewed-identical-world-no-prior-outcome-change"
+    },
+    {
+      "attempt": 17,
+      "head": "910750ea02559982e3f50659d6654733b54937f6",
+      "productTree": "f015e914ced1b7799ad660fd77e7457f13cc51a9",
+      "runnerSha256": "1df29e31bc519955928346881ab5994c2d494b4fc830f55686a706c6d366ea2d",
+      "review": null
+    }
+  ],
+  "audit": {
+    "head": "910750ea02559982e3f50659d6654733b54937f6",
+    "startedAt": "2026-12-22T05:04:17.758Z",
+    "boundaries": 10,
+    "saveId": "budget-forecast"
+  },
+  "files": [
+    {
+      "path": "environment.json",
+      "bytes": 290,
+      "sha256": "3ba004abe07ea24a1af181dd6ab0a490dc40e7d5ef8ecd468c764353fdb265be"
+    },
+    {
+      "path": "transport-r610-result.json",
+      "bytes": 58230,
+      "sha256": "2c54c471226e98f12224bb671f8ca3088e717affdc93e63b8895515d6ab4bbc6"
+    },
+    {
+      "path": "failure-2029-first-domain-proof.json",
+      "bytes": 813,
+      "sha256": "abc0706f5ca138e2f69d7394c629ad33c725dbeb7a7191111bcfb4494aeb5f31"
+    },
+    {
+      "path": "browser/report.json",
+      "bytes": 20749345,
+      "sha256": "a61935e168db199b31d277bb7de60cda84524020cd3584caab5cc98172ac1c0b"
+    },
+    {
+      "path": "browser/checkpoint-audit.json",
+      "bytes": 1828273,
+      "sha256": "4c3e7caccc21b75fade27bee72e1a7f029f65ce57203627a9fc42e29d5e9afcc"
+    },
+    {
+      "path": "browser/progress.json",
+      "bytes": 244,
+      "sha256": "d97103c25e6302bd00b1e022f2b116f0cbb599e6db250073bf5aa81002d9f344"
+    },
+    {
+      "path": "browser-r291-candidate-comparison.json",
+      "bytes": 486,
+      "sha256": "13d008ea148e8b2c6fd3959e0a0f26124d7ef820e6669bda7172d6c1a4384c28"
+    },
+    {
+      "path": "browser-r344-candidate-comparison.json",
+      "bytes": 478,
+      "sha256": "243492b6530a9521c048dbadc4eb3b96ecd364d1fde4151e7ddd234f747e32f3"
+    },
+    {
+      "path": "browser-r568-candidate-comparison.json",
+      "bytes": 478,
+      "sha256": "b5c615a41f9ab8a5412aedd48d882c6c51066fc641cf255ea9323eed9ed5ae96"
+    },
+    {
+      "path": "after-offer-r290-profile.json",
+      "bytes": 844,
+      "sha256": "36800a7b6fc6e705716a5752aa1eedf25b48bf9fefcc819edd03244a5a93c7b5"
+    },
+    {
+      "path": "offer-r290-profile-summary.json",
+      "bytes": 4593,
+      "sha256": "402b943dc673062c99005de0d3933f5a9ba1d646e7dc1d27d2d08f5c051a1fca"
+    },
+    {
+      "path": "offer-r290-profile.json",
+      "bytes": 837,
+      "sha256": "e70ae4bc325f6d95e33d9cfc660b41f0a41f0965d4e72426951dbe7d32b90df8"
+    },
+    {
+      "path": "profile-renewal-after.mjs",
+      "bytes": 2975,
+      "sha256": "fc2623bf5e8a493b28a126f7d0bec4a99b16a0215ead4d79730f9ed6b3103cc3"
+    },
+    {
+      "path": "profile-renewal-before.mjs",
+      "bytes": 2957,
+      "sha256": "5a244135040223bc0d7c0ea55748f31e356b82ae4f7b32dca58a617900ee015d"
+    },
+    {
+      "path": "profile-renewal.mjs",
+      "bytes": 2957,
+      "sha256": "5a244135040223bc0d7c0ea55748f31e356b82ae4f7b32dca58a617900ee015d"
+    },
+    {
+      "path": "profile-turn-after.mjs",
+      "bytes": 2757,
+      "sha256": "0b530db7ecb8294df05854ffe16c20847362f32f2e94af3d8bb868f2708748b9"
+    },
+    {
+      "path": "profile-turn-before.mjs",
+      "bytes": 2711,
+      "sha256": "653a3d06e46d4a94fa7f4d365068f671267cd4c7efb67528a60f6283b718f3ef"
+    },
+    {
+      "path": "profile-turn-r567-after.mjs",
+      "bytes": 3439,
+      "sha256": "39006b09f1894b4aee75da6a0efe4d51a22fe4d65765a31083e4660e12c2fa90"
+    },
+    {
+      "path": "profile-turn-r567-before-attempt-2.mjs",
+      "bytes": 3237,
+      "sha256": "40a9c6e8760d3671f99be9b6494aa20f4ee684c971a422813b0ba389b5eb54c3"
+    },
+    {
+      "path": "profile-turn-r567-before.mjs",
+      "bytes": 3197,
+      "sha256": "1258d66e868e8c04c9298b083956192e58181b22968a8dfa63928170da68cdbd"
+    },
+    {
+      "path": "turn-r343-after-profile.json",
+      "bytes": 3877874,
+      "sha256": "f40c9f7fb6f4e883515a0a0393be9b65a43783c003076ee3caf4c8e9b1c3641b"
+    },
+    {
+      "path": "turn-r343-before-profile.json",
+      "bytes": 3877879,
+      "sha256": "0f642b09102353be29da6272474f1333e5e40adbbb2c88a4c5109cc2fe914065"
+    },
+    {
+      "path": "turn-r343-before-summary.json",
+      "bytes": 7949,
+      "sha256": "99dca9060e9bb3ad579406580621c2e7a961ac438ab1dd388b0c1f2f4965df74"
+    },
+    {
+      "path": "turn-r567-after-profile.json",
+      "bytes": 1305,
+      "sha256": "7cd49c38bab342ba4032f1084955d9f542dc823f27f84ee13e613372377848a1"
+    },
+    {
+      "path": "turn-r567-before-attempt-2-profile.json",
+      "bytes": 955,
+      "sha256": "6cecfbef90f5e949c025d42b347cddc493df45309b35764265c5657597bbd485"
+    },
+    {
+      "path": "turn-r567-before-summary.json",
+      "bytes": 5914,
+      "sha256": "430b2a17f8c4a9a8a9bfd26a0d64a226be5a67b616bb85450218e866b3a344e3"
+    },
+    {
+      "path": "browser/runner-attempt-10.mjs",
+      "bytes": 45429,
+      "sha256": "55caba3f756b6e3f3b3738125c0a3ba3ca34759c23646b4e126faa85a7fda710"
+    },
+    {
+      "path": "browser/runner-attempt-11.mjs",
+      "bytes": 45429,
+      "sha256": "55caba3f756b6e3f3b3738125c0a3ba3ca34759c23646b4e126faa85a7fda710"
+    },
+    {
+      "path": "browser/runner-attempt-12.mjs",
+      "bytes": 46048,
+      "sha256": "1ff2c3ee800485707e681b424396092109f296feca07cf2d3c302b8d9737f6e0"
+    },
+    {
+      "path": "browser/runner-attempt-13.mjs",
+      "bytes": 46048,
+      "sha256": "1ff2c3ee800485707e681b424396092109f296feca07cf2d3c302b8d9737f6e0"
+    },
+    {
+      "path": "browser/runner-attempt-14.mjs",
+      "bytes": 46048,
+      "sha256": "1ff2c3ee800485707e681b424396092109f296feca07cf2d3c302b8d9737f6e0"
+    },
+    {
+      "path": "browser/runner-attempt-15.mjs",
+      "bytes": 46048,
+      "sha256": "1ff2c3ee800485707e681b424396092109f296feca07cf2d3c302b8d9737f6e0"
+    },
+    {
+      "path": "browser/runner-attempt-16.mjs",
+      "bytes": 46048,
+      "sha256": "1ff2c3ee800485707e681b424396092109f296feca07cf2d3c302b8d9737f6e0"
+    },
+    {
+      "path": "browser/runner-attempt-17.mjs",
+      "bytes": 46662,
+      "sha256": "1df29e31bc519955928346881ab5994c2d494b4fc830f55686a706c6d366ea2d"
+    },
+    {
+      "path": "browser/runner-attempt-4.mjs",
+      "bytes": 43320,
+      "sha256": "794a68b591b5c8b3020e37d961ea13e8d41a1dd6c0c68f4eb47191cb3e930601"
+    },
+    {
+      "path": "browser/runner-attempt-5.mjs",
+      "bytes": 45065,
+      "sha256": "22651096d5ed8f5627bc1c5eb5a813d34dd27aa8c3ad5b259bb407c0ce9e7c60"
+    },
+    {
+      "path": "browser/runner-attempt-6.mjs",
+      "bytes": 45117,
+      "sha256": "129786eaeb28c3cc2c63e92fefb9152d23c8fc40fe7a9c22b6ce9e526d1e5e60"
+    },
+    {
+      "path": "browser/runner-attempt-7.mjs",
+      "bytes": 45213,
+      "sha256": "b2a1aae8e26c7b63ef9b37010292959ad62872812f4a056def46c00067d40f59"
+    },
+    {
+      "path": "browser/runner-attempt-8.mjs",
+      "bytes": 45429,
+      "sha256": "55caba3f756b6e3f3b3738125c0a3ba3ca34759c23646b4e126faa85a7fda710"
+    },
+    {
+      "path": "browser/runner-attempt-9.mjs",
+      "bytes": 45429,
+      "sha256": "55caba3f756b6e3f3b3738125c0a3ba3ca34759c23646b4e126faa85a7fda710"
+    }
+  ],
+  "closedCheckpointProfiles": [
+    {
+      "label": "2026-initial",
+      "backup": "/workspace/phase2d/browser/checkpoint-2026-initial",
+      "target": "/workspace/phase2d/browser/restored-2026-initial"
+    },
+    {
+      "label": "2026-year-end",
+      "backup": "/workspace/phase2d/browser/checkpoint-2026-year-end-attempt-4",
+      "target": "/workspace/phase2d/browser/restored-2026-year-end-attempt-4"
+    },
+    {
+      "label": "2026-spring",
+      "backup": "/workspace/phase2d/browser/checkpoint-2026-spring-attempt-4",
+      "target": "/workspace/phase2d/browser/restored-2026-spring-attempt-4"
+    },
+    {
+      "label": "2026-next-year-first-game",
+      "backup": "/workspace/phase2d/browser/checkpoint-2026-next-year-first-game-attempt-4",
+      "target": "/workspace/phase2d/browser/restored-2026-next-year-first-game-attempt-4"
+    },
+    {
+      "label": "2027-year-end",
+      "backup": "/workspace/phase2d/browser/checkpoint-2027-year-end-attempt-4",
+      "target": "/workspace/phase2d/browser/restored-2027-year-end-attempt-4"
+    },
+    {
+      "label": "2027-spring",
+      "backup": "/workspace/phase2d/browser/checkpoint-2027-spring-attempt-10",
+      "target": "/workspace/phase2d/browser/restored-2027-spring-attempt-10"
+    },
+    {
+      "label": "2027-next-year-first-game",
+      "backup": "/workspace/phase2d/browser/checkpoint-2027-next-year-first-game-attempt-10",
+      "target": "/workspace/phase2d/browser/restored-2027-next-year-first-game-attempt-10"
+    },
+    {
+      "label": "2028-year-end",
+      "backup": "/workspace/phase2d/browser/checkpoint-2028-year-end-attempt-12",
+      "target": "/workspace/phase2d/browser/restored-2028-year-end-attempt-12"
+    },
+    {
+      "label": "2028-spring",
+      "backup": "/workspace/phase2d/browser/checkpoint-2028-spring-attempt-16",
+      "target": "/workspace/phase2d/browser/restored-2028-spring-attempt-16"
+    },
+    {
+      "label": "2028-next-year-first-game",
+      "backup": "/workspace/phase2d/browser/checkpoint-2028-next-year-first-game-attempt-17",
+      "target": "/workspace/phase2d/browser/restored-2028-next-year-first-game-attempt-17"
+    }
+  ],
+  "continuedProfile": "/workspace/phase2d/browser/restored-2028-next-year-first-game-attempt-17",
+  "diagnosticCandidates": [
+    {
+      "path": "offer-r290-candidate.json",
+      "bytes": 55919886,
+      "sha256": "20ca8cd030bcc2a8beac0ebe2cda6f9d14b2adba94858b08ab6c4130d7e4de7c",
+      "code": "c97f5fde"
+    },
+    {
+      "paths": [
+        "turn-r343-before-candidate.json",
+        "turn-r343-after-candidate.json"
+      ],
+      "bytes": 64152792,
+      "sha256": "03eabd049c136b253018b429c569a0c3df0ea6e0232b34cd9770a34d1a7710ff",
+      "code": "6487a75a"
+    },
+    {
+      "paths": [
+        "turn-r567-before-attempt-2-candidate.json",
+        "turn-r567-after-candidate.json"
+      ],
+      "bytes": 84427727,
+      "sha256": "429dc82ef0ffa5f5ece41a3c32abb3a927c9381d08740c7031345d4f5ffcd7e0",
+      "code": "ed389d8e"
+    }
+  ],
+  "largeData": "Closed profiles, source exports, candidates, CPU profiles and all screenshots stay under rawRoot. /workspace/phase2d-*.log holds run/test/audit logs. File content hashes of store data and localStorage generations are in the raw report and summary.",
+  "compatibilityFixAfterRun": {
+    "codeCommit": "ca9d806e",
+    "sourceFiles": {
+      "src/engine/contractEconomy.js": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c"
+    },
+    "initialCI": {
+      "run": 50980245545,
+      "result": "19 jobs passed, build-and-test failed 24 caller-mutability cases"
+    },
+    "sourceWorldSha256": "a4f723a518a69630638c3d414a65afbef72f91aa3d1112082f165f856b49eb60",
+    "candidateWorldSha256": "20ca8cd030bcc2a8beac0ebe2cda6f9d14b2adba94858b08ab6c4130d7e4de7c",
+    "candidateBytes": 55919886,
+    "nodeComputeMs": 10675.062820000001,
+    "browserConfirmClickMs": 10235,
+    "browserDefaultClickTimeoutMs": 30000,
+    "browserSavedRevision": 291,
+    "browserHashesMatched": 13,
+    "browserColdReadbackMatched": true,
+    "mainThreeYearSaveRemainsRevision": 611,
+    "localRegression": {
+      "migration": 151,
+      "relatedTotal": 196,
+      "existingChromium": 5
+    },
+    "files": [
+      {
+        "path": "profile-renewal-mutable.mjs",
+        "bytes": 3285,
+        "sha256": "1a03342bd88e141aab3792e48910911a0303397611d3dec04d46984c24cd4a79"
+      },
+      {
+        "path": "check-mutable-offer-r290-browser.mjs",
+        "bytes": 3841,
+        "sha256": "ff333b0f99d2d6bf897285a8f95845a6d8d9faff4ce1d242906f8a7f19366831"
+      },
+      {
+        "path": "mutable-offer-r290-profile.json",
+        "bytes": 974,
+        "sha256": "f069122e80418e8992cb2127981ecc4f33f1442d9af10bea465c8801c55217e2"
+      },
+      {
+        "path": "mutable-offer-r290-browser-result.json",
+        "bytes": 1440,
+        "sha256": "9ed9e5e8e91afc9685ba3b2ab580eabb837394332403bacf065dc4745f6f0375"
+      },
+      {
+        "path": "ci-846-unit-failure-excerpt.log",
+        "bytes": 13447,
+        "sha256": "70041837fc23e7e5c26d8f83a3879a1ae2f1c9b8c8c1a6bd167a7cf5ed6cbe4a"
+      }
+    ]
+  }
+}
