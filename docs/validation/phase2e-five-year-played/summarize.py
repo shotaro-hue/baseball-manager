@@ -27,7 +27,7 @@ for s in r['stages']:
             finance=t['finance'],budgets=t['budgets'],initialPlayersRetained=len(ids&initial.keys()),
             newToInitialCohort=len(ids-initial.keys()),initialDevelopmentRetained=len(ids&initial_dev),
             initialDevelopmentNowControlled=sum(str(p['id']) in initial_dev and not p['development'] for p in players)))
-    leagues.append(dict(label=s['label'],year=s['year'],day=s['day'],teams=teams))
+    leagues.append(dict(label=s['label'],operatingYear=s['operatingYear'],year=s['year'],day=s['day'],phase=s['phase'],observedAt=s['observedAt'],teams=teams))
 years=[]
 for y in range(2026,2031):
     stages=[s for s in r['stages'] if s['operatingYear']==y]

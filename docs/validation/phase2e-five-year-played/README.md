@@ -38,6 +38,8 @@ Linux Cloudのcgroup上限は8GiB。別terminalで `python3 docs/validation/phas
 
 環境中断後、実行processが停止していたためactiveProfileを別copyへ保全し、正式loaderでrevision76（2026年オフ第0ターン）をcold復元した。直前の記録revision75から更改1件が正式保存済みだった。再実行せずその先から継続。中断前後のログ・inspect exportを保持し、cgroupのOOM/OOM-killカウンタは0。
 
+2027年オフの環境中断後はrevision323を正式loaderでcold復元し、profile・reportを退避して再開した。以後は対話による中断と実行processを分けるため、raw内の `launch-detached.py` でVite/既存runnerを独立起動し、5秒監視と正式保存境界のSTOP判定は維持する。保存形式・GM方針・期限は変更しない。再開時の診断によって同名stageが再観測されることがあるため、最終集計のleague行にはphase・observedAtも保持し、閉幕時とオフの再観測を混同しない。
+
 ## 結果・判定
 
 実行中。5年完了・全境界監査・最新HEADの必須CIを確認するまで合格としない。
