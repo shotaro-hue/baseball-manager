@@ -1,0 +1,10 @@
+{
+  "observedAt": "2026-12-28T09:31:59.112205+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "node": "v24.22.3",
+  "playwright": "1.64.0",
+  "memoryLimit": "8589934592",
+  "cpuQuota": "200000 100000",
+  "note": "Observed after environment resume; timings remain operation-specific, not total elapsed wall time including suspension."
+}

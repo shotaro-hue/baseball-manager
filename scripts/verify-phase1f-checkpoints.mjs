@@ -13,6 +13,8 @@ const {isContractLedgerExtension}=await vite.ssrLoadModule('/src/engine/contract
 const {preservesRenewalDecisions}=await vite.ssrLoadModule('/src/engine/renewalDecisions.js');
 const {preservesAcquisitionDecisions}=await vite.ssrLoadModule('/src/engine/acquisitionDecisions.js');await vite.close();
 import {browserBoundary} from './annual-played/checkpoint.js';
+import {browserResourceStatus} from './annual-played/browserResources.js';
+import {execFileSync} from 'node:child_process';
 const report=JSON.parse(await readFile(out+'/report.json','utf8'));
 const audit={startedAt:new Date().toISOString(),head:(await import('node:child_process')).execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),boundaries:[],complete:false};let baseline,previousDomain;const historyProofs=new Map(),careerProofs=new Map();
 const runDir=out+'/audit-'+audit.startedAt.replaceAll(':','-');await mkdir(runDir,{recursive:true});
@@ -25,6 +27,11 @@ for(const {label,kind,year} of boundaries){
  const checkpoint=report.restores.find(r=>r.label===label);
  const source=kind==='continued'?report.activeProfile:checkpoint?.backup;
  if(!source)throw Error('Missing completed checkpoint: '+label);
+ if(years===5){
+  const bytes=Number(execFileSync('du',['-sb',source],{encoding:'utf8'}).split(/\s/)[0]);
+  audit.resourceCheck=await browserResourceStatus(out,bytes);
+  if(audit.resourceCheck.stop)throw Error('Resource guard: audit stopped before copy; source evidence preserved');
+ }
  const target=runDir+'/'+label;await cp(source,target,{recursive:true});
  const context=await chromium.launchPersistentContext(target,{headless:true});
  try{

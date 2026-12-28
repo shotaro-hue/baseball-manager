@@ -24,7 +24,7 @@ export function writeCheckpoint(file, result, world) {
 // Browser acceptance identity, separate from game state and its formal loader.
 export function browserRunYears(value = 1) {
   const years = Number(value);
-  if (![1, 3].includes(years)) throw Error('browser acceptance supports 1 or 3 years');
+  if (![1, 3, 5].includes(years)) throw Error('browser acceptance supports 1, 3 or 5 years');
   return years;
 }
 export function browserBoundary(year, label, years = 1) {

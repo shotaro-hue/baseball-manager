@@ -8,6 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createServer} from 'vite';
 import {browserRunYears,browserBoundary,assertBrowserCompletion,contractMenuButton} from './annual-played/checkpoint.js';
+import {browserResourceStatus} from './annual-played/browserResources.js';
 const out=resolve(process.argv[2]??'/workspace/phase1f/browser');await mkdir(out,{recursive:true});
 const base=process.env.PHASE1F_URL??'http://127.0.0.1:5173';
 const url=base+'/baseball-manager/e2e/fixtures/phase1d/index.html';
@@ -22,9 +23,9 @@ const {fingerprintWorld,assertSameWorld}=await vite.ssrLoadModule('/scripts/annu
 await vite.close();
 const report=resume?JSON.parse(await readFile(out+'/report.json','utf8')):{seed:20261129,policy:'awaiting explicit GM authorization',stages:[],pageErrors:[]};
 if(resume&&(report.years??1)!==years)throw Error('Resume run length/policy mismatch');
-const policy=years===3?'Delegated roster each spring; accept retirement; 100% demand single-year offers, two low-demand legal two-year offers in 2026; no optional FA/posting/trade; cash compensation; delegated draft; fixed rookie terms; batting Lv1 renewal; stadium Lv1. Refusals stop for diagnosis.':'One-time FULL roster plan and current-roster batch, accept retirement, 100% demand one-year renewals except one explicit farm expiry, no optional FA/posting, cash compensation, delegated draft, fixed rookie terms, batting Lv1 renew, stadium Lv1.';
+const policy=years>1?'Delegated roster each spring; accept retirement; 100% demand single-year offers, two low-demand legal two-year offers in 2026; no optional FA/posting/trade; cash compensation; delegated draft; fixed rookie terms; batting Lv1 renewal; stadium Lv1. Refusals stop for diagnosis.':'One-time FULL roster plan and current-roster batch, accept retirement, 100% demand one-year renewals except one explicit farm expiry, no optional FA/posting, cash compensation, delegated draft, fixed rookie terms, batting Lv1 renew, stadium Lv1.';
 if(resume&&process.argv.includes('--gm-policy-approved')&&report.policy!=='awaiting explicit GM authorization'&&report.policy!==policy)throw Error('Resume GM policy mismatch');
-const priorBatchCap=report.batchCap??25;
+const priorBatchCap=report.batchCap??(years===5?10:25);
 const batchCap=Number(process.argv.find(a=>a.startsWith('--batch-cap='))?.slice('--batch-cap='.length)??priorBatchCap);
 if(![5,10,15,20,25].includes(batchCap))throw Error('Batch cap must be an existing UI size: 5, 10, 15, 20 or 25');
 const batchCapReason=process.argv.find(a=>a.startsWith('--batch-cap-reason='))?.slice('--batch-cap-reason='.length);
@@ -54,12 +55,30 @@ async function memory(){
  return {nodeRssBytes:process.memoryUsage().rss,nodeMaxRssKiB:process.resourceUsage().maxRSS,browserRssKiB:pids.length?execFileSync('ps',['-o','rss=','-p',pids.join(',')],{encoding:'utf8'}).trim().split(/\s+/).reduce((a,n)=>a+Number(n),0):null,browserPids:pids};
  }finally{await session.detach();}
 }
+// Stop only at a quiescent formal-save boundary. The profile and report remain
+// the resume source; no pending candidate is published by this observer.
+async function resourceGuard(extraDiskBytes=0){
+ if(years!==5)return;
+ report.resourceCheck=await browserResourceStatus(out,extraDiskBytes);
+ if(report.resourceCheck.stop){
+  report.safeInterruption={...report.resourceCheck,activeProfile:report.activeProfile};
+  throw Error('Resource guard: stopped at formal-save boundary; preserve profile and resume same save');
+ }
+}
 async function snapshot(label){
- await idle();const data=await page.evaluate(async()=>{
+ await idle();await resourceGuard();const data=await page.evaluate(async({label,fiveYear})=>{
   const started=performance.now();const{loadGame,getLastLoadResult}=await import('/baseball-manager/src/engine/saveload.js');const w=await loadGame();if(!w)throw Error('no valid save');
   const hash=async v=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v))))].map(n=>n.toString(16).padStart(2,'0')).join('');
   const{readBattedBallReceipt}=await import('/baseball-manager/src/engine/battedBallReceipts.js');const archive=await readBattedBallReceipt(w.battedBallReceipt);
-  return {load:getLastLoadResult(),year:w.year,day:w.gameDay,revision:w.contractEconomy.revision,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,
+  let league;
+  if(fiveYear&&['native-new-game','regular-complete','spring','completed'].includes(label)){
+   const{rosterSummary}=await import('/baseball-manager/scripts/annual-played/report.js');
+   const{toAnnualState}=await import('/baseball-manager/src/engine/contractEconomy.js');
+   const{quoteAnnualSpendingPlan}=await import('/baseball-manager/src/engine/annualSpending.js');
+   const budgets=quoteAnnualSpendingPlan(toAnnualState(w).spending);
+   league=w.teams.map(t=>({id:t.id,name:t.name,roster:rosterSummary(t),finance:t.clubFinance,budgets:budgets.filter(r=>r.teamId===t.id)}));
+  }
+  return {league,load:getLastLoadResult(),year:w.year,day:w.gameDay,revision:w.contractEconomy.revision,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,
    loadAndObserveMs:performance.now()-started,logicalBytes:new TextEncoder().encode(JSON.stringify(w)).length,
    hashes:await Promise.all([w.teams,w.contractEconomy,w.seasonHistory,w.scheduleArchive,w.farmCompetition,w.gameResultsMap,w.allTeamResultsMap,w.allTeamBoxScoresMap,w.news,w.faPool,w.faYears,w.battedBallReceipt,w.lastPressDay].map(hash)),
    teams:w.teams.map(t=>({id:t.id,active:t.players.length,farm:t.farm.length,wins:t.wins,losses:t.losses,draws:t.draws??0,noContests:t.noContests??0,budget:t.budget,stadium:t.stadiumLevel??0,coaches:t.coaches})),
@@ -68,9 +87,9 @@ async function snapshot(label){
    plan:w.offseasonPlan?.stage,allStar:!!w.allStarDone,decisions:w.contractEconomy.decisions.map(d=>({kind:d.kind,status:d.status})),
    counts:{contracts:w.contractEconomy.engine.spending.ledger.records.length,reservations:w.contractEconomy.engine.spending.reservations.length,resolutions:w.contractEconomy.engine.spending.resolvedReservations.length,transactions:w.contractEconomy.engine.transactions.length,transitionReceipts:w.contractEconomy.cycle.transitionReceipts.length,authorizations:w.contractEconomy.engine.spending.authorizations.length,oneOffCosts:w.contractEconomy.engine.spending.oneOffCosts.length,teamHistory:w.teams.reduce((n,t)=>n+(t.history?.length??0),0)},
    retirements:w.contractEconomy.engine.transactions.filter(t=>t.yearEndRetirements).length,growth:w.contractEconomy.engine.transactions.filter(t=>t.yearEndGrowth).length};
- });
+ },{label,fiveYear:years===5});
  const resources=await memory();
- report.stages.push({label:scoped(label),operatingYear,resources,observedAt:new Date().toISOString(),...data});await writeFile(out+'/report.json',JSON.stringify(report,null,2));await writeFile(out+'/progress.json',JSON.stringify({year:data.year,operatingYear,label,day:data.day,revision:data.revision,phase:data.phase,resources,bytes:data.logicalBytes,issues:report.failures?.length??0}));console.log(scoped(label),JSON.stringify({year:data.year,day:data.day,revision:data.revision,phase:data.phase,turn:data.turn,bytes:data.logicalBytes}));return data;
+ report.stages.push({label:scoped(label),operatingYear,resources,observedAt:new Date().toISOString(),...data});await writeFile(out+'/report.json',JSON.stringify(report,null,2));await writeFile(out+'/progress.json',JSON.stringify({year:data.year,operatingYear,label,day:data.day,revision:data.revision,phase:data.phase,resources,bytes:data.logicalBytes,issues:report.failures?.length??0}));console.log(scoped(label),JSON.stringify({year:data.year,day:data.day,revision:data.revision,phase:data.phase,turn:data.turn,bytes:data.logicalBytes}));await resourceGuard();return data;
 }
 async function capture(label){const dir=out+'/attempt-'+report.attempts.length;await mkdir(dir,{recursive:true});await page.screenshot({path:dir+'/'+scoped(label)+'.png',fullPage:true});}
 async function current(){return page.evaluate(async()=>{const w=await(await import('/baseball-manager/src/engine/saveload.js')).loadGame();return {saveId:w.saveId,started:w.contractEconomy.cycle.transitionReceipts.some(r=>r.kind==='annual-season-start'&&r.season===w.year),coach:w.contractEconomy.staffContracts.some(c=>c.teamId===w.myId&&c.kind==='specialist-coach'&&c.role==='batting'&&c.season===w.year&&!c.endedBy),stadium:w.teams.find(t=>t.id===w.myId).stadiumLevel??0,year:w.year,day:w.gameDay,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,lastPressDay:w.lastPressDay??0,pressEvent:!!w.pressEvent,plan:w.offseasonPlan?.stage,playoffDone:!!w.offseasonPlan?.playoff?.champion};});}
@@ -130,11 +149,13 @@ async function domainProof(){
 }
 async function restoreCheckpoint(label){
  if(isRestored(label))return;
+ await idle();await resourceGuard();
  const started=Date.now(),domainBefore=await domainProof();
  report.saveId??=domainBefore.saveId;expect(domainBefore.saveId).toBe(report.saveId);
  const before=await snapshot(label+'-source');await context.close();
  // Inspect the quiescent source profile without mounting the app or lease writers.
  await launch();await page.route('**/phase1f-empty',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Storage transport verification</title>'}));await page.goto(base+'/phase1f-empty');const proof=await storageProof();await context.close();
+ if(years===5){const profileBytes=Number(execFileSync('du',['-sb',report.activeProfile],{encoding:'utf8'}).split(/\s/)[0]);await resourceGuard(2*profileBytes);}
  const backup=out+'/checkpoint-'+scoped(label)+'-attempt-'+report.attempts.length;await cp(report.activeProfile,backup,{recursive:true});
  const target=out+'/restored-'+scoped(label)+'-attempt-'+report.attempts.length;await cp(backup,target,{recursive:true});await launch(target);
  // Title does not hydrate/publish the annual world. Compare all five stores and
@@ -274,7 +295,7 @@ async function offseason(){
   const current=contractEmploymentAt(ledger,`${w.year}-11-30`),future=new Set(contractEmploymentAt(ledger,`${w.year+1}-02-01`).map(e=>e.contract.playerId));
   return [...team.players,...team.farm].filter(p=>!future.has(p.id)&&current.some(e=>e.contract.playerId===p.id&&e.contract.endSeason===w.year)&&!w.contractEconomy.decisions.some(d=>d.playerId===p.id&&d.season===w.year)).map(p=>({id:p.id,name:p.name,maxYears:isIkuseiPlayer(p)?ikuseiContractYears(p):3,salary:calcPlayerDemand(p,{year:w.year,team,teams:w.teams,awards:w.seasonHistory?.awards?.find(a=>a.year===w.year),championship:w.seasonHistory?.championships?.find(a=>a.year===w.year)},savedYearEndSalary(w,p.id)).demandSalary}));
  });
- if(years===3&&operatingYear===2026&&!report.multiyearSelections){
+ if(years>1&&operatingYear===2026&&!report.multiyearSelections){
   report.multiyearSelections=offers.filter(p=>p.maxYears>=2&&p.salary<=1000).sort((a,b)=>a.salary-b.salary||String(a.id).localeCompare(String(b.id))).slice(0,2).map(p=>({...p,years:2,season:operatingYear,reason:'two low-demand eligible offers; official budget review required'}));
   expect(report.multiyearSelections).toHaveLength(2);await writeFile(out+'/report.json',JSON.stringify(report,null,2));
  }
@@ -374,7 +395,7 @@ try{
  if(!resume){await page.goto(url+'?new');await button('読売ジャイアンツ').click();await expect(page.locator('.topbar')).toBeVisible({timeout:120000});await snapshot('native-new-game');await capture('native-new-game');}
  else {await page.goto(url);await waitForHub();const saved=await current();operatingYear=Math.min(saved.year,2025+years);if(report.saveId)expect(saved.saveId).toBe(report.saveId);await snapshot('resume-cold');}
  if(process.argv.includes('--expiry-preview-only')){await expiryPreview('expiry-before',process.argv.includes('--expect-expiry-missing'));await context.close();console.log('Captured expiry preview without GM operations.');process.exit(0);}
- if(process.argv.includes('--inspect-only')){if(process.argv.includes('--export-world')){const w=await page.evaluate(async()=>await(await import('/baseball-manager/src/engine/saveload.js')).loadGame());await writeFile(out+'/inspected-world-'+w.year+'-day-'+w.gameDay+'-r'+w.contractEconomy.revision+'-attempt-'+report.attempts.length+'.json',JSON.stringify(w));}await snapshot('cold-after-environment-restart');await context.close();console.log('Inspected the persisted world without GM operations.');process.exit(0);}
+ if(process.argv.includes('--inspect-only')){if(process.argv.includes('--export-world')){const saved=await current(),json=await page.evaluate(async()=>JSON.stringify(await(await import('/baseball-manager/src/engine/saveload.js')).loadGame()));await writeFile(out+'/inspected-world-'+saved.year+'-day-'+saved.day+'-r'+JSON.parse(json).contractEconomy.revision+'-attempt-'+report.attempts.length+'.json',json);}await snapshot('cold-after-environment-restart');await context.close();console.log('Inspected the persisted world without GM operations.');process.exit(0);}
  if(!report.restores?.length)await restoreCheckpoint('initial');
  if(!process.argv.includes('--gm-policy-approved')){await writeFile(out+'/report.json',JSON.stringify(report,null,2));console.log('Stopped before GM decisions; rerun with --resume --gm-policy-approved after authorization.');}
  else {

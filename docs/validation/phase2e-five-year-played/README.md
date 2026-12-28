@@ -1,0 +1,45 @@
+# Phase 2-E — 5年間連続運営検証
+
+開始mainは `5a90270c7d952dc18eab1172c68f1797ff23512f`（#592 merge）。AGENTS、ROADMAP、[実3年](../phase2d-three-year-played/README.md)と[再統合](../phase2d-three-year-played/reintegration.md)、[#592](../contract-history-final/README.md)を確認。旧実3年の完全な閉profile・全5storeは本環境にもなく、既存の未回収判定を継承する。打球DBを欠くCI847のJSONを完全セーブとして使わず、正式constructorの新規ゲームから2026〜2030年を連続運営する。
+
+## 範囲と再現
+
+seed20261129、読売ジャイアンツ、内部検証入口 `/baseball-manager/e2e/fixtures/phase1d/index.html?new`。一般annual公開OFF・schema1/DB5・既存セーブ形式を維持。年・金額・能力・所属・成績の直接改変なし。承認済みの旧3年GM方針（毎春一括自動編成、引退受入、要求100%単年更改、2026年だけ低要求額の合法2年契約2人、ポスティング拒否、任意FA/トレードなし、金銭補償、ドラフト委任、正式新人条件、打撃Lv1と球場Lv1）を同じUIで適用する。
+
+```sh
+npm ci
+npx playwright install chromium
+npm run dev -- --host 0.0.0.0 --port 5173
+node scripts/validate-phase1f-browser.mjs /workspace/phase2e/browser --years=5 --batch-cap=10 --gm-policy-approved
+# 正式保存を確認して同一out/activeProfileから再開
+node scripts/validate-phase1f-browser.mjs /workspace/phase2e/browser --years=5 --batch-cap=10 --resume --inspect-only --export-world
+node scripts/validate-phase1f-browser.mjs /workspace/phase2e/browser --years=5 --batch-cap=10 --resume --gm-policy-approved
+node scripts/verify-phase1f-checkpoints.mjs /workspace/phase2e/browser
+python3 docs/validation/phase2e-five-year-played/summarize.py /workspace/phase2e docs/validation/phase2e-five-year-played/summary.json
+```
+
+既存1/3年モードを維持し、5年だけ10試合を既定とする。10年指定は拒否する。15境界（各年の年度末・翌春・翌年初戦）では正式保存後にChromiumを完全終了し、閉profileコピーの全5store/LS hash、13項目、全world fingerprint、全球歴SHA、同一saveIdを照合する。監査は最終2031年次戦保存地点を加えた16地点×主/予備2世代。既存の所属・給与・過年度成績・PS・順位・二軍・試合履歴・退団・契約台帳/取引/回答/予算の累積保全検査を維持する。
+
+## 計測と保全
+
+測定の単位・対象は旧3年と同じ。`gameBatches.wallMs` はUI操作・保存・Hub処理・観測を含む。`restores.wallMs` は観測・終了・コピー・起動・復元全体。監査コピー上の追加正式save/loadは元操作と別測定。世界JSON、LSのUTF-16 byte、全5storeのvalue JSON byte、物理ディスク容量を区別する。Chromium合算RSSは共有pageの重複を含み、瞬間値はpeakを保証しない。Node累積maxRSSはprocessごと。実iPhoneや物理バックアップへの外挿はしない。
+
+5年の主要地点だけ既存 `rosterSummary` / 正式支出投影を読み取り再利用し、全12球団の人数・役割・年齢・能力分布・育成・成績・財務・年度別支出を記録する。編成のdry-run結果は読取専用の既存自動編成診断であり、保存への強制反映ではない。初期所属選手との差を新人指名数と混同しない。
+
+Linux Cloudのcgroup上限は8GiB。別terminalで `python3 docs/validation/phase2e-five-year-played/monitor.py` を実行し、検証終了時は `/workspace/phase2e/MONITOR-DONE` を作成する。5秒間隔の[monitor.py](./monitor.py)が使用量・inactive file・空きディスク・OOMカウンタを記録する。実行中は `/workspace/phase2e/resources.jsonl`。768MiB未満のメモリ余裕または1GiB未満の空きディスクでSTOPを要求し、runnerは保存queue静止後に停止する。profileコピー前には必要コピー容量に加えて1GiBを確保。監査も同じ事前検査を使う。上限を超える瞬間allocationを防ぐ保証ではない。低資源のままSTOPを消して自動再試行しない。
+
+大型raw・閉profile・復元profile・全画像・runner本文・各試行logは `/workspace/phase2e/`、Vite logは `/workspace/phase2e-vite.log`。保持は本Cloudディスク存続中のみ。恒久外部バックアップとは扱わない。Gitには小型集計・hash・再現手順・必要画像を保持し、既存証跡を削除しない。
+
+## 中断とレビュー
+
+開始前の通常sandboxではVite listenとrunnerの子processがEPERM。ゲームを作る前に終了し、同じコマンドを環境の承認フローで実行した。製品修正で回避しない。
+
+検証ツールの独立レビューで、資源確認を重いsnapshot/domainProofの前にも置くこと、監査copyにも適用すること、既存1/3年へLinux固有監視を持ち込まないことを指摘され局所補修した。2026年32日目revision15の正式保存後、監視補強の適用のため意図的にSTOPし、同じsaveIdでcold再開。ゲーム処理・既存CI期限は未変更。この停止時の22→32日目10試合は完了観測があるが、従来runnerが時刻配列を返却後に公開するためwallMsが欠測。再実行で埋めない。
+
+環境中断後、実行processが停止していたためactiveProfileを別copyへ保全し、正式loaderでrevision76（2026年オフ第0ターン）をcold復元した。直前の記録revision75から更改1件が正式保存済みだった。再実行せずその先から継続。中断前後のログ・inspect exportを保持し、cgroupのOOM/OOM-killカウンタは0。
+
+## 結果・判定
+
+実行中。5年完了・全境界監査・最新HEADの必須CIを確認するまで合格としない。
+
+基準mainのCI861（run `52197891352`）は18/20成功。正式年度進行のmobile-webkit/1440px、`annual-formal-progression-cases.js:42` の会見回答後toBeHiddenが5000msを超過し、集約ゲートも失敗。#592のCI860等と同じ既知の会見待機assertionであり、今回HEADの成功や新規回帰判定の代用にはしない。追加の性能改善やテスト・CI緩和は行わない。

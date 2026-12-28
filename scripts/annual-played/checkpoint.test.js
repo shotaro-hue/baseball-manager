@@ -46,7 +46,8 @@ import { browserRunYears, browserBoundary, assertBrowserCompletion } from './che
 it('keeps single-year boundary names and separates repeated multiyear boundaries', () => {
   expect(browserRunYears()).toBe(1);
   expect(browserRunYears('3')).toBe(3);
-  expect(() => browserRunYears('5')).toThrow();
+  expect(browserRunYears('5')).toBe(5);
+  expect(() => browserRunYears('10')).toThrow();
   expect(browserBoundary(2026, 'spring')).toBe('spring');
   expect(browserBoundary(2026, 'spring', 3)).not.toBe(browserBoundary(2027, 'spring', 3));
 });
@@ -59,4 +60,16 @@ it('requires every cold boundary and the final continuation, not three independe
   expect(() => assertBrowserCompletion(report, {year:2029,day:3},3)).toThrow(/2027:spring/);
   report.restores.splice(4,1);
   expect(() => assertBrowserCompletion(report, {year:2029,day:3},3)).toThrow(/2027:spring/);
+});
+
+it('requires all fifteen same-save boundaries and 2031 second game for five years', () => {
+  const report = { saveId: 'five-year-save', restores: Array.from({length: 5}, (_, i) => 2026 + i)
+    .flatMap(y => ['year-end', 'spring', 'next-year-first-game'].map(l => ({label: browserBoundary(y, l, 5), domain: {saveId: 'five-year-save'}}))) };
+  expect(() => assertBrowserCompletion(report, {year: 2031, day: 3}, 5)).not.toThrow();
+  expect(() => assertBrowserCompletion(report, {year: 2031, day: 2}, 5)).toThrow(/incomplete/);
+  expect(() => assertBrowserCompletion(report, {year: 2029, day: 3}, 5)).toThrow(/incomplete/);
+  report.restores[13].domain.saveId = 'replacement';
+  expect(() => assertBrowserCompletion(report, {year: 2031, day: 3}, 5)).toThrow(/2030:spring/);
+  report.restores.splice(13, 1);
+  expect(() => assertBrowserCompletion(report, {year: 2031, day: 3}, 5)).toThrow(/2030:spring/);
 });
