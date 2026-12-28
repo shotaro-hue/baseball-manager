@@ -42,4 +42,6 @@ Linux Cloudのcgroup上限は8GiB。別terminalで `python3 docs/validation/phas
 
 実行中。5年完了・全境界監査・最新HEADの必須CIを確認するまで合格としない。
 
+**初年度の途中記録:** [progress-2026.json](./progress-2026.json)。2026年は全12球団143試合・PS・更改96件受諾・正式ドラフト/新人・2027年春へ進み、同一saveIdの年度末/翌春/初戦3境界の完全終了/復元と2027年次戦revision205/day3保存まで通過した。2027年春の支配下人数65〜70、育成8〜54、既存一括編成診断は全12球団valid・二軍選出ready。予算・能力・年齢等の読み取り値は同JSONへ保持する。主/予備2世代の累積監査はまだ実施しておらず、この途中結果を5年合格や完全バックアップとみなさない。
+
 基準mainのCI861（run `52197891352`）は18/20成功。正式年度進行のmobile-webkit/1440px、`annual-formal-progression-cases.js:42` の会見回答後toBeHiddenが5000msを超過し、集約ゲートも失敗。#592のCI860等と同じ既知の会見待機assertionであり、今回HEADの成功や新規回帰判定の代用にはしない。追加の性能改善やテスト・CI緩和は行わない。
