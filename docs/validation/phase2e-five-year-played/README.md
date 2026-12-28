@@ -24,7 +24,7 @@ python3 docs/validation/phase2e-five-year-played/summarize.py /workspace/phase2e
 
 測定の単位・対象は旧3年と同じ。`gameBatches.wallMs` はUI操作・保存・Hub処理・観測を含む。`restores.wallMs` は観測・終了・コピー・起動・復元全体。監査コピー上の追加正式save/loadは元操作と別測定。世界JSON、LSのUTF-16 byte、全5storeのvalue JSON byte、物理ディスク容量を区別する。Chromium合算RSSは共有pageの重複を含み、瞬間値はpeakを保証しない。Node累積maxRSSはprocessごと。実iPhoneや物理バックアップへの外挿はしない。
 
-5年の主要地点だけ既存 `rosterSummary` / 正式支出投影を読み取り再利用し、全12球団の人数・役割・年齢・能力分布・育成・成績・財務・年度別支出を記録する。編成のdry-run結果は読取専用の既存自動編成診断であり、保存への強制反映ではない。初期所属選手との差を新人指名数と混同しない。
+5年の主要地点だけ既存 `rosterSummary` / 正式支出投影を読み取り再利用し、全12球団の人数・役割・年齢・能力分布・育成・成績・財務・年度別支出を記録する。編成のdry-run結果は読取専用の既存自動編成診断であり、保存への強制反映ではない。初期所属選手との差を新人指名数と混同しない。既存監査の読み取り結果へ全球団の戦績/不成立outcome件数と、春の正式新人留保（合意年度・球団・選手ID・登録区分・年俸・resolution）を追加する。新人の実加入はacceptedを集計し、forfeit件数は不戦勝側にも計上されるため編成不能球団数と同一視しない。既存assertion・保存比較は維持し、この追加の独立レビューでP0〜P2指摘なし。
 
 Linux Cloudのcgroup上限は8GiB。別terminalで `python3 docs/validation/phase2e-five-year-played/monitor.py` を実行し、検証終了時は `/workspace/phase2e/MONITOR-DONE` を作成する。5秒間隔の[monitor.py](./monitor.py)が使用量・inactive file・空きディスク・OOMカウンタを記録する。実行中は `/workspace/phase2e/resources.jsonl`。768MiB未満のメモリ余裕または1GiB未満の空きディスクでSTOPを要求し、runnerは保存queue静止後に停止する。profileコピー前には必要コピー容量に加えて1GiBを確保。監査も同じ事前検査を使う。上限を超える瞬間allocationを防ぐ保証ではない。低資源のままSTOPを消して自動再試行しない。
 

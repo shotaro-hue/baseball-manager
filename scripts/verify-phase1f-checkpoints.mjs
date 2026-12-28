@@ -151,7 +151,13 @@ for(const {label,kind,year} of boundaries){
     if(row.resolution!=='pending')historical.push(['compensation-resolved:'+row.proposalId,await hash(row)]);
    }
    const financialRows=historical.length-archiveRows;
-   const activity={selectedMultiyearContracts,departures:counts(primary.teams.flatMap(t=>t.history??[]).map(p=>p.exitYear+':'+p.exitReason)),ledgerRecords:e.engine.spending.ledger.records.length,transactions:e.engine.transactions.length,
+   const activity={selectedMultiyearContracts,
+    clubs:primary.teams.map(t=>({teamId:t.id,wins:t.wins,losses:t.losses,draws:t.draws??0,noContests:t.noContests??0,
+     outcomes:counts(Object.values(primary.allTeamResultsMap[t.id]??{}).map(r=>r.outcome==null?'played':typeof r.outcome==='string'?r.outcome:JSON.stringify(r.outcome)))})),
+    rookiesAtSpring:kind==='spring'?e.engine.spending.resolvedReservations.filter(h=>h.kind==='rookie'&&h.proposal.contract.signedSeason===year)
+     .map(h=>({playerId:h.proposal.contract.playerId,teamId:h.proposal.teamId,season:h.proposal.contract.signedSeason,
+      registrationType:h.proposal.contract.registrationType,salary:h.proposal.contract.annualSalaryManYen,resolution:h.resolution})):undefined,
+    departures:counts(primary.teams.flatMap(t=>t.history??[]).map(p=>p.exitYear+':'+p.exitReason)),ledgerRecords:e.engine.spending.ledger.records.length,transactions:e.engine.transactions.length,
     decisions:counts(e.decisions.map(d=>d.kind+':'+d.status)),faDeclarations:(e.engine.faDeclarations??[]).length,
     acquisitions:(e.engine.acquisitions??[]).map(a=>({playerId:a.player.id,joinedDate:a.joinedDate??null,marketKind:a.player.marketEntry?.kind??null})),
     compensationResolutions:Array.isArray(e.engine.spending.faCompensations)?counts(e.engine.spending.faCompensations.map(c=>c.resolution)):null,

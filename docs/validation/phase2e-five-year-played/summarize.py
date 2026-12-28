@@ -23,7 +23,7 @@ for s in r['stages']:
     teams=[]
     for t in s['league']:
         roster=t['roster']; players=roster['players']; ids={str(p['id']) for p in players}
-        teams.append(dict(id=t['id'],name=t['name'],**{k:v for k,v in roster.items() if k!='players'},
+        teams.append(dict(id=t['id'],name=t['name'],record=next(x for x in s['teams'] if x['id']==t['id']),**{k:v for k,v in roster.items() if k!='players'},
             finance=t['finance'],budgets=t['budgets'],initialPlayersRetained=len(ids&initial.keys()),
             newToInitialCohort=len(ids-initial.keys()),initialDevelopmentRetained=len(ids&initial_dev),
             initialDevelopmentNowControlled=sum(str(p['id']) in initial_dev and not p['development'] for p in players)))
