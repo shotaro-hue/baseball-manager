@@ -1,0 +1,2768 @@
+{
+  "baseline": "df81d377782818c3a8d4a712de07f7f2439d8693",
+  "productChangeAdopted": false,
+  "rawRoot": "/workspace/contract-history-evidence",
+  "retention": "Cloud disk lifetime only; no permanent backup",
+  "inputManifest": {
+    "CI847.zip": {
+      "bytes": 94801280,
+      "sha256": "1eb388bd157eea3c6c81103111b53a560e59db2122cf9ecc526f60f2640817ce"
+    },
+    "final.json": {
+      "bytes": 33313071,
+      "sha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9"
+    },
+    "inputs/history-1.json": {
+      "bytes": 10752224,
+      "sha256": "b4a670bc63207d1b10a0f53a2f115a4e2b68d2bab3a89a797673ddb58ff301f6"
+    },
+    "inputs/history-3.json": {
+      "bytes": 13925191,
+      "sha256": "92cd3a7261576c4e661cdd0d4c1b5436eb437e2bdd4a50ce431c6196e88c6b6d"
+    },
+    "inputs/cpu-result.json": {
+      "bytes": 14483175,
+      "sha256": "c7b09a6339e7ca02418771d1ad20868da82e123aa601f5cc97f1e29e14f2aacb"
+    },
+    "inputs/spring.json": {
+      "bytes": 62360,
+      "sha256": "3b04a14de684e73de3796be7944bb187e918962f47f5cf299a48c6415e7c9baf"
+    }
+  },
+  "comparison": {
+    "pairOrder": [
+      "before/trial",
+      "trial/before",
+      "before/trial"
+    ],
+    "beforeMedianMs": 3500.7168900000006,
+    "trialMedianMs": 2996.21472,
+    "medianReductionPercent": 14.411395889828738,
+    "pairedReductionPercent": [
+      17.56283740952932,
+      1.6569804605472749,
+      10.331938039125477
+    ],
+    "beforeMaxRSSMiB": [
+      897.61328125,
+      889.515625,
+      923.49609375
+    ],
+    "trialMaxRSSMiB": [
+      898.57421875,
+      912.69140625,
+      911.328125
+    ],
+    "note": "No stable >=15% overall gain. Deterministic normalization reduction is real; small inclusive-time savings do not explain the variable whole-save difference. Do not infer a general speed or memory benefit."
+  },
+  "cpuSelfProfile": {
+    "scope": "Whole benchmark process: Vite/input setup, three CPU operations, hashes and final validation; sampled self time, not end-to-end operation time.",
+    "totalSamples": 43110,
+    "modules": {
+      "annualSpending.js": 15386,
+      "contractLedger.js": 14127,
+      "": 7022,
+      "annualTransactions.js": 1922,
+      "benchmark-phase2a.mjs": 846,
+      "annualCpuContracts.js": 678,
+      "rosterCapacity.js": 517,
+      "dep-BK3b2jBa.js": 370,
+      "annualCpuRenewalPriority.js": 199,
+      "js_transferable": 198,
+      "hash": 140,
+      "contractCalendar.js": 126,
+      "seasonContract.js": 107,
+      "annualFaDeclarations.js": 95,
+      "parseAst.js": 72
+    },
+    "functions": [
+      {
+        "function": "prepare",
+        "module": "annualSpending.js",
+        "samples": 6213
+      },
+      {
+        "function": "",
+        "module": "annualSpending.js",
+        "samples": 5043
+      },
+      {
+        "function": "",
+        "module": "contractLedger.js",
+        "samples": 3770
+      },
+      {
+        "function": "appendSnapshotSign",
+        "module": "contractLedger.js",
+        "samples": 3029
+      },
+      {
+        "function": "contractLiabilityRows",
+        "module": "contractLedger.js",
+        "samples": 2806
+      },
+      {
+        "function": "(idle)",
+        "module": "",
+        "samples": 2108
+      },
+      {
+        "function": "isContractLedgerExtension",
+        "module": "contractLedger.js",
+        "samples": 1741
+      },
+      {
+        "function": "employmentAt",
+        "module": "contractLedger.js",
+        "samples": 1735
+      },
+      {
+        "function": "(garbage collector)",
+        "module": "",
+        "samples": 1526
+      },
+      {
+        "function": "newLedgerActions",
+        "module": "annualSpending.js",
+        "samples": 997
+      },
+      {
+        "function": "sorted",
+        "module": "annualSpending.js",
+        "samples": 877
+      },
+      {
+        "function": "",
+        "module": "benchmark-phase2a.mjs",
+        "samples": 844
+      },
+      {
+        "function": "keyFor",
+        "module": "",
+        "samples": 778
+      },
+      {
+        "function": "assessChange",
+        "module": "annualSpending.js",
+        "samples": 700
+      },
+      {
+        "function": "",
+        "module": "annualTransactions.js",
+        "samples": 599
+      },
+      {
+        "function": "count",
+        "module": "annualTransactions.js",
+        "samples": 527
+      },
+      {
+        "function": "sorted",
+        "module": "",
+        "samples": 522
+      },
+      {
+        "function": "(program)",
+        "module": "",
+        "samples": 455
+      },
+      {
+        "function": "numeric",
+        "module": "",
+        "samples": 441
+      },
+      {
+        "function": "freezeProposal",
+        "module": "annualSpending.js",
+        "samples": 424
+      }
+    ]
+  },
+  "profileBenchmark": {
+    "operation": "cpu",
+    "root": "/workspace/baseball-manager",
+    "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+    "node": "v24.22.3",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "sourceSha256": "b4a670bc63207d1b10a0f53a2f115a4e2b68d2bab3a89a797673ddb58ff301f6",
+    "sourceBytes": 10752224,
+    "ledgerRecords": 1059,
+    "decisions": 0,
+    "samplesMs": [
+      11987.336642,
+      18286.716375999997,
+      17163.913284
+    ],
+    "changedSourceSha256": {
+      "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+      "economyDecisions": "57e1da881ab795d0ab57b7690a065b2e649b6a1d6c1962eab39b1f2540f7083d"
+    },
+    "spendingSourceSha256": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+    "benchmarkSourceSha256": "cc1e4abc177b1c9ffbf0dc47be6e501cd57254232536fc9b263a31baf246f2a9",
+    "operationResultSha256": "c7b09a6339e7ca02418771d1ad20868da82e123aa601f5cc97f1e29e14f2aacb",
+    "resultSha256": "c7b09a6339e7ca02418771d1ad20868da82e123aa601f5cc97f1e29e14f2aacb",
+    "maxRSSKiB": 609436,
+    "memory": {
+      "rss": 602775552,
+      "heapTotal": 314212352,
+      "heapUsed": 170348408,
+      "external": 8972808,
+      "arrayBuffers": 343643
+    }
+  },
+  "samples": {
+    "offer-counts": {
+      "op": "offer",
+      "instrumented": true,
+      "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "92cd3a7261576c4e661cdd0d4c1b5436eb437e2bdd4a50ce431c6196e88c6b6d",
+      "sourceBytes": 13925191,
+      "ledger": 3177,
+      "transactions": 0,
+      "resolutions": 0,
+      "holds": 0,
+      "sourceHashes": {
+        "contractLedger": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+        "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+        "annualTransactions": "f4c79c3686433db49803723959c176b95d20be58c469a1c79cb85a3c12dc4347",
+        "contractEconomy": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c",
+        "economyPersistence": "f2943fd8713c4ef2724a2d799b6875e9e0a995a3449a09cd9cf796df84ef556c"
+      },
+      "probeSha256": "c2fc9b03ed966fb2fa03dd81cc3a7901796809f2c89463ed20676be2e9c4339a",
+      "stages": {
+        "calculation": {
+          "ms": 592.7648360000003,
+          "stats": {
+            "ledgerRecordVisits": {
+              "calls": 44507,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 44515,
+              "inclusiveMs": 61.068786999949225
+            },
+            "contractLedger.rowsFor": {
+              "calls": 44515,
+              "inclusiveMs": 103.5299379999824
+            },
+            "contractLedger.viewsFor": {
+              "calls": 100,
+              "inclusiveMs": 238.16873699999906
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 5,
+              "inclusiveMs": 140.61473100000012
+            },
+            "contractLedger.employmentAt": {
+              "calls": 66,
+              "inclusiveMs": 31.47834699999794
+            },
+            "annualSpending.prepare": {
+              "calls": 16,
+              "inclusiveMs": 139.83748799999967
+            },
+            "annualTransactions.inspect": {
+              "calls": 7,
+              "inclusiveMs": 248.03756099999964
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 7,
+              "inclusiveMs": 70.79898999999955
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 3,
+              "inclusiveMs": 259.20329800000036
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 1,
+              "inclusiveMs": 39.7237819999998
+            },
+            "proposalNormalizationWork": {
+              "calls": 10,
+              "inclusiveMs": 0
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 10,
+              "inclusiveMs": 0.9866940000001705
+            },
+            "contractLedger.isContractLedgerExtension": {
+              "calls": 2,
+              "inclusiveMs": 0.08616699999993216
+            },
+            "transactionVisits": {
+              "calls": 3,
+              "inclusiveMs": 0
+            },
+            "contractEconomy.fromAnnualState": {
+              "calls": 1,
+              "inclusiveMs": 108.22396500000013
+            }
+          }
+        },
+        "save": {
+          "ms": 874.0375430000004,
+          "stats": {
+            "ledgerRecordVisits": {
+              "calls": 12720,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 12724,
+              "inclusiveMs": 22.80016799998748
+            },
+            "contractLedger.rowsFor": {
+              "calls": 12724,
+              "inclusiveMs": 34.303177000031155
+            },
+            "contractLedger.viewsFor": {
+              "calls": 40,
+              "inclusiveMs": 80.52145600000131
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 4,
+              "inclusiveMs": 75.53289199999926
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 2,
+              "inclusiveMs": 95.93879100000049
+            },
+            "contractLedger.employmentAt": {
+              "calls": 20,
+              "inclusiveMs": 10.80187499999829
+            },
+            "transactionVisits": {
+              "calls": 2,
+              "inclusiveMs": 0
+            },
+            "proposalNormalizationWork": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 4,
+              "inclusiveMs": 0.2526219999995192
+            },
+            "annualSpending.prepare": {
+              "calls": 4,
+              "inclusiveMs": 19.539021000000503
+            },
+            "annualTransactions.inspect": {
+              "calls": 2,
+              "inclusiveMs": 51.76379499999939
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 2,
+              "inclusiveMs": 13.520344000000023
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 2,
+              "inclusiveMs": 81.75501900000063
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 2,
+              "inclusiveMs": 269.1160040000009
+            }
+          }
+        },
+        "coldLoad": {
+          "ms": 267.90632300000016,
+          "stats": {
+            "ledgerRecordVisits": {
+              "calls": 12720,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 12724,
+              "inclusiveMs": 24.172771000052307
+            },
+            "contractLedger.rowsFor": {
+              "calls": 12724,
+              "inclusiveMs": 31.79277899995941
+            },
+            "contractLedger.viewsFor": {
+              "calls": 40,
+              "inclusiveMs": 75.2237520000026
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 4,
+              "inclusiveMs": 51.5791109999991
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 2,
+              "inclusiveMs": 84.10318900000038
+            },
+            "contractLedger.employmentAt": {
+              "calls": 20,
+              "inclusiveMs": 8.507649000001038
+            },
+            "transactionVisits": {
+              "calls": 2,
+              "inclusiveMs": 0
+            },
+            "proposalNormalizationWork": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 4,
+              "inclusiveMs": 0.4059189999998125
+            },
+            "annualSpending.prepare": {
+              "calls": 4,
+              "inclusiveMs": 11.071935999999369
+            },
+            "annualTransactions.inspect": {
+              "calls": 2,
+              "inclusiveMs": 29.977005999999164
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 2,
+              "inclusiveMs": 9.784019000000626
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 2,
+              "inclusiveMs": 50.2267669999992
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 2,
+              "inclusiveMs": 199.43773299999975
+            }
+          }
+        }
+      },
+      "roundtrip": true,
+      "resultSha256": "45b44f9a69314a6e6b575535c0f19993eb6fc00e3de7510177126fa88a11b238",
+      "fingerprint": "da9f742ddb9ba8bfa2b5dd1e00dd46836d7e93e1345188015c09d34f2745cca4",
+      "totalMs": 1466.8023790000007,
+      "memory": {
+        "rss": 812322816,
+        "heapTotal": 319619072,
+        "heapUsed": 167918112,
+        "external": 31736858,
+        "arrayBuffers": 14820764
+      },
+      "maxRSSKiB": 878292
+    },
+    "cpu-counts": {
+      "op": "cpu",
+      "instrumented": true,
+      "trial": false,
+      "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "b4a670bc63207d1b10a0f53a2f115a4e2b68d2bab3a89a797673ddb58ff301f6",
+      "sourceBytes": 10752224,
+      "ledger": 1059,
+      "transactions": 0,
+      "resolutions": 0,
+      "holds": 0,
+      "sourceHashes": {
+        "contractLedger": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+        "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+        "annualTransactions": "f4c79c3686433db49803723959c176b95d20be58c469a1c79cb85a3c12dc4347",
+        "contractEconomy": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c",
+        "economyPersistence": "f2943fd8713c4ef2724a2d799b6875e9e0a995a3449a09cd9cf796df84ef556c"
+      },
+      "probeSha256": "b9852ac22b12b7030c0607a6c4ff7bb6fd2c627c48bd0402dbad054e8d95a34f",
+      "stages": {
+        "calculation": {
+          "ms": 14728.056689,
+          "stats": {
+            "ledgerInspectionPasses": {
+              "calls": 6634,
+              "inclusiveMs": 0
+            },
+            "ledgerInspectionPassesNonSingleton": {
+              "calls": 12,
+              "inclusiveMs": 0
+            },
+            "ledgerRecordVisits": {
+              "calls": 16492,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 18384,
+              "inclusiveMs": 91.13327400002538
+            },
+            "contractLedger.rowsFor": {
+              "calls": 18384,
+              "inclusiveMs": 92.34236200003659
+            },
+            "contractLedger.viewsFor": {
+              "calls": 15853,
+              "inclusiveMs": 195.1778700000567
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 3,
+              "inclusiveMs": 40.3343219999997
+            },
+            "contractLedger.employmentAt": {
+              "calls": 7625,
+              "inclusiveMs": 1646.798289999931
+            },
+            "transactionPasses": {
+              "calls": 6,
+              "inclusiveMs": 0
+            },
+            "resolutionPasses": {
+              "calls": 2583,
+              "inclusiveMs": 0
+            },
+            "annualSpending.prepare": {
+              "calls": 11098,
+              "inclusiveMs": 6552.623483000029
+            },
+            "annualTransactions.inspect": {
+              "calls": 6,
+              "inclusiveMs": 529.6470040000005
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 951,
+              "inclusiveMs": 2088.254176000008
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 2,
+              "inclusiveMs": 223.67716800000085
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 2577,
+              "inclusiveMs": 21.330759999999373
+            },
+            "proposalNormalizationWork": {
+              "calls": 1892,
+              "inclusiveMs": 0
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 6622,
+              "inclusiveMs": 66.44122599999537
+            },
+            "contractLedger.isContractLedgerExtension": {
+              "calls": 1892,
+              "inclusiveMs": 752.4739369999998
+            },
+            "resolutionVisits": {
+              "calls": 1203687,
+              "inclusiveMs": 0
+            },
+            "transactionVisits": {
+              "calls": 5679,
+              "inclusiveMs": 0
+            },
+            "contractEconomy.fromAnnualState": {
+              "calls": 1,
+              "inclusiveMs": 328.8680510000013
+            }
+          }
+        },
+        "save": {
+          "ms": 1427.5801659999997,
+          "stats": {
+            "ledgerInspectionPasses": {
+              "calls": 22708,
+              "inclusiveMs": 0
+            },
+            "ledgerInspectionPassesNonSingleton": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "ledgerRecordVisits": {
+              "calls": 19372,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 19372,
+              "inclusiveMs": 35.64039700025387
+            },
+            "contractLedger.rowsFor": {
+              "calls": 19372,
+              "inclusiveMs": 61.19951500002935
+            },
+            "contractLedger.viewsFor": {
+              "calls": 22724,
+              "inclusiveMs": 137.51455500037628
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 4,
+              "inclusiveMs": 133.33116299999892
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 2,
+              "inclusiveMs": 58.86845900000117
+            },
+            "contractLedger.employmentAt": {
+              "calls": 24,
+              "inclusiveMs": 18.24706000000151
+            },
+            "transactionPasses": {
+              "calls": 2,
+              "inclusiveMs": 0
+            },
+            "transactionVisits": {
+              "calls": 3786,
+              "inclusiveMs": 0
+            },
+            "resolutionPasses": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "resolutionVisits": {
+              "calls": 3784,
+              "inclusiveMs": 0
+            },
+            "proposalNormalizationWork": {
+              "calls": 11352,
+              "inclusiveMs": 0
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 11352,
+              "inclusiveMs": 103.01384300022255
+            },
+            "annualSpending.prepare": {
+              "calls": 4,
+              "inclusiveMs": 134.33064000000377
+            },
+            "annualTransactions.inspect": {
+              "calls": 2,
+              "inclusiveMs": 330.48586899999646
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 2,
+              "inclusiveMs": 19.911231000001862
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 2,
+              "inclusiveMs": 416.35025099999984
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 2,
+              "inclusiveMs": 678.6830349999982
+            }
+          }
+        },
+        "coldLoad": {
+          "ms": 475.7845469999993,
+          "stats": {
+            "ledgerInspectionPasses": {
+              "calls": 11354,
+              "inclusiveMs": 0
+            },
+            "ledgerInspectionPassesNonSingleton": {
+              "calls": 2,
+              "inclusiveMs": 0
+            },
+            "ledgerRecordVisits": {
+              "calls": 9686,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 9686,
+              "inclusiveMs": 11.141432000029454
+            },
+            "contractLedger.rowsFor": {
+              "calls": 9686,
+              "inclusiveMs": 30.106369999979506
+            },
+            "contractLedger.viewsFor": {
+              "calls": 11371,
+              "inclusiveMs": 55.78198799990423
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 4,
+              "inclusiveMs": 69.88197700000092
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 2,
+              "inclusiveMs": 27.279891000001953
+            },
+            "contractLedger.employmentAt": {
+              "calls": 24,
+              "inclusiveMs": 16.017611999999644
+            },
+            "transactionPasses": {
+              "calls": 2,
+              "inclusiveMs": 0
+            },
+            "transactionVisits": {
+              "calls": 3786,
+              "inclusiveMs": 0
+            },
+            "resolutionPasses": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "resolutionVisits": {
+              "calls": 3784,
+              "inclusiveMs": 0
+            },
+            "proposalNormalizationWork": {
+              "calls": 5676,
+              "inclusiveMs": 0
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 5676,
+              "inclusiveMs": 39.0062539999999
+            },
+            "annualSpending.prepare": {
+              "calls": 4,
+              "inclusiveMs": 58.35129699999743
+            },
+            "annualTransactions.inspect": {
+              "calls": 2,
+              "inclusiveMs": 284.2282189999969
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 2,
+              "inclusiveMs": 17.857915000000503
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 2,
+              "inclusiveMs": 358.1291489999967
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 2,
+              "inclusiveMs": 492.38678100000106
+            }
+          }
+        }
+      },
+      "roundtrip": true,
+      "roundtripDifferences": [],
+      "economyRoundtrip": true,
+      "resultSha256": "c7b09a6339e7ca02418771d1ad20868da82e123aa601f5cc97f1e29e14f2aacb",
+      "fingerprint": "6a4f89d4eddd596ea5b52820cd6b8f6a146fab33df8fd3d9cf512760aee77e6e",
+      "totalMs": 16155.636854999999,
+      "memory": {
+        "rss": 849100800,
+        "heapTotal": 333574144,
+        "heapUsed": 179106336,
+        "external": 25204773,
+        "arrayBuffers": 14510259
+      },
+      "maxRSSKiB": 914724
+    },
+    "game-counts": {
+      "op": "game",
+      "instrumented": true,
+      "trial": false,
+      "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "ledger": 1059,
+      "transactions": 3,
+      "resolutions": 0,
+      "holds": 0,
+      "sourceHashes": {
+        "contractLedger": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+        "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+        "annualTransactions": "f4c79c3686433db49803723959c176b95d20be58c469a1c79cb85a3c12dc4347",
+        "contractEconomy": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c",
+        "economyPersistence": "f2943fd8713c4ef2724a2d799b6875e9e0a995a3449a09cd9cf796df84ef556c"
+      },
+      "probeSha256": "b9852ac22b12b7030c0607a6c4ff7bb6fd2c627c48bd0402dbad054e8d95a34f",
+      "stages": {
+        "calculation": {
+          "ms": 4373.661952,
+          "stats": {
+            "ledgerInspectionPasses": {
+              "calls": 40,
+              "inclusiveMs": 0
+            },
+            "ledgerInspectionPassesNonSingleton": {
+              "calls": 40,
+              "inclusiveMs": 0
+            },
+            "ledgerRecordVisits": {
+              "calls": 42360,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 42360,
+              "inclusiveMs": 97.55715899991083
+            },
+            "contractLedger.rowsFor": {
+              "calls": 42360,
+              "inclusiveMs": 211.04809299972294
+            },
+            "contractLedger.viewsFor": {
+              "calls": 58,
+              "inclusiveMs": 381.09159199998794
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 18,
+              "inclusiveMs": 265.436056999999
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 3,
+              "inclusiveMs": 46.13940300000104
+            },
+            "contractLedger.employmentAt": {
+              "calls": 86,
+              "inclusiveMs": 36.104439999988244
+            },
+            "transactionPasses": {
+              "calls": 9,
+              "inclusiveMs": 0
+            },
+            "transactionVisits": {
+              "calls": 27,
+              "inclusiveMs": 0
+            },
+            "resolutionPasses": {
+              "calls": 14,
+              "inclusiveMs": 0
+            },
+            "annualSpending.prepare": {
+              "calls": 14,
+              "inclusiveMs": 82.36232000000018
+            },
+            "annualTransactions.inspect": {
+              "calls": 9,
+              "inclusiveMs": 250.36605900000177
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 9,
+              "inclusiveMs": 101.06557199999952
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 7,
+              "inclusiveMs": 343.1856039999984
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 3,
+              "inclusiveMs": 1268.4443379999993
+            },
+            "contractEconomy.fromAnnualState": {
+              "calls": 2,
+              "inclusiveMs": 265.8964560000004
+            }
+          }
+        },
+        "commit": {
+          "ms": 9221.435969,
+          "stats": {
+            "ledgerInspectionPasses": {
+              "calls": 14,
+              "inclusiveMs": 0
+            },
+            "ledgerInspectionPassesNonSingleton": {
+              "calls": 14,
+              "inclusiveMs": 0
+            },
+            "ledgerRecordVisits": {
+              "calls": 14826,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 14826,
+              "inclusiveMs": 32.241100000061124
+            },
+            "contractLedger.rowsFor": {
+              "calls": 14826,
+              "inclusiveMs": 57.21303199987415
+            },
+            "contractLedger.viewsFor": {
+              "calls": 50,
+              "inclusiveMs": 116.82417799998984
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 12,
+              "inclusiveMs": 83.25075800000013
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 6,
+              "inclusiveMs": 113.969908999994
+            },
+            "contractLedger.employmentAt": {
+              "calls": 60,
+              "inclusiveMs": 31.229618999992454
+            },
+            "transactionPasses": {
+              "calls": 6,
+              "inclusiveMs": 0
+            },
+            "transactionVisits": {
+              "calls": 18,
+              "inclusiveMs": 0
+            },
+            "resolutionPasses": {
+              "calls": 12,
+              "inclusiveMs": 0
+            },
+            "annualSpending.prepare": {
+              "calls": 12,
+              "inclusiveMs": 21.060459000000264
+            },
+            "annualTransactions.inspect": {
+              "calls": 6,
+              "inclusiveMs": 106.24455000000489
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 6,
+              "inclusiveMs": 49.52170200000546
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 6,
+              "inclusiveMs": 178.346947
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 6,
+              "inclusiveMs": 2201.416983999996
+            },
+            "contractLedger.isContractLedgerExtension": {
+              "calls": 1,
+              "inclusiveMs": 23.118678999999247
+            }
+          }
+        },
+        "coldLoad": {
+          "ms": 1272.5017439999974,
+          "stats": {
+            "ledgerInspectionPasses": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "ledgerInspectionPassesNonSingleton": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "ledgerRecordVisits": {
+              "calls": 4236,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 4236,
+              "inclusiveMs": 6.5173260000265145
+            },
+            "contractLedger.rowsFor": {
+              "calls": 4236,
+              "inclusiveMs": 8.526760999986436
+            },
+            "contractLedger.viewsFor": {
+              "calls": 16,
+              "inclusiveMs": 22.134104999993724
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 4,
+              "inclusiveMs": 22.556366999997408
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 2,
+              "inclusiveMs": 26.52671900000132
+            },
+            "contractLedger.employmentAt": {
+              "calls": 20,
+              "inclusiveMs": 9.88432200000534
+            },
+            "transactionPasses": {
+              "calls": 2,
+              "inclusiveMs": 0
+            },
+            "transactionVisits": {
+              "calls": 6,
+              "inclusiveMs": 0
+            },
+            "resolutionPasses": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "annualSpending.prepare": {
+              "calls": 4,
+              "inclusiveMs": 5.4422799999993
+            },
+            "annualTransactions.inspect": {
+              "calls": 2,
+              "inclusiveMs": 34.819368999997096
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 2,
+              "inclusiveMs": 14.967087999997602
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 2,
+              "inclusiveMs": 55.85357600000134
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 2,
+              "inclusiveMs": 655.8309789999985
+            }
+          }
+        }
+      },
+      "battedBallFlush": {
+        "ok": false,
+        "scope": "head"
+      },
+      "roundtrip": true,
+      "resultSha256": "90d18f1503104a5109a2a2789384827dcb350c8bf194b0674d1fab19ed3b0055",
+      "fingerprint": "0325007d2aa9f4851e7f9a2b4454df72122ef3085b290b5f659e54c48f48d804",
+      "totalMs": 13595.097921,
+      "memory": {
+        "rss": 955887616,
+        "heapTotal": 545243136,
+        "heapUsed": 397611792,
+        "external": 86063296,
+        "arrayBuffers": 68589506
+      },
+      "maxRSSKiB": 1192884
+    },
+    "spring-counts": {
+      "op": "spring",
+      "instrumented": true,
+      "trial": false,
+      "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "3b04a14de684e73de3796be7944bb187e918962f47f5cf299a48c6415e7c9baf",
+      "sourceBytes": 62360,
+      "ledger": 12,
+      "transactions": 3,
+      "resolutions": 0,
+      "holds": 2,
+      "sourceHashes": {
+        "contractLedger": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+        "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+        "annualTransactions": "f4c79c3686433db49803723959c176b95d20be58c469a1c79cb85a3c12dc4347",
+        "contractEconomy": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c",
+        "economyPersistence": "f2943fd8713c4ef2724a2d799b6875e9e0a995a3449a09cd9cf796df84ef556c"
+      },
+      "probeSha256": "b9852ac22b12b7030c0607a6c4ff7bb6fd2c627c48bd0402dbad054e8d95a34f",
+      "stages": {
+        "calculation": {
+          "ms": 59.34095500000001,
+          "stats": {
+            "contractEconomy.inspectEnvelope": {
+              "calls": 7,
+              "inclusiveMs": 4.327998999999977
+            },
+            "ledgerInspectionPasses": {
+              "calls": 80,
+              "inclusiveMs": 0
+            },
+            "ledgerInspectionPassesNonSingleton": {
+              "calls": 27,
+              "inclusiveMs": 0
+            },
+            "ledgerRecordVisits": {
+              "calls": 378,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 261,
+              "inclusiveMs": 1.0511289999983546
+            },
+            "contractLedger.rowsFor": {
+              "calls": 261,
+              "inclusiveMs": 2.297168999999485
+            },
+            "contractLedger.viewsFor": {
+              "calls": 127,
+              "inclusiveMs": 4.079306000000884
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 5,
+              "inclusiveMs": 0.7250279999998384
+            },
+            "contractLedger.employmentAt": {
+              "calls": 93,
+              "inclusiveMs": 0.5120529999994687
+            },
+            "transactionPasses": {
+              "calls": 8,
+              "inclusiveMs": 0
+            },
+            "transactionVisits": {
+              "calls": 32,
+              "inclusiveMs": 0
+            },
+            "resolutionPasses": {
+              "calls": 22,
+              "inclusiveMs": 0
+            },
+            "proposalNormalizationWork": {
+              "calls": 10,
+              "inclusiveMs": 0
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 41,
+              "inclusiveMs": 0.42172899999991387
+            },
+            "annualSpending.prepare": {
+              "calls": 28,
+              "inclusiveMs": 9.341173000000026
+            },
+            "annualTransactions.inspect": {
+              "calls": 8,
+              "inclusiveMs": 11.984583000000043
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 10,
+              "inclusiveMs": 3.4829720000001316
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 4,
+              "inclusiveMs": 9.477755999999886
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 2,
+              "inclusiveMs": 7.928232999999977
+            },
+            "resolutionVisits": {
+              "calls": 19,
+              "inclusiveMs": 0
+            },
+            "contractLedger.isContractLedgerExtension": {
+              "calls": 4,
+              "inclusiveMs": 0.2948549999999841
+            },
+            "contractEconomy.fromAnnualState": {
+              "calls": 1,
+              "inclusiveMs": 5.173273999999992
+            }
+          }
+        },
+        "save": {
+          "ms": 105.01393000000007,
+          "stats": {
+            "contractEconomy.inspectEnvelope": {
+              "calls": 4,
+              "inclusiveMs": 11.395244000000048
+            },
+            "ledgerInspectionPasses": {
+              "calls": 50,
+              "inclusiveMs": 0
+            },
+            "ledgerInspectionPassesNonSingleton": {
+              "calls": 2,
+              "inclusiveMs": 0
+            },
+            "ledgerRecordVisits": {
+              "calls": 52,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 52,
+              "inclusiveMs": 0.28963899999939713
+            },
+            "contractLedger.rowsFor": {
+              "calls": 52,
+              "inclusiveMs": 0.3262889999980416
+            },
+            "contractLedger.viewsFor": {
+              "calls": 60,
+              "inclusiveMs": 1.0229290000002038
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 2,
+              "inclusiveMs": 1.3756180000000313
+            },
+            "contractLedger.employmentAt": {
+              "calls": 20,
+              "inclusiveMs": 0.26942499999972824
+            },
+            "transactionPasses": {
+              "calls": 2,
+              "inclusiveMs": 0
+            },
+            "transactionVisits": {
+              "calls": 10,
+              "inclusiveMs": 0
+            },
+            "resolutionPasses": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "resolutionVisits": {
+              "calls": 8,
+              "inclusiveMs": 0
+            },
+            "proposalNormalizationWork": {
+              "calls": 24,
+              "inclusiveMs": 0
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 24,
+              "inclusiveMs": 0.5655920000001515
+            },
+            "annualSpending.prepare": {
+              "calls": 4,
+              "inclusiveMs": 1.4103579999998601
+            },
+            "annualTransactions.inspect": {
+              "calls": 2,
+              "inclusiveMs": 3.0785359999999855
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 2,
+              "inclusiveMs": 0.7803610000005392
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 2,
+              "inclusiveMs": 7.9120490000000245
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 2,
+              "inclusiveMs": 22.39901800000007
+            }
+          }
+        },
+        "coldLoad": {
+          "ms": 17.15584600000011,
+          "stats": {
+            "contractEconomy.inspectEnvelope": {
+              "calls": 4,
+              "inclusiveMs": 2.9929299999998875
+            },
+            "ledgerInspectionPasses": {
+              "calls": 26,
+              "inclusiveMs": 0
+            },
+            "ledgerInspectionPassesNonSingleton": {
+              "calls": 2,
+              "inclusiveMs": 0
+            },
+            "ledgerRecordVisits": {
+              "calls": 40,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 26,
+              "inclusiveMs": 4.3235009999989416
+            },
+            "contractLedger.rowsFor": {
+              "calls": 26,
+              "inclusiveMs": 0.2184409999995296
+            },
+            "contractLedger.viewsFor": {
+              "calls": 36,
+              "inclusiveMs": 4.8216629999983525
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 2,
+              "inclusiveMs": 0.6017059999999219
+            },
+            "contractLedger.employmentAt": {
+              "calls": 20,
+              "inclusiveMs": 0.5245279999994636
+            },
+            "transactionPasses": {
+              "calls": 2,
+              "inclusiveMs": 0
+            },
+            "transactionVisits": {
+              "calls": 10,
+              "inclusiveMs": 0
+            },
+            "resolutionPasses": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "resolutionVisits": {
+              "calls": 8,
+              "inclusiveMs": 0
+            },
+            "proposalNormalizationWork": {
+              "calls": 12,
+              "inclusiveMs": 0
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 12,
+              "inclusiveMs": 4.634988999999678
+            },
+            "annualSpending.prepare": {
+              "calls": 4,
+              "inclusiveMs": 5.570279000000028
+            },
+            "annualTransactions.inspect": {
+              "calls": 2,
+              "inclusiveMs": 1.8795099999997547
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 2,
+              "inclusiveMs": 1.4588250000001608
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 2,
+              "inclusiveMs": 4.955387999999857
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 2,
+              "inclusiveMs": 13.245242999999846
+            }
+          }
+        }
+      },
+      "roundtrip": false,
+      "roundtripDifferences": [
+        "teams[0].players",
+        "teams[1].players",
+        "teams[2].players",
+        "teams[3].players",
+        "teams[4].players",
+        "teams[5].players",
+        "teams[6].players",
+        "teams[7].players",
+        "teams[8].players",
+        "teams[9].players",
+        "teams[10].players",
+        "teams[11].players"
+      ],
+      "playerFieldDifferences": [
+        {
+          "teamId": 0,
+          "playerId": "v-0",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 0,
+          "playerId": "v-0",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 0,
+          "playerId": "v-0",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 0,
+          "playerId": "rookie",
+          "field": "careerLog"
+        },
+        {
+          "teamId": 0,
+          "playerId": "rookie",
+          "field": "recentCareerLog"
+        },
+        {
+          "teamId": 0,
+          "playerId": "rookie",
+          "field": "careerLogSummary"
+        },
+        {
+          "teamId": 0,
+          "playerId": "rookie",
+          "field": "trimmedCareerLogSummary"
+        },
+        {
+          "teamId": 1,
+          "playerId": "v-1",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 1,
+          "playerId": "v-1",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 1,
+          "playerId": "v-1",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 2,
+          "playerId": "v-2",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 2,
+          "playerId": "v-2",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 2,
+          "playerId": "v-2",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 3,
+          "playerId": "v-3",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 3,
+          "playerId": "v-3",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 3,
+          "playerId": "v-3",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 4,
+          "playerId": "v-4",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 4,
+          "playerId": "v-4",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 4,
+          "playerId": "v-4",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 5,
+          "playerId": "v-5",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 5,
+          "playerId": "v-5",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 5,
+          "playerId": "v-5",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 6,
+          "playerId": "v-6",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 6,
+          "playerId": "v-6",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 6,
+          "playerId": "v-6",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 7,
+          "playerId": "v-7",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 7,
+          "playerId": "v-7",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 7,
+          "playerId": "v-7",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 8,
+          "playerId": "v-8",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 8,
+          "playerId": "v-8",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 8,
+          "playerId": "v-8",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 9,
+          "playerId": "v-9",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 9,
+          "playerId": "v-9",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 9,
+          "playerId": "v-9",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 10,
+          "playerId": "v-10",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 10,
+          "playerId": "v-10",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 10,
+          "playerId": "v-10",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 11,
+          "playerId": "v-11",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 11,
+          "playerId": "v-11",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 11,
+          "playerId": "v-11",
+          "field": "eligibility"
+        }
+      ],
+      "economyRoundtrip": true,
+      "resultSha256": "ac0737075b7248ee4ad9c714d841d3e508308a6f0b813829cb86cc77905bece7",
+      "fingerprint": "1e4361284c84d63bacb06f78e84ed10f85c5162957eb3a78b159c0a2da751404",
+      "totalMs": 164.35488500000008,
+      "memory": {
+        "rss": 705982464,
+        "heapTotal": 303190016,
+        "heapUsed": 138832384,
+        "external": 25720858,
+        "arrayBuffers": 650235
+      },
+      "maxRSSKiB": 708840
+    },
+    "heavy-offer-before-counts": {
+      "op": "offer",
+      "instrumented": true,
+      "trial": false,
+      "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "c7b09a6339e7ca02418771d1ad20868da82e123aa601f5cc97f1e29e14f2aacb",
+      "sourceBytes": 14483175,
+      "ledger": 2005,
+      "transactions": 1893,
+      "resolutions": 946,
+      "holds": 0,
+      "sourceHashes": {
+        "contractLedger": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+        "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+        "annualTransactions": "f4c79c3686433db49803723959c176b95d20be58c469a1c79cb85a3c12dc4347",
+        "contractEconomy": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c",
+        "economyPersistence": "f2943fd8713c4ef2724a2d799b6875e9e0a995a3449a09cd9cf796df84ef556c"
+      },
+      "probeSha256": "b9852ac22b12b7030c0607a6c4ff7bb6fd2c627c48bd0402dbad054e8d95a34f",
+      "stages": {
+        "calculation": {
+          "ms": 1573.798495,
+          "stats": {
+            "ledgerInspectionPasses": {
+              "calls": 13309,
+              "inclusiveMs": 0
+            },
+            "ledgerInspectionPassesNonSingleton": {
+              "calls": 18,
+              "inclusiveMs": 0
+            },
+            "ledgerRecordVisits": {
+              "calls": 42741,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 42749,
+              "inclusiveMs": 71.9785550000131
+            },
+            "contractLedger.rowsFor": {
+              "calls": 42749,
+              "inclusiveMs": 138.82056200001284
+            },
+            "contractLedger.viewsFor": {
+              "calls": 13358,
+              "inclusiveMs": 280.61186400003066
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 5,
+              "inclusiveMs": 137.2043619999995
+            },
+            "contractLedger.employmentAt": {
+              "calls": 80,
+              "inclusiveMs": 41.482385999999224
+            },
+            "transactionPasses": {
+              "calls": 7,
+              "inclusiveMs": 0
+            },
+            "transactionVisits": {
+              "calls": 13254,
+              "inclusiveMs": 0
+            },
+            "resolutionPasses": {
+              "calls": 16,
+              "inclusiveMs": 0
+            },
+            "resolutionVisits": {
+              "calls": 15136,
+              "inclusiveMs": 0
+            },
+            "proposalNormalizationWork": {
+              "calls": 6632,
+              "inclusiveMs": 0
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 8524,
+              "inclusiveMs": 59.73876699998209
+            },
+            "annualSpending.prepare": {
+              "calls": 16,
+              "inclusiveMs": 191.0309460000003
+            },
+            "annualTransactions.inspect": {
+              "calls": 7,
+              "inclusiveMs": 1168.956212
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 7,
+              "inclusiveMs": 80.71638399999983
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 3,
+              "inclusiveMs": 701.3909380000002
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 1,
+              "inclusiveMs": 24.491911999999957
+            },
+            "contractLedger.isContractLedgerExtension": {
+              "calls": 2,
+              "inclusiveMs": 0.16288000000031388
+            },
+            "contractEconomy.fromAnnualState": {
+              "calls": 1,
+              "inclusiveMs": 340.93696999999975
+            }
+          }
+        },
+        "save": {
+          "ms": 1525.268857,
+          "stats": {
+            "ledgerInspectionPasses": {
+              "calls": 22728,
+              "inclusiveMs": 0
+            },
+            "ledgerInspectionPassesNonSingleton": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "ledgerRecordVisits": {
+              "calls": 19384,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 19388,
+              "inclusiveMs": 36.75873799998408
+            },
+            "contractLedger.rowsFor": {
+              "calls": 19388,
+              "inclusiveMs": 64.9880660000299
+            },
+            "contractLedger.viewsFor": {
+              "calls": 22748,
+              "inclusiveMs": 133.69006500007163
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 4,
+              "inclusiveMs": 105.1696890000012
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 2,
+              "inclusiveMs": 96.4503250000007
+            },
+            "contractLedger.employmentAt": {
+              "calls": 24,
+              "inclusiveMs": 14.110865999999987
+            },
+            "transactionPasses": {
+              "calls": 2,
+              "inclusiveMs": 0
+            },
+            "transactionVisits": {
+              "calls": 3788,
+              "inclusiveMs": 0
+            },
+            "resolutionPasses": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "resolutionVisits": {
+              "calls": 3784,
+              "inclusiveMs": 0
+            },
+            "proposalNormalizationWork": {
+              "calls": 11356,
+              "inclusiveMs": 0
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 11356,
+              "inclusiveMs": 94.05188900002031
+            },
+            "annualSpending.prepare": {
+              "calls": 4,
+              "inclusiveMs": 130.07195500000034
+            },
+            "annualTransactions.inspect": {
+              "calls": 2,
+              "inclusiveMs": 370.2693730000001
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 2,
+              "inclusiveMs": 14.12026699999933
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 2,
+              "inclusiveMs": 454.7541709999996
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 2,
+              "inclusiveMs": 718.7548600000009
+            }
+          }
+        },
+        "coldLoad": {
+          "ms": 469.34708500000033,
+          "stats": {
+            "ledgerInspectionPasses": {
+              "calls": 22728,
+              "inclusiveMs": 0
+            },
+            "ledgerInspectionPassesNonSingleton": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "ledgerRecordVisits": {
+              "calls": 19384,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 19388,
+              "inclusiveMs": 20.054301000011947
+            },
+            "contractLedger.rowsFor": {
+              "calls": 19388,
+              "inclusiveMs": 54.14493499994569
+            },
+            "contractLedger.viewsFor": {
+              "calls": 22748,
+              "inclusiveMs": 98.14219500001946
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 4,
+              "inclusiveMs": 72.19115300000158
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 2,
+              "inclusiveMs": 47.14987099999871
+            },
+            "contractLedger.employmentAt": {
+              "calls": 24,
+              "inclusiveMs": 11.417578000000503
+            },
+            "transactionPasses": {
+              "calls": 2,
+              "inclusiveMs": 0
+            },
+            "transactionVisits": {
+              "calls": 3788,
+              "inclusiveMs": 0
+            },
+            "resolutionPasses": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "resolutionVisits": {
+              "calls": 3784,
+              "inclusiveMs": 0
+            },
+            "proposalNormalizationWork": {
+              "calls": 11356,
+              "inclusiveMs": 0
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 11356,
+              "inclusiveMs": 74.21473299998615
+            },
+            "annualSpending.prepare": {
+              "calls": 4,
+              "inclusiveMs": 106.10220399999889
+            },
+            "annualTransactions.inspect": {
+              "calls": 2,
+              "inclusiveMs": 295.1112089999997
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 2,
+              "inclusiveMs": 15.1825630000003
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 2,
+              "inclusiveMs": 361.2699640000001
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 2,
+              "inclusiveMs": 534.5417379999999
+            }
+          }
+        }
+      },
+      "roundtrip": true,
+      "roundtripDifferences": [],
+      "economyRoundtrip": true,
+      "resultSha256": "d58ce4202d7559ca97ffa407b42fa9836fe3220aca1bf8264667c8b56c7523d0",
+      "fingerprint": "8bd241de0448c7a600cc03ad8a900c196c91fcc070efeb659229649e725da370",
+      "totalMs": 3099.067352,
+      "memory": {
+        "rss": 872628224,
+        "heapTotal": 341184512,
+        "heapUsed": 177690200,
+        "external": 28935724,
+        "arrayBuffers": 14998708
+      },
+      "maxRSSKiB": 944244
+    },
+    "heavy-offer-trial-counts": {
+      "op": "offer",
+      "instrumented": true,
+      "trial": true,
+      "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "c7b09a6339e7ca02418771d1ad20868da82e123aa601f5cc97f1e29e14f2aacb",
+      "sourceBytes": 14483175,
+      "ledger": 2005,
+      "transactions": 1893,
+      "resolutions": 946,
+      "holds": 0,
+      "sourceHashes": {
+        "contractLedger": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+        "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+        "annualTransactions": "f4c79c3686433db49803723959c176b95d20be58c469a1c79cb85a3c12dc4347",
+        "contractEconomy": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c",
+        "economyPersistence": "f2943fd8713c4ef2724a2d799b6875e9e0a995a3449a09cd9cf796df84ef556c"
+      },
+      "probeSha256": "b9852ac22b12b7030c0607a6c4ff7bb6fd2c627c48bd0402dbad054e8d95a34f",
+      "stages": {
+        "calculation": {
+          "ms": 1653.415192,
+          "stats": {
+            "ledgerInspectionPasses": {
+              "calls": 9525,
+              "inclusiveMs": 0
+            },
+            "ledgerInspectionPassesNonSingleton": {
+              "calls": 18,
+              "inclusiveMs": 0
+            },
+            "ledgerRecordVisits": {
+              "calls": 40849,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 40857,
+              "inclusiveMs": 59.030730999982325
+            },
+            "contractLedger.rowsFor": {
+              "calls": 40857,
+              "inclusiveMs": 133.74663500000997
+            },
+            "contractLedger.viewsFor": {
+              "calls": 9574,
+              "inclusiveMs": 264.7742160000057
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 5,
+              "inclusiveMs": 157.7973000000004
+            },
+            "contractLedger.employmentAt": {
+              "calls": 80,
+              "inclusiveMs": 56.27114599999868
+            },
+            "transactionPasses": {
+              "calls": 7,
+              "inclusiveMs": 0
+            },
+            "transactionVisits": {
+              "calls": 13254,
+              "inclusiveMs": 0
+            },
+            "resolutionPasses": {
+              "calls": 16,
+              "inclusiveMs": 0
+            },
+            "resolutionVisits": {
+              "calls": 15136,
+              "inclusiveMs": 0
+            },
+            "proposalNormalizationWork": {
+              "calls": 4740,
+              "inclusiveMs": 0
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 6632,
+              "inclusiveMs": 36.12628299999119
+            },
+            "annualSpending.prepare": {
+              "calls": 16,
+              "inclusiveMs": 211.5840200000007
+            },
+            "annualTransactions.inspect": {
+              "calls": 7,
+              "inclusiveMs": 1175.4106009999998
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 7,
+              "inclusiveMs": 83.08676299999979
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 3,
+              "inclusiveMs": 782.3033140000002
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 1,
+              "inclusiveMs": 26.552213000000165
+            },
+            "contractLedger.isContractLedgerExtension": {
+              "calls": 2,
+              "inclusiveMs": 0.4620910000001004
+            },
+            "contractEconomy.fromAnnualState": {
+              "calls": 1,
+              "inclusiveMs": 363.51173199999994
+            }
+          }
+        },
+        "save": {
+          "ms": 1310.5542260000002,
+          "stats": {
+            "ledgerInspectionPasses": {
+              "calls": 15160,
+              "inclusiveMs": 0
+            },
+            "ledgerInspectionPassesNonSingleton": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "ledgerRecordVisits": {
+              "calls": 15600,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 15604,
+              "inclusiveMs": 17.665142000008927
+            },
+            "contractLedger.rowsFor": {
+              "calls": 15604,
+              "inclusiveMs": 92.89514999996936
+            },
+            "contractLedger.viewsFor": {
+              "calls": 15180,
+              "inclusiveMs": 137.45246700007192
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 4,
+              "inclusiveMs": 147.63851000000068
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 2,
+              "inclusiveMs": 56.741925000000265
+            },
+            "contractLedger.employmentAt": {
+              "calls": 24,
+              "inclusiveMs": 21.632027999995444
+            },
+            "transactionPasses": {
+              "calls": 2,
+              "inclusiveMs": 0
+            },
+            "transactionVisits": {
+              "calls": 3788,
+              "inclusiveMs": 0
+            },
+            "resolutionPasses": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "resolutionVisits": {
+              "calls": 3784,
+              "inclusiveMs": 0
+            },
+            "proposalNormalizationWork": {
+              "calls": 7572,
+              "inclusiveMs": 0
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 7572,
+              "inclusiveMs": 60.690440000003036
+            },
+            "annualSpending.prepare": {
+              "calls": 4,
+              "inclusiveMs": 107.73021100000096
+            },
+            "annualTransactions.inspect": {
+              "calls": 2,
+              "inclusiveMs": 333.07664399999976
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 2,
+              "inclusiveMs": 17.077436999999918
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 2,
+              "inclusiveMs": 430.09633399999984
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 2,
+              "inclusiveMs": 672.3672100000003
+            }
+          }
+        },
+        "coldLoad": {
+          "ms": 526.8814459999994,
+          "stats": {
+            "ledgerInspectionPasses": {
+              "calls": 15160,
+              "inclusiveMs": 0
+            },
+            "ledgerInspectionPassesNonSingleton": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "ledgerRecordVisits": {
+              "calls": 15600,
+              "inclusiveMs": 0
+            },
+            "contractLedger.projectRecord": {
+              "calls": 15604,
+              "inclusiveMs": 25.36622199994781
+            },
+            "contractLedger.rowsFor": {
+              "calls": 15604,
+              "inclusiveMs": 48.241768999999294
+            },
+            "contractLedger.viewsFor": {
+              "calls": 15180,
+              "inclusiveMs": 99.88012299996444
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 4,
+              "inclusiveMs": 90.73315400000138
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 2,
+              "inclusiveMs": 53.114158000000316
+            },
+            "contractLedger.employmentAt": {
+              "calls": 24,
+              "inclusiveMs": 15.622140999999829
+            },
+            "transactionPasses": {
+              "calls": 2,
+              "inclusiveMs": 0
+            },
+            "transactionVisits": {
+              "calls": 3788,
+              "inclusiveMs": 0
+            },
+            "resolutionPasses": {
+              "calls": 4,
+              "inclusiveMs": 0
+            },
+            "resolutionVisits": {
+              "calls": 3784,
+              "inclusiveMs": 0
+            },
+            "proposalNormalizationWork": {
+              "calls": 7572,
+              "inclusiveMs": 0
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 7572,
+              "inclusiveMs": 68.68413500001498
+            },
+            "annualSpending.prepare": {
+              "calls": 4,
+              "inclusiveMs": 106.98869899999954
+            },
+            "annualTransactions.inspect": {
+              "calls": 2,
+              "inclusiveMs": 321.2079359999998
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 2,
+              "inclusiveMs": 18.63812400000006
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 2,
+              "inclusiveMs": 416.8052980000002
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 2,
+              "inclusiveMs": 614.9749109999993
+            }
+          }
+        }
+      },
+      "roundtrip": true,
+      "roundtripDifferences": [],
+      "economyRoundtrip": true,
+      "resultSha256": "d58ce4202d7559ca97ffa407b42fa9836fe3220aca1bf8264667c8b56c7523d0",
+      "fingerprint": "8bd241de0448c7a600cc03ad8a900c196c91fcc070efeb659229649e725da370",
+      "totalMs": 2963.969418,
+      "memory": {
+        "rss": 896364544,
+        "heapTotal": 326766592,
+        "heapUsed": 177748120,
+        "external": 29001260,
+        "arrayBuffers": 14826826
+      },
+      "maxRSSKiB": 939936
+    },
+    "cpu": {
+      "op": "cpu",
+      "instrumented": false,
+      "trial": false,
+      "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "b4a670bc63207d1b10a0f53a2f115a4e2b68d2bab3a89a797673ddb58ff301f6",
+      "sourceBytes": 10752224,
+      "ledger": 1059,
+      "transactions": 0,
+      "resolutions": 0,
+      "holds": 0,
+      "sourceHashes": {
+        "contractLedger": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+        "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+        "annualTransactions": "f4c79c3686433db49803723959c176b95d20be58c469a1c79cb85a3c12dc4347",
+        "contractEconomy": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c",
+        "economyPersistence": "f2943fd8713c4ef2724a2d799b6875e9e0a995a3449a09cd9cf796df84ef556c"
+      },
+      "probeSha256": "cbbd1aefe1d5643ee89bd3336c460917a9002c99275a96a2d745f61f427ed128",
+      "stages": {
+        "calculation": {
+          "ms": 12322.568457
+        },
+        "save": {
+          "ms": 1358.9800730000024
+        },
+        "coldLoad": {
+          "ms": 600.9960299999984
+        }
+      },
+      "roundtrip": true,
+      "roundtripDifferences": [],
+      "economyRoundtrip": true,
+      "resultSha256": "c7b09a6339e7ca02418771d1ad20868da82e123aa601f5cc97f1e29e14f2aacb",
+      "fingerprint": "6a4f89d4eddd596ea5b52820cd6b8f6a146fab33df8fd3d9cf512760aee77e6e",
+      "totalMs": 13681.548530000002,
+      "memory": {
+        "rss": 853876736,
+        "heapTotal": 324751360,
+        "heapUsed": 178658400,
+        "external": 25270309,
+        "arrayBuffers": 11267757
+      },
+      "maxRSSKiB": 919424
+    },
+    "game": {
+      "op": "game",
+      "instrumented": false,
+      "trial": false,
+      "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "d6e45bb380a3cdd52c2ccf469ff89a4b239ca647869f5896ec0f3b5adf697df9",
+      "sourceBytes": 33313071,
+      "ledger": 1059,
+      "transactions": 3,
+      "resolutions": 0,
+      "holds": 0,
+      "sourceHashes": {
+        "contractLedger": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+        "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+        "annualTransactions": "f4c79c3686433db49803723959c176b95d20be58c469a1c79cb85a3c12dc4347",
+        "contractEconomy": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c",
+        "economyPersistence": "f2943fd8713c4ef2724a2d799b6875e9e0a995a3449a09cd9cf796df84ef556c"
+      },
+      "probeSha256": "cbbd1aefe1d5643ee89bd3336c460917a9002c99275a96a2d745f61f427ed128",
+      "stages": {
+        "calculation": {
+          "ms": 3422.301176000001
+        },
+        "commit": {
+          "ms": 9007.236604
+        },
+        "coldLoad": {
+          "ms": 1279.142283000001
+        }
+      },
+      "battedBallFlush": {
+        "ok": false,
+        "scope": "head"
+      },
+      "roundtrip": true,
+      "resultSha256": "16d88b5c13ae0dacbda1cd1ec9801fe46461fea8dd94be22cf323c6b23d47cdb",
+      "fingerprint": "0325007d2aa9f4851e7f9a2b4454df72122ef3085b290b5f659e54c48f48d804",
+      "totalMs": 12429.53778,
+      "memory": {
+        "rss": 964640768,
+        "heapTotal": 551116800,
+        "heapUsed": 397626608,
+        "external": 44081058,
+        "arrayBuffers": 33832604
+      },
+      "maxRSSKiB": 1197176
+    },
+    "spring": {
+      "op": "spring",
+      "instrumented": false,
+      "trial": false,
+      "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "3b04a14de684e73de3796be7944bb187e918962f47f5cf299a48c6415e7c9baf",
+      "sourceBytes": 62360,
+      "ledger": 12,
+      "transactions": 3,
+      "resolutions": 0,
+      "holds": 2,
+      "sourceHashes": {
+        "contractLedger": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+        "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+        "annualTransactions": "f4c79c3686433db49803723959c176b95d20be58c469a1c79cb85a3c12dc4347",
+        "contractEconomy": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c",
+        "economyPersistence": "f2943fd8713c4ef2724a2d799b6875e9e0a995a3449a09cd9cf796df84ef556c"
+      },
+      "probeSha256": "7719e17e1112f3b5a5b263cbe2d37dc8084a77a2ad85ff9d65322633366e0477",
+      "stages": {
+        "calculation": {
+          "ms": 78.80761200000006
+        },
+        "save": {
+          "ms": 81.80151900000055
+        },
+        "coldLoad": {
+          "ms": 13.83329700000013
+        }
+      },
+      "roundtrip": false,
+      "roundtripDifferences": [
+        "teams[0].players",
+        "teams[1].players",
+        "teams[2].players",
+        "teams[3].players",
+        "teams[4].players",
+        "teams[5].players",
+        "teams[6].players",
+        "teams[7].players",
+        "teams[8].players",
+        "teams[9].players",
+        "teams[10].players",
+        "teams[11].players"
+      ],
+      "playerFieldDifferences": [
+        {
+          "teamId": 0,
+          "playerId": "v-0",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 0,
+          "playerId": "v-0",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 0,
+          "playerId": "v-0",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 0,
+          "playerId": "rookie",
+          "field": "careerLog"
+        },
+        {
+          "teamId": 0,
+          "playerId": "rookie",
+          "field": "recentCareerLog"
+        },
+        {
+          "teamId": 0,
+          "playerId": "rookie",
+          "field": "careerLogSummary"
+        },
+        {
+          "teamId": 0,
+          "playerId": "rookie",
+          "field": "trimmedCareerLogSummary"
+        },
+        {
+          "teamId": 1,
+          "playerId": "v-1",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 1,
+          "playerId": "v-1",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 1,
+          "playerId": "v-1",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 2,
+          "playerId": "v-2",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 2,
+          "playerId": "v-2",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 2,
+          "playerId": "v-2",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 3,
+          "playerId": "v-3",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 3,
+          "playerId": "v-3",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 3,
+          "playerId": "v-3",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 4,
+          "playerId": "v-4",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 4,
+          "playerId": "v-4",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 4,
+          "playerId": "v-4",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 5,
+          "playerId": "v-5",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 5,
+          "playerId": "v-5",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 5,
+          "playerId": "v-5",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 6,
+          "playerId": "v-6",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 6,
+          "playerId": "v-6",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 6,
+          "playerId": "v-6",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 7,
+          "playerId": "v-7",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 7,
+          "playerId": "v-7",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 7,
+          "playerId": "v-7",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 8,
+          "playerId": "v-8",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 8,
+          "playerId": "v-8",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 8,
+          "playerId": "v-8",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 9,
+          "playerId": "v-9",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 9,
+          "playerId": "v-9",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 9,
+          "playerId": "v-9",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 10,
+          "playerId": "v-10",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 10,
+          "playerId": "v-10",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 10,
+          "playerId": "v-10",
+          "field": "eligibility"
+        },
+        {
+          "teamId": 11,
+          "playerId": "v-11",
+          "field": "proStartYear"
+        },
+        {
+          "teamId": 11,
+          "playerId": "v-11",
+          "field": "birthDate"
+        },
+        {
+          "teamId": 11,
+          "playerId": "v-11",
+          "field": "eligibility"
+        }
+      ],
+      "economyRoundtrip": true,
+      "resultSha256": "ac0737075b7248ee4ad9c714d841d3e508308a6f0b813829cb86cc77905bece7",
+      "fingerprint": "1e4361284c84d63bacb06f78e84ed10f85c5162957eb3a78b159c0a2da751404",
+      "totalMs": 160.60913100000062,
+      "memory": {
+        "rss": 700846080,
+        "heapTotal": 305377280,
+        "heapUsed": 138483616,
+        "external": 25650168,
+        "arrayBuffers": 650235
+      },
+      "maxRSSKiB": 703944
+    },
+    "heavy-offer-before": {
+      "op": "offer",
+      "instrumented": false,
+      "trial": false,
+      "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "c7b09a6339e7ca02418771d1ad20868da82e123aa601f5cc97f1e29e14f2aacb",
+      "sourceBytes": 14483175,
+      "ledger": 2005,
+      "transactions": 1893,
+      "resolutions": 946,
+      "holds": 0,
+      "sourceHashes": {
+        "contractLedger": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+        "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+        "annualTransactions": "f4c79c3686433db49803723959c176b95d20be58c469a1c79cb85a3c12dc4347",
+        "contractEconomy": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c",
+        "economyPersistence": "f2943fd8713c4ef2724a2d799b6875e9e0a995a3449a09cd9cf796df84ef556c"
+      },
+      "probeSha256": "73246f55216c2e6cc2d5e8a94d6756fb0231bf978cbaec099b8f9e883c548d4c",
+      "stages": {
+        "calculation": {
+          "ms": 1743.9809240000004
+        },
+        "save": {
+          "ms": 1890.562801
+        },
+        "coldLoad": {
+          "ms": 621.5485989999997
+        }
+      },
+      "roundtrip": true,
+      "resultSha256": "d58ce4202d7559ca97ffa407b42fa9836fe3220aca1bf8264667c8b56c7523d0",
+      "fingerprint": "8bd241de0448c7a600cc03ad8a900c196c91fcc070efeb659229649e725da370",
+      "totalMs": 3634.5437250000004,
+      "memory": {
+        "rss": 846958592,
+        "heapTotal": 326332416,
+        "heapUsed": 177185200,
+        "external": 25185618,
+        "arrayBuffers": 14826826
+      },
+      "maxRSSKiB": 919156
+    },
+    "heavy-offer-trial": {
+      "op": "offer",
+      "instrumented": false,
+      "trial": true,
+      "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "c7b09a6339e7ca02418771d1ad20868da82e123aa601f5cc97f1e29e14f2aacb",
+      "sourceBytes": 14483175,
+      "ledger": 2005,
+      "transactions": 1893,
+      "resolutions": 946,
+      "holds": 0,
+      "sourceHashes": {
+        "contractLedger": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+        "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+        "annualTransactions": "f4c79c3686433db49803723959c176b95d20be58c469a1c79cb85a3c12dc4347",
+        "contractEconomy": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c",
+        "economyPersistence": "f2943fd8713c4ef2724a2d799b6875e9e0a995a3449a09cd9cf796df84ef556c"
+      },
+      "probeSha256": "73246f55216c2e6cc2d5e8a94d6756fb0231bf978cbaec099b8f9e883c548d4c",
+      "stages": {
+        "calculation": {
+          "ms": 1694.3809629999998
+        },
+        "save": {
+          "ms": 1301.8337570000003
+        },
+        "coldLoad": {
+          "ms": 497.88660399999935
+        }
+      },
+      "roundtrip": true,
+      "resultSha256": "d58ce4202d7559ca97ffa407b42fa9836fe3220aca1bf8264667c8b56c7523d0",
+      "fingerprint": "8bd241de0448c7a600cc03ad8a900c196c91fcc070efeb659229649e725da370",
+      "totalMs": 2996.21472,
+      "memory": {
+        "rss": 786726912,
+        "heapTotal": 334331904,
+        "heapUsed": 177273720,
+        "external": 25185618,
+        "arrayBuffers": 14826826
+      },
+      "maxRSSKiB": 920140
+    },
+    "heavy-offer-before-2": {
+      "op": "offer",
+      "instrumented": false,
+      "trial": false,
+      "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "c7b09a6339e7ca02418771d1ad20868da82e123aa601f5cc97f1e29e14f2aacb",
+      "sourceBytes": 14483175,
+      "ledger": 2005,
+      "transactions": 1893,
+      "resolutions": 946,
+      "holds": 0,
+      "sourceHashes": {
+        "contractLedger": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+        "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+        "annualTransactions": "f4c79c3686433db49803723959c176b95d20be58c469a1c79cb85a3c12dc4347",
+        "contractEconomy": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c",
+        "economyPersistence": "f2943fd8713c4ef2724a2d799b6875e9e0a995a3449a09cd9cf796df84ef556c"
+      },
+      "probeSha256": "73246f55216c2e6cc2d5e8a94d6756fb0231bf978cbaec099b8f9e883c548d4c",
+      "stages": {
+        "calculation": {
+          "ms": 1579.553968
+        },
+        "save": {
+          "ms": 1306.841867
+        },
+        "coldLoad": {
+          "ms": 486.03355699999975
+        }
+      },
+      "roundtrip": true,
+      "resultSha256": "d58ce4202d7559ca97ffa407b42fa9836fe3220aca1bf8264667c8b56c7523d0",
+      "fingerprint": "8bd241de0448c7a600cc03ad8a900c196c91fcc070efeb659229649e725da370",
+      "totalMs": 2886.3958350000003,
+      "memory": {
+        "rss": 838078464,
+        "heapTotal": 336556032,
+        "heapUsed": 177241552,
+        "external": 28935724,
+        "arrayBuffers": 14826826
+      },
+      "maxRSSKiB": 910864
+    },
+    "heavy-offer-trial-2": {
+      "op": "offer",
+      "instrumented": false,
+      "trial": true,
+      "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "c7b09a6339e7ca02418771d1ad20868da82e123aa601f5cc97f1e29e14f2aacb",
+      "sourceBytes": 14483175,
+      "ledger": 2005,
+      "transactions": 1893,
+      "resolutions": 946,
+      "holds": 0,
+      "sourceHashes": {
+        "contractLedger": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+        "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+        "annualTransactions": "f4c79c3686433db49803723959c176b95d20be58c469a1c79cb85a3c12dc4347",
+        "contractEconomy": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c",
+        "economyPersistence": "f2943fd8713c4ef2724a2d799b6875e9e0a995a3449a09cd9cf796df84ef556c"
+      },
+      "probeSha256": "73246f55216c2e6cc2d5e8a94d6756fb0231bf978cbaec099b8f9e883c548d4c",
+      "stages": {
+        "calculation": {
+          "ms": 1484.8901609999998
+        },
+        "save": {
+          "ms": 1353.6786590000002
+        },
+        "coldLoad": {
+          "ms": 491.0569999999998
+        }
+      },
+      "roundtrip": true,
+      "resultSha256": "d58ce4202d7559ca97ffa407b42fa9836fe3220aca1bf8264667c8b56c7523d0",
+      "fingerprint": "8bd241de0448c7a600cc03ad8a900c196c91fcc070efeb659229649e725da370",
+      "totalMs": 2838.56882,
+      "memory": {
+        "rss": 824881152,
+        "heapTotal": 334594048,
+        "heapUsed": 177239296,
+        "external": 29525548,
+        "arrayBuffers": 14826826
+      },
+      "maxRSSKiB": 934596
+    },
+    "heavy-offer-before-3": {
+      "op": "offer",
+      "instrumented": false,
+      "trial": false,
+      "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "c7b09a6339e7ca02418771d1ad20868da82e123aa601f5cc97f1e29e14f2aacb",
+      "sourceBytes": 14483175,
+      "ledger": 2005,
+      "transactions": 1893,
+      "resolutions": 946,
+      "holds": 0,
+      "sourceHashes": {
+        "contractLedger": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+        "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+        "annualTransactions": "f4c79c3686433db49803723959c176b95d20be58c469a1c79cb85a3c12dc4347",
+        "contractEconomy": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c",
+        "economyPersistence": "f2943fd8713c4ef2724a2d799b6875e9e0a995a3449a09cd9cf796df84ef556c"
+      },
+      "probeSha256": "73246f55216c2e6cc2d5e8a94d6756fb0231bf978cbaec099b8f9e883c548d4c",
+      "stages": {
+        "calculation": {
+          "ms": 1867.538335
+        },
+        "save": {
+          "ms": 1633.1785550000004
+        },
+        "coldLoad": {
+          "ms": 550.648252
+        }
+      },
+      "roundtrip": true,
+      "resultSha256": "d58ce4202d7559ca97ffa407b42fa9836fe3220aca1bf8264667c8b56c7523d0",
+      "fingerprint": "8bd241de0448c7a600cc03ad8a900c196c91fcc070efeb659229649e725da370",
+      "totalMs": 3500.7168900000006,
+      "memory": {
+        "rss": 873644032,
+        "heapTotal": 326856704,
+        "heapUsed": 177232792,
+        "external": 29001260,
+        "arrayBuffers": 14998708
+      },
+      "maxRSSKiB": 945660
+    },
+    "heavy-offer-trial-3": {
+      "op": "offer",
+      "instrumented": false,
+      "trial": true,
+      "revision": "df81d377782818c3a8d4a712de07f7f2439d8693",
+      "node": "v24.22.3",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "sourceSha256": "c7b09a6339e7ca02418771d1ad20868da82e123aa601f5cc97f1e29e14f2aacb",
+      "sourceBytes": 14483175,
+      "ledger": 2005,
+      "transactions": 1893,
+      "resolutions": 946,
+      "holds": 0,
+      "sourceHashes": {
+        "contractLedger": "be77de9991af376c6f10591aaba7020a87354fbfc23e453bd1ae61fda161905c",
+        "annualSpending": "fd636bde513b1ed43cc7b5e976e5d0b722cd3133d6c31fe8f9872b829408c048",
+        "annualTransactions": "f4c79c3686433db49803723959c176b95d20be58c469a1c79cb85a3c12dc4347",
+        "contractEconomy": "922c337b4d4e9601e16303bf682b7c33b0bd2fe886226760750077009ce63d9c",
+        "economyPersistence": "f2943fd8713c4ef2724a2d799b6875e9e0a995a3449a09cd9cf796df84ef556c"
+      },
+      "probeSha256": "73246f55216c2e6cc2d5e8a94d6756fb0231bf978cbaec099b8f9e883c548d4c",
+      "stages": {
+        "calculation": {
+          "ms": 1681.119577
+        },
+        "save": {
+          "ms": 1457.9054130000004
+        },
+        "coldLoad": {
+          "ms": 481.0913380000002
+        }
+      },
+      "roundtrip": true,
+      "resultSha256": "d58ce4202d7559ca97ffa407b42fa9836fe3220aca1bf8264667c8b56c7523d0",
+      "fingerprint": "8bd241de0448c7a600cc03ad8a900c196c91fcc070efeb659229649e725da370",
+      "totalMs": 3139.0249900000003,
+      "memory": {
+        "rss": 860372992,
+        "heapTotal": 325808128,
+        "heapUsed": 177205648,
+        "external": 37194111,
+        "arrayBuffers": 27007193
+      },
+      "maxRSSKiB": 933200
+    }
+  },
+  "excludedAttempts": [
+    "Initial probe aborted before operation: sandbox execFileSync git EPERM; switched to async execFile.",
+    "Initial trial aborted before operation: overlay marker matched two expressions; restricted to accepted-history comparison only.",
+    "Initial game probe completed commit but stopped on flush.ok assertion: recovered JSON has no original external batted-ball DB. Final diagnostic records false and does not certify archive completeness.",
+    "Initial minimal spring fixture stopped on full fingerprint mismatch; final diagnostic reports all differing components/fields, preserves exact economy comparison, and does not claim full roundtrip success.",
+    "Earlier successful samples of heavy-offer-before and spring were superseded during diagnostic development; not added to final comparison."
+  ],
+  "limitations": [
+    "Not recovered real three-year saves; not 3/5/10-year play.",
+    "Node/Vite SSR, fake-IDB, Worker message shim; no browser/React/physical-storage/iPhone claims.",
+    "Inclusive timings are nested; never sum them. Instrumented samples are separate from plain timing samples.",
+    "RSS is whole-process high water; heap is a post-GC checkpoint including setup/input/cold readback.",
+    "Offer/CPU/spring totals are reducer + fresh production compressed save, not Hook commit/autosave/CAS latency.",
+    "Game total includes real commit/CAS/readback with synchronous adoption, not native Worker transfer.",
+    "Small spring fixture retains exact economy data, but full player fingerprint differs after writer normalization.",
+    "Recovered game fixture lacks original external batted-ball history; flush false is retained, not accepted as full archive safety."
+  ]
+}
