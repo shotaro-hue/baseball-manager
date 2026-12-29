@@ -61,7 +61,7 @@ result=dict(sourceReport=dict(path=str(report_path),uncompressedBytes=len(report
     years=years,leagues=leagues,restores=r.get('restores',[]),audit=audit,
     resources=dict(samples=len(resources),memoryLimit=resources[0]['memoryLimit'],
         minimumMemoryHeadroom=min(x['memoryHeadroom'] for x in resources),minimumDiskFree=min(x['diskFree'] for x in resources),lastEvents=resources[-1]['events']),
-    attempts=r.get('attempts'),failures=r.get('failures',[])+([r['failure']] if r.get('failure') else []),
+    attempts=r.get('attempts'),failures=r.get('failures',[])+([r['failure']] if r.get('failure') else []),timeoutObservations=r.get('timeoutObservations',[]),
     pageErrors=r['pageErrors'],rawRoot=str(a.raw),retention='Cloud disk lifetime only; not permanent external backup',manifest=manifest)
 a.destination.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({k:result[k] for k in ['complete','auditComplete','completedBoundaries','final']},ensure_ascii=False))

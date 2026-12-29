@@ -66,6 +66,33 @@ async function resourceGuard(extraDiskBytes=0){
   throw Error('Resource guard: stopped at formal-save boundary; preserve profile and resume same save');
  }
 }
+// A failed assertion remains failed. This opt-in observation never operates the
+// app or retries the assertion; it only records whether the in-flight UI settles.
+async function observeBatchTimeout(){
+ const started=Date.now(),deadline=started+180000;
+ const observation={failureCaughtAt:report.failure.caughtAt,batch:report.lastBatchRequest,startedAt:new Date(started).toISOString(),samples:[]};
+ report.timeoutObservations??=[];report.timeoutObservations.push(observation);
+ const artifact=out+'/timeout-observation-attempt-'+report.attempts.length+'.json';observation.artifact=artifact;
+ const bounded=async operation=>{let timer;try{return await Promise.race([operation,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Observation read budget exceeded')),Math.max(1,Math.min(2000,deadline-Date.now())));})]);}finally{clearTimeout(timer);}};
+ try{
+  while(Date.now()<deadline){
+   const resources=await bounded(browserResourceStatus(out));
+   if(resources.stop){observation.endReason='resource-or-STOP';break;}
+   const state=await bounded(page.evaluate(async()=>{
+    const q=(await import('/baseball-manager/src/engine/saveload.js')).getSaveQueueSnapshot();
+    return {queue:{isSaving:q.isSaving,hasQueuedSave:q.hasQueuedSave},statuses:[...document.querySelectorAll('[role="status"]')].map(x=>x.textContent.slice(0,140)),
+     resultVisible:[...document.querySelectorAll('button')].some(x=>x.textContent.trim()==='ホームへ戻る'&&x.getClientRects().length>0)};
+   }));
+   observation.samples.push({at:new Date().toISOString(),elapsedMs:Date.now()-started,...state});
+   await writeFile(artifact,JSON.stringify(observation,null,2));
+   if(state.resultVisible&&!state.queue.isSaving&&!state.queue.hasQueuedSave){observation.endReason='result-visible-and-queue-idle';break;}
+   await new Promise(resolve=>setTimeout(resolve,Math.max(0,Math.min(10000,deadline-Date.now()))));
+  }
+  observation.endReason??='observation-window-ended';
+ }catch(error){observation.endReason='observer-error';observation.observerError=String(error);}
+ observation.endedAt=new Date().toISOString();observation.wallMs=Date.now()-started;
+ await writeFile(artifact,JSON.stringify(observation,null,2));
+}
 async function snapshot(label){
  await idle();await resourceGuard();const data=await page.evaluate(async({label,fiveYear})=>{
   const started=performance.now();const{loadGame,getLastLoadResult}=await import('/baseball-manager/src/engine/saveload.js');const w=await loadGame();if(!w)throw Error('no valid save');
@@ -196,7 +223,7 @@ async function regularSeason(){
   const select=details.getByLabel('まとめて進める試合数');const choices=await select.locator('option').evaluateAll(xs=>xs.map(x=>Number(x.value)).filter(Number.isFinite));
   const count=Math.max(...choices.filter(n=>n<=batchCap));expect(count).toBeGreaterThan(0);
   await select.selectOption(String(count));await details.getByRole('checkbox',{name:'フル自動編成',exact:true}).first().uncheck();
-  const started=Date.now();console.log('regular request',w.year,w.day,count);await details.getByRole('button',{name:'まとめてシム',exact:true}).click();
+  const started=Date.now();if(years===5)report.lastBatchRequest={year:w.year,day:w.day,count,startedAt:new Date(started).toISOString()};console.log('regular request',w.year,w.day,count);await details.getByRole('button',{name:'まとめてシム',exact:true}).click();
   await expect(button('ホームへ戻る')).toBeVisible({timeout:120000});
   if(await button('オールスター結果を見る').isVisible()){await button('オールスター結果を見る').click();await capture('all-star');await page.reload();await hub();}
   else await hub();
@@ -425,5 +452,11 @@ try{
   }
   const finished=await current();assertBrowserCompletion(report,finished,years);report.complete=true;
  }
-} catch(error){report.failure={message:error.stack,url:page?.url(),text:await page?.locator('body').innerText().catch(()=>null)};await capture('failure').catch(()=>{});throw error;}
+} catch(error){
+ const caughtAt=new Date().toISOString();report.failure={message:error.stack,caughtAt,url:page?.url(),text:await page?.locator('body').innerText().catch(()=>null)};await capture('failure').catch(()=>{});
+ if(years===5&&process.argv.includes('--observe-batch-timeout')&&error.matcherResult?.name==='toBeVisible'&&error.matcherResult?.timeout===120000&&String(error).includes('ホームへ戻る')&&error.stack?.includes('regularSeason')){
+  try{await writeFile(out+'/failure-before-timeout-observation-attempt-'+report.attempts.length+'.json',JSON.stringify(report.failure,null,2));await observeBatchTimeout();}catch(observerError){report.failure.observerError=String(observerError);}
+ }
+ throw error;
+}
 finally{await writeFile(out+'/report.json',JSON.stringify(report,null,2));await context?.close();}
