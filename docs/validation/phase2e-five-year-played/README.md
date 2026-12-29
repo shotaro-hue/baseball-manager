@@ -145,4 +145,18 @@ fa3b1d2cでr473から既存PS一括40件要求を行ったが、元120秒待機�
 
 r473確認後の最初の再開操作は自動承認審査の利用上限エラーで実行されず、セーブを閉じたまま保持した。再試行可能時刻後のユーザー再開指示で審査を通し、15:20 UTCに同じr473から起動した。安全性による拒否やゲーム内保存失敗とは区別する。
 
+### 検証レポートの保持量と正式停止
+
+単試合の新receiptをr474の閉copyで確認し、次runでは通常待機を通過してr475/r476（累積PS4試合）の正式receiptも確認した。各stepの新receipt確認は実データで通過している。一方、PS再開3回だけでreportが約77MB増え、既存容量予測へ影響するためSTOPを要求し、runの完全終了を確認した。停止中に進めた試合はなく、次回は正式読込で最新の保存位置を確認する。
+
+[保持量対処・全hash・再計算](./report-storage-2028.json)。同じ年度のregular-completeで、各11,146,156 minified byteの全12球団/財務観測を重複生成していた。5年resumeで当年の既存regular-completeがあり、最新stageが同年の新しいresume-coldでday144・revision・phaseも一致する場合だけ、その正式読込を再利用して既存143試合assertionを再適用し、id0〜11の12球団も確認する。条件外と1/3年は従来のsnapshot。再利用元label/time/revisionとassertion実施を小metadataで記録し、新しいcensus実測とは扱わない。実関数の早期return経路をmetadata-only doublesで実行する13ケースが通過した。
+
+5年のreport.json writerはJSONの整形空白だけを省略する。ゲーム保存・DB/schema・全key/value・配列順序・既存431stageは不変で、1/3年は従来の整形を維持する。閉report全byteを既存helperで実展開/SHA/metadata照合してarchiveへ保全し、Nodeの共通canonical SHAを別processで再検証した後、tmp fsync→atomic rename→directory fsyncした。251,726,753→108,545,213 byte（差143,181,540 byte）で、元byte archive23,845,799 byteも保持する。Node既定heap上限2,348,810,240 byteに対し巨大graphを二重保持しない2processを使用した。archive containerの実size/SHA確認を独立レビューで補強し、P0〜P2未解消指摘なし。
+
+現在より古いr451/r473のworld exportも、元126,607,360 allocated byteを16,734,777 archive byteへ実展開照合して保持した。旧パスは上記JSONのreceiptで取得する。全checkpoint原本・activeProfile・現reportはarchive対象にしていない。
+
+実空き5,199,728,640 byteに対し、旧モデルの残active成長だけを実測115,093,504 byteへ更新した必要量は5,174,808,488 byte、差24,920,152 byte（約23.8MiB）。1GiB安全余裕・最大一時guard・32MiB/監査copy・旧report増分208,861,623 byteは全て据置。算式は独立一致したが、全工程の余裕は小さく完走保証ではない。次の2028年度末ピーク見込み1,835,370,935 byteには差があり、まず予定の年度末STOPまで限定継続し、翌春・初戦も各境界で実測再評価する。未知の増加を黙って吸収して進めない。
+
+[CI870/run52556742906](./ci870.json)はHEAD b331e885で18/20成功。年度進行はmobile-webkitの390/1440px、会見toBeHidden 5000msで2/18失敗（16成功）、集約も失敗。基準mainと同じassertionクラスとして記録し、次HEADや5年成立の成功へ読み替えない。
+
 **10年への提案: 着手保留。** まず同一r451から許可済み5年を完遂し、15境界＋最終地点と主/予備2世代、全12球団の累積整合性を確認する必要がある。今回の2年完走・6境界通過を5年/10年合格へ外挿しない。一般公開・10年実行・自動マージは行っていない。

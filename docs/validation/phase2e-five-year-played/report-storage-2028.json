@@ -1,0 +1,658 @@
+{
+  "scope": "Resource interruption and lossless validation-report representation; not a game save format change or five-year acceptance",
+  "pause": {
+    "at": "2026-12-29T16:14:21.289763+00:00",
+    "reason": "Projected duplicate validation report growth; review reuse of newly loaded formal snapshot without removing existing evidence",
+    "validatedPriorStepRevision": 475,
+    "latestObservedRevision": 476,
+    "currentReportBytes": 251723349,
+    "baselineReportAllocatedBytes": 174219264
+  },
+  "reportGrowth": {
+    "fileBytes": 251726753,
+    "stageCount": 431,
+    "regular2028": [
+      {
+        "i": 419,
+        "label": "2028-regular-complete",
+        "year": 2028,
+        "revision": 472,
+        "bytes": 11165886,
+        "leagueBytes": 11146156,
+        "postseason": null
+      },
+      {
+        "i": 421,
+        "label": "2028-regular-complete",
+        "year": 2028,
+        "revision": 473,
+        "bytes": 11165877,
+        "leagueBytes": 11146156,
+        "postseason": null
+      },
+      {
+        "i": 424,
+        "label": "2028-regular-complete",
+        "year": 2028,
+        "revision": 473,
+        "bytes": 11166680,
+        "leagueBytes": 11146156,
+        "postseason": {
+          "played": 1,
+          "lastReceipt": {
+            "id": "[\"annual-postseason\",2028,[[\"cs1_se\",0,{}],[\"cs1_pa\",0,{}],[\"cs2_se\",0,{}],[\"cs2_pa\",0,{}],[\"jpSeries\",0,{}]],[[\"cs1_se\",1,{}],[\"cs1_pa\",0,{}],[\"cs2_se\",0,{}],[\"cs2_pa\",0,{}],[\"jpSeries\",0,{}]]]",
+            "kind": "annual-postseason",
+            "version": 1,
+            "season": 2028,
+            "baseRevision": 472,
+            "revision": 473,
+            "start": [
+              [
+                "cs1_se",
+                0,
+                {}
+              ],
+              [
+                "cs1_pa",
+                0,
+                {}
+              ],
+              [
+                "cs2_se",
+                0,
+                {}
+              ],
+              [
+                "cs2_pa",
+                0,
+                {}
+              ],
+              [
+                "jpSeries",
+                0,
+                {}
+              ]
+            ],
+            "next": [
+              [
+                "cs1_se",
+                1,
+                {}
+              ],
+              [
+                "cs1_pa",
+                0,
+                {}
+              ],
+              [
+                "cs2_se",
+                0,
+                {}
+              ],
+              [
+                "cs2_pa",
+                0,
+                {}
+              ],
+              [
+                "jpSeries",
+                0,
+                {}
+              ]
+            ],
+            "dates": [
+              "2028-09-19"
+            ],
+            "completed": 1,
+            "steps": [
+              {
+                "kind": "game",
+                "phase": "cs1_se",
+                "number": 1,
+                "date": "2028-09-19"
+              }
+            ],
+            "proof": "99b325d996ac8e59f3ed54c7e30e3f39"
+          },
+          "championId": null,
+          "pastHistoryHash": "fee35e0a82148dbad7a05454be0a5dc5009cfaa1e652e37766d0048971b69105"
+        }
+      },
+      {
+        "i": 427,
+        "label": "2028-regular-complete",
+        "year": 2028,
+        "revision": 474,
+        "bytes": 11166693,
+        "leagueBytes": 11146155,
+        "postseason": {
+          "played": 2,
+          "lastReceipt": {
+            "id": "[\"annual-postseason\",2028,[[\"cs1_se\",1,{}],[\"cs1_pa\",0,{}],[\"cs2_se\",0,{}],[\"cs2_pa\",0,{}],[\"jpSeries\",0,{}]],[[\"cs1_se\",1,{}],[\"cs1_pa\",1,{}],[\"cs2_se\",0,{}],[\"cs2_pa\",0,{}],[\"jpSeries\",0,{}]]]",
+            "kind": "annual-postseason",
+            "version": 1,
+            "season": 2028,
+            "baseRevision": 473,
+            "revision": 474,
+            "start": [
+              [
+                "cs1_se",
+                1,
+                {}
+              ],
+              [
+                "cs1_pa",
+                0,
+                {}
+              ],
+              [
+                "cs2_se",
+                0,
+                {}
+              ],
+              [
+                "cs2_pa",
+                0,
+                {}
+              ],
+              [
+                "jpSeries",
+                0,
+                {}
+              ]
+            ],
+            "next": [
+              [
+                "cs1_se",
+                1,
+                {}
+              ],
+              [
+                "cs1_pa",
+                1,
+                {}
+              ],
+              [
+                "cs2_se",
+                0,
+                {}
+              ],
+              [
+                "cs2_pa",
+                0,
+                {}
+              ],
+              [
+                "jpSeries",
+                0,
+                {}
+              ]
+            ],
+            "dates": [
+              "2028-09-19",
+              "2028-09-20"
+            ],
+            "completed": 1,
+            "steps": [
+              {
+                "kind": "game",
+                "phase": "cs1_pa",
+                "number": 1,
+                "date": "2028-09-19"
+              }
+            ],
+            "proof": "f185268d6656ed65b3dfc6f7622944e5"
+          },
+          "championId": null,
+          "pastHistoryHash": "fee35e0a82148dbad7a05454be0a5dc5009cfaa1e652e37766d0048971b69105"
+        }
+      }
+    ],
+    "keyBytes": {
+      "stages": 108060477
+    },
+    "latest": {
+      "label": "2028-postseason-step",
+      "year": 2028,
+      "day": 144,
+      "revision": 476,
+      "postseason": {
+        "played": 4,
+        "lastReceipt": {
+          "id": "[\"annual-postseason\",2028,[[\"cs1_se\",2,{}],[\"cs1_pa\",1,{}],[\"cs2_se\",0,{}],[\"cs2_pa\",0,{}],[\"jpSeries\",0,{}]],[[\"cs1_se\",2,{}],[\"cs1_pa\",2,{}],[\"cs2_se\",0,{}],[\"cs2_pa\",0,{}],[\"jpSeries\",0,{}]]]",
+          "kind": "annual-postseason",
+          "version": 1,
+          "season": 2028,
+          "baseRevision": 475,
+          "revision": 476,
+          "start": [
+            [
+              "cs1_se",
+              2,
+              {}
+            ],
+            [
+              "cs1_pa",
+              1,
+              {}
+            ],
+            [
+              "cs2_se",
+              0,
+              {}
+            ],
+            [
+              "cs2_pa",
+              0,
+              {}
+            ],
+            [
+              "jpSeries",
+              0,
+              {}
+            ]
+          ],
+          "next": [
+            [
+              "cs1_se",
+              2,
+              {}
+            ],
+            [
+              "cs1_pa",
+              2,
+              {}
+            ],
+            [
+              "cs2_se",
+              0,
+              {}
+            ],
+            [
+              "cs2_pa",
+              0,
+              {}
+            ],
+            [
+              "jpSeries",
+              0,
+              {}
+            ]
+          ],
+          "dates": [
+            "2028-09-20",
+            "2028-09-21"
+          ],
+          "completed": 1,
+          "steps": [
+            {
+              "kind": "game",
+              "phase": "cs1_pa",
+              "number": 2,
+              "date": "2028-09-20"
+            }
+          ],
+          "proof": "e14aece05893eaecd1c672a6e38e6bec"
+        },
+        "championId": null,
+        "pastHistoryHash": "fee35e0a82148dbad7a05454be0a5dc5009cfaa1e652e37766d0048971b69105"
+      }
+    }
+  },
+  "reportRepresentation": {
+    "at": "2026-12-29T16:33:39.887Z",
+    "sourceBytes": 251726753,
+    "compactBytes": 108545213,
+    "representationBytesSaved": 143181540,
+    "canonicalSha256": "d46dbbb695520bf11709a6361744e4c5557850f4d5f6a71f536bb3c118f58c65",
+    "canonicalRoundtripEqual": true,
+    "allKeysValuesAndArrayOrderRetained": true,
+    "stageCount": 431,
+    "gameFilesChanged": false,
+    "sourceArchive": {
+      "source": "/workspace/phase2e/report-before-compact-20261229T162715Z.json",
+      "archive": "/workspace/phase2e/archives/report-before-compact-20261229T162715Z.json-592823f20c7d3f8d2cd4.tar.gz",
+      "archiveBytes": 23845799,
+      "archiveSha256": "2afb7d27fe331d71446bb2d0a642bd627e6c3d6332f4deef21c3b05c3c1dede7",
+      "sourceAllocatedBytes": 251727872,
+      "helperSha256": "5baf720dafa3fb3a48587f9bf2ce1a9a7046ca33e3da91ef803df978104f8647",
+      "comparison": "path/type/bytes/SHA256/mode/uid/gid/mtimeNs",
+      "excludedMetadata": [
+        "inode",
+        "ctime",
+        "atime"
+      ],
+      "extractionVerified": true,
+      "sourceCompacted": true,
+      "receipt": "/workspace/phase2e/archives/report-before-compact-20261229T162715Z.json-592823f20c7d3f8d2cd4.tar.gz.json"
+    },
+    "atomicRename": true,
+    "twoShortLivedProcesses": true
+  },
+  "olderWorldExports": {
+    "at": "2026-12-29T16:28:52.007979+00:00",
+    "newerValidatedPoint": {
+      "year": 2028,
+      "day": 144,
+      "revision": 476
+    },
+    "archives": [
+      {
+        "source": "/workspace/phase2e/browser/inspected-world-2028-day-88-r451-attempt-9.json",
+        "archive": "/workspace/phase2e/archives/inspected-world-2028-day-88-r451-attempt-9.json-386234a703518d477438.tar.gz",
+        "archiveBytes": 7875991,
+        "archiveSha256": "ba21e9a603677b404c0a62f2b5a5f7165d844e76de63fddf9b7c1a11b6666c86",
+        "sourceAllocatedBytes": 60018688,
+        "helperSha256": "5baf720dafa3fb3a48587f9bf2ce1a9a7046ca33e3da91ef803df978104f8647",
+        "comparison": "path/type/bytes/SHA256/mode/uid/gid/mtimeNs",
+        "excludedMetadata": [
+          "inode",
+          "ctime",
+          "atime"
+        ],
+        "extractionVerified": true,
+        "sourceCompacted": true,
+        "receipt": "/workspace/phase2e/archives/inspected-world-2028-day-88-r451-attempt-9.json-386234a703518d477438.tar.gz.json"
+      },
+      {
+        "source": "/workspace/phase2e/postseason-inspection-20261229T131344Z/inspected-world-2028-day-144-r473-attempt-2.json",
+        "archive": "/workspace/phase2e/archives/inspected-world-2028-day-144-r473-attempt-2.json-272c5e73cc99962daa96.tar.gz",
+        "archiveBytes": 8858786,
+        "archiveSha256": "3fac457501f40bdb21ec44f82f65e3030f135b013e73728278fee5a5904be37d",
+        "sourceAllocatedBytes": 66588672,
+        "helperSha256": "5baf720dafa3fb3a48587f9bf2ce1a9a7046ca33e3da91ef803df978104f8647",
+        "comparison": "path/type/bytes/SHA256/mode/uid/gid/mtimeNs",
+        "excludedMetadata": [
+          "inode",
+          "ctime",
+          "atime"
+        ],
+        "extractionVerified": true,
+        "sourceCompacted": true,
+        "receipt": "/workspace/phase2e/archives/inspected-world-2028-day-144-r473-attempt-2.json-272c5e73cc99962daa96.tar.gz.json"
+      }
+    ]
+  },
+  "projection": {
+    "at": "2026-12-29T16:35:50.135611+00:00",
+    "scope": "Remaining nine runner boundaries and all sixteen audit points; five-year completion not achieved",
+    "method": "Retain original 2026/2027 extrapolation, archive regression, full 208861623-byte report allowance, 32MiB per audit copy and 1GiB reserve. Only replace remaining active growth with final projected profile minus measured current closed profile; every new archive/receipt is included in actual free space.",
+    "originalProjection": "/workspace/phase2e/capacity-after-archiving.json",
+    "oldActiveAllocatedBytes": 105127936,
+    "currentActiveAllocatedBytes": 115093504,
+    "finalProjectedActiveBytes": 147767296,
+    "remainingActiveGrowthBytes": 32673792,
+    "components": {
+      "futureCheckpointCopiesBytes": 1318686720,
+      "futureActiveGrowthBytes": 32673792,
+      "futureClosedProfileArchiveBytes": 706820680,
+      "all16AuditArchivesBytes": 1356357379,
+      "reportGrowthBytes": 208861623,
+      "safetyReserveBytes": 1073741824,
+      "archiveAndExtractionGuardPeakBytes": 460889254,
+      "receiptAndLogAllowanceBytes": 16777216
+    },
+    "requiredIncludingReserveBytes": 5174808488,
+    "observedFreeBytes": 5199728640,
+    "sequentialRunnerPeaks": [
+      {
+        "index": 0,
+        "sourceBytes": 126861312,
+        "requiredIncludingReserveBytes": 1835370935
+      },
+      {
+        "index": 1,
+        "sourceBytes": 126541824,
+        "requiredIncludingReserveBytes": 2027127953
+      },
+      {
+        "index": 2,
+        "sourceBytes": 111116288,
+        "requiredIncludingReserveBytes": 2142839539
+      },
+      {
+        "index": 3,
+        "sourceBytes": 158863360,
+        "requiredIncludingReserveBytes": 2549539640
+      },
+      {
+        "index": 4,
+        "sourceBytes": 151257088,
+        "requiredIncludingReserveBytes": 2756467801
+      },
+      {
+        "index": 5,
+        "sourceBytes": 129441792,
+        "requiredIncludingReserveBytes": 2880085310
+      },
+      {
+        "index": 6,
+        "sourceBytes": 190865408,
+        "requiredIncludingReserveBytes": 3384719014
+      },
+      {
+        "index": 7,
+        "sourceBytes": 175972352,
+        "requiredIncludingReserveBytes": 3606818317
+      },
+      {
+        "index": 8,
+        "sourceBytes": 147767296,
+        "requiredIncludingReserveBytes": 3738341748
+      }
+    ],
+    "sequentialAuditPeaks": [
+      {
+        "index": 0,
+        "sourceBytes": 62857216,
+        "paddedWorkingCopyBytes": 96411648,
+        "projectedArchiveBytes": 47841053,
+        "requiredIncludingReserveBytes": 3663574015
+      },
+      {
+        "index": 1,
+        "sourceBytes": 77111296,
+        "paddedWorkingCopyBytes": 110665728,
+        "projectedArchiveBytes": 56572461,
+        "requiredIncludingReserveBytes": 3754177308
+      },
+      {
+        "index": 2,
+        "sourceBytes": 74465280,
+        "paddedWorkingCopyBytes": 108019712,
+        "projectedArchiveBytes": 54951630,
+        "requiredIncludingReserveBytes": 3802811721
+      },
+      {
+        "index": 3,
+        "sourceBytes": 94859264,
+        "paddedWorkingCopyBytes": 128413696,
+        "projectedArchiveBytes": 67444067,
+        "requiredIncludingReserveBytes": 3918945303
+      },
+      {
+        "index": 4,
+        "sourceBytes": 101826560,
+        "paddedWorkingCopyBytes": 135380992,
+        "projectedArchiveBytes": 71711919,
+        "requiredIncludingReserveBytes": 4007291258
+      },
+      {
+        "index": 5,
+        "sourceBytes": 92790784,
+        "paddedWorkingCopyBytes": 126345216,
+        "projectedArchiveBytes": 66177009,
+        "requiredIncludingReserveBytes": 4051895849
+      },
+      {
+        "index": 6,
+        "sourceBytes": 126861312,
+        "paddedWorkingCopyBytes": 160415744,
+        "projectedArchiveBytes": 87047081,
+        "requiredIncludingReserveBytes": 4220284442
+      },
+      {
+        "index": 7,
+        "sourceBytes": 126541824,
+        "paddedWorkingCopyBytes": 160096256,
+        "projectedArchiveBytes": 86851377,
+        "requiredIncludingReserveBytes": 4306373059
+      },
+      {
+        "index": 8,
+        "sourceBytes": 111116288,
+        "paddedWorkingCopyBytes": 144670720,
+        "projectedArchiveBytes": 77402388,
+        "requiredIncludingReserveBytes": 4346947828
+      },
+      {
+        "index": 9,
+        "sourceBytes": 158863360,
+        "paddedWorkingCopyBytes": 192417792,
+        "projectedArchiveBytes": 106650095,
+        "requiredIncludingReserveBytes": 4567591432
+      },
+      {
+        "index": 10,
+        "sourceBytes": 151257088,
+        "paddedWorkingCopyBytes": 184811520,
+        "projectedArchiveBytes": 101990836,
+        "requiredIncludingReserveBytes": 4651422711
+      },
+      {
+        "index": 11,
+        "sourceBytes": 129441792,
+        "paddedWorkingCopyBytes": 162996224,
+        "projectedArchiveBytes": 88627767,
+        "requiredIncludingReserveBytes": 4687967659
+      },
+      {
+        "index": 12,
+        "sourceBytes": 190865408,
+        "paddedWorkingCopyBytes": 224419840,
+        "projectedArchiveBytes": 126253110,
+        "requiredIncludingReserveBytes": 4960866274
+      },
+      {
+        "index": 13,
+        "sourceBytes": 175972352,
+        "paddedWorkingCopyBytes": 209526784,
+        "projectedArchiveBytes": 117130294,
+        "requiredIncludingReserveBytes": 5042440216
+      },
+      {
+        "index": 14,
+        "sourceBytes": 147767296,
+        "paddedWorkingCopyBytes": 181321728,
+        "projectedArchiveBytes": 99853146,
+        "requiredIncludingReserveBytes": 5074955342
+      },
+      {
+        "index": 15,
+        "sourceBytes": 147767296,
+        "paddedWorkingCopyBytes": 181321728,
+        "projectedArchiveBytes": 99853146,
+        "requiredIncludingReserveBytes": 5174808488
+      }
+    ],
+    "mandatory": "Recalculate at completed 2028 year-end, spring and first-game boundaries; stop safely if extrapolation fails. No reserve or game-data assertion weakened.",
+    "marginAboveReserveAndTransientBytes": 24920152,
+    "feasible": true
+  },
+  "observationReuseTests": {
+    "sourceFunctionSha256": "fed9880bd51e08f933d46fbe5a528b137a01b38e6ad4590f072c05b522994cbb",
+    "metadataOnlyNoGameCreated": true,
+    "passed": 13,
+    "checks": [
+      {
+        "name": "fresh matching five-year native snapshot",
+        "snapshots": 0,
+        "rejected": false,
+        "reused": true
+      },
+      {
+        "name": "single-year still takes full snapshot",
+        "snapshots": 1,
+        "rejected": false,
+        "reused": false
+      },
+      {
+        "name": "three-year still takes full snapshot",
+        "snapshots": 1,
+        "rejected": false,
+        "reused": false
+      },
+      {
+        "name": "not a resume",
+        "snapshots": 1,
+        "rejected": false,
+        "reused": false
+      },
+      {
+        "name": "no prior annual census",
+        "snapshots": 1,
+        "rejected": false,
+        "reused": false
+      },
+      {
+        "name": "missing native stage",
+        "snapshots": 1,
+        "rejected": false,
+        "reused": false
+      },
+      {
+        "name": "stale revision",
+        "snapshots": 1,
+        "rejected": false,
+        "reused": false
+      },
+      {
+        "name": "wrong phase",
+        "snapshots": 1,
+        "rejected": false,
+        "reused": false
+      },
+      {
+        "name": "wrong year",
+        "snapshots": 1,
+        "rejected": false,
+        "reused": false
+      },
+      {
+        "name": "wrong day",
+        "snapshots": 1,
+        "rejected": false,
+        "reused": false
+      },
+      {
+        "name": "wrong source label",
+        "snapshots": 1,
+        "rejected": false,
+        "reused": false
+      },
+      {
+        "name": "invalid totals still fail assertion",
+        "snapshots": 0,
+        "rejected": true,
+        "reused": false
+      },
+      {
+        "name": "missing club still fails assertion",
+        "snapshots": 0,
+        "rejected": true,
+        "reused": false
+      }
+    ]
+  },
+  "independentReview": "No unresolved P0-P2 after archive-container size/SHA checks, separate processes and atomic publish. Forecast arithmetic independently matched; re-evaluate at 2028 year-end, spring and first-game boundaries.",
+  "helpers": [
+    {
+      "path": "/workspace/phase2e/compact-validation-report.mjs",
+      "sha256": "f68da20a6117035dcf809d211d588c92dc9a0b9a6e7fdb39b5e3b53d823c918f"
+    },
+    {
+      "path": "/workspace/phase2e/test-regular-observation-reuse.mjs",
+      "sha256": "cfdd8c46fe40e995745cfe5f504b48d71953b6323edbeae0edab4c4d7e3adf92"
+    }
+  ]
+}

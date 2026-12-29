@@ -140,7 +140,7 @@ async function snapshot(label){
    retirements:w.contractEconomy.engine.transactions.filter(t=>t.yearEndRetirements).length,growth:w.contractEconomy.engine.transactions.filter(t=>t.yearEndGrowth).length};
  },{label,fiveYear:years===5,verificationFromDay:process.argv.includes('--inspect-only')?report.verificationFromDay:null});
  const resources=await memory();
- report.stages.push({label:scoped(label),operatingYear,resources,observedAt:new Date().toISOString(),...data});await writeFile(out+'/report.json',JSON.stringify(report,null,2));await writeFile(out+'/progress.json',JSON.stringify({year:data.year,operatingYear,label,day:data.day,revision:data.revision,phase:data.phase,resources,bytes:data.logicalBytes,issues:report.failures?.length??0}));console.log(scoped(label),JSON.stringify({year:data.year,day:data.day,revision:data.revision,phase:data.phase,turn:data.turn,bytes:data.logicalBytes}));await resourceGuard();return data;
+ report.stages.push({label:scoped(label),operatingYear,resources,observedAt:new Date().toISOString(),...data});await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));await writeFile(out+'/progress.json',JSON.stringify({year:data.year,operatingYear,label,day:data.day,revision:data.revision,phase:data.phase,resources,bytes:data.logicalBytes,issues:report.failures?.length??0}));console.log(scoped(label),JSON.stringify({year:data.year,day:data.day,revision:data.revision,phase:data.phase,turn:data.turn,bytes:data.logicalBytes}));await resourceGuard();return data;
 }
 async function capture(label){const dir=out+'/attempt-'+report.attempts.length;await mkdir(dir,{recursive:true});await page.screenshot({path:dir+'/'+scoped(label)+'.png',fullPage:true});}
 async function current(){return page.evaluate(async()=>{const w=await(await import('/baseball-manager/src/engine/saveload.js')).loadGame();return {saveId:w.saveId,started:w.contractEconomy.cycle.transitionReceipts.some(r=>r.kind==='annual-season-start'&&r.season===w.year),coach:w.contractEconomy.staffContracts.some(c=>c.teamId===w.myId&&c.kind==='specialist-coach'&&c.role==='batting'&&c.season===w.year&&!c.endedBy),stadium:w.teams.find(t=>t.id===w.myId).stadiumLevel??0,year:w.year,day:w.gameDay,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,lastPressDay:w.lastPressDay??0,pressEvent:!!w.pressEvent,plan:w.offseasonPlan?.stage,playoffDone:!!w.offseasonPlan?.playoff?.champion,revision:w.contractEconomy.revision,postseasonPlayed:w.contractEconomy.cycle.transitionReceipts.filter(r=>r.kind==='annual-postseason'&&r.season===w.year).reduce((n,r)=>n+r.completed,0)};});}
@@ -156,7 +156,7 @@ async function press(){
   await confirm.click();await expect(dialog.getByRole('alert')).toContainText('保存できませんでした',{timeout:120000});await expect(confirm).toBeEnabled({timeout:120000});
   await page.evaluate(()=>{Storage.prototype.setItem=window.__pressWrite;});const primaryWriteThrows=await page.evaluate(()=>window.__pressWriteThrows);expect(primaryWriteThrows).toBeGreaterThan(0);const after=await snapshot('press-fault-retained');expect(after.hashes).toEqual(before.hashes);expect(await page.evaluate(()=>localStorage.getItem('baseball_manager_v1'))).toBe(root);
   for(const width of [360,390,1440]){await page.setViewportSize({width,height:844});await capture('press-failed-'+width);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);}
-  report.pressFault={primaryWriteThrows,year:before.year,day:before.day,revision:before.revision,rootRetained:true,hashesRetained:true};await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+  report.pressFault={primaryWriteThrows,year:before.year,day:before.day,revision:before.revision,rootRetained:true,hashesRetained:true};await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));
   if(process.argv.includes('--stop-after-press-fault')){await context.close();console.log('Paused after verified press write failure; saved world retained.');process.exit(0);}
   await choose();
  }
@@ -215,14 +215,14 @@ async function restoreCheckpoint(label){
  await page.route('**/phase1f-empty',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Storage transport verification</title>'}));
  await page.goto(base+'/phase1f-empty');const restored=await storageProof();expect(restored).toEqual(proof);
  const hydrationStarted=Date.now();await page.goto(url);await waitForHub();const coldHydrationWallMs=Date.now()-hydrationStarted;const after=await snapshot(label+'-restored');expect(after.hashes).toEqual(before.hashes);const domainAfter=await domainProof();assertSameWorld(domainBefore.fingerprint,domainAfter.fingerprint,scoped(label));expect(domainAfter.careersHash).toBe(domainBefore.careersHash);expect(domainAfter.saveId).toBe(report.saveId);await hub();
- report.restores??=[];report.restores.push({label:scoped(label),operatingYear,backup,target,proof,domain:domainBefore,coldHydrationWallMs,wallMs:Date.now()-started});await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+ report.restores??=[];report.restores.push({label:scoped(label),operatingYear,backup,target,proof,domain:domainBefore,coldHydrationWallMs,wallMs:Date.now()-started});await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));
  if(years===5&&process.argv.includes('--archive-closed-profiles')){
   await idle();await resourceGuard();
   const helper=fileURLToPath(new URL('../docs/validation/phase2e-five-year-played/archive_evidence.py',import.meta.url));
   const last=report.stages.at(-1),protection=out+'/archive-protected.json';
   await writeFile(protection,JSON.stringify({protectedReport:out+'/report.json',activeProfile:report.activeProfile,restores:report.restores.map(({backup})=>({backup})),stages:[{year:last.year,day:last.day,revision:last.revision}],lastBoundary:scoped(label)}));
   report.restores.at(-1).priorProfileArchive=JSON.parse(execFileSync('python3',[helper,priorProfile,'--root',resolve(out,'..'),'--report',protection],{encoding:'utf8'}));
-  await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+  await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));
  }
 }
 async function roster(){await page.getByRole('complementary',{name:'監督メニュー'}).getByRole('button',{name:/^編成/}).click();}
@@ -239,7 +239,16 @@ async function playSingle(label){
 async function regularSeason(){
  let w=await current();
  if(w.year!==operatingYear)return;
- if(w.day>=144){const end=await snapshot('regular-complete');expect(end.teams.every(t=>t.wins+t.losses+t.draws+t.noContests===143)).toBe(true);return;}
+ if(w.day>=144){
+  const native=report.stages.at(-1);
+  // Repeated PS resumes otherwise duplicate the full league/finance census.
+  // Reuse only this attempt's newly loaded formal snapshot, never an old census.
+  const reuse=years===5&&resume&&observed('regular-complete')&&native?.label===scoped('resume-cold')&&native.year===w.year&&native.day===w.day&&native.day===144&&native.revision===w.revision&&native.phase===w.phase;
+  const end=reuse?native:await snapshot('regular-complete');
+  expect(end.teams.every(t=>t.wins+t.losses+t.draws+t.noContests===143)).toBe(true);
+  if(reuse){expect(end.teams.map(t=>t.id).sort((a,b)=>a-b)).toEqual(Array.from({length:12},(_,i)=>i));report.observationReuses??=[];report.observationReuses.push({label:scoped('regular-complete'),sourceLabel:native.label,sourceObservedAt:native.observedAt,year:native.year,day:native.day,revision:native.revision,phase:native.phase,all12Teams143Asserted:true});}
+  return;
+ }
  if(w.day===1)await playSingle('first-regular-game');
  while((w=await current()).day<144){
   await home();const details=page.locator('details.calm-batch');if(!await details.evaluate(el=>el.open))await details.locator('summary').click();
@@ -250,7 +259,7 @@ async function regularSeason(){
   await expect(button('ホームへ戻る')).toBeVisible({timeout:120000});
   if(await button('オールスター結果を見る').isVisible()){await button('オールスター結果を見る').click();await capture('all-star');await page.reload();await hub();}
   else await hub();
-  const after=await snapshot('regular-'+(await current()).day);expect(after.day).toBeGreaterThan(w.day);report.gameBatches??=[];report.gameBatches.push({year:w.year,from:w.day,to:after.day,wallMs:Date.now()-started});await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+  const after=await snapshot('regular-'+(await current()).day);expect(after.day).toBeGreaterThan(w.day);report.gameBatches??=[];report.gameBatches.push({year:w.year,from:w.day,to:after.day,wallMs:Date.now()-started});await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));
  }
  const end=await snapshot('regular-complete');expect(end.teams.every(t=>t.wins+t.losses+t.draws+t.noContests===143)).toBe(true);
  await capture('regular-complete');
@@ -298,7 +307,7 @@ async function selectExpiry(){
    candidates.sort((a,b)=>a.potential-b.potential||a.salary-b.salary||String(a.id).localeCompare(String(b.id)));
    const p=candidates[0];if(!p)throw Error('No eligible unoffered farm batter for the explicit non-renewal decision');
    return {id:p.id,name:p.name,contractId:p.contractId,potential:p.potential,salary:p.salary,pos:p.pos};
-  });await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+  });await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));
  }
  const p=report.expirySelection;console.log('explicit non-renewal selection',JSON.stringify(p));
  await button(p.name+'の契約を確認').click();return p;
@@ -328,7 +337,7 @@ async function explicitExpiry(){
  const published=await page.evaluate(()=>localStorage.getItem('baseball_manager_v1'));await capture('expiry-recovery');await recover.click();await expect(dialog).toBeHidden({timeout:120000});expect(await page.evaluate(()=>localStorage.getItem('baseball_manager_v1'))).toBe(published);
  const after=await snapshot('expiry-saved');expect(after.revision).toBe(before.revision+1);
  const moved=await page.evaluate(async id=>{const w=await(await import('/baseball-manager/src/engine/saveload.js')).loadGame();return {pool:w.faPool.filter(p=>p.id===id).length,owned:w.teams.flatMap(t=>[...t.players,...t.farm]).filter(p=>p.id===id).length};},p.id);expect(moved).toEqual({pool:1,owned:0});
- await cold('expiry');report.expiry={...p,beforeRevision:before.revision,revision:after.revision,primaryWriteThrows,quotaFault:true,ackFault:true,rootRetainedOnFailure:true,rootRetainedOnRecovery:true};await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+ await cold('expiry');report.expiry={...p,beforeRevision:before.revision,revision:after.revision,primaryWriteThrows,quotaFault:true,ackFault:true,rootRetainedOnFailure:true,rootRetainedOnRecovery:true};await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));
  await contracts();
 }
 async function offseason(){
@@ -373,7 +382,7 @@ async function offseason(){
  });
  if(years>1&&operatingYear===2026&&!report.multiyearSelections){
   report.multiyearSelections=offers.filter(p=>p.maxYears>=2&&p.salary<=1000).sort((a,b)=>a.salary-b.salary||String(a.id).localeCompare(String(b.id))).slice(0,2).map(p=>({...p,years:2,season:operatingYear,reason:'two low-demand eligible offers; official budget review required'}));
-  expect(report.multiyearSelections).toHaveLength(2);await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+  expect(report.multiyearSelections).toHaveLength(2);await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));
  }
  for(const p of offers){
   const termYears=report.multiyearSelections?.find(s=>s.id===p.id&&s.season===operatingYear)?.years??1;
@@ -444,7 +453,7 @@ async function draftAndSpring(){
   try{await springConfirm.click({timeout:600000});await expect(page.locator('.decision-error[role=alert]')).toBeVisible({timeout:120000});await expect(springConfirm).toBeEnabled({timeout:120000});}
   finally{await page.evaluate(()=>{Storage.prototype.setItem=window.__springWrite;});}
   const primaryWriteThrows=await page.evaluate(()=>window.__springWriteThrows);expect(primaryWriteThrows).toBeGreaterThan(0);const retained=await snapshot('spring-write-retained');expect(retained.hashes).toEqual(before.hashes);expect(await roots()).toEqual(originalRoots);expect(retained.year).toBe(operatingYear);
-  await capture('spring-write-failed');report.springWriteFault={primaryWriteThrows,revision:before.revision,rootGenerationsRetained:true,hashesRetained:true};await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+  await capture('spring-write-failed');report.springWriteFault={primaryWriteThrows,revision:before.revision,rootGenerationsRetained:true,hashesRetained:true};await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));
  }
  const springStarted=Date.now();await springConfirm.click({timeout:600000});
  await expect(button('⚾ 開幕！')).toBeEnabled({timeout:120000});report.springTransitions??=[];report.springTransitions.push({year:operatingYear,wallMs:Date.now()-springStarted});await snapshot('spring');await capture('spring');
@@ -473,7 +482,7 @@ try{
  if(process.argv.includes('--expiry-preview-only')){await expiryPreview('expiry-before',process.argv.includes('--expect-expiry-missing'));await context.close();console.log('Captured expiry preview without GM operations.');process.exit(0);}
  if(process.argv.includes('--inspect-only')){if(process.argv.includes('--export-world')){const saved=await current(),json=await page.evaluate(async()=>JSON.stringify(await(await import('/baseball-manager/src/engine/saveload.js')).loadGame()));await writeFile(out+'/inspected-world-'+saved.year+'-day-'+saved.day+'-r'+JSON.parse(json).contractEconomy.revision+'-attempt-'+report.attempts.length+'.json',json);}await snapshot('cold-after-environment-restart');await context.close();console.log('Inspected the persisted world without GM operations.');process.exit(0);}
  if(!report.restores?.length)await restoreCheckpoint('initial');
- if(!process.argv.includes('--gm-policy-approved')){await writeFile(out+'/report.json',JSON.stringify(report,null,2));console.log('Stopped before GM decisions; rerun with --resume --gm-policy-approved after authorization.');}
+ if(!process.argv.includes('--gm-policy-approved')){await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));console.log('Stopped before GM decisions; rerun with --resume --gm-policy-approved after authorization.');}
  else {
   report.policy=policy;
   await hub();
@@ -500,4 +509,4 @@ try{
  }
  throw error;
 }
-finally{await writeFile(out+'/report.json',JSON.stringify(report,null,2));await context?.close();}
+finally{await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));await context?.close();}

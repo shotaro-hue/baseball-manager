@@ -93,6 +93,8 @@ Phase 1-D-3の追加レビューは[B〜Dの検証記録](./docs/validation/phas
 
 **Phase 2-E PS:** その後、2028年全12球団143試合とPS初戦を正式保存し、r473を元profile不変の閉copyで復元。既存PS validator2種と過年度/公式戦等のhash照合を通過した。PS一括要求は元120秒＋180秒観測後も未保存で、正式worldはr473と全byte一致。期限延長せず既存単試合UIへ5年限定の理由付き例外切替を行う。[PS単試合の条件・証跡](./docs/validation/phase2e-five-year-played/postseason-single-2028.json)。各操作の新receiptを確認し、未知失敗・未保存・資源不足は停止する。必須6/15境界と最終監査は未達で、10年は引続き保留。
 
+**Phase 2-E証跡容量:** 単試合PSのr474 cold・r475/r476正式receiptまで確認した後、再開ごとの大きなleague観測重複によるreport増加を予測し正式停止。全431stageを保持し、新しい正式cold snapshotと同year/day/revision/phaseが揃うときだけ143試合assertionを再利用する。5年report JSONの整形空白だけを省略し、元byteは実展開照合archiveへ保全、canonical同一性とatomic置換を確認した。ゲーム保存形式・一般annual公開・1/3年・元の期限は不変。[容量実測と残余](./docs/validation/phase2e-five-year-played/report-storage-2028.json)。1GiB/一時guard/32MiB監査余裕を維持した全工程見込みに対し残余約23.8MiBと小さいため、まず2028年度末まで限定再開し各3境界で再評価する。5年・最終世代監査・10年着手は未達。
+
 <details>
 <summary>#586分離・#587最終検証の履歴（旧待機条件）</summary>
 

@@ -1,0 +1,141 @@
+{
+  "head": "b331e88527fb28982a9d0796a1f67fbbf5cce09a",
+  "run": 52556742906,
+  "runNumber": 870,
+  "jobs": [
+    {
+      "id": 162613082866,
+      "name": "build-and-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613083612,
+      "name": "e2e-save-portable-backup-probe",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613083650,
+      "name": "e2e-offseason-save",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613083715,
+      "name": "e2e-annual-formal-progression",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 162613084114,
+      "name": "e2e-annual-unplayed-progression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613084128,
+      "name": "e2e-save-capacity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613084187,
+      "name": "e2e-roster-settings",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613084190,
+      "name": "e2e-hub-navigation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613084236,
+      "name": "e2e-league-and-farm-records",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613084310,
+      "name": "e2e-match-history",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613084316,
+      "name": "e2e-annual-and-extended",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613084337,
+      "name": "e2e-save-contract-transactions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613084345,
+      "name": "e2e-annual-management-costs",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613084362,
+      "name": "e2e-qa-d1-draft-browser",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613084462,
+      "name": "e2e-initialization-and-progression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613084544,
+      "name": "e2e-posting-and-finance",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613084581,
+      "name": "e2e-save-integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613084659,
+      "name": "e2e-progression-roster-and-ui",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162613084662,
+      "name": "e2e-management-ui",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162627522108,
+      "name": "progression-e2e",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "failureLines": [
+    "2026-12-29T16:08:23.0145016Z   1) [mobile-webkit] › e2e/helpers/annual-formal-progression-cases.js:110:4 › E1 new game annual formal special and postseason › E1 new game annual formal final game and PS resume at 390px ",
+    "2026-12-29T16:08:23.0146293Z     Error: expect(locator).toBeHidden() failed",
+    "2026-12-29T16:08:23.0146851Z     Locator:  getByRole('dialog', { name: '記者会見', exact: true })",
+    "2026-12-29T16:08:23.0147702Z     Timeout:  5000ms",
+    "2026-12-29T16:08:23.0153830Z         at answerInterview (/home/runner/work/baseball-manager/baseball-manager/e2e/helpers/annual-formal-progression-cases.js:42:26)",
+    "2026-12-29T16:08:23.0166741Z   2) [mobile-webkit] › e2e/helpers/annual-formal-progression-cases.js:110:4 › E1 new game annual formal special and postseason › E1 new game annual formal final game and PS resume at 1440px ",
+    "2026-12-29T16:08:23.0167613Z     Error: expect(locator).toBeHidden() failed",
+    "2026-12-29T16:08:23.0168123Z     Locator:  getByRole('dialog', { name: '記者会見', exact: true })",
+    "2026-12-29T16:08:23.0168965Z     Timeout:  5000ms",
+    "2026-12-29T16:08:23.0175474Z         at answerInterview (/home/runner/work/baseball-manager/baseball-manager/e2e/helpers/annual-formal-progression-cases.js:42:26)",
+    "2026-12-29T16:08:23.0188946Z   2 failed",
+    "2026-12-29T16:08:23.0192139Z   16 passed (16.6m)"
+  ]
+}
