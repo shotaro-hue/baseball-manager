@@ -190,7 +190,9 @@ for(const {label,kind,year} of boundaries){
  // comparison before its uncompressed representation is compacted.
  if(years===5&&process.argv.includes('--archive-copies')){
   const helper=fileURLToPath(new URL('../docs/validation/phase2e-five-year-played/archive_evidence.py',import.meta.url));
-  audit.boundaries.at(-1).profileArchive=JSON.parse(execFileSync('python3',[helper,target,'--root',resolve(out,'..'),'--report',out+'/report.json'],{encoding:'utf8'}));
+  const last=report.stages.at(-1),protection=out+'/archive-protected.json';
+  await writeFile(protection,JSON.stringify({protectedReport:out+'/report.json',activeProfile:report.activeProfile,restores:report.restores.map(({backup})=>({backup})),stages:[{year:last.year,day:last.day,revision:last.revision}],lastBoundary:label}));
+  audit.boundaries.at(-1).profileArchive=JSON.parse(execFileSync('python3',[helper,target,'--root',resolve(out,'..'),'--report',protection],{encoding:'utf8'}));
   await publishAudit();
  }
 }

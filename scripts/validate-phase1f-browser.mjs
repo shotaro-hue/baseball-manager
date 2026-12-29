@@ -169,7 +169,9 @@ async function restoreCheckpoint(label){
  if(years===5&&process.argv.includes('--archive-closed-profiles')){
   await idle();await resourceGuard();
   const helper=fileURLToPath(new URL('../docs/validation/phase2e-five-year-played/archive_evidence.py',import.meta.url));
-  report.restores.at(-1).priorProfileArchive=JSON.parse(execFileSync('python3',[helper,priorProfile,'--root',resolve(out,'..'),'--report',out+'/report.json'],{encoding:'utf8'}));
+  const last=report.stages.at(-1),protection=out+'/archive-protected.json';
+  await writeFile(protection,JSON.stringify({protectedReport:out+'/report.json',activeProfile:report.activeProfile,restores:report.restores.map(({backup})=>({backup})),stages:[{year:last.year,day:last.day,revision:last.revision}],lastBoundary:scoped(label)}));
+  report.restores.at(-1).priorProfileArchive=JSON.parse(execFileSync('python3',[helper,priorProfile,'--root',resolve(out,'..'),'--report',protection],{encoding:'utf8'}));
   await writeFile(out+'/report.json',JSON.stringify(report,null,2));
  }
 }

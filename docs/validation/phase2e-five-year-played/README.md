@@ -46,7 +46,13 @@ python3 docs/validation/phase2e-five-year-played/archive_evidence.py \
 
 最初の実pilotは旧 `restored-2026-year-end-attempt-2` の74,757,608 file byteを31,153,136 archive byteへ保全。全812項目の実展開照合、別途CLIによる再取得も成功した（raw `archive-retrieval-pilot.json`）。独立レビューは保護対象、失敗順序、実展開、5年限定の直列接続を確認しP0〜P2指摘なし。7件のローカルテストで、実復元・保護対象拒否・リンク拒否・open FD・展開失敗・途中変更・低容量を確認した。
 
-5年の明示 `--archive-closed-profiles` は、既存の全復元検査と新backup/target/record保存後に旧contextのprofileだけを直列に保全する。`--archive-copies` は監査の既存全検査とcontext完全終了後に作業copyだけを同様に保全する。主保存・checkpoint原本と既存assertionは無変更で、1/3年には適用しない。将来の圧縮率を固定値と決めず、実圧縮量と作成/展開ピークを含む容量見積もりを確認してからSTOPを解除する。
+5年の明示 `--archive-closed-profiles` は、既存の全復元検査と新backup/target/record保存後に旧contextのprofileだけを直列に保全する。`--archive-copies` は監査の既存全検査とcontext完全終了後に作業copyだけを同様に保全する。主保存・checkpoint原本と既存assertionは無変更で、1/3年には適用しない。呼出元は保護対象だけの小JSONを直前に生成し、helperによる巨大reportの重複物化を避ける。元reportと最新exportの保護は同じで、追加の正常/拒否例を含む8テストと独立レビューで確認した。
+
+[容量対処の実測・旧パス対応・再計算](./capacity-recovery.json)。使用済み16件の1,144,463,360 allocated byteを425,908,014 archive byteへ保全し、初期profileと容量パイロットも同様に保持した。未使用の通常版Chromiumとnpmダウンロードcacheは再取得可能な依存cacheとして整理し、使用中のheadless shellは残して実起動を確認した。正式セーブや検証証跡の内容を削減したものではなく、物理ディスク増量も行っていない。
+
+既存監査の `--year-end-only --archive-copies` を別outで容量パイロットとして実行した。2026/2027年度末は全store/LS、worldの追加正式保存/再読込、主/予備2世代を通過し、copyの保存後膨張は3,092,480 / 1,556,480 byte、archiveは27,753,113 / 45,573,405 byte。未到達の2028年度末がないため既存監査はその地点で停止し、`complete=false` のまま記録した。これは5年の全16地点監査の代わりではない。
+
+12実profile/copyの容量回帰＋最大正残差を用い、監査copyに各32MiBの膨張余裕、report増分、receipt/log、1GiB安全余裕と作成/実展開guardの時系列ピークを計上した。必要見込み5,184,774,056 byteに対し実空き5,312,450,560 byteで、残余127,676,504 byte。独立再計算も一致したが、観測範囲外への外挿であり上限・完走保証ではない。各年の3境界で実測から再評価し、逸脱時は既存guard/STOPで同じ正式セーブを保全して停止する。まず2028年度末まで再開する。
 
 ## 中断とレビュー
 
@@ -60,7 +66,7 @@ python3 docs/validation/phase2e-five-year-played/archive_evidence.py \
 
 ## 結果・判定
 
-**容量不足の予測により安全停止中。5年検証は未完了。** 同一セーブで2026〜2027年を完走し、2028年88日目/revision451を正式cold復元した。必須6/15境界を通過。残り9境界、2031年初戦/次戦、16地点×主/予備2世代の累積監査は未実施で、5年合格とはしない。[Draft PR #593](https://github.com/shotaro-hue/baseball-manager/pull/593)へ途中証跡を保持する。
+**容量対処を検証し、同一セーブから継続する。5年検証は未完了。** 同一セーブで2026〜2027年を完走し、2028年88日目/revision451を正式cold復元した。必須6/15境界を通過。残り9境界、2031年初戦/次戦、16地点×主/予備2世代の最終累積監査は未実施で、5年合格とはしない。[Draft PR #593](https://github.com/shotaro-hue/baseball-manager/pull/593)へ途中証跡を保持する。
 
 **初年度の途中記録:** [progress-2026.json](./progress-2026.json)。2026年は全12球団143試合・PS・更改96件受諾・正式ドラフト/新人・2027年春へ進み、同一saveIdの年度末/翌春/初戦3境界の完全終了/復元と2027年次戦revision205/day3保存まで通過した。2027年春の支配下人数65〜70、育成8〜54、既存一括編成診断は全12球団valid・二軍選出ready。予算・能力・年齢等の読み取り値は同JSONへ保持する。主/予備2世代の累積監査はまだ実施しておらず、この途中結果を5年合格や完全バックアップとみなさない。
 
@@ -84,9 +90,9 @@ python3 docs/validation/phase2e-five-year-played/archive_evidence.py \
 | 上記合計 | 4,650,377,216 |
 | report増分＋1GiB安全余裕 | 1,282,603,447 |
 
-退避・正式読取後の空き4,207,874,048 byteに対し、上記の不足見込みは1,725,106,615 byte。現時点でディスクを使い切ったわけではないが、全工程の保存と安全余裕を確保できないため、指示に従い進行を再起動せずSTOPを保持した。全store/LSを持つactiveProfile、閉profile、ログ、計測、圧縮report原本は `/workspace/phase2e/` に残し、既存証跡の削除・原本の置換は行っていない。メモリ不足による停止ではない。
+退避・正式読取後の空き4,207,874,048 byteに対し、上記の不足見込みは1,725,106,615 byte。停止時点でディスクを使い切ったわけではないが、全工程の保存と安全余裕を確保できないため、指示に従い進行を再起動せずSTOPを保持した。この停止記録時点の全store/LSを持つactiveProfile・閉profile・ログ・計測・圧縮reportは保全されており、後続の使用済みコピーの未圧縮表現は上記の検証済みarchive/旧パス対応表で取得できる。メモリ不足による停止ではない。
 
-再開には永続ディスク3〜4GBの追加を推奨する。容量を再確認した後、`browser/STOP` を停止理由の記録として別名へ保全し、上記の同一out/activeProfileで `--resume --gm-policy-approved` を使う。初期化・別セーブ作成・保存済み試合の再実行は不要。資源監視と既存assertion/期限を維持する。5試合でも待機期限に達した事実は未解消として残し、容量手当てを性能改善の承認と扱わない。
+当初は永続ディスク3〜4GBの追加を推奨したが、増量機能は利用できず、前述の可逆アーカイブで必要保持量を減らして再計算した。容量を再確認した後、`browser/STOP` を停止理由の記録として別名へ保全し、上記の同一out/activeProfileで `--resume --gm-policy-approved --archive-closed-profiles` を使う。初期化・別セーブ作成・保存済み試合の再実行は不要。資源監視と既存assertion/期限を維持する。5試合でも待機期限に達した事実は未解消として残し、容量手当てを製品の性能改善の承認と扱わない。
 
 ## 年度別の途中計測と未達
 
@@ -102,5 +108,7 @@ python3 docs/validation/phase2e-five-year-played/archive_evidence.py \
 2026/2027年の最大観測Node RSSは859,090,944 / 828,760,064 byte、Chromium合算RSSは3,579,700 / 4,200,760 KiB。2028年途中はそれぞれ623,333,376 byte / 2,742,164 KiB。中断・別processをまたぐ観測なのでpeakや年ごとの単調変化を保証しない。物理profile容量と論理world byteも別物である。2027年末にはロッテの当年予算残186万円と余裕が小さい例もあるが、2028年春は57,682万円で正、支配下65〜70/育成8〜54、全12球団の既存編成dry-run valid・二軍ready。2028年87試合時点の全12球団のoutcome集計は各played87で不戦試合は記録されていない。資金補填・強制移籍は行っていない。ドラフト加入・引退理由・育成昇格・過年度成績/契約の累積判定は最終監査待ちで、初期cohortとの差だけで正常な世代交代と断定しない。
 
 ローカルのcheckpoint/resource関連13テスト、runner/audit構文、Python構文/集計、diff確認を実施。独立レビューはツールの保存/資源境界、監査読取追加、今回の容量見積もりを対象とした。必須CIはPR #593の最新HEADのrunと結果をPR本文へ記録し、開始main・途中HEADの結果と区別する。5年の最終結果レビューは未実施。
+
+途中HEAD `db4179b0` のCI863/run52425924092は17/20成功。年度進行は会見toBeHidden 5000msの既知assertionクラスで7/18失敗（幅/ブラウザは基準mainより拡大）。hub-navigationはmobile-webkitの `club-reading.spec.js:58`、通知検索toBeFocused 5000msで1/74失敗し、集約ゲートも失敗した。後者は記録済み基準mainにない新観測で、製品src・該当テストは未変更だが導入回帰かどうかは未確定とする。既知失敗へ一括分類せず、成功扱い・期限緩和・根拠のない全件再実行は行わない。これも最新HEADのCI成功の代用にはしない。
 
 **10年への提案: 着手保留。** まず同一r451から許可済み5年を完遂し、15境界＋最終地点と主/予備2世代、全12球団の累積整合性を確認する必要がある。今回の2年完走・6境界通過を5年/10年合格へ外挿しない。一般公開・10年実行・自動マージは行っていない。

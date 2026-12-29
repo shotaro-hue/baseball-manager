@@ -51,6 +51,20 @@ class ArchiveEvidenceTests(unittest.TestCase):
                 a.archive(source, self.root, self.report)
             self.assertTrue(source.exists())
 
+    def test_compact_protection_manifest_preserves_report_and_latest_export(self):
+        original = self.report
+        protection = json.loads(original.read_text()) | dict(protectedReport=str(original), stages=[dict(year=2028, day=88, revision=451)])
+        self.report = original.with_name('archive-protected.json')
+        self.report.write_text(json.dumps(protection))
+        current = self.root/'browser/inspected-world-2028-day-88-r451-attempt-9.json'
+        current.write_text('latest world')
+        for source in [original, current]:
+            with self.subTest(source=source), self.assertRaises(ValueError):
+                a.archive(source, self.root, self.report)
+            self.assertTrue(source.exists())
+        result = self.run_archive()
+        self.assertTrue(result['sourceCompacted'])
+
     def test_symlink_and_hardlink_rejected(self):
         link = self.source/'link'
         link.symlink_to(self.source/'nested/data')

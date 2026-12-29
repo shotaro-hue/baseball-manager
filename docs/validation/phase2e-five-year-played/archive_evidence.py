@@ -69,6 +69,8 @@ def protect(source, root, report):
     r = json.loads(report.read_text())
     protected = [report, Path(r['activeProfile']),
                  *(Path(x['backup']) for x in r.get('restores', [])), root/'archives']
+    if r.get('protectedReport'):
+        protected.append(Path(r['protectedReport']))
     if r.get('stages'):
         last = r['stages'][-1]
         protected.extend(report.parent.glob(
