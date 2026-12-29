@@ -1,0 +1,249 @@
+{
+  "observedAt": "2026-12-29T01:29:35.747207+00:00",
+  "status": "safely-paused-for-projected-capacity-shortage",
+  "complete": false,
+  "auditComplete": false,
+  "saveId": "budget-forecast",
+  "year": 2028,
+  "day": 88,
+  "revision": 451,
+  "phase": "season",
+  "load": {
+    "status": "primary",
+    "source": "primary",
+    "generation": "7ee3950b-69e5-43b6-8eec-0065f55a81a4"
+  },
+  "archive": {
+    "status": "legacy_unverified",
+    "recordCount": 40881
+  },
+  "worldBytes": 60014962,
+  "worldSha256": "dad61b7e57a61b2ad81c4d9a7007f0826c3f8749ba91381adda63b3850d15d2a",
+  "worldExport": "/workspace/phase2e/browser/inspected-world-2028-day-88-r451-attempt-9.json",
+  "activeProfile": "/workspace/phase2e/browser/restored-2027-next-year-first-game-attempt-6",
+  "closedPreInspectionProfile": "/workspace/phase2e/profile-before-2028-five-game-diagnosis-20261229T012626Z",
+  "preInspectionReport": "/workspace/phase2e/report-before-2028-five-game-diagnosis-20261229T012626Z.json.gz",
+  "preInspectionReportSha256": "6a7a29ad3cf782a4285045687a0375fdf8b3e0bf8f298eb6ef6ed4f38b692721",
+  "preInspectionContainerSha256": "3c694cd4ed41b9aa2834fb2f4ee0bef7e414e574876a867b672f147d971515b2",
+  "lastCompletedBatchStage": "2028-regular-83",
+  "savedAfterObserverTimeout": [
+    {
+      "day": 83,
+      "logEntries": 75,
+      "outcome": null
+    },
+    {
+      "day": 84,
+      "logEntries": 73,
+      "outcome": null
+    },
+    {
+      "day": 85,
+      "logEntries": 67,
+      "outcome": null
+    },
+    {
+      "day": 86,
+      "logEntries": 73,
+      "outcome": null
+    },
+    {
+      "day": 87,
+      "logEntries": 68,
+      "outcome": null
+    }
+  ],
+  "completedMandatoryBoundaries": [
+    "2026-year-end",
+    "2026-spring",
+    "2026-next-year-first-game",
+    "2027-year-end",
+    "2027-spring",
+    "2027-next-year-first-game"
+  ],
+  "teams": [
+    {
+      "id": 0,
+      "wins": 39,
+      "losses": 44,
+      "draws": 4,
+      "noContests": 0,
+      "outcomes": {
+        "played": 87
+      }
+    },
+    {
+      "id": 1,
+      "wins": 50,
+      "losses": 32,
+      "draws": 5,
+      "noContests": 0,
+      "outcomes": {
+        "played": 87
+      }
+    },
+    {
+      "id": 2,
+      "wins": 38,
+      "losses": 45,
+      "draws": 4,
+      "noContests": 0,
+      "outcomes": {
+        "played": 87
+      }
+    },
+    {
+      "id": 3,
+      "wins": 46,
+      "losses": 36,
+      "draws": 5,
+      "noContests": 0,
+      "outcomes": {
+        "played": 87
+      }
+    },
+    {
+      "id": 4,
+      "wins": 39,
+      "losses": 41,
+      "draws": 7,
+      "noContests": 0,
+      "outcomes": {
+        "played": 87
+      }
+    },
+    {
+      "id": 5,
+      "wins": 38,
+      "losses": 46,
+      "draws": 3,
+      "noContests": 0,
+      "outcomes": {
+        "played": 87
+      }
+    },
+    {
+      "id": 6,
+      "wins": 38,
+      "losses": 42,
+      "draws": 7,
+      "noContests": 0,
+      "outcomes": {
+        "played": 87
+      }
+    },
+    {
+      "id": 7,
+      "wins": 45,
+      "losses": 40,
+      "draws": 2,
+      "noContests": 0,
+      "outcomes": {
+        "played": 87
+      }
+    },
+    {
+      "id": 8,
+      "wins": 37,
+      "losses": 47,
+      "draws": 3,
+      "noContests": 0,
+      "outcomes": {
+        "played": 87
+      }
+    },
+    {
+      "id": 9,
+      "wins": 40,
+      "losses": 44,
+      "draws": 3,
+      "noContests": 0,
+      "outcomes": {
+        "played": 87
+      }
+    },
+    {
+      "id": 10,
+      "wins": 49,
+      "losses": 37,
+      "draws": 1,
+      "noContests": 0,
+      "outcomes": {
+        "played": 87
+      }
+    },
+    {
+      "id": 11,
+      "wins": 41,
+      "losses": 46,
+      "draws": 0,
+      "noContests": 0,
+      "outcomes": {
+        "played": 87
+      }
+    }
+  ],
+  "observerFailure": {
+    "batchFrom": 83,
+    "batchCount": 5,
+    "expectedButton": "ホームへ戻る",
+    "timeoutMs": 120000,
+    "step": "regularSeason at runner line 190",
+    "log": "/workspace/phase2e/run-resume-20261229T003017Z.log",
+    "screenshot": "2028-five-game-timeout.png",
+    "wallMs": null,
+    "note": "Existing timeout failure retained; cold native load proves five saved games, not a passing UI wait."
+  },
+  "pageErrors": [],
+  "resourceProjection": {
+    "method": "Linear extrapolation of 2026 to 2027 corresponding closed-checkpoint physical bytes. Not an upper bound.",
+    "closedProfileBytes2026": [
+      62857216,
+      77111296,
+      74465280
+    ],
+    "closedProfileBytes2027": [
+      94859264,
+      101826560,
+      92790784
+    ],
+    "remainingMandatoryBoundaries": 9,
+    "remainingRunnerBackupAndRestoreBytes": 2637373440,
+    "remainingActiveProfileGrowthBytes": 42639360,
+    "all16AuditCopyBytes": 1970364416,
+    "estimatedCopiesOnlyBytes": 4650377216,
+    "projectedReportGrowthBytes": 208861623,
+    "safetyReserveBytes": 1073741824,
+    "excluded": [
+      "Extra formal saves/LevelDB growth on audit copies",
+      "Further interruption copies",
+      "Unmeasured non-linear growth"
+    ],
+    "freeBytesAtObservation": 4207874048,
+    "shortfallWithReportAndReserveBytes": 1725106615,
+    "recommendation": "Add 3–4 GB of persistent capacity; retain existing originals and evidence."
+  },
+  "retention": "Cloud disk lifetime only; no existing evidence deleted",
+  "uncompleted": [
+    "2028–2030 seasons/offseasons",
+    "9 mandatory boundaries",
+    "2031 first-game restore and second game",
+    "16 points × 3 generation cumulative audit",
+    "Final five-year acceptance and ten-year recommendation"
+  ],
+  "partial2028Measurement": {
+    "recordedBatchGames": 70,
+    "recordedBatchWallMs": 2755313,
+    "missingBatchGames": 15,
+    "missingReason": "10 saved games day3→13 and 5 saved games day83→88 failed result-button deadline; no wallMs appended",
+    "maxObservedNodeRssBytes": 623333376,
+    "maxObservedBrowserRssKiB": 2742164,
+    "maxObservedWorldBytes": 60014962
+  },
+  "resourcesThroughPause": {
+    "samples": 14929,
+    "minimumMemoryHeadroom": 3288268800,
+    "minimumDiskFree": 4207513600,
+    "lastEvents": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+  }
+}
