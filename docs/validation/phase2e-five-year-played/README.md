@@ -12,13 +12,13 @@ npx playwright install chromium
 npm run dev -- --host 0.0.0.0 --port 5173
 node scripts/validate-phase1f-browser.mjs /workspace/phase2e/browser --years=5 --batch-cap=10 --gm-policy-approved
 # 正式保存を確認して同一out/activeProfileから再開
-node scripts/validate-phase1f-browser.mjs /workspace/phase2e/browser --years=5 --batch-cap=10 --resume --inspect-only --export-world
-node scripts/validate-phase1f-browser.mjs /workspace/phase2e/browser --years=5 --batch-cap=10 --resume --gm-policy-approved
+node scripts/validate-phase1f-browser.mjs /workspace/phase2e/browser --years=5 --resume --inspect-only --export-world
+node scripts/validate-phase1f-browser.mjs /workspace/phase2e/browser --years=5 --resume --gm-policy-approved
 node scripts/verify-phase1f-checkpoints.mjs /workspace/phase2e/browser
 python3 docs/validation/phase2e-five-year-played/summarize.py /workspace/phase2e docs/validation/phase2e-five-year-played/summary.json
 ```
 
-既存1/3年モードを維持し、5年だけ10試合を既定とする。10年指定は拒否する。15境界（各年の年度末・翌春・翌年初戦）では正式保存後にChromiumを完全終了し、閉profileコピーの全5store/LS hash、13項目、全world fingerprint、全球歴SHA、同一saveIdを照合する。監査は最終2031年次戦保存地点を加えた16地点×主/予備2世代。既存の所属・給与・過年度成績・PS・順位・二軍・試合履歴・退団・契約台帳/取引/回答/予算の累積保全検査を維持する。
+既存1/3年モードを維持し、5年だけ10試合を既定とする。再開例ではbatch-capを省略し、reportに保存された上限を維持する（本runは2028年途中から5）。10年指定は拒否する。15境界（各年の年度末・翌春・翌年初戦）では正式保存後にChromiumを完全終了し、閉profileコピーの全5store/LS hash、13項目、全world fingerprint、全球歴SHA、同一saveIdを照合する。監査は最終2031年次戦保存地点を加えた16地点×主/予備2世代。既存の所属・給与・過年度成績・PS・順位・二軍・試合履歴・退団・契約台帳/取引/回答/予算の累積保全検査を維持する。
 
 ## 計測と保全
 
@@ -48,6 +48,6 @@ Linux Cloudのcgroup上限は8GiB。別terminalで `python3 docs/validation/phas
 
 **2年分の途中記録:** [progress-through-2027.json](./progress-through-2027.json)。2026〜2027年の各143試合/PS・2回の年度移行、必須6境界の完全終了/復元と2028年次戦revision416/day3保存まで通過した時点の集計。入力reportは `/workspace/phase2e/report-snapshot-f60eae3f432def0b.json.gz` に圧縮退避し、展開後SHA256を照合した。`summarize.py --report PATH.json.gz --partial` で当該入力を指定できる。2028年春は全12球団で支配下65〜70人・育成8〜54人、編成診断valid・二軍ready、当該年度予算残は全球団で正。累積世代監査は未実施のままであり、5年完了とはしない。
 
-**2028年の10試合待機期限:** 3日目からの10試合は候補10/10後の「正式保存・採用確認」で、既存120000msの結果画面待機に達してrunnerが停止した。profile・失敗画面・reportを退避し、正式loaderでprimaryの13日目/revision417をcold復元、追加10試合すべての実試合logを確認した。archive読取は既存legacy_unverified（32672件）でincompleteはなく、pageerror/OOMは0。記録された失敗を成功扱いにせず、実行済み10試合も重ねない。当該10試合のwallMsは欠測。途中reportの圧縮保存も同時期にあり、単発から恒常的速度や原因を断定しない。既存UIで選べる5試合単位へ切替理由をattemptに記録し、同じ417から継続する。製品の追加性能改善・assertion/timeout/CIの変更は行わない。
+**2028年の10試合待機期限:** 3日目からの10試合は候補10/10後の「正式保存・採用確認」で、既存120000msの結果画面待機に達してrunnerが停止した。profile・失敗画面・reportを退避し、正式loaderでprimaryの13日目/revision417をcold復元、追加10試合すべての実試合logを確認した。archive読取は既存legacy_unverified（32672件）でincompleteはなく、pageerror/OOMは0。記録された失敗を成功扱いにせず、実行済み10試合も重ねない。当該10試合のwallMsは欠測。途中reportの圧縮保存も同時期にあり、単発から恒常的速度や原因を断定しない。既存UIで選べる5試合単位へ切替理由をattemptに記録し、同じ417から継続する。切替後は最初の5試合を18日目/revision422へ保存し、23日目まで既存の結果画面待機を通過した。製品の追加性能改善・assertion/timeout/CIの変更は行わない。
 
 基準mainのCI861（run `52197891352`）は18/20成功。正式年度進行のmobile-webkit/1440px、`annual-formal-progression-cases.js:42` の会見回答後toBeHiddenが5000msを超過し、集約ゲートも失敗。#592のCI860等と同じ既知の会見待機assertionであり、今回HEADの成功や新規回帰判定の代用にはしない。追加の性能改善やテスト・CI緩和は行わない。
