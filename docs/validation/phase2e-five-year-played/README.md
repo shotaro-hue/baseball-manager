@@ -10,11 +10,11 @@ seed20261129、読売ジャイアンツ、内部検証入口 `/baseball-manager/
 npm ci
 npx playwright install chromium
 npm run dev -- --host 0.0.0.0 --port 5173
-node scripts/validate-phase1f-browser.mjs /workspace/phase2e/browser --years=5 --batch-cap=10 --gm-policy-approved
+node scripts/validate-phase1f-browser.mjs /workspace/phase2e/browser --years=5 --batch-cap=10 --gm-policy-approved --archive-closed-profiles
 # 正式保存を確認して同一out/activeProfileから再開
 node scripts/validate-phase1f-browser.mjs /workspace/phase2e/browser --years=5 --resume --inspect-only --export-world
-node scripts/validate-phase1f-browser.mjs /workspace/phase2e/browser --years=5 --resume --gm-policy-approved
-node scripts/verify-phase1f-checkpoints.mjs /workspace/phase2e/browser
+node scripts/validate-phase1f-browser.mjs /workspace/phase2e/browser --years=5 --resume --gm-policy-approved --archive-closed-profiles
+node scripts/verify-phase1f-checkpoints.mjs /workspace/phase2e/browser --archive-copies
 python3 docs/validation/phase2e-five-year-played/summarize.py /workspace/phase2e docs/validation/phase2e-five-year-played/summary.json
 ```
 
@@ -29,6 +29,24 @@ python3 docs/validation/phase2e-five-year-played/summarize.py /workspace/phase2e
 Linux Cloudのcgroup上限は8GiB。別terminalで `python3 docs/validation/phase2e-five-year-played/monitor.py` を実行し、検証終了時は `/workspace/phase2e/MONITOR-DONE` を作成する。5秒間隔の[monitor.py](./monitor.py)が使用量・inactive file・空きディスク・OOMカウンタを記録する。実行中は `/workspace/phase2e/resources.jsonl`。768MiB未満のメモリ余裕または1GiB未満の空きディスクでSTOPを要求し、runnerは保存queue静止後に停止する。profileコピー前には必要コピー容量に加えて1GiBを確保。監査も同じ事前検査を使う。上限を超える瞬間allocationを防ぐ保証ではない。低資源のままSTOPを消して自動再試行しない。
 
 大型raw・閉profile・復元profile・全画像・runner本文・各試行logは `/workspace/phase2e/`、Vite logは `/workspace/phase2e-vite.log`。保持は本Cloudディスク存続中のみ。恒久外部バックアップとは扱わない。Gitには小型集計・hash・再現手順・必要画像を保持し、既存証跡を削除しない。
+
+### 容量確保の可逆アーカイブ
+
+容量追加の依頼後、Cloud管理手順・利用可能な変更API・プラグインを確認したが、この実行環境の物理ディスク増量操作は利用できなかった。検証用コピーの内容を可逆アーカイブで保持して物理使用量を減らす。ゲーム保存形式の変更・不完全JSONへの置換は行わない。現activeProfile、全 `restores[].backup`、現report、現world exportは保護し、その祖先・子孫も対象にできない。
+
+[archive_evidence.py](./archive_evidence.py) は明示した許可対象の閉コピーだけを扱う。Singleton、open descriptor、symlink、hardlink、特殊file、xattrは拒否し、作成と実展開に必要な一時容量に加えて1GiBを確保する。path/種別/全ファイルbyte・SHA256/mode/uid/gid/mtime(ns)を、元→tar.gz→別ディレクトリへの実展開→元再読の順で照合する。inode/ctime/atimeの同一性は対象外。archiveとmanifest/旧パス対応をatomic rename・fsyncで永続化してから、同じ証跡の未圧縮表現を撤去する。compact開始前の失敗なら元を保持し、開始後に失敗して元が一部/全部なくても検証・fsync済みarchiveと初回receiptが回復元として残る。
+
+保持先は `/workspace/phase2e/archives/`。各 `.tar.gz.json` に旧パス、archive SHA、全ファイルmanifest、helper SHA、実展開結果、compact状態を保持する。旧reportのパスは書き換えず、この対応表で取得する。取得先は既存セーブへ重ねず、新しいディレクトリを指定する。
+
+```sh
+python3 docs/validation/phase2e-five-year-played/archive_evidence.py \
+  --restore-receipt /workspace/phase2e/archives/ARTIFACT.tar.gz.json \
+  --destination /workspace/phase2e/retrieved-UNIQUE
+```
+
+最初の実pilotは旧 `restored-2026-year-end-attempt-2` の74,757,608 file byteを31,153,136 archive byteへ保全。全812項目の実展開照合、別途CLIによる再取得も成功した（raw `archive-retrieval-pilot.json`）。独立レビューは保護対象、失敗順序、実展開、5年限定の直列接続を確認しP0〜P2指摘なし。7件のローカルテストで、実復元・保護対象拒否・リンク拒否・open FD・展開失敗・途中変更・低容量を確認した。
+
+5年の明示 `--archive-closed-profiles` は、既存の全復元検査と新backup/target/record保存後に旧contextのprofileだけを直列に保全する。`--archive-copies` は監査の既存全検査とcontext完全終了後に作業copyだけを同様に保全する。主保存・checkpoint原本と既存assertionは無変更で、1/3年には適用しない。将来の圧縮率を固定値と決めず、実圧縮量と作成/展開ピークを含む容量見積もりを確認してからSTOPを解除する。
 
 ## 中断とレビュー
 

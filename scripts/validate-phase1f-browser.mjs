@@ -4,6 +4,7 @@
 import {chromium,expect} from '@playwright/test';
 import {mkdir,writeFile,readFile,cp} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createServer} from 'vite';
@@ -149,6 +150,7 @@ async function domainProof(){
 }
 async function restoreCheckpoint(label){
  if(isRestored(label))return;
+ const priorProfile=report.activeProfile;
  await idle();await resourceGuard();
  const started=Date.now(),domainBefore=await domainProof();
  report.saveId??=domainBefore.saveId;expect(domainBefore.saveId).toBe(report.saveId);
@@ -164,6 +166,12 @@ async function restoreCheckpoint(label){
  await page.goto(base+'/phase1f-empty');const restored=await storageProof();expect(restored).toEqual(proof);
  const hydrationStarted=Date.now();await page.goto(url);await waitForHub();const coldHydrationWallMs=Date.now()-hydrationStarted;const after=await snapshot(label+'-restored');expect(after.hashes).toEqual(before.hashes);const domainAfter=await domainProof();assertSameWorld(domainBefore.fingerprint,domainAfter.fingerprint,scoped(label));expect(domainAfter.careersHash).toBe(domainBefore.careersHash);expect(domainAfter.saveId).toBe(report.saveId);await hub();
  report.restores??=[];report.restores.push({label:scoped(label),operatingYear,backup,target,proof,domain:domainBefore,coldHydrationWallMs,wallMs:Date.now()-started});await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+ if(years===5&&process.argv.includes('--archive-closed-profiles')){
+  await idle();await resourceGuard();
+  const helper=fileURLToPath(new URL('../docs/validation/phase2e-five-year-played/archive_evidence.py',import.meta.url));
+  report.restores.at(-1).priorProfileArchive=JSON.parse(execFileSync('python3',[helper,priorProfile,'--root',resolve(out,'..'),'--report',out+'/report.json'],{encoding:'utf8'}));
+  await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+ }
 }
 async function roster(){await page.getByRole('complementary',{name:'監督メニュー'}).getByRole('button',{name:/^編成/}).click();}
 async function home(){await page.getByRole('complementary',{name:'監督メニュー'}).getByRole('button',{name:'ホーム',exact:true}).click();await press();await interviews();}

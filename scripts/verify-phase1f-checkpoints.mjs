@@ -4,6 +4,7 @@
 import {chromium,expect} from '@playwright/test';
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 const out=resolve(process.argv[2]??'/workspace/phase1f/browser');
 const base=process.env.PHASE1F_URL??'http://127.0.0.1:5173';
 import {createServer} from 'vite';
@@ -184,6 +185,14 @@ for(const {label,kind,year} of boundaries){
   if(checkpoint){expect(Object.keys(data.storage.databases)).toEqual(['baseball_manager_storage']);expect(data.storage.databases.baseball_manager_storage).toEqual({version:checkpoint.proof.version,stores:checkpoint.proof.stores});expect(data.storage.localStorage).toBe(checkpoint.proof.localStorage);}
   expect(data.generations).toHaveLength(3);audit.boundaries.push(data);await publishAudit();console.log(label,JSON.stringify({year:data.year,day:data.day,revision:data.revision,semantic:data.semantic,generations:data.generations.length,careerRows:data.careerRowsCount}));
  }finally{await context.close();}
+ // The source checkpoint remains mounted on disk. Retain the closed audit
+ // working copy losslessly after all existing checks, with a real extraction
+ // comparison before its uncompressed representation is compacted.
+ if(years===5&&process.argv.includes('--archive-copies')){
+  const helper=fileURLToPath(new URL('../docs/validation/phase2e-five-year-played/archive_evidence.py',import.meta.url));
+  audit.boundaries.at(-1).profileArchive=JSON.parse(execFileSync('python3',[helper,target,'--root',resolve(out,'..'),'--report',out+'/report.json'],{encoding:'utf8'}));
+  await publishAudit();
+ }
 }
 
 audit.complete=audit.boundaries.length===boundaries.length&&!process.argv.includes('--year-end-only');await publishAudit();
