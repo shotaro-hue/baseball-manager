@@ -89,6 +89,8 @@ Phase 1-D-3の追加レビューは[B〜Dの検証記録](./docs/validation/phas
 
 **Phase 2-E容量対処（2026-12-29）:** 増量機能が利用できないため、使用済みコピーを全内容/metadata実展開照合＋元再照合後のtar.gz/receiptへ保全し、未使用の再取得可能な依存cacheを整理した。activeProfile・全checkpoint原本・現report/exportは無変更で、ゲーム保存形式は維持。既存年度末監査の2地点/主予備3世代を容量パイロットとして通過し、未到達2028年度末でcomplete=falseを保持。5年限定の明示flagで今後の旧復元/監査コピーも直列保全する。[実測と旧パス対応](./docs/validation/phase2e-five-year-played/capacity-recovery.json)。一時容量と1GiB余裕を含む見込み5.18GBに対し実空き5.31GBを独立再計算し、同一r451からまず2028年度末へ継続する。物理増量や完走保証ではなく、各3境界で再評価して不足予測時は再停止する。上記の追加容量推奨は未圧縮全コピー保持時の履歴として残す。5年/10年合格は未達のまま。
 
+**Phase 2-E再開:** 既存120秒の結果画面待機失敗は保持し、追加の読取専用観測で結果表示/保存queue idleを確認した試行だけ、閉セーブの一時copyを既存inspect-onlyで正式読込して照合する。2028年99日目/r456、全12球団98試合と追加5日分の不戦試合なし、元profileの全file manifest不変を確認して同じ99日目から継続中。[読取証跡](./docs/validation/phase2e-five-year-played/timeout-readback-2028-day99.json)。assertion/期限/ゲーム処理の変更や元失敗の成功扱いは行わず、未知不一致・資源不足・STOPでは再開しない。必須6/15境界のままで、5年成立・最終世代監査は未達。
+
 <details>
 <summary>#586分離・#587最終検証の履歴（旧待機条件）</summary>
 

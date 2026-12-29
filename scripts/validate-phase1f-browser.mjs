@@ -68,9 +68,9 @@ async function resourceGuard(extraDiskBytes=0){
 }
 // A failed assertion remains failed. This opt-in observation never operates the
 // app or retries the assertion; it only records whether the in-flight UI settles.
-async function observeBatchTimeout(){
+async function observeBatchTimeout(operation='regularSeason'){
  const started=Date.now(),deadline=started+180000;
- const observation={version:'single-pending-read',failureCaughtAt:report.failure.caughtAt,batch:report.lastBatchRequest,startedAt:new Date(started).toISOString(),samples:[],responseDelayEvents:[]};
+ const observation={version:'single-pending-read',operation,failureCaughtAt:report.failure.caughtAt,batch:operation==='postseason'?report.lastPostseasonRequest:report.lastBatchRequest,startedAt:new Date(started).toISOString(),samples:[],responseDelayEvents:[]};
  report.timeoutObservations??=[];report.timeoutObservations.push(observation);
  const artifact=out+'/timeout-observation-attempt-'+report.attempts.length+'.json';observation.artifact=artifact;
  const bounded=async operation=>{let timer;try{return await Promise.race([operation,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Observation read budget exceeded')),Math.max(1,Math.min(2000,deadline-Date.now())));})]);}finally{clearTimeout(timer);}};
@@ -82,11 +82,14 @@ async function observeBatchTimeout(){
    if(Date.now()>=deadline)break;
    if(!pending){
     const entry={requestedAt:new Date().toISOString(),requestedMs:Date.now(),settled:false};pending=entry;
-    const request=page.evaluate(async()=>{
+    const request=page.evaluate(async operation=>{
      const q=(await import('/baseball-manager/src/engine/saveload.js')).getSaveQueueSnapshot();
-     return {sampledAt:new Date().toISOString(),queue:{isSaving:q.isSaving,hasQueuedSave:q.hasQueuedSave},statuses:[...document.querySelectorAll('[role="status"]')].map(x=>x.textContent.slice(0,140)),
-      resultVisible:[...document.querySelectorAll('button')].some(x=>{if((x.getAttribute('aria-label')??x.textContent.trim())!=='ホームへ戻る')return false;const r=x.getBoundingClientRect(),v=getComputedStyle(x).visibility;return r.width>0&&r.height>0&&v!=='hidden'&&v!=='collapse';})};
-    });
+     const visible=x=>{const r=x.getBoundingClientRect(),v=getComputedStyle(x).visibility;return r.width>0&&r.height>0&&v!=='hidden'&&v!=='collapse';};
+     const statuses=[...document.querySelectorAll('[role="status"]')].filter(x=>operation!=='postseason'||visible(x)).map(x=>x.textContent.slice(0,140));
+     const buttons=[...document.querySelectorAll('button')].filter(visible);
+     const resultVisible=operation==='postseason'?statuses.some(x=>x.includes('正式保存済み'))&&!statuses.some(x=>x.includes('正式保存を確認しています'))&&buttons.some(x=>!x.disabled&&['次の1試合を進める','引退・シーズン終了後の手続きへ'].includes(x.getAttribute('aria-label')??x.textContent.trim())):buttons.some(x=>(x.getAttribute('aria-label')??x.textContent.trim())==='ホームへ戻る');
+     return {sampledAt:new Date().toISOString(),queue:{isSaving:q.isSaving,hasQueuedSave:q.hasQueuedSave},statuses,resultVisible};
+    },operation);
     request.then(value=>{if(!ended&&Date.now()<=deadline){entry.value=value;entry.receivedAt=new Date().toISOString();entry.readLatencyMs=Date.now()-entry.requestedMs;entry.settled=true;}},error=>{if(!ended&&Date.now()<=deadline){entry.error=String(error);entry.settled=true;}});
     try{await bounded(request);}catch(error){if(String(error).includes('Observation read budget exceeded'))observation.responseDelayEvents.push({requestedAt:entry.requestedAt,at:new Date().toISOString(),thresholdMs:2000});else throw error;}
    }
@@ -132,7 +135,7 @@ async function snapshot(label){
  report.stages.push({label:scoped(label),operatingYear,resources,observedAt:new Date().toISOString(),...data});await writeFile(out+'/report.json',JSON.stringify(report,null,2));await writeFile(out+'/progress.json',JSON.stringify({year:data.year,operatingYear,label,day:data.day,revision:data.revision,phase:data.phase,resources,bytes:data.logicalBytes,issues:report.failures?.length??0}));console.log(scoped(label),JSON.stringify({year:data.year,day:data.day,revision:data.revision,phase:data.phase,turn:data.turn,bytes:data.logicalBytes}));await resourceGuard();return data;
 }
 async function capture(label){const dir=out+'/attempt-'+report.attempts.length;await mkdir(dir,{recursive:true});await page.screenshot({path:dir+'/'+scoped(label)+'.png',fullPage:true});}
-async function current(){return page.evaluate(async()=>{const w=await(await import('/baseball-manager/src/engine/saveload.js')).loadGame();return {saveId:w.saveId,started:w.contractEconomy.cycle.transitionReceipts.some(r=>r.kind==='annual-season-start'&&r.season===w.year),coach:w.contractEconomy.staffContracts.some(c=>c.teamId===w.myId&&c.kind==='specialist-coach'&&c.role==='batting'&&c.season===w.year&&!c.endedBy),stadium:w.teams.find(t=>t.id===w.myId).stadiumLevel??0,year:w.year,day:w.gameDay,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,lastPressDay:w.lastPressDay??0,pressEvent:!!w.pressEvent,plan:w.offseasonPlan?.stage,playoffDone:!!w.offseasonPlan?.playoff?.champion};});}
+async function current(){return page.evaluate(async()=>{const w=await(await import('/baseball-manager/src/engine/saveload.js')).loadGame();return {saveId:w.saveId,started:w.contractEconomy.cycle.transitionReceipts.some(r=>r.kind==='annual-season-start'&&r.season===w.year),coach:w.contractEconomy.staffContracts.some(c=>c.teamId===w.myId&&c.kind==='specialist-coach'&&c.role==='batting'&&c.season===w.year&&!c.endedBy),stadium:w.teams.find(t=>t.id===w.myId).stadiumLevel??0,year:w.year,day:w.gameDay,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,lastPressDay:w.lastPressDay??0,pressEvent:!!w.pressEvent,plan:w.offseasonPlan?.stage,playoffDone:!!w.offseasonPlan?.playoff?.champion,revision:w.contractEconomy.revision,postseasonPlayed:w.contractEconomy.cycle.transitionReceipts.filter(r=>r.kind==='annual-postseason'&&r.season===w.year).reduce((n,r)=>n+r.completed,0)};});}
 async function press(){
  const state=await current(),dialog=page.getByRole('dialog',{name:'記者会見',exact:true});
  if(state.pressEvent||(state.phase==='season'&&state.day>1&&state.day<=143&&state.day-state.lastPressDay>=15))await expect(dialog).toBeVisible({timeout:120000});
@@ -248,8 +251,13 @@ async function postseason(){
  let w=await current();if(w.year!==operatingYear||w.phase==='offseason')return;
  if(!w.playoffDone){
   await button('ポストシーズンに戻る').click();
-  await button('次の1試合を進める').first().click();await expect(page.getByRole('status').filter({hasText:'正式保存済み'})).toBeVisible({timeout:120000});await snapshot('postseason-first');
+  if(years===5&&resume&&w.postseasonPlayed>0)await snapshot('postseason-resumed');
+  else {
+   if(years===5)report.lastPostseasonRequest={year:w.year,count:1,fromPlayed:w.postseasonPlayed,revision:w.revision,startedAt:new Date().toISOString()};
+   await button('次の1試合を進める').first().click();await expect(page.getByRole('status').filter({hasText:'正式保存済み'})).toBeVisible({timeout:120000});await snapshot('postseason-first');
+  }
   await context.close();await launch();await page.goto(url);await hub();await button('ポストシーズンに戻る').click();
+  if(years===5){const saved=await current();report.lastPostseasonRequest={year:saved.year,count:40,fromPlayed:saved.postseasonPlayed,revision:saved.revision,startedAt:new Date().toISOString()};}
   await button('残り全試合をまとめてシム').click();await expect(button('引退・シーズン終了後の手続きへ')).toBeEnabled({timeout:120000});
  }
  if(!observed('postseason-complete')){await capture('postseason-complete');await snapshot('postseason-complete');}
@@ -466,8 +474,10 @@ try{
  }
 } catch(error){
  const caughtAt=new Date().toISOString();report.failure={message:error.stack,caughtAt,url:page?.url(),text:await page?.locator('body').innerText().catch(()=>null)};await capture('failure').catch(()=>{});
- if(years===5&&process.argv.includes('--observe-batch-timeout')&&error.matcherResult?.name==='toBeVisible'&&error.matcherResult?.timeout===120000&&String(error).includes('ホームへ戻る')&&error.stack?.includes('regularSeason')){
-  try{await writeFile(out+'/failure-before-timeout-observation-attempt-'+report.attempts.length+'.json',JSON.stringify(report.failure,null,2));await observeBatchTimeout();}catch(observerError){report.failure.observerError=String(observerError);}
+ const regularWait=error.matcherResult?.name==='toBeVisible'&&String(error).includes('ホームへ戻る')&&error.stack?.includes('regularSeason');
+ const postseasonWait=report.lastPostseasonRequest&&error.stack?.includes('at postseason (')&&((error.matcherResult?.name==='toBeVisible'&&String(error).includes('正式保存済み'))||(error.matcherResult?.name==='toBeEnabled'&&String(error).includes('引退・シーズン終了後の手続きへ')));
+ if(years===5&&process.argv.includes('--observe-batch-timeout')&&error.matcherResult?.timeout===120000&&(regularWait||postseasonWait)){
+  try{await writeFile(out+'/failure-before-timeout-observation-attempt-'+report.attempts.length+'.json',JSON.stringify(report.failure,null,2));await observeBatchTimeout(postseasonWait?'postseason':'regularSeason');}catch(observerError){report.failure.observerError=String(observerError);}
  }
  throw error;
 }

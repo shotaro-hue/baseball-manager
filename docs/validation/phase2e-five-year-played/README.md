@@ -66,7 +66,7 @@ python3 docs/validation/phase2e-five-year-played/archive_evidence.py \
 
 ## 結果・判定
 
-**容量対処を検証し、同一セーブから継続する。5年検証は未完了。** 同一セーブで2026〜2027年を完走し、2028年88日目/revision451を正式cold復元した。必須6/15境界を通過。残り9境界、2031年初戦/次戦、16地点×主/予備2世代の最終累積監査は未実施で、5年合格とはしない。[Draft PR #593](https://github.com/shotaro-hue/baseball-manager/pull/593)へ途中証跡を保持する。
+**容量対処後、同一セーブで継続中。5年検証は未完了。** 同一セーブで2026〜2027年を完走し、2028年99日目/revision456を正式cold復元した。必須6/15境界を通過。残り9境界、2031年初戦/次戦、16地点×主/予備2世代の最終累積監査は未実施で、5年合格とはしない。[Draft PR #593](https://github.com/shotaro-hue/baseball-manager/pull/593)へ途中証跡を保持する。
 
 **初年度の途中記録:** [progress-2026.json](./progress-2026.json)。2026年は全12球団143試合・PS・更改96件受諾・正式ドラフト/新人・2027年春へ進み、同一saveIdの年度末/翌春/初戦3境界の完全終了/復元と2027年次戦revision205/day3保存まで通過した。2027年春の支配下人数65〜70、育成8〜54、既存一括編成診断は全12球団valid・二軍選出ready。予算・能力・年齢等の読み取り値は同JSONへ保持する。主/予備2世代の累積監査はまだ実施しておらず、この途中結果を5年合格や完全バックアップとみなさない。
 
@@ -121,6 +121,16 @@ python3 docs/validation/phase2e-five-year-played/archive_evidence.py \
 
 attempt14は93→94日目を既存AS処理とともに通常保存した後、94日目からの5試合で同じ120秒失敗を記録した。追加観測は4件/応答遅延2件で、約75秒の窓内に結果画面表示とqueue idleを確認した。元errorはそのまま再throwし、CLIは失敗終了のまま。追加観測で『処理中のまま永久停止』とは確認されなかったが、元の待機条件に不合格という事実は変わらない。
 
+[99日目の正式読取](./timeout-readback-2028-day99.json)では、primaryの99日目/r456と全12球団98試合、94〜98日目の全日付/outcomeなし、自球団log77/72/70/77/109件を確認した。元profileはinspectで開かず、コピー前後/検証後の全file manifestも一致した。照合用reportは実展開検証済みarchiveへ保持し、元の失敗を保持したまま99日目から継続する。
+
 再開操作補助はraw `/workspace/phase2e/continue-validated-save.py`（状態読取は短命の別process）に保持する。元runに未知pageerrorがなく、該当待機失敗で、追加観測が結果表示/queue idleを確認した場合だけ、閉sourceの一時copyを全file manifest照合し、既存inspect-onlyをcopy側で起動する。主保存、同一saveId/year、要求後の日付、revision増加、全12球団の試合数と新区間の全day/outcome、自球団新log、receipt非incompleteを確認し、元sourceの不変更も再照合してから、元profileの次の未実行日付へ進む。原assertionの不合格・画像・観測・ログは保持し、未知不一致/未保存/STOPは自動再開しない。新規の派生検証profileだけは成功時に破棄し、固有のprobe reportは検証済みarchiveへ保持する。9件のローカル拒否/正常テストと独立レビューを実施した。5年成立の判定はこの補助で行わず、最終全境界監査とレビューを待つ。
+
+### 2028年公式戦終了とPS初戦の読取
+
+同じ補助で各失敗区間を正式cold照合し、全12球団143試合の144日目/r472へ到達した。次のPS第1試合で既存120秒の「正式保存済み」待機に達し、未知の失敗として自動再開を停止した。[閉コピーの読取・元失敗・hash](./postseason-readback-2028.json)ではprimaryのr473、9月19日のCS第1試合1–3と当年PS receiptのcompleted=1を確認。元profileの全file manifest不変、過年度・日程・二軍・公式戦結果/box hash不変、既存 `validatePostseasonSave` と `inspectAnnualPostseasonReceipts` の両方を通過した。年度末境界はまだ未到達である。
+
+5年のresumeだけ、正式loaderが検証した当年PS receiptに実試合があれば `postseason-resumed` を観測し、余計なfirst操作をせず既存のcold→残り全試合UIへ進む。1/3年の操作は維持。明示 `--observe-batch-timeout` は同じPSの120秒待機失敗にも限定して使え、可視の正式保存済みstatus・busy表示なし・次戦/終了button enabledとqueueだけを読む。窓180秒・単一pending・元error再throwを維持し、未知の失敗やPSをraw補助が自動再開することはない。UIが落ち着いたことと日本シリーズ完了は別判定とする。実コールバックを空の別ブラウザで実行し、旧完了表示＋busy、無効button、非表示status等を含む9ケースを通過。ゲームセーブは作らず、独立レビューもP0〜P2指摘なし。
+
+途中HEAD b9d3c1d7のCI868/run52511349861は18/20成功。年度進行6/18件が全幅のChromium/WebKitで既存会見toBeHidden 5000msに失敗し、集約も失敗。基準mainと同じassertionクラスだが対象は拡大しており、最新HEADや5年合格の代用にしない。
 
 **10年への提案: 着手保留。** まず同一r451から許可済み5年を完遂し、15境界＋最終地点と主/予備2世代、全12球団の累積整合性を確認する必要がある。今回の2年完走・6境界通過を5年/10年合格へ外挿しない。一般公開・10年実行・自動マージは行っていない。

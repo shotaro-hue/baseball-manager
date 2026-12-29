@@ -1,0 +1,422 @@
+{
+  "scope": "Partial native readback after a recorded 120-second result-screen wait failure; not Phase 2-E completion.",
+  "sourceJournal": "/workspace/phase2e/continuation-20261229T113050Z.json",
+  "originalWaitPassed": false,
+  "fromDay": 94,
+  "expectedDay": 99,
+  "verifiedAt": "2026-12-29T11:32:39.732261+00:00",
+  "year": 2028,
+  "day": 99,
+  "revision": 456,
+  "load": {
+    "status": "primary",
+    "source": "primary",
+    "generation": "24dcb908-45c9-4e98-90ad-a070bd41fa42"
+  },
+  "receipt": {
+    "status": "legacy_unverified",
+    "recordCount": 42086
+  },
+  "hashes": [
+    "d92c9d92d3b6b6762303318139cdffdfc10488f071a429aaa72aea917c1dcf30",
+    "f47b690ee3ae01351ec50d0e792915cfc413673e071074239c0211688cda550b",
+    "fee35e0a82148dbad7a05454be0a5dc5009cfaa1e652e37766d0048971b69105",
+    "09c5e2845ab80ea53223bfdfdd34cdaa6c3d2f0c546a8ff278e33ad0f6032035",
+    "d41ae1ac705d2aa735d925dee12f736954d8fad39ca3812756e26a3864aa76b8",
+    "5bfe2103de27bff8306cb7ae407cdca788a1cbe38d6d5ce523421e351aa2752f",
+    "42dc595f5f18411389820070a78940147af0fcc54bad2cda9db45ec3ec8c05e3",
+    "11e12da2e42e40d57c270d6cfd3d2465d1fa47e073c6e54a0c4c23ad8bba7590",
+    "5adc49f974aef57d0419ef0a4c4d07bfdc00a94c70f6edee5fa4379fe04be51c",
+    "214a219c72d6cd5786dc9753f25503ba844d9f81c6a2685648fb7502aaa35bd1",
+    "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "06b384711a29fa61de82e870efd7d61c9d492bec254a6bfe72248e4c59d015bd",
+    "6e4001871c0cf27c7634ef1dc478408f642410fd3a444e2a88e301f5c4a35a4d"
+  ],
+  "allClubResults": [
+    {
+      "teamId": 0,
+      "results": [
+        {
+          "day": 94,
+          "outcome": null
+        },
+        {
+          "day": 95,
+          "outcome": null
+        },
+        {
+          "day": 96,
+          "outcome": null
+        },
+        {
+          "day": 97,
+          "outcome": null
+        },
+        {
+          "day": 98,
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "teamId": 1,
+      "results": [
+        {
+          "day": 94,
+          "outcome": null
+        },
+        {
+          "day": 95,
+          "outcome": null
+        },
+        {
+          "day": 96,
+          "outcome": null
+        },
+        {
+          "day": 97,
+          "outcome": null
+        },
+        {
+          "day": 98,
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "teamId": 2,
+      "results": [
+        {
+          "day": 94,
+          "outcome": null
+        },
+        {
+          "day": 95,
+          "outcome": null
+        },
+        {
+          "day": 96,
+          "outcome": null
+        },
+        {
+          "day": 97,
+          "outcome": null
+        },
+        {
+          "day": 98,
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "teamId": 3,
+      "results": [
+        {
+          "day": 94,
+          "outcome": null
+        },
+        {
+          "day": 95,
+          "outcome": null
+        },
+        {
+          "day": 96,
+          "outcome": null
+        },
+        {
+          "day": 97,
+          "outcome": null
+        },
+        {
+          "day": 98,
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "teamId": 4,
+      "results": [
+        {
+          "day": 94,
+          "outcome": null
+        },
+        {
+          "day": 95,
+          "outcome": null
+        },
+        {
+          "day": 96,
+          "outcome": null
+        },
+        {
+          "day": 97,
+          "outcome": null
+        },
+        {
+          "day": 98,
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "teamId": 5,
+      "results": [
+        {
+          "day": 94,
+          "outcome": null
+        },
+        {
+          "day": 95,
+          "outcome": null
+        },
+        {
+          "day": 96,
+          "outcome": null
+        },
+        {
+          "day": 97,
+          "outcome": null
+        },
+        {
+          "day": 98,
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "teamId": 6,
+      "results": [
+        {
+          "day": 94,
+          "outcome": null
+        },
+        {
+          "day": 95,
+          "outcome": null
+        },
+        {
+          "day": 96,
+          "outcome": null
+        },
+        {
+          "day": 97,
+          "outcome": null
+        },
+        {
+          "day": 98,
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "teamId": 7,
+      "results": [
+        {
+          "day": 94,
+          "outcome": null
+        },
+        {
+          "day": 95,
+          "outcome": null
+        },
+        {
+          "day": 96,
+          "outcome": null
+        },
+        {
+          "day": 97,
+          "outcome": null
+        },
+        {
+          "day": 98,
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "teamId": 8,
+      "results": [
+        {
+          "day": 94,
+          "outcome": null
+        },
+        {
+          "day": 95,
+          "outcome": null
+        },
+        {
+          "day": 96,
+          "outcome": null
+        },
+        {
+          "day": 97,
+          "outcome": null
+        },
+        {
+          "day": 98,
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "teamId": 9,
+      "results": [
+        {
+          "day": 94,
+          "outcome": null
+        },
+        {
+          "day": 95,
+          "outcome": null
+        },
+        {
+          "day": 96,
+          "outcome": null
+        },
+        {
+          "day": 97,
+          "outcome": null
+        },
+        {
+          "day": 98,
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "teamId": 10,
+      "results": [
+        {
+          "day": 94,
+          "outcome": null
+        },
+        {
+          "day": 95,
+          "outcome": null
+        },
+        {
+          "day": 96,
+          "outcome": null
+        },
+        {
+          "day": 97,
+          "outcome": null
+        },
+        {
+          "day": 98,
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "teamId": 11,
+      "results": [
+        {
+          "day": 94,
+          "outcome": null
+        },
+        {
+          "day": 95,
+          "outcome": null
+        },
+        {
+          "day": 96,
+          "outcome": null
+        },
+        {
+          "day": 97,
+          "outcome": null
+        },
+        {
+          "day": 98,
+          "outcome": null
+        }
+      ]
+    }
+  ],
+  "humanResults": [
+    {
+      "day": "94",
+      "log": 77
+    },
+    {
+      "day": "95",
+      "log": 72
+    },
+    {
+      "day": "96",
+      "log": 70
+    },
+    {
+      "day": "97",
+      "log": 77
+    },
+    {
+      "day": "98",
+      "log": 109
+    }
+  ],
+  "pageErrors": [],
+  "productTree": "6b26752e9886ff12de437d3059ef8a37f0826a4f",
+  "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sourceReference": {
+    "time": "2026-12-29T10:37:56.012Z",
+    "head": "62eed0ac527e9b588a3b32172046504c95ec7fb5",
+    "runnerSha256": "b9d6d60fbc7cd99b42259722f95c03c8aea351d2dc1c0ed58cbcdc43857ebedd",
+    "productTree": "6b26752e9886ff12de437d3059ef8a37f0826a4f",
+    "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "batchCap": 5,
+    "startStage": 407,
+    "sourceReference": true
+  },
+  "inspectionAttempt": {
+    "time": "2026-12-29T11:31:10.101Z",
+    "head": "b9d3c1d7f8b80f22e4341bc9c84773c91fed8e02",
+    "runnerSha256": "453200fa1102fbe0484cc31236810da0e686c55be187575aed6fa512dcbdd944",
+    "productTree": "6b26752e9886ff12de437d3059ef8a37f0826a4f",
+    "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "batchCap": 5,
+    "startStage": 0
+  },
+  "originalProfileNotMountedAndFileManifestUnchanged": true,
+  "verificationReport": {
+    "source": "/workspace/phase2e/report-before-cold-verification-cold-verification-55d53d1b0989489791351fc01832ca93.json",
+    "archive": "/workspace/phase2e/archives/report-before-cold-verification-cold-verification-55d53d1b0989489791351fc01832ca93.json-ea4f3c48e5831388de81.tar.gz",
+    "archiveBytes": 7493,
+    "archiveSha256": "d31511b6a643d86d378beb95d592a5f745eba6293cbadb051f563f206599fb4c",
+    "sourceAllocatedBytes": 90112,
+    "helperSha256": "5baf720dafa3fb3a48587f9bf2ce1a9a7046ca33e3da91ef803df978104f8647",
+    "comparison": "path/type/bytes/SHA256/mode/uid/gid/mtimeNs",
+    "excludedMetadata": [
+      "inode",
+      "ctime",
+      "atime"
+    ],
+    "extractionVerified": true,
+    "sourceCompacted": true,
+    "receipt": "/workspace/phase2e/archives/report-before-cold-verification-cold-verification-55d53d1b0989489791351fc01832ca93.json-ea4f3c48e5831388de81.tar.gz.json"
+  },
+  "rawHelpers": [
+    {
+      "path": "/workspace/phase2e/continue-validated-save.py",
+      "sha256": "94253f730b49771957cc28e2d9eff5b26637a1ff7c4a2866411e72ce7451b967"
+    },
+    {
+      "path": "/workspace/phase2e/read-validation-state.py",
+      "sha256": "2a16820497bf0a155531a076c414d159338671b00263c7e2ec2f35938774656a"
+    },
+    {
+      "path": "/workspace/phase2e/test_continuation.py",
+      "sha256": "b8eb2fedb4ba0f70f79c1240ec3c66d28c98b2601caecf12e32b5a8d77f81a70"
+    }
+  ],
+  "localSafetyTests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s /workspace/phase2e -p 'test_continuation.py'",
+    "passed": 9
+  },
+  "mandatoryBoundariesPassed": 6,
+  "mandatoryBoundariesRequired": 15,
+  "finalThreeGenerationsAuditComplete": false,
+  "sourceJournalSha256AtCapture": "bab471464f6a02adc55cfb1b7464dd31b93c2da45695b50313da97dfe649e781",
+  "sourceJournalContinuesToAppend": true
+}
