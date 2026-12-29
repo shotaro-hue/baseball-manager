@@ -115,6 +115,8 @@ python3 docs/validation/phase2e-five-year-played/archive_evidence.py \
 
 容量対処後の68ac3157では88→93日目の5試合も既存120秒の結果画面待機に達した。閉コピー/reportを検証済みarchiveへ保全し、正式cold読取では88日目/r452（primary、87試合、BB40881）を確認。インタビュー1件のみ保存され、当該5試合は未保存だった。保存済み試合を重ねず、未保存の88日目から試行する。
 
-進行不能と遅延を区別するため、1回の試行に明示 `--observe-batch-timeout` を付ける。5年かつ該当結果ボタンの120秒assertion失敗だけで、元failure/捕捉時刻/失敗画像を先に小型JSONへ保持し、既存queueの2bool・画面status・結果ボタン可視性のみを10秒間隔/各read上限2秒/総窓180秒で追加観測する。資源/STOPで早期終了し、操作・reload・loadGame・snapshot・assertion再試行を行わない。observerの例外を含め元errorを再throwし、失敗終了・complete=falseを維持する。捕捉・追加観測・終了後cold読取は別時点として記録し、遅れて表示されても元assertion成功へ変更せず、観測窓内で表示されなくても永久hangとは断定しない。別の製品性能改善工程や既存CI期限の変更は行わない。
+進行不能と遅延を区別するため、1回の試行に明示 `--observe-batch-timeout` を付けた。5年かつ該当結果ボタンの120秒assertion失敗だけで、元failure/捕捉時刻/失敗画像を先に小型JSONへ保持し、既存queueの2bool・画面status・結果ボタン可視性のみを追加観測する。初回attempt12は保存中/結果未表示を2件観測した後、3回目のreadが2秒予算に達して24秒でobserver-error終了。その後の正式coldで93日目/r453・92試合を確認し、今回の5試合は保存済みだった。元120秒assertionも初回observer-error記録も変更しない。
+
+次の局所版は93日目から試行し、2秒を応答遅延の記録閾値とする。未完了readは1件だけで重ねて送信せず、その間も資源/STOP・総180秒を確認する。要求・ページ内採取・受信時刻とlatencyを分け、終了後のcallback追記を防ぐ。10秒間隔、資源read自体は2秒fail closedとし、STOP/総窓ではpendingを待たず終了する。操作・reload・loadGame・snapshot・assertion再試行は行わず、observerの例外を含め元errorを再throwして失敗終了・complete=falseを維持する。遅れて表示されても元assertion成功へ変更せず、窓内で表示されなくても永久hangとは断定しない。製品の追加性能改善や既存assertion/CI期限の変更は行わない。
 
 **10年への提案: 着手保留。** まず同一r451から許可済み5年を完遂し、15境界＋最終地点と主/予備2世代、全12球団の累積整合性を確認する必要がある。今回の2年完走・6境界通過を5年/10年合格へ外挿しない。一般公開・10年実行・自動マージは行っていない。

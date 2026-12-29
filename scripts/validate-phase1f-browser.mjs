@@ -70,27 +70,38 @@ async function resourceGuard(extraDiskBytes=0){
 // app or retries the assertion; it only records whether the in-flight UI settles.
 async function observeBatchTimeout(){
  const started=Date.now(),deadline=started+180000;
- const observation={failureCaughtAt:report.failure.caughtAt,batch:report.lastBatchRequest,startedAt:new Date(started).toISOString(),samples:[]};
+ const observation={version:'single-pending-read',failureCaughtAt:report.failure.caughtAt,batch:report.lastBatchRequest,startedAt:new Date(started).toISOString(),samples:[],responseDelayEvents:[]};
  report.timeoutObservations??=[];report.timeoutObservations.push(observation);
  const artifact=out+'/timeout-observation-attempt-'+report.attempts.length+'.json';observation.artifact=artifact;
  const bounded=async operation=>{let timer;try{return await Promise.race([operation,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Observation read budget exceeded')),Math.max(1,Math.min(2000,deadline-Date.now())));})]);}finally{clearTimeout(timer);}};
+ let pending=null,ended=false;
  try{
   while(Date.now()<deadline){
    const resources=await bounded(browserResourceStatus(out));
    if(resources.stop){observation.endReason='resource-or-STOP';break;}
-   const state=await bounded(page.evaluate(async()=>{
-    const q=(await import('/baseball-manager/src/engine/saveload.js')).getSaveQueueSnapshot();
-    return {queue:{isSaving:q.isSaving,hasQueuedSave:q.hasQueuedSave},statuses:[...document.querySelectorAll('[role="status"]')].map(x=>x.textContent.slice(0,140)),
-     resultVisible:[...document.querySelectorAll('button')].some(x=>x.textContent.trim()==='ホームへ戻る'&&x.getClientRects().length>0)};
-   }));
-   observation.samples.push({at:new Date().toISOString(),elapsedMs:Date.now()-started,...state});
+   if(Date.now()>=deadline)break;
+   if(!pending){
+    const entry={requestedAt:new Date().toISOString(),requestedMs:Date.now(),settled:false};pending=entry;
+    const request=page.evaluate(async()=>{
+     const q=(await import('/baseball-manager/src/engine/saveload.js')).getSaveQueueSnapshot();
+     return {sampledAt:new Date().toISOString(),queue:{isSaving:q.isSaving,hasQueuedSave:q.hasQueuedSave},statuses:[...document.querySelectorAll('[role="status"]')].map(x=>x.textContent.slice(0,140)),
+      resultVisible:[...document.querySelectorAll('button')].some(x=>{if((x.getAttribute('aria-label')??x.textContent.trim())!=='ホームへ戻る')return false;const r=x.getBoundingClientRect(),v=getComputedStyle(x).visibility;return r.width>0&&r.height>0&&v!=='hidden'&&v!=='collapse';})};
+    });
+    request.then(value=>{if(!ended&&Date.now()<=deadline){entry.value=value;entry.receivedAt=new Date().toISOString();entry.readLatencyMs=Date.now()-entry.requestedMs;entry.settled=true;}},error=>{if(!ended&&Date.now()<=deadline){entry.error=String(error);entry.settled=true;}});
+    try{await bounded(request);}catch(error){if(String(error).includes('Observation read budget exceeded'))observation.responseDelayEvents.push({requestedAt:entry.requestedAt,at:new Date().toISOString(),thresholdMs:2000});else throw error;}
+   }
+   if(Date.now()>=deadline)break;
+   if(pending.settled){
+    if(pending.error)throw Error(pending.error);
+    const state=pending.value;observation.samples.push({requestedAt:pending.requestedAt,receivedAt:pending.receivedAt,readLatencyMs:pending.readLatencyMs,elapsedMs:Date.now()-started,...state});pending=null;
+    if(state.resultVisible&&!state.queue.isSaving&&!state.queue.hasQueuedSave){observation.endReason='result-visible-and-queue-idle';break;}
+   }
    await writeFile(artifact,JSON.stringify(observation,null,2));
-   if(state.resultVisible&&!state.queue.isSaving&&!state.queue.hasQueuedSave){observation.endReason='result-visible-and-queue-idle';break;}
    await new Promise(resolve=>setTimeout(resolve,Math.max(0,Math.min(10000,deadline-Date.now()))));
   }
   observation.endReason??='observation-window-ended';
  }catch(error){observation.endReason='observer-error';observation.observerError=String(error);}
- observation.endedAt=new Date().toISOString();observation.wallMs=Date.now()-started;
+ ended=true;observation.pendingReadAtEnd=Boolean(pending&&!pending.settled);observation.endedAt=new Date().toISOString();observation.wallMs=Date.now()-started;
  await writeFile(artifact,JSON.stringify(observation,null,2));
 }
 async function snapshot(label){
