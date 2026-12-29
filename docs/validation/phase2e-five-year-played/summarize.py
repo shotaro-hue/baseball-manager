@@ -1,10 +1,14 @@
 """Summarize retained browser observations; never invent missing measurements."""
-import argparse, collections, hashlib, json
+import argparse, collections, gzip, hashlib, json
 from pathlib import Path
 p=argparse.ArgumentParser()
 p.add_argument('raw',type=Path);p.add_argument('destination',type=Path);p.add_argument('--partial',action='store_true')
+p.add_argument('--report',type=Path)
 a=p.parse_args()
-r=json.loads((a.raw/'browser/report.json').read_text())
+report_path=a.report or a.raw/'browser/report.json'
+container=report_path.read_bytes()
+report_bytes=gzip.decompress(container) if report_path.suffix=='.gz' else container
+r=json.loads(report_bytes)
 audit_path=a.raw/'browser/checkpoint-audit.json'
 audit=json.loads(audit_path.read_text()) if audit_path.exists() else {}
 assert r['years']==5
@@ -43,7 +47,7 @@ for y in range(2026,2031):
 resources=[json.loads(line) for line in (a.raw/'resources.jsonl').read_text().splitlines()]
 manifest={}
 for path in sorted(a.raw.rglob('*')):
-    if not path.is_file() or path.suffix not in ['.json','.jsonl','.log','.mjs','.py']:continue
+    if not path.is_file() or path.suffix not in ['.json','.jsonl','.log','.mjs','.py','.gz']:continue
     # Profile internals are represented by the all-store proof, not mislabeled
     # as a byte-for-byte portable backup manifest.
     if any(part.startswith(('profile','checkpoint-','restored-','audit-')) for part in path.relative_to(a.raw).parts[:-1]):continue
@@ -51,7 +55,7 @@ for path in sorted(a.raw.rglob('*')):
     with path.open('rb') as f:
         while block:=f.read(1024**2):h.update(block)
     manifest[str(path.relative_to(a.raw))]=dict(bytes=path.stat().st_size,sha256=h.hexdigest())
-result=dict(baseline='5a90270c7d952dc18eab1172c68f1797ff23512f',saveId=r.get('saveId'),complete=r.get('complete',False),
+result=dict(sourceReport=dict(path=str(report_path),uncompressedBytes=len(report_bytes),uncompressedSha256=hashlib.sha256(report_bytes).hexdigest(),containerBytes=len(container),containerSha256=hashlib.sha256(container).hexdigest()),baseline='5a90270c7d952dc18eab1172c68f1797ff23512f',saveId=r.get('saveId'),complete=r.get('complete',False),
     auditComplete=audit.get('complete',False),requiredBoundaries=required,completedBoundaries=[k for k in required if k in restores],
     final={k:r['stages'][-1][k] for k in ['label','year','day','revision','phase','logicalBytes','counts']},
     years=years,leagues=leagues,restores=r.get('restores',[]),audit=audit,

@@ -46,4 +46,8 @@ Linux Cloudのcgroup上限は8GiB。別terminalで `python3 docs/validation/phas
 
 **初年度の途中記録:** [progress-2026.json](./progress-2026.json)。2026年は全12球団143試合・PS・更改96件受諾・正式ドラフト/新人・2027年春へ進み、同一saveIdの年度末/翌春/初戦3境界の完全終了/復元と2027年次戦revision205/day3保存まで通過した。2027年春の支配下人数65〜70、育成8〜54、既存一括編成診断は全12球団valid・二軍選出ready。予算・能力・年齢等の読み取り値は同JSONへ保持する。主/予備2世代の累積監査はまだ実施しておらず、この途中結果を5年合格や完全バックアップとみなさない。
 
+**2年分の途中記録:** [progress-through-2027.json](./progress-through-2027.json)。2026〜2027年の各143試合/PS・2回の年度移行、必須6境界の完全終了/復元と2028年次戦revision416/day3保存まで通過した時点の集計。入力reportは `/workspace/phase2e/report-snapshot-f60eae3f432def0b.json.gz` に圧縮退避し、展開後SHA256を照合した。`summarize.py --report PATH.json.gz --partial` で当該入力を指定できる。2028年春は全12球団で支配下65〜70人・育成8〜54人、編成診断valid・二軍ready、当該年度予算残は全球団で正。累積世代監査は未実施のままであり、5年完了とはしない。
+
+**2028年の10試合待機期限:** 3日目からの10試合は候補10/10後の「正式保存・採用確認」で、既存120000msの結果画面待機に達してrunnerが停止した。profile・失敗画面・reportを退避し、正式loaderでprimaryの13日目/revision417をcold復元、追加10試合すべての実試合logを確認した。archive読取は既存legacy_unverified（32672件）でincompleteはなく、pageerror/OOMは0。記録された失敗を成功扱いにせず、実行済み10試合も重ねない。当該10試合のwallMsは欠測。途中reportの圧縮保存も同時期にあり、単発から恒常的速度や原因を断定しない。既存UIで選べる5試合単位へ切替理由をattemptに記録し、同じ417から継続する。製品の追加性能改善・assertion/timeout/CIの変更は行わない。
+
 基準mainのCI861（run `52197891352`）は18/20成功。正式年度進行のmobile-webkit/1440px、`annual-formal-progression-cases.js:42` の会見回答後toBeHiddenが5000msを超過し、集約ゲートも失敗。#592のCI860等と同じ既知の会見待機assertionであり、今回HEADの成功や新規回帰判定の代用にはしない。追加の性能改善やテスト・CI緩和は行わない。
