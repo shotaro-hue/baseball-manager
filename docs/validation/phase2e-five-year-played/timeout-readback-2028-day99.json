@@ -399,15 +399,18 @@
   "rawHelpers": [
     {
       "path": "/workspace/phase2e/continue-validated-save.py",
-      "sha256": "94253f730b49771957cc28e2d9eff5b26637a1ff7c4a2866411e72ce7451b967"
+      "sha256": "94253f730b49771957cc28e2d9eff5b26637a1ff7c4a2866411e72ce7451b967",
+      "versionedPath": "/workspace/phase2e/continue-validated-save-regular-only.py"
     },
     {
       "path": "/workspace/phase2e/read-validation-state.py",
-      "sha256": "2a16820497bf0a155531a076c414d159338671b00263c7e2ec2f35938774656a"
+      "sha256": "2a16820497bf0a155531a076c414d159338671b00263c7e2ec2f35938774656a",
+      "versionedPath": "/workspace/phase2e/read-validation-state-regular-only.py"
     },
     {
       "path": "/workspace/phase2e/test_continuation.py",
-      "sha256": "b8eb2fedb4ba0f70f79c1240ec3c66d28c98b2601caecf12e32b5a8d77f81a70"
+      "sha256": "b8eb2fedb4ba0f70f79c1240ec3c66d28c98b2601caecf12e32b5a8d77f81a70",
+      "versionedPath": "/workspace/phase2e/test_continuation-regular-only.py"
     }
   ],
   "localSafetyTests": {

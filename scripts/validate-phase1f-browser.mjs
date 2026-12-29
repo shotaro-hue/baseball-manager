@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createServer} from 'vite';
-import {browserRunYears,browserBoundary,assertBrowserCompletion,contractMenuButton} from './annual-played/checkpoint.js';
+import {browserRunYears,browserBoundary,assertBrowserCompletion,assertSavedPostseasonStep,contractMenuButton} from './annual-played/checkpoint.js';
 import {browserResourceStatus} from './annual-played/browserResources.js';
 const out=resolve(process.argv[2]??'/workspace/phase1f/browser');await mkdir(out,{recursive:true});
 const base=process.env.PHASE1F_URL??'http://127.0.0.1:5173';
@@ -32,6 +32,12 @@ if(![5,10,15,20,25].includes(batchCap))throw Error('Batch cap must be an existin
 const batchCapReason=process.argv.find(a=>a.startsWith('--batch-cap-reason='))?.slice('--batch-cap-reason='.length);
 if(resume&&batchCap!==priorBatchCap&&!batchCapReason?.trim())throw Error('Changed batch cap requires a recorded exception reason');
 report.batchCap=batchCap;
+const priorPostseasonSingle=report.postseasonSingle??false;
+const postseasonSingle=process.argv.includes('--postseason-single')||priorPostseasonSingle;
+const postseasonStepReason=process.argv.find(a=>a.startsWith('--postseason-step-reason='))?.slice('--postseason-step-reason='.length);
+if(postseasonSingle&&years!==5)throw Error('Single-step postseason exception is only available for the five-year run');
+if(resume&&postseasonSingle&&!priorPostseasonSingle&&!postseasonStepReason?.trim())throw Error('Changed postseason step requires a recorded exception reason');
+if(years===5)report.postseasonSingle=postseasonSingle;
 report.years=years;if(!process.argv.includes('--inspect-only'))report.complete=false;
 if(report.failure){report.failures??=[];report.failures.push(report.failure);delete report.failure;}
 const runnerSource=await readFile(new URL(import.meta.url));
@@ -40,7 +46,7 @@ const priorProductTree=resume&&report.attempts?.length?execFileSync('git',['rev-
 const productDiffSha256=createHash('sha256').update(execFileSync('git',['diff','HEAD','--','src'])).digest('hex');
 const productChangeReview=process.argv.find(a=>a.startsWith('--reviewed-product-change='))?.slice('--reviewed-product-change='.length);
 if(resume&&(priorProductTree!==productTree||report.attempts?.at(-1)?.productDiffSha256!==productDiffSha256)&&!productChangeReview?.trim())throw Error('Product source changed: assess affected checkpoint before resuming');
-report.attempts??=[];await writeFile(out+'/runner-attempt-'+(report.attempts.length+1)+'.mjs',runnerSource);report.attempts.push({time:new Date().toISOString(),head:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),runnerSha256:createHash('sha256').update(await readFile(new URL(import.meta.url))).digest('hex'),productTree,productDiffSha256,...(productChangeReview?{productChangeReview}:{}),batchCap,...(batchCapReason?{priorBatchCap,batchCapReason}:{}),startStage:report.stages.length});
+report.attempts??=[];await writeFile(out+'/runner-attempt-'+(report.attempts.length+1)+'.mjs',runnerSource);report.attempts.push({time:new Date().toISOString(),head:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),runnerSha256:createHash('sha256').update(await readFile(new URL(import.meta.url))).digest('hex'),productTree,productDiffSha256,...(productChangeReview?{productChangeReview}:{}),batchCap,...(years===5?{postseasonSingle,...(postseasonStepReason?{postseasonStepReason}:{})}:{}),...(batchCapReason?{priorBatchCap,batchCapReason}:{}),startStage:report.stages.length});
 async function launch(profile=report.activeProfile??out+'/profile'){
  report.activeProfile=profile;
  context=await chromium.launchPersistentContext(profile,{headless:true,viewport:{width:1440,height:1000}});page=await context.newPage();for(const other of context.pages())if(other!==page)await other.close();page.setDefaultTimeout(30000);
@@ -121,7 +127,9 @@ async function snapshot(label){
    league=w.teams.map(t=>({id:t.id,name:t.name,roster:rosterSummary(t),finance:t.clubFinance,budgets:budgets.filter(r=>r.teamId===t.id)}));
   }
   const clubResultRange=fiveYear&&Number.isInteger(verificationFromDay)&&verificationFromDay>=1&&verificationFromDay<=143?w.teams.map(t=>({teamId:t.id,results:Object.entries(w.allTeamResultsMap[t.id]??{}).filter(([d])=>Number(d)>=verificationFromDay&&Number(d)<w.gameDay).map(([d,r])=>({day:Number(d),outcome:r.outcome??null}))})):undefined;
-  return {league,clubResultRange,load:getLastLoadResult(),year:w.year,day:w.gameDay,revision:w.contractEconomy.revision,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,
+  const psReceipts=fiveYear?w.contractEconomy.cycle.transitionReceipts.filter(r=>r.kind==='annual-postseason'&&r.season===w.year):null;
+  const postseason=psReceipts?{played:psReceipts.reduce((n,r)=>n+r.completed,0),lastReceipt:psReceipts.at(-1)??null,championId:w.offseasonPlan?.playoff?.champion?.id??null,pastHistoryHash:await hash({...w.seasonHistory,championships:w.seasonHistory.championships.filter(c=>c.year!==w.year)})}:undefined;
+  return {league,clubResultRange,postseason,load:getLastLoadResult(),year:w.year,day:w.gameDay,revision:w.contractEconomy.revision,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,
    loadAndObserveMs:performance.now()-started,logicalBytes:new TextEncoder().encode(JSON.stringify(w)).length,
    hashes:await Promise.all([w.teams,w.contractEconomy,w.seasonHistory,w.scheduleArchive,w.farmCompetition,w.gameResultsMap,w.allTeamResultsMap,w.allTeamBoxScoresMap,w.news,w.faPool,w.faYears,w.battedBallReceipt,w.lastPressDay].map(hash)),
    teams:w.teams.map(t=>({id:t.id,active:t.players.length,farm:t.farm.length,wins:t.wins,losses:t.losses,draws:t.draws??0,noContests:t.noContests??0,budget:t.budget,stadium:t.stadiumLevel??0,coaches:t.coaches})),
@@ -257,8 +265,19 @@ async function postseason(){
    await button('次の1試合を進める').first().click();await expect(page.getByRole('status').filter({hasText:'正式保存済み'})).toBeVisible({timeout:120000});await snapshot('postseason-first');
   }
   await context.close();await launch();await page.goto(url);await hub();await button('ポストシーズンに戻る').click();
-  if(years===5){const saved=await current();report.lastPostseasonRequest={year:saved.year,count:40,fromPlayed:saved.postseasonPlayed,revision:saved.revision,startedAt:new Date().toISOString()};}
-  await button('残り全試合をまとめてシム').click();await expect(button('引退・シーズン終了後の手続きへ')).toBeEnabled({timeout:120000});
+  if(postseasonSingle){
+   let saved=await current();
+   while(!saved.playoffDone){
+    report.lastPostseasonRequest={year:saved.year,count:1,fromPlayed:saved.postseasonPlayed,revision:saved.revision,startedAt:new Date().toISOString()};
+    await button('次の1試合を進める').first().click();
+    await expect(page.getByRole('status').filter({hasText:'正式保存済み'})).toBeVisible({timeout:120000});
+    await expect(page.getByRole('status').filter({hasText:'正式保存を確認しています'})).toBeHidden({timeout:120000});
+    const after=await snapshot('postseason-step');assertSavedPostseasonStep(saved,after);saved=await current();
+   }
+  }else{
+   if(years===5){const saved=await current();report.lastPostseasonRequest={year:saved.year,count:40,fromPlayed:saved.postseasonPlayed,revision:saved.revision,startedAt:new Date().toISOString()};}
+   await button('残り全試合をまとめてシム').click();await expect(button('引退・シーズン終了後の手続きへ')).toBeEnabled({timeout:120000});
+  }
  }
  if(!observed('postseason-complete')){await capture('postseason-complete');await snapshot('postseason-complete');}
  if(!isRestored('year-end'))await restoreCheckpoint('year-end');
@@ -475,7 +494,7 @@ try{
 } catch(error){
  const caughtAt=new Date().toISOString();report.failure={message:error.stack,caughtAt,url:page?.url(),text:await page?.locator('body').innerText().catch(()=>null)};await capture('failure').catch(()=>{});
  const regularWait=error.matcherResult?.name==='toBeVisible'&&String(error).includes('ホームへ戻る')&&error.stack?.includes('regularSeason');
- const postseasonWait=report.lastPostseasonRequest&&error.stack?.includes('at postseason (')&&((error.matcherResult?.name==='toBeVisible'&&String(error).includes('正式保存済み'))||(error.matcherResult?.name==='toBeEnabled'&&String(error).includes('引退・シーズン終了後の手続きへ')));
+ const postseasonWait=report.lastPostseasonRequest&&error.stack?.includes('at postseason (')&&((error.matcherResult?.name==='toBeVisible'&&String(error).includes('正式保存済み'))||(error.matcherResult?.name==='toBeEnabled'&&String(error).includes('引退・シーズン終了後の手続きへ'))||(error.matcherResult?.name==='toBeHidden'&&String(error).includes('正式保存を確認しています')));
  if(years===5&&process.argv.includes('--observe-batch-timeout')&&error.matcherResult?.timeout===120000&&(regularWait||postseasonWait)){
   try{await writeFile(out+'/failure-before-timeout-observation-attempt-'+report.attempts.length+'.json',JSON.stringify(report.failure,null,2));await observeBatchTimeout(postseasonWait?'postseason':'regularSeason');}catch(observerError){report.failure.observerError=String(observerError);}
  }

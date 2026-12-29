@@ -41,6 +41,19 @@ export function assertBrowserCompletion(report, state, years = 1) {
   }
 }
 
+// A stale saved-status message is not proof that the latest UI request saved.
+// The formal loader has already validated the receipt and its game/rest proof.
+export function assertSavedPostseasonStep(before, after) {
+  const receipt = after.postseason?.lastReceipt, steps = receipt?.steps;
+  if (after.year !== before.year || after.day !== 144 || after.revision !== before.revision + 1
+      || receipt?.kind !== 'annual-postseason' || receipt.season !== before.year
+      || receipt.baseRevision !== before.revision || receipt.revision !== after.revision
+      || steps?.length !== 1 || !['game', 'rest'].includes(steps[0].kind)
+      || receipt.completed !== Number(steps[0].kind === 'game')
+      || after.postseason.played !== before.postseasonPlayed + receipt.completed)
+    throw Error('postseason step did not publish one validated formal receipt');
+}
+
 // The public tab's accessible name includes its pending-count badge.
 export function contractMenuButton(page) {
   return page.getByRole('navigation', { name: '経営メニュー' })

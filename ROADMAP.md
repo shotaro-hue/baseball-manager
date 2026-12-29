@@ -91,6 +91,8 @@ Phase 1-D-3の追加レビューは[B〜Dの検証記録](./docs/validation/phas
 
 **Phase 2-E再開:** 既存120秒の結果画面待機失敗は保持し、追加の読取専用観測で結果表示/保存queue idleを確認した試行だけ、閉セーブの一時copyを既存inspect-onlyで正式読込して照合する。2028年99日目/r456、全12球団98試合と追加5日分の不戦試合なし、元profileの全file manifest不変を確認して同じ99日目から継続中。[読取証跡](./docs/validation/phase2e-five-year-played/timeout-readback-2028-day99.json)。assertion/期限/ゲーム処理の変更や元失敗の成功扱いは行わず、未知不一致・資源不足・STOPでは再開しない。必須6/15境界のままで、5年成立・最終世代監査は未達。
 
+**Phase 2-E PS:** その後、2028年全12球団143試合とPS初戦を正式保存し、r473を元profile不変の閉copyで復元。既存PS validator2種と過年度/公式戦等のhash照合を通過した。PS一括要求は元120秒＋180秒観測後も未保存で、正式worldはr473と全byte一致。期限延長せず既存単試合UIへ5年限定の理由付き例外切替を行う。[PS単試合の条件・証跡](./docs/validation/phase2e-five-year-played/postseason-single-2028.json)。各操作の新receiptを確認し、未知失敗・未保存・資源不足は停止する。必須6/15境界と最終監査は未達で、10年は引続き保留。
+
 <details>
 <summary>#586分離・#587最終検証の履歴（旧待機条件）</summary>
 

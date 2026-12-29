@@ -3,6 +3,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { writeCheckpoint, assertResumeFingerprint } from './checkpoint';
+import { assertSavedPostseasonStep } from './checkpoint';
 import { fingerprintWorld } from './worldComparison';
 it('publishes stage observation with its world and retains the last boundary on incomplete retirement capture', () => {
   const dir = mkdtempSync(join(tmpdir(), 'annual-checkpoint-')), file = join(dir, 'checkpoint.json');
@@ -72,4 +73,21 @@ it('requires all fifteen same-save boundaries and 2031 second game for five year
   expect(() => assertBrowserCompletion(report, {year: 2031, day: 3}, 5)).toThrow(/2030:spring/);
   report.restores.splice(13, 1);
   expect(() => assertBrowserCompletion(report, {year: 2031, day: 3}, 5)).toThrow(/2030:spring/);
+});
+
+const psStep = (kind = 'game') => ({year: 2028, day: 144, revision: 474,
+  postseason: {played: kind === 'game' ? 2 : 1, lastReceipt: {kind: 'annual-postseason', season: 2028,
+    baseRevision: 473, revision: 474, completed: Number(kind === 'game'), steps: [{kind}]}}});
+const psBefore = {year: 2028, revision: 473, postseasonPlayed: 1};
+it.each(['game', 'rest'])('accepts one formally published PS %s step', kind => {
+  expect(() => assertSavedPostseasonStep(psBefore, psStep(kind))).not.toThrow();
+});
+it.each([
+  ['old saved status but no new save', s => { s.revision = 473; s.postseason.lastReceipt.revision = 473; s.postseason.lastReceipt.baseRevision = 472; }],
+  ['wrong base', s => { s.postseason.lastReceipt.baseRevision = 472; }],
+  ['multiple steps', s => { s.postseason.lastReceipt.steps.push({kind: 'game'}); }],
+  ['unrecorded game', s => { s.postseason.played = 1; }],
+])('stops before another UI operation on %s', (_name, change) => {
+  const saved = psStep();change(saved);
+  expect(() => assertSavedPostseasonStep(psBefore, saved)).toThrow(/postseason step/);
 });
