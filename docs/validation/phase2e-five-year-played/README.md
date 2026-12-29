@@ -119,4 +119,8 @@ python3 docs/validation/phase2e-five-year-played/archive_evidence.py \
 
 次の局所版は93日目から試行し、2秒を応答遅延の記録閾値とする。未完了readは1件だけで重ねて送信せず、その間も資源/STOP・総180秒を確認する。要求・ページ内採取・受信時刻とlatencyを分け、終了後のcallback追記を防ぐ。10秒間隔、資源read自体は2秒fail closedとし、STOP/総窓ではpendingを待たず終了する。操作・reload・loadGame・snapshot・assertion再試行は行わず、observerの例外を含め元errorを再throwして失敗終了・complete=falseを維持する。遅れて表示されても元assertion成功へ変更せず、窓内で表示されなくても永久hangとは断定しない。製品の追加性能改善や既存assertion/CI期限の変更は行わない。
 
+attempt14は93→94日目を既存AS処理とともに通常保存した後、94日目からの5試合で同じ120秒失敗を記録した。追加観測は4件/応答遅延2件で、約75秒の窓内に結果画面表示とqueue idleを確認した。元errorはそのまま再throwし、CLIは失敗終了のまま。追加観測で『処理中のまま永久停止』とは確認されなかったが、元の待機条件に不合格という事実は変わらない。
+
+再開操作補助はraw `/workspace/phase2e/continue-validated-save.py`（状態読取は短命の別process）に保持する。元runに未知pageerrorがなく、該当待機失敗で、追加観測が結果表示/queue idleを確認した場合だけ、閉sourceの一時copyを全file manifest照合し、既存inspect-onlyをcopy側で起動する。主保存、同一saveId/year、要求後の日付、revision増加、全12球団の試合数と新区間の全day/outcome、自球団新log、receipt非incompleteを確認し、元sourceの不変更も再照合してから、元profileの次の未実行日付へ進む。原assertionの不合格・画像・観測・ログは保持し、未知不一致/未保存/STOPは自動再開しない。新規の派生検証profileだけは成功時に破棄し、固有のprobe reportは検証済みarchiveへ保持する。9件のローカル拒否/正常テストと独立レビューを実施した。5年成立の判定はこの補助で行わず、最終全境界監査とレビューを待つ。
+
 **10年への提案: 着手保留。** まず同一r451から許可済み5年を完遂し、15境界＋最終地点と主/予備2世代、全12球団の累積整合性を確認する必要がある。今回の2年完走・6境界通過を5年/10年合格へ外挿しない。一般公開・10年実行・自動マージは行っていない。

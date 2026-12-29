@@ -105,7 +105,7 @@ async function observeBatchTimeout(){
  await writeFile(artifact,JSON.stringify(observation,null,2));
 }
 async function snapshot(label){
- await idle();await resourceGuard();const data=await page.evaluate(async({label,fiveYear})=>{
+ await idle();await resourceGuard();const data=await page.evaluate(async({label,fiveYear,verificationFromDay})=>{
   const started=performance.now();const{loadGame,getLastLoadResult}=await import('/baseball-manager/src/engine/saveload.js');const w=await loadGame();if(!w)throw Error('no valid save');
   const hash=async v=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v))))].map(n=>n.toString(16).padStart(2,'0')).join('');
   const{readBattedBallReceipt}=await import('/baseball-manager/src/engine/battedBallReceipts.js');const archive=await readBattedBallReceipt(w.battedBallReceipt);
@@ -117,7 +117,8 @@ async function snapshot(label){
    const budgets=quoteAnnualSpendingPlan(toAnnualState(w).spending);
    league=w.teams.map(t=>({id:t.id,name:t.name,roster:rosterSummary(t),finance:t.clubFinance,budgets:budgets.filter(r=>r.teamId===t.id)}));
   }
-  return {league,load:getLastLoadResult(),year:w.year,day:w.gameDay,revision:w.contractEconomy.revision,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,
+  const clubResultRange=fiveYear&&Number.isInteger(verificationFromDay)&&verificationFromDay>=1&&verificationFromDay<=143?w.teams.map(t=>({teamId:t.id,results:Object.entries(w.allTeamResultsMap[t.id]??{}).filter(([d])=>Number(d)>=verificationFromDay&&Number(d)<w.gameDay).map(([d,r])=>({day:Number(d),outcome:r.outcome??null}))})):undefined;
+  return {league,clubResultRange,load:getLastLoadResult(),year:w.year,day:w.gameDay,revision:w.contractEconomy.revision,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,
    loadAndObserveMs:performance.now()-started,logicalBytes:new TextEncoder().encode(JSON.stringify(w)).length,
    hashes:await Promise.all([w.teams,w.contractEconomy,w.seasonHistory,w.scheduleArchive,w.farmCompetition,w.gameResultsMap,w.allTeamResultsMap,w.allTeamBoxScoresMap,w.news,w.faPool,w.faYears,w.battedBallReceipt,w.lastPressDay].map(hash)),
    teams:w.teams.map(t=>({id:t.id,active:t.players.length,farm:t.farm.length,wins:t.wins,losses:t.losses,draws:t.draws??0,noContests:t.noContests??0,budget:t.budget,stadium:t.stadiumLevel??0,coaches:t.coaches})),
@@ -126,7 +127,7 @@ async function snapshot(label){
    plan:w.offseasonPlan?.stage,allStar:!!w.allStarDone,decisions:w.contractEconomy.decisions.map(d=>({kind:d.kind,status:d.status})),
    counts:{contracts:w.contractEconomy.engine.spending.ledger.records.length,reservations:w.contractEconomy.engine.spending.reservations.length,resolutions:w.contractEconomy.engine.spending.resolvedReservations.length,transactions:w.contractEconomy.engine.transactions.length,transitionReceipts:w.contractEconomy.cycle.transitionReceipts.length,authorizations:w.contractEconomy.engine.spending.authorizations.length,oneOffCosts:w.contractEconomy.engine.spending.oneOffCosts.length,teamHistory:w.teams.reduce((n,t)=>n+(t.history?.length??0),0)},
    retirements:w.contractEconomy.engine.transactions.filter(t=>t.yearEndRetirements).length,growth:w.contractEconomy.engine.transactions.filter(t=>t.yearEndGrowth).length};
- },{label,fiveYear:years===5});
+ },{label,fiveYear:years===5,verificationFromDay:process.argv.includes('--inspect-only')?report.verificationFromDay:null});
  const resources=await memory();
  report.stages.push({label:scoped(label),operatingYear,resources,observedAt:new Date().toISOString(),...data});await writeFile(out+'/report.json',JSON.stringify(report,null,2));await writeFile(out+'/progress.json',JSON.stringify({year:data.year,operatingYear,label,day:data.day,revision:data.revision,phase:data.phase,resources,bytes:data.logicalBytes,issues:report.failures?.length??0}));console.log(scoped(label),JSON.stringify({year:data.year,day:data.day,revision:data.revision,phase:data.phase,turn:data.turn,bytes:data.logicalBytes}));await resourceGuard();return data;
 }
