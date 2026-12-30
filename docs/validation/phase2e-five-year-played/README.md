@@ -173,3 +173,10 @@ r473確認後の最初の再開操作は自動承認審査の利用上限エラ�
 環境再起動により旧processは終了済みで、2026-12-30に監視とViteを再起動した。旧監視最終観測から再起動までの欠測を補間せず、ゲーム進行はその前から予定停止中。OOM/OOM-kill観測は0。年末原本実測を反映し、残り8復元境界と全16監査の時系列モデルを旧モデルと完全再現照合した。32MiB/copy・1GiB・旧report増分208,861,623 byte・実展開guardを維持し、[年末再開の証拠・容量・回帰・独立レビュー](./year-end-2028-recovery.json)へ保持。native読取証跡保全後の実空き4,998,217,728 byteに対し全工程見込み4,973,765,412 byte（1GiBと一時guard込み）、残余24,452,316 byte。まず2028-springまで進め、実測で再計算する。完走保証とはしない。
 
 [CI871](./ci871.json)はcommit `3fb6ff9a` の20ジョブ中18成功。正式年度進行は17/18成功、mobile-webkit/360pxの会見 `toBeHidden` が5000msで失敗し、集約も失敗。基準CI861と同じassertion種別だが、幅・件数は異なる。以前のCI863のhub focus失敗は別記録のままで既知と断定せず、最新CIの全成功にも読み替えない。
+
+
+## 2028年引退判断の待機失敗
+
+閉幕は既存期限内でr493/offseasonへ正式保存した。その後、引退判断保存から次の「年度末成長・要求年俸を確認する」buttonがenabledになる既存120000msの検査に達した。controllerは未知失敗として自動継続せず停止。閉copyを既存inspect-onlyで読み、primary r493/全13hash・count・PS同一・全12球団143日分の不戦なしと元profile全file manifest不変を確認した。引退判断は未保存であり、3回目の世代交代成立とはしない。[元失敗・native読取・局所回帰](./retirement-readback-2028.json)。
+
+同じ引退保存1種類だけに、既存の明示flag付き180秒read-only観測を適用する。5年・当該request・at offseason・同名button/toBeEnabled/120000msの全条件を要し、元error/画像を先に保持する。次の成長button visible/enabled、表示中dialogなし、保存確認中statusなしとqueue idleを揃えて観測する。元の120秒失敗を再throwして非0終了する。既存controllerの自動継続対象は増やさず、観測後は再び正式coldで保存状態を照合する。既存の総窓・単一pending read・2秒応答遅延記録・STOP/資源guard・1/3年を維持。actual catchのmetadata-only回帰11件、actual DOM callbackのゲームを作らない空ページ11件を確認し、旧attempt42は未観測でREDとなった。製品の性能改善、期限延長、保存形式変更は行わない。

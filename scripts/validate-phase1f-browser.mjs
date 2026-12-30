@@ -76,7 +76,7 @@ async function resourceGuard(extraDiskBytes=0){
 // app or retries the assertion; it only records whether the in-flight UI settles.
 async function observeBatchTimeout(operation='regularSeason'){
  const started=Date.now(),deadline=started+180000;
- const observation={version:'single-pending-read',operation,failureCaughtAt:report.failure.caughtAt,batch:operation==='postseason'?report.lastPostseasonRequest:report.lastBatchRequest,startedAt:new Date(started).toISOString(),samples:[],responseDelayEvents:[]};
+ const observation={version:'single-pending-read',operation,failureCaughtAt:report.failure.caughtAt,batch:operation==='retirements'?report.lastRetirementRequest:operation==='postseason'?report.lastPostseasonRequest:report.lastBatchRequest,startedAt:new Date(started).toISOString(),samples:[],responseDelayEvents:[]};
  report.timeoutObservations??=[];report.timeoutObservations.push(observation);
  const artifact=out+'/timeout-observation-attempt-'+report.attempts.length+'.json';observation.artifact=artifact;
  const bounded=async operation=>{let timer;try{return await Promise.race([operation,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Observation read budget exceeded')),Math.max(1,Math.min(2000,deadline-Date.now())));})]);}finally{clearTimeout(timer);}};
@@ -91,9 +91,10 @@ async function observeBatchTimeout(operation='regularSeason'){
     const request=page.evaluate(async operation=>{
      const q=(await import('/baseball-manager/src/engine/saveload.js')).getSaveQueueSnapshot();
      const visible=x=>{const r=x.getBoundingClientRect(),v=getComputedStyle(x).visibility;return r.width>0&&r.height>0&&v!=='hidden'&&v!=='collapse';};
-     const statuses=[...document.querySelectorAll('[role="status"]')].filter(x=>operation!=='postseason'||visible(x)).map(x=>x.textContent.slice(0,140));
+     const statuses=[...document.querySelectorAll('[role="status"]')].filter(x=>!['postseason','retirements'].includes(operation)||visible(x)).map(x=>x.textContent.slice(0,140));
      const buttons=[...document.querySelectorAll('button')].filter(visible);
-     const resultVisible=operation==='postseason'?statuses.some(x=>x.includes('正式保存済み'))&&!statuses.some(x=>x.includes('正式保存を確認しています'))&&buttons.some(x=>!x.disabled&&['次の1試合を進める','引退・シーズン終了後の手続きへ'].includes(x.getAttribute('aria-label')??x.textContent.trim())):buttons.some(x=>(x.getAttribute('aria-label')??x.textContent.trim())==='ホームへ戻る');
+     const retirementReady=operation==='retirements'&&![...document.querySelectorAll('[role="dialog"]')].some(visible)&&!statuses.some(x=>x.includes('保存結果を確認しています'))&&buttons.some(x=>!x.disabled&&(x.getAttribute('aria-label')??x.textContent.trim())==='年度末成長・要求年俸を確認する');
+     const resultVisible=operation==='retirements'?retirementReady:operation==='postseason'?statuses.some(x=>x.includes('正式保存済み'))&&!statuses.some(x=>x.includes('正式保存を確認しています'))&&buttons.some(x=>!x.disabled&&['次の1試合を進める','引退・シーズン終了後の手続きへ'].includes(x.getAttribute('aria-label')??x.textContent.trim())):buttons.some(x=>(x.getAttribute('aria-label')??x.textContent.trim())==='ホームへ戻る');
      return {sampledAt:new Date().toISOString(),queue:{isSaving:q.isSaving,hasQueuedSave:q.hasQueuedSave},statuses,resultVisible};
     },operation);
     request.then(value=>{if(!ended&&Date.now()<=deadline){entry.value=value;entry.receivedAt=new Date().toISOString();entry.readLatencyMs=Date.now()-entry.requestedMs;entry.settled=true;}},error=>{if(!ended&&Date.now()<=deadline){entry.error=String(error);entry.settled=true;}});
@@ -349,7 +350,9 @@ async function offseason(){
  if(await page.locator('main.offseason-review').isVisible()){
   if(await button('期末の引退判断を確認する').isVisible()){
    const accepts=button('引退を受け入れる');for(let i=0;i<await accepts.count();i++)await accepts.nth(i).click();
-   await button('期末の引退判断を確認する').click();await button('引退判断を保存する').click();
+   await button('期末の引退判断を確認する').click();
+   if(years===5)report.lastRetirementRequest={year:w.year,revision:w.revision,startedAt:new Date().toISOString()};
+   await button('引退判断を保存する').click();
    await expect(button('年度末成長・要求年俸を確認する')).toBeEnabled({timeout:120000});await snapshot('retirements');
   }
   if(await button('年度末成長・要求年俸を確認する').isVisible()){
@@ -505,8 +508,9 @@ try{
  const caughtAt=new Date().toISOString();report.failure={message:error.stack,caughtAt,url:page?.url(),text:await page?.locator('body').innerText().catch(()=>null)};await capture('failure').catch(()=>{});
  const regularWait=error.matcherResult?.name==='toBeVisible'&&String(error).includes('ホームへ戻る')&&error.stack?.includes('regularSeason');
  const postseasonWait=report.lastPostseasonRequest&&error.stack?.includes('at postseason (')&&((error.matcherResult?.name==='toBeVisible'&&String(error).includes('正式保存済み'))||(error.matcherResult?.name==='toBeEnabled'&&String(error).includes('引退・シーズン終了後の手続きへ'))||(error.matcherResult?.name==='toBeHidden'&&String(error).includes('正式保存を確認しています')));
- if(years===5&&process.argv.includes('--observe-batch-timeout')&&error.matcherResult?.timeout===120000&&(regularWait||postseasonWait)){
-  try{await writeFile(out+'/failure-before-timeout-observation-attempt-'+report.attempts.length+'.json',JSON.stringify(report.failure,null,2));await observeBatchTimeout(postseasonWait?'postseason':'regularSeason');}catch(observerError){report.failure.observerError=String(observerError);}
+ const retirementWait=report.lastRetirementRequest&&error.stack?.includes('at offseason (')&&error.matcherResult?.name==='toBeEnabled'&&String(error).includes('年度末成長・要求年俸を確認する');
+ if(years===5&&process.argv.includes('--observe-batch-timeout')&&error.matcherResult?.timeout===120000&&(regularWait||postseasonWait||retirementWait)){
+  try{await writeFile(out+'/failure-before-timeout-observation-attempt-'+report.attempts.length+'.json',JSON.stringify(report.failure,null,2));await observeBatchTimeout(retirementWait?'retirements':postseasonWait?'postseason':'regularSeason');}catch(observerError){report.failure.observerError=String(observerError);}
  }
  throw error;
 }
