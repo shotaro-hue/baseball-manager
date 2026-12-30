@@ -180,3 +180,12 @@ r473確認後の最初の再開操作は自動承認審査の利用上限エラ�
 閉幕は既存期限内でr493/offseasonへ正式保存した。その後、引退判断保存から次の「年度末成長・要求年俸を確認する」buttonがenabledになる既存120000msの検査に達した。controllerは未知失敗として自動継続せず停止。閉copyを既存inspect-onlyで読み、primary r493/全13hash・count・PS同一・全12球団143日分の不戦なしと元profile全file manifest不変を確認した。引退判断は未保存であり、3回目の世代交代成立とはしない。[元失敗・native読取・局所回帰](./retirement-readback-2028.json)。
 
 同じ引退保存1種類だけに、既存の明示flag付き180秒read-only観測を適用する。5年・当該request・at offseason・同名button/toBeEnabled/120000msの全条件を要し、元error/画像を先に保持する。次の成長button visible/enabled、表示中dialogなし、保存確認中statusなしとqueue idleを揃えて観測する。元の120秒失敗を再throwして非0終了する。既存controllerの自動継続対象は増やさず、観測後は再び正式coldで保存状態を照合する。既存の総窓・単一pending read・2秒応答遅延記録・STOP/資源guard・1/3年を維持。actual catchのmetadata-only回帰11件、actual DOM callbackのゲームを作らない空ページ11件を確認し、旧attempt42は未観測でREDとなった。製品の性能改善、期限延長、保存形式変更は行わない。
+
+
+## cold再開時の画面到達待ち
+
+次の再開では引退保存に入らず、契約更改button待ちの既存30000msで停止した。正式観測点はr493/オフ開始、lastRetirementRequestなし、失敗bodyは引退画面で自球団2人とも未選択。既存「年度末成長の保存へ」のclick後、非同期の表示切替前にmain.offseason-reviewを即時判定してblockをskipし、表示切替後に契約buttonを探していた検証ツールのraceを特定した。製品の既存遷移先retire_phaseは正しく、製品修正は不要。[元失敗・再現・修正確認](./offseason-navigation-2028.json)。
+
+growthLinkを実際にclickした5年経路だけで、main.offseason-reviewの到達をassertしてから既存分岐へ進む。画面未到達なら契約操作前に停止する。新しい到達検査は既存年度保存と同じ120000ms、元の契約click30000ms/保存120000msは変更しない。旧runner43のactual前半と空pageの300ms遅延描画でRED、修正後は遅延/即時/非offseason/未到達の4件GREEN。未到達は実120秒待ってGM操作0を確認した。1/3年の操作は維持、navigation失敗を保存済み継続対象に加えない。独立レビューはP0〜P2指摘なし。ゲームデータを改変せず同じr493から継続する。
+
+[CI872/873](./ci872-873.json)はいずれも18/20ジョブ成功、正式年度進行と集約が失敗。872はmobile-webkit/1440pxの会見5秒1件（17/18成功）、873はChromium/WebKitの各360/390/1440pxの会見5秒6件（12/18成功）。全件が同じannual-formal-progression-cases.js:42のtoBeHidden種別で、基準mainにもある性能課題として扱うが、件数/環境差・過去のhub focus観測を消さず、最新HEADの全成功に読み替えない。CI/テスト/期限は変更せず、追加性能改善工程を開始しない。

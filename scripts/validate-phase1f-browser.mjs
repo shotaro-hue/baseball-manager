@@ -346,7 +346,10 @@ async function offseason(){
  let w=await current();if(w.year!==operatingYear||w.phase!=='offseason')return;
  if(!await page.locator('main.offseason-review').isVisible())await contracts();
  const growthLink=button('年度末成長の保存へ');
- if(await growthLink.isVisible())await growthLink.click();
+ if(await growthLink.isVisible()){
+  await growthLink.click();
+  if(years===5)await expect(page.locator('main.offseason-review')).toBeVisible({timeout:120000});
+ }
  if(await page.locator('main.offseason-review').isVisible()){
   if(await button('期末の引退判断を確認する').isVisible()){
    const accepts=button('引退を受け入れる');for(let i=0;i<await accepts.count();i++)await accepts.nth(i).click();
