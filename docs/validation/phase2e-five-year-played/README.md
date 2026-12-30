@@ -189,3 +189,14 @@ r473確認後の最初の再開操作は自動承認審査の利用上限エラ�
 growthLinkを実際にclickした5年経路だけで、main.offseason-reviewの到達をassertしてから既存分岐へ進む。画面未到達なら契約操作前に停止する。新しい到達検査は既存年度保存と同じ120000ms、元の契約click30000ms/保存120000msは変更しない。旧runner43のactual前半と空pageの300ms遅延描画でRED、修正後は遅延/即時/非offseason/未到達の4件GREEN。未到達は実120秒待ってGM操作0を確認した。1/3年の操作は維持、navigation失敗を保存済み継続対象に加えない。独立レビューはP0〜P2指摘なし。ゲームデータを改変せず同じr493から継続する。
 
 [CI872/873](./ci872-873.json)はいずれも18/20ジョブ成功、正式年度進行と集約が失敗。872はmobile-webkit/1440pxの会見5秒1件（17/18成功）、873はChromium/WebKitの各360/390/1440pxの会見5秒6件（12/18成功）。全件が同じannual-formal-progression-cases.js:42のtoBeHidden種別で、基準mainにもある性能課題として扱うが、件数/環境差・過去のhub focus観測を消さず、最新HEADの全成功に読み替えない。CI/テスト/期限は変更せず、追加性能改善工程を開始しない。
+
+
+## 2028年オフの正式保存と通常UIからの継続
+
+[正式保存・実識別子・復帰経路・9ケース・独立レビュー](./offseason-saved-2028.json)。引退保存は元120秒失敗を保持し、追加read-only窓の98106ms後に次操作/queue idleを観測。要求から完了観測261412msは保存処理単体の値ではない。閉copyの正式読取は主保存r494、typed引退処理2→3、成長2据置、history/official等hash2〜12・PS・全12球団143日分不戦なしが不変、元profile全manifestも不変。引退保存を繰り返さず成長へ進み、成長は元の120秒検査内でr495/world69,131,268 byteへ保存した。
+
+続く予約確定/希望確認の「受信箱へ」enabled待機は120000msで失敗。閉copyではprimary r496/world71,574,062 byteへ正式保存済みで、history/official等hash2〜12・PS20・全12球団143日分不戦なしが不変、引退/成長各3、元profile全manifest不変。元失敗を保持し、保存済み希望確認を再実行しない。既存native loaderを再利用した派生copyのread-only追加読取で、当年の実ID `["year-end-retirements",2028]` / `["year-end-growth",2028]` / `["annual-posting-phase",2028]` が各1件であることも確認した。引退判定対象51人、予約作成/確定16人。全native参照1851件の小型catalogをrawへ保持し、完全world exportは追加しなかった。主保存・checkpoint原本は追加読取で開いていない。
+
+cold再開後、成長保存済みならgrowthLinkがなくなるため、5年offseasonでは既存「シーズン終了後の手続きに戻る」が可視なら通常UIで優先復帰する。HubShellの既存retire_phase経路を使い、到達を確認してから既存button有無で保存済み手続きをskip、受信箱の申請拒否を経て契約へ進む。buttonなしは既存contracts/growthLink fallback、既にreview画面ならそのまま。未到達は契約へfallbackせず停止する。1/3年・製品src・既存保存/契約期限は変更しない。旧runner45はcontractsへ先に進んでRED、actual前半/空DOMの直行4、申請拒否順序1、fallback4が同じsource SHAでGREEN。2つの未到達ケースは実120秒でGM操作前の停止を確認し、独立レビューはP0〜P2指摘なし。
+
+[CI874](./ci874.json)は前HEAD819b619bの18/20ジョブ成功、会見toBeHidden5000msのChromium/WebKit各360/390/1440pxの6/18件と集約が失敗（12/18件成功）。基準mainと同じassertion種別、件数/環境差はそのまま残す。新HEADの必須CIはPR本文に記録する。5年・3回目の年度移行・全世代監査は未完了のまま。

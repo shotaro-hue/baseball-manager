@@ -344,7 +344,12 @@ async function explicitExpiry(){
 }
 async function offseason(){
  let w=await current();if(w.year!==operatingYear||w.phase!=='offseason')return;
- if(!await page.locator('main.offseason-review').isVisible())await contracts();
+ if(!await page.locator('main.offseason-review').isVisible()){
+  if(years===5&&await button('シーズン終了後の手続きに戻る').isVisible()){
+   await button('シーズン終了後の手続きに戻る').click();
+   await expect(page.locator('main.offseason-review')).toBeVisible({timeout:120000});
+  }else await contracts();
+ }
  const growthLink=button('年度末成長の保存へ');
  if(await growthLink.isVisible()){
   await growthLink.click();
