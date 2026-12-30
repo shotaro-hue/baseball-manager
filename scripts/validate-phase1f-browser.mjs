@@ -116,7 +116,8 @@ async function observeBatchTimeout(operation='regularSeason'){
  await writeFile(artifact,JSON.stringify(observation,null,2));
 }
 async function snapshot(label,postingDenialBefore=null){
- await idle();await resourceGuard();const data=await page.evaluate(async({label,fiveYear,verificationFromDay,verificationPostingDenial})=>{
+ const expectedRenewalOffer=years===5?(label.startsWith('renewal-offer-')?report.lastRenewalOfferRequest:process.argv.includes('--inspect-only')?report.verificationRenewalOffer:null):null;
+ await idle();await resourceGuard();const data=await page.evaluate(async({label,fiveYear,verificationFromDay,verificationPostingDenial,verificationRenewalOffer})=>{
   const started=performance.now();const{loadGame,getLastLoadResult}=await import('/baseball-manager/src/engine/saveload.js');const w=await loadGame();if(!w)throw Error('no valid save');
   const hash=async v=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v))))].map(n=>n.toString(16).padStart(2,'0')).join('');
   async function postingDenialProofForWorld(world,baseline,hash,applicationViews){
@@ -129,8 +130,15 @@ async function snapshot(label,postingDenialBefore=null){
    const predecessor={...e,revision:baseline.revision,engine:{...e.engine,transactions:txs.slice(0,baseline.transactions),postingApplications:apps.slice(0,baseline.applications)}};
    return {predecessorEconomyHash:await hash(predecessor),transactionId:tx.id,command,sourceRequest:request,decisionRecord:decision,originalRequest:{id:owner.id,teamId:owner.teamId,playerId:owner.playerId,season:owner.season},application:{id:application.id,playerId:application.playerId,teamId:application.teamId,season:application.season,status:application.status},transactions:txs.length,applications:apps.length};
   }
+  function renewalOfferProofForWorld(world,expected){
+   const e=world.contractEconomy,decisions=e.decisions.filter(d=>d.kind==='human-renewal'&&d.playerId===expected.playerId&&d.teamId===world.myId&&d.season===world.year),d=decisions[0],a=d?.request?.action;
+   const holds=e.engine.spending.reservations.filter(r=>r.kind==='renewal'&&r.proposal.id===d?.proposalId),p=holds[0]?.proposal,c=p?.contract;
+   if(world.saveId!==expected.saveId||world.year!==expected.year||world.gameDay!==expected.day||e.clock.phase!=='offseason'||world.myId!==expected.teamId||e.revision!==expected.revision+1||decisions.length!==1||d.status!=='pending'||d.request.saveId!==world.saveId||d.request.epoch!==e.epoch||d.request.baseRevision!==expected.revision||a.type!=='offer'||a.playerId!==expected.playerId||a.salary!==expected.salary||a.years!==expected.years||holds.length!==1||p.teamId!==world.myId||c.playerId!==expected.playerId||c.signedSeason!==world.year||c.startSeason!==world.year+1||c.annualSalaryManYen!==expected.salary||c.termYears!==expected.years||c.guaranteed!==true)throw Error('Renewal offer did not publish the requested native proposal');
+   return {proposalId:d.proposalId,playerId:d.playerId,teamId:d.teamId,season:d.season,status:d.status,baseRevision:d.request.baseRevision,revision:e.revision,salary:a.salary,years:a.years,startSeason:c.startSeason,guaranteed:c.guaranteed};
+  }
   let postingDenialProof;
   if(fiveYear&&verificationPostingDenial){const{postingApplicationViews}=await import('/baseball-manager/src/engine/annualPostingApplications.js');postingDenialProof=await postingDenialProofForWorld(w,verificationPostingDenial,hash,postingApplicationViews);}
+  const renewalOfferProof=fiveYear&&verificationRenewalOffer?renewalOfferProofForWorld(w,verificationRenewalOffer):undefined;
   const{readBattedBallReceipt}=await import('/baseball-manager/src/engine/battedBallReceipts.js');const archive=await readBattedBallReceipt(w.battedBallReceipt);
   let league;
   if(fiveYear&&['native-new-game','regular-complete','spring','completed'].includes(label)){
@@ -143,7 +151,7 @@ async function snapshot(label,postingDenialBefore=null){
   const clubResultRange=fiveYear&&Number.isInteger(verificationFromDay)&&verificationFromDay>=1&&verificationFromDay<=143?w.teams.map(t=>({teamId:t.id,results:Object.entries(w.allTeamResultsMap[t.id]??{}).filter(([d])=>Number(d)>=verificationFromDay&&Number(d)<w.gameDay).map(([d,r])=>({day:Number(d),outcome:r.outcome??null}))})):undefined;
   const psReceipts=fiveYear?w.contractEconomy.cycle.transitionReceipts.filter(r=>r.kind==='annual-postseason'&&r.season===w.year):null;
   const postseason=psReceipts?{played:psReceipts.reduce((n,r)=>n+r.completed,0),lastReceipt:psReceipts.at(-1)??null,championId:w.offseasonPlan?.playoff?.champion?.id??null,pastHistoryHash:await hash({...w.seasonHistory,championships:w.seasonHistory.championships.filter(c=>c.year!==w.year)})}:undefined;
-  return {league,clubResultRange,postseason,postingDenialProof,...(fiveYear?{myId:w.myId}:{}),load:getLastLoadResult(),year:w.year,day:w.gameDay,revision:w.contractEconomy.revision,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,
+  return {league,clubResultRange,postseason,postingDenialProof,renewalOfferProof,...(fiveYear?{myId:w.myId}:{}),load:getLastLoadResult(),year:w.year,day:w.gameDay,revision:w.contractEconomy.revision,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,
    loadAndObserveMs:performance.now()-started,logicalBytes:new TextEncoder().encode(JSON.stringify(w)).length,
    hashes:await Promise.all([w.teams,w.contractEconomy,w.seasonHistory,w.scheduleArchive,w.farmCompetition,w.gameResultsMap,w.allTeamResultsMap,w.allTeamBoxScoresMap,w.news,w.faPool,w.faYears,w.battedBallReceipt,w.lastPressDay].map(hash)),
    teams:w.teams.map(t=>({id:t.id,active:t.players.length,farm:t.farm.length,wins:t.wins,losses:t.losses,draws:t.draws??0,noContests:t.noContests??0,budget:t.budget,stadium:t.stadiumLevel??0,coaches:t.coaches})),
@@ -152,8 +160,9 @@ async function snapshot(label,postingDenialBefore=null){
    plan:w.offseasonPlan?.stage,allStar:!!w.allStarDone,decisions:w.contractEconomy.decisions.map(d=>({kind:d.kind,status:d.status})),
    counts:{contracts:w.contractEconomy.engine.spending.ledger.records.length,reservations:w.contractEconomy.engine.spending.reservations.length,resolutions:w.contractEconomy.engine.spending.resolvedReservations.length,transactions:w.contractEconomy.engine.transactions.length,...(fiveYear?{postingApplications:w.contractEconomy.engine.postingApplications?.length??0}:{}),transitionReceipts:w.contractEconomy.cycle.transitionReceipts.length,authorizations:w.contractEconomy.engine.spending.authorizations.length,oneOffCosts:w.contractEconomy.engine.spending.oneOffCosts.length,teamHistory:w.teams.reduce((n,t)=>n+(t.history?.length??0),0)},
    retirements:w.contractEconomy.engine.transactions.filter(t=>t.yearEndRetirements).length,growth:w.contractEconomy.engine.transactions.filter(t=>t.yearEndGrowth).length};
- },{label,fiveYear:years===5,verificationFromDay:process.argv.includes('--inspect-only')?report.verificationFromDay:null,verificationPostingDenial:postingDenialBefore?{revision:postingDenialBefore.revision,transactions:postingDenialBefore.counts.transactions,applications:postingDenialBefore.counts.postingApplications}:process.argv.includes('--inspect-only')?report.verificationPostingDenial:null});
+ },{label,fiveYear:years===5,verificationFromDay:process.argv.includes('--inspect-only')?report.verificationFromDay:null,verificationPostingDenial:postingDenialBefore?{revision:postingDenialBefore.revision,transactions:postingDenialBefore.counts.transactions,applications:postingDenialBefore.counts.postingApplications}:process.argv.includes('--inspect-only')?report.verificationPostingDenial:null,verificationRenewalOffer:expectedRenewalOffer});
  if(postingDenialBefore&&(data.year!==postingDenialBefore.year||data.day!==postingDenialBefore.day||data.phase!==postingDenialBefore.phase||data.myId!==postingDenialBefore.myId||data.revision!==postingDenialBefore.revision+1||data.postingDenialProof?.predecessorEconomyHash!==postingDenialBefore.hashes[1]||data.hashes.some((h,i)=>i!==1&&h!==postingDenialBefore.hashes[i])))throw Error('Posting denial changed data beyond one validated rejection');
+ if(expectedRenewalOffer&&(!data.renewalOfferProof||data.hashes.some((h,i)=>i>=2&&h!==expectedRenewalOffer.hashes[i])))throw Error('Renewal offer changed past or official data');
  const resources=await memory();
  report.stages.push({label:scoped(label),operatingYear,resources,observedAt:new Date().toISOString(),...data});await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));await writeFile(out+'/progress.json',JSON.stringify({year:data.year,operatingYear,label,day:data.day,revision:data.revision,phase:data.phase,resources,bytes:data.logicalBytes,issues:report.failures?.length??0}));console.log(scoped(label),JSON.stringify({year:data.year,day:data.day,revision:data.revision,phase:data.phase,turn:data.turn,bytes:data.logicalBytes}));await resourceGuard();return data;
 }
@@ -418,9 +427,15 @@ async function offseason(){
   const termYears=report.multiyearSelections?.find(s=>s.id===p.id&&s.season===operatingYear)?.years??1;
   console.log('human renewal',p.name,p.salary,termYears);
   await button(p.name+'の契約を確認').click();await page.getByLabel('提示年俸（万円）',{exact:true}).fill(String(p.salary));const terms=page.getByLabel('契約年数',{exact:true});if(termYears===2&&!await terms.locator('option[value="2"]').count())throw Error('Selected multiyear candidate is ineligible');await terms.selectOption(String(termYears));
-  await button('提示条件を確認する').click();await button('この条件で提示する').click();
-  await expect(page.getByRole('dialog')).toBeHidden({timeout:120000});await expect(button('← 選手一覧に戻る')).toBeEnabled({timeout:120000});await button('← 選手一覧に戻る').click();
-  await snapshot('renewal-offer-'+p.id);
+  await button('提示条件を確認する').click();
+  if(years===5){const saved=report.stages.at(-1);if(saved.year!==operatingYear||saved.day!==144||saved.phase!=='offseason')throw Error('Renewal offer needs a current formal-save snapshot');report.lastRenewalOfferRequest={saveId:report.saveId,year:saved.year,day:saved.day,teamId:saved.myId,revision:saved.revision,playerId:p.id,salary:p.salary,years:termYears,hashes:saved.hashes};}
+  await button('この条件で提示する').click(years===5?{noWaitAfter:true}:undefined);
+  await expect(page.getByRole('dialog')).toBeHidden({timeout:120000});
+  if(years===5){await expect(page.getByRole('region',{name:'提示条件の最終確認',exact:true})).toBeHidden({timeout:120000});await expect(page.getByText('提示を保存しました。回答待ちです。',{exact:true})).toBeVisible({timeout:120000});}
+  await expect(button('← 選手一覧に戻る')).toBeEnabled({timeout:120000});
+  if(years===5)await snapshot('renewal-offer-'+p.id);
+  await button('← 選手一覧に戻る').click();
+  if(years!==5)await snapshot('renewal-offer-'+p.id);
  }
  const cpu=button('CPU球団の契約を整理する');
  if(await cpu.isVisible()){
