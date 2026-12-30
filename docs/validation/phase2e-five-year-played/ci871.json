@@ -1,0 +1,145 @@
+{
+  "head": "3fb6ff9aa509a07e68f32e384b2185fd414b1060",
+  "runId": 52566518509,
+  "runNumber": 871,
+  "url": "https://github.com/shotaro-hue/baseball-manager/actions/runs/52566518509",
+  "complete": true,
+  "gatePassed": false,
+  "jobs": [
+    {
+      "id": 162647140261,
+      "name": "build-and-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647140892,
+      "name": "e2e-annual-management-costs",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141149,
+      "name": "e2e-annual-formal-progression",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 162647141164,
+      "name": "e2e-annual-unplayed-progression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141209,
+      "name": "e2e-match-history",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141308,
+      "name": "e2e-save-integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141311,
+      "name": "e2e-league-and-farm-records",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141332,
+      "name": "e2e-progression-roster-and-ui",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141363,
+      "name": "e2e-roster-settings",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141453,
+      "name": "e2e-offseason-save",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141464,
+      "name": "e2e-save-capacity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141470,
+      "name": "e2e-annual-and-extended",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141494,
+      "name": "e2e-qa-d1-draft-browser",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141502,
+      "name": "e2e-hub-navigation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141523,
+      "name": "e2e-management-ui",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141568,
+      "name": "e2e-save-portable-backup-probe",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141610,
+      "name": "e2e-posting-and-finance",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141645,
+      "name": "e2e-initialization-and-progression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162647141723,
+      "name": "e2e-save-contract-transactions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162662133553,
+      "name": "progression-e2e",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "annual": {
+    "passed": 17,
+    "failed": 1,
+    "total": 18,
+    "case": "[mobile-webkit] final game and PS resume at 360px",
+    "location": "e2e/helpers/annual-formal-progression-cases.js:42",
+    "assertion": "expect(dialog).toBeHidden()",
+    "dialog": "記者会見",
+    "timeoutMs": 5000,
+    "classification": "Same assertion class as baseline CI861; different width. No product src changes in this validation branch. Does not establish every observed CI failure is pre-existing.",
+    "artifactId": 18164602165,
+    "artifactSha256": "973abbd8b93bdad1c095bda9d859775a9666752c6b584de9f1b8e3c0f6dd7d5d",
+    "artifactRetentionDays": 14
+  },
+  "qualification": "18/20 jobs succeeded. Annual formal progression and aggregate failed. CI864 intermediate was successful; not a substitute for latest HEAD. CI863 hub focus failure remains separately recorded, not classified as proven pre-existing."
+}

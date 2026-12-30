@@ -66,7 +66,7 @@ python3 docs/validation/phase2e-five-year-played/archive_evidence.py \
 
 ## 結果・判定
 
-**同一セーブで継続中。5年検証は未完了。** 2026〜2027年を完走し、2028年も全12球団143試合とPS初戦の保存を確認、144日目/revision473を正式cold復元した。必須6/15境界を通過。残り9境界、2031年初戦/次戦、16地点×主/予備2世代の最終累積監査は未実施で、5年合格とはしない。[Draft PR #593](https://github.com/shotaro-hue/baseball-manager/pull/593)へ途中証跡を保持する。
+**同一セーブで継続中。5年検証は未完了。** 2026〜2027年を完走し、2028年は全12球団143試合とPS20試合、年度末の保存・完全終了・復元を確認した。必須7/15境界を通過。残り8境界、2031年初戦/次戦、16地点×主/予備2世代の最終累積監査は未実施。[2028年度末までの固定入力集計](./progress-through-2028-year-end.json)と[Draft PR #593](https://github.com/shotaro-hue/baseball-manager/pull/593)へ途中証跡を保持する。
 
 **初年度の途中記録:** [progress-2026.json](./progress-2026.json)。2026年は全12球団143試合・PS・更改96件受諾・正式ドラフト/新人・2027年春へ進み、同一saveIdの年度末/翌春/初戦3境界の完全終了/復元と2027年次戦revision205/day3保存まで通過した。2027年春の支配下人数65〜70、育成8〜54、既存一括編成診断は全12球団valid・二軍選出ready。予算・能力・年齢等の読み取り値は同JSONへ保持する。主/予備2世代の累積監査はまだ実施しておらず、この途中結果を5年合格や完全バックアップとみなさない。
 
@@ -160,3 +160,16 @@ r473確認後の最初の再開操作は自動承認審査の利用上限エラ�
 [CI870/run52556742906](./ci870.json)はHEAD b331e885で18/20成功。年度進行はmobile-webkitの390/1440px、会見toBeHidden 5000msで2/18失敗（16成功）、集約も失敗。基準mainと同じassertionクラスとして記録し、次HEADや5年成立の成功へ読み替えない。
 
 **10年への提案: 着手保留。** まず同一r451から許可済み5年を完遂し、15境界＋最終地点と主/予備2世代、全12球団の累積整合性を確認する必要がある。今回の2年完走・6境界通過を5年/10年合格へ外挿しない。一般公開・10年実行・自動マージは行っていない。
+
+
+## 2028年度末の保存・再開確認（2026-12-30）
+
+2028年PS20試合の最終正式receiptはr491→492、Japan Series第4戦、championId=1。年度末checkpoint原本は `checkpoint-2028-year-end-attempt-41`、復元先は `restored-2028-year-end-attempt-41`。全5store/LS、13hash、full world fingerprint、full career SHA、saveIdが一致し、完全終了からの復元は220130ms、cold hydrationは33682ms。worldは66,634,444 byte。打球は既存 `legacy_unverified` 47012件で、incompleteはないが完全検証済みとは扱わない。3回目の年度移行はまだ終えていない。
+
+集計の固定入力は `report-snapshot-2028-year-end-20261230T053608Z.json.gz`。圧縮14,275,050 byte / SHA256 `772a1a83b77d4883d031ea7a0155d52fbd3729a971d992dc8afe9844fbbdf074`、展開109,334,463 byte / SHA256 `2f3d4688cac00a9e27e4d61f271b30db45d1d8bcf8b802b2c54752574ad5b523`。元report不変と展開hashを照合している。2028年batch計測の71試合/2936992msは計測のあるまとめ進行のみで、待機失敗分・PS・年間全体を含まない。Node観測最大RSS997,027,840 byte、browser観測最大2,742,164KiB。操作単位・report表現・環境再起動が変わっており、年度比較を制御された性能実験とはみなさない。
+
+年末復元の旧profileを実展開照合archiveへ保全している間に、予定STOPが到着した。その後の閉幕予算button clickが既存30000msで失敗し、offseason画面と保存確認中の表示を残した。元失敗を保持し、閉copyの既存native loaderで主保存r492/seasonを確認した。13hash・PS20 receipt/count・全12球団143日分の不戦なしが一致し、元profileの全file manifestも不変。閉幕処理は未保存であるため、その未保存操作から継続する。読取報告を実展開照合archiveへ保全してから派生copyを退役した。復元/archive完了後にも既存resourceGuardを1回確認する局所変更で、同じSTOP到着時に次操作へ入る経路を遮断した。実関数をmetadata-only doubleで実行し、旧attempt41は期待rejectなしでRED、変更後はSTOP/archiveなし正常/1年/3年を含む5件GREEN。保存・製品src・元assertion/期限は変更していない。この追加checkだけで全操作を一般的に中断可能にしたとは主張しない。
+
+環境再起動により旧processは終了済みで、2026-12-30に監視とViteを再起動した。旧監視最終観測から再起動までの欠測を補間せず、ゲーム進行はその前から予定停止中。OOM/OOM-kill観測は0。年末原本実測を反映し、残り8復元境界と全16監査の時系列モデルを旧モデルと完全再現照合した。32MiB/copy・1GiB・旧report増分208,861,623 byte・実展開guardを維持し、[年末再開の証拠・容量・回帰・独立レビュー](./year-end-2028-recovery.json)へ保持。native読取証跡保全後の実空き4,998,217,728 byteに対し全工程見込み4,973,765,412 byte（1GiBと一時guard込み）、残余24,452,316 byte。まず2028-springまで進め、実測で再計算する。完走保証とはしない。
+
+[CI871](./ci871.json)はcommit `3fb6ff9a` の20ジョブ中18成功。正式年度進行は17/18成功、mobile-webkit/360pxの会見 `toBeHidden` が5000msで失敗し、集約も失敗。基準CI861と同じassertion種別だが、幅・件数は異なる。以前のCI863のhub focus失敗は別記録のままで既知と断定せず、最新CIの全成功にも読み替えない。

@@ -224,6 +224,7 @@ async function restoreCheckpoint(label){
   report.restores.at(-1).priorProfileArchive=JSON.parse(execFileSync('python3',[helper,priorProfile,'--root',resolve(out,'..'),'--report',protection],{encoding:'utf8'}));
   await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));
  }
+ await resourceGuard();
 }
 async function roster(){await page.getByRole('complementary',{name:'監督メニュー'}).getByRole('button',{name:/^編成/}).click();}
 async function home(){await page.getByRole('complementary',{name:'監督メニュー'}).getByRole('button',{name:'ホーム',exact:true}).click();await press();await interviews();}

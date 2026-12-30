@@ -1,0 +1,468 @@
+{
+  "at": "2026-12-30T05:44:11.638783+00:00",
+  "baselineMainRechecked": "5a90270c7d952dc18eab1172c68f1797ff23512f",
+  "fixedInput": {
+    "at": "20261230T053608Z",
+    "source": "/workspace/phase2e/browser/report.json",
+    "snapshot": "/workspace/phase2e/report-snapshot-2028-year-end-20261230T053608Z.json.gz",
+    "sourceBytes": 109334463,
+    "sourceSha256": "2f3d4688cac00a9e27e4d61f271b30db45d1d8bcf8b802b2c54752574ad5b523",
+    "compressedBytes": 14275050,
+    "compressedSha256": "772a1a83b77d4883d031ea7a0155d52fbd3729a971d992dc8afe9844fbbdf074",
+    "decompressedSha256": "2f3d4688cac00a9e27e4d61f271b30db45d1d8bcf8b802b2c54752574ad5b523",
+    "sourceMode": 384,
+    "sourceUid": 1000,
+    "sourceGid": 1000,
+    "sourceMtimeNs": 1798570750661199703,
+    "capturedReportIsNotAClaimOfLatestNativeSave": true
+  },
+  "nativeProof": {
+    "at": "20261230T054347Z",
+    "sourceProfile": "/workspace/phase2e/browser/restored-2028-year-end-attempt-41",
+    "sourceFileManifestUnchanged": true,
+    "load": {
+      "status": "primary",
+      "source": "primary",
+      "generation": "7cecb59e-0cb9-43ea-b567-983076c3dfd0"
+    },
+    "year": 2028,
+    "day": 144,
+    "revision": 492,
+    "phase": "season",
+    "all13HashesEqual": true,
+    "postseason": {
+      "played": 20,
+      "lastReceipt": {
+        "id": "[\"annual-postseason\",2028,[[\"cs1_se\",3,{}],[\"cs1_pa\",3,{}],[\"cs2_se\",5,{}],[\"cs2_pa\",5,{}],[\"jpSeries\",3,{}]],[[\"cs1_se\",3,{}],[\"cs1_pa\",3,{}],[\"cs2_se\",5,{}],[\"cs2_pa\",5,{}],[\"jpSeries\",4,{}]]]",
+        "kind": "annual-postseason",
+        "version": 1,
+        "season": 2028,
+        "baseRevision": 491,
+        "revision": 492,
+        "start": [
+          [
+            "cs1_se",
+            3,
+            {}
+          ],
+          [
+            "cs1_pa",
+            3,
+            {}
+          ],
+          [
+            "cs2_se",
+            5,
+            {}
+          ],
+          [
+            "cs2_pa",
+            5,
+            {}
+          ],
+          [
+            "jpSeries",
+            3,
+            {}
+          ]
+        ],
+        "next": [
+          [
+            "cs1_se",
+            3,
+            {}
+          ],
+          [
+            "cs1_pa",
+            3,
+            {}
+          ],
+          [
+            "cs2_se",
+            5,
+            {}
+          ],
+          [
+            "cs2_pa",
+            5,
+            {}
+          ],
+          [
+            "jpSeries",
+            4,
+            {}
+          ]
+        ],
+        "dates": [
+          "2028-10-05"
+        ],
+        "completed": 1,
+        "steps": [
+          {
+            "kind": "game",
+            "phase": "jpSeries",
+            "number": 4,
+            "date": "2028-10-05"
+          }
+        ],
+        "proof": "096a69308f8fdc727fd3980a79106a3e"
+      },
+      "championId": 1,
+      "pastHistoryHash": "fee35e0a82148dbad7a05454be0a5dc5009cfaa1e652e37766d0048971b69105"
+    },
+    "all12Clubs143GamesNoForfeit": true,
+    "formalClosePublished": false,
+    "originalClickTimeoutPassed": false,
+    "nativeReportArchive": {
+      "source": "/workspace/phase2e/report-before-year-end-native-read-20261230T054347Z.json",
+      "archive": "/workspace/phase2e/archives/report-before-year-end-native-read-20261230T054347Z.json-eb6d975b6fa5627e3358.tar.gz",
+      "archiveBytes": 9397,
+      "archiveSha256": "1f2eafa20feb3e0464e1870d911547885996e93de7aaa77fbf1fd53d2bc9ed84",
+      "sourceAllocatedBytes": 135168,
+      "helperSha256": "5baf720dafa3fb3a48587f9bf2ce1a9a7046ca33e3da91ef803df978104f8647",
+      "comparison": "path/type/bytes/SHA256/mode/uid/gid/mtimeNs",
+      "excludedMetadata": [
+        "inode",
+        "ctime",
+        "atime"
+      ],
+      "extractionVerified": true,
+      "sourceCompacted": true,
+      "receipt": "/workspace/phase2e/archives/report-before-year-end-native-read-20261230T054347Z.json-eb6d975b6fa5627e3358.tar.gz.json"
+    },
+    "derivedVerificationProfileRetiredAfterPositiveProof": true
+  },
+  "capacity": {
+    "components": {
+      "futureCheckpointCopiesBytes": 1191825408,
+      "futureActiveGrowthBytes": 31440896,
+      "futureClosedProfileArchiveBytes": 640327534,
+      "all16AuditArchivesBytes": 1349901657,
+      "reportGrowthBytes": 208861623,
+      "safetyReserveBytes": 1073741824,
+      "archiveAndExtractionGuardPeakBytes": 460889254,
+      "receiptAndLogAllowanceBytes": 16777216
+    },
+    "requiredIncludingReserveBytes": 4973765412,
+    "sequentialRunnerPeaks": [
+      {
+        "index": 0,
+        "sourceBytes": 126541824,
+        "requiredIncludingReserveBytes": 1832540599
+      },
+      {
+        "index": 1,
+        "sourceBytes": 111116288,
+        "requiredIncludingReserveBytes": 1948252185
+      },
+      {
+        "index": 2,
+        "sourceBytes": 158863360,
+        "requiredIncludingReserveBytes": 2354952286
+      },
+      {
+        "index": 3,
+        "sourceBytes": 151257088,
+        "requiredIncludingReserveBytes": 2561880447
+      },
+      {
+        "index": 4,
+        "sourceBytes": 129441792,
+        "requiredIncludingReserveBytes": 2685497956
+      },
+      {
+        "index": 5,
+        "sourceBytes": 190865408,
+        "requiredIncludingReserveBytes": 3190131660
+      },
+      {
+        "index": 6,
+        "sourceBytes": 175972352,
+        "requiredIncludingReserveBytes": 3412230963
+      },
+      {
+        "index": 7,
+        "sourceBytes": 147767296,
+        "requiredIncludingReserveBytes": 3543754394
+      }
+    ],
+    "sequentialAuditPeaks": [
+      {
+        "index": 0,
+        "sourceBytes": 62857216,
+        "paddedWorkingCopyBytes": 96411648,
+        "projectedArchiveBytes": 47841053,
+        "requiredIncludingReserveBytes": 3468986661
+      },
+      {
+        "index": 1,
+        "sourceBytes": 77111296,
+        "paddedWorkingCopyBytes": 110665728,
+        "projectedArchiveBytes": 56572461,
+        "requiredIncludingReserveBytes": 3559589954
+      },
+      {
+        "index": 2,
+        "sourceBytes": 74465280,
+        "paddedWorkingCopyBytes": 108019712,
+        "projectedArchiveBytes": 54951630,
+        "requiredIncludingReserveBytes": 3608224367
+      },
+      {
+        "index": 3,
+        "sourceBytes": 94859264,
+        "paddedWorkingCopyBytes": 128413696,
+        "projectedArchiveBytes": 67444067,
+        "requiredIncludingReserveBytes": 3724357949
+      },
+      {
+        "index": 4,
+        "sourceBytes": 101826560,
+        "paddedWorkingCopyBytes": 135380992,
+        "projectedArchiveBytes": 71711919,
+        "requiredIncludingReserveBytes": 3812703904
+      },
+      {
+        "index": 5,
+        "sourceBytes": 92790784,
+        "paddedWorkingCopyBytes": 126345216,
+        "projectedArchiveBytes": 66177009,
+        "requiredIncludingReserveBytes": 3857308495
+      },
+      {
+        "index": 6,
+        "sourceBytes": 116322304,
+        "paddedWorkingCopyBytes": 149876736,
+        "projectedArchiveBytes": 80591359,
+        "requiredIncludingReserveBytes": 3994080064
+      },
+      {
+        "index": 7,
+        "sourceBytes": 126541824,
+        "paddedWorkingCopyBytes": 160096256,
+        "projectedArchiveBytes": 86851377,
+        "requiredIncludingReserveBytes": 4105329983
+      },
+      {
+        "index": 8,
+        "sourceBytes": 111116288,
+        "paddedWorkingCopyBytes": 144670720,
+        "projectedArchiveBytes": 77402388,
+        "requiredIncludingReserveBytes": 4145904752
+      },
+      {
+        "index": 9,
+        "sourceBytes": 158863360,
+        "paddedWorkingCopyBytes": 192417792,
+        "projectedArchiveBytes": 106650095,
+        "requiredIncludingReserveBytes": 4366548356
+      },
+      {
+        "index": 10,
+        "sourceBytes": 151257088,
+        "paddedWorkingCopyBytes": 184811520,
+        "projectedArchiveBytes": 101990836,
+        "requiredIncludingReserveBytes": 4450379635
+      },
+      {
+        "index": 11,
+        "sourceBytes": 129441792,
+        "paddedWorkingCopyBytes": 162996224,
+        "projectedArchiveBytes": 88627767,
+        "requiredIncludingReserveBytes": 4486924583
+      },
+      {
+        "index": 12,
+        "sourceBytes": 190865408,
+        "paddedWorkingCopyBytes": 224419840,
+        "projectedArchiveBytes": 126253110,
+        "requiredIncludingReserveBytes": 4759823198
+      },
+      {
+        "index": 13,
+        "sourceBytes": 175972352,
+        "paddedWorkingCopyBytes": 209526784,
+        "projectedArchiveBytes": 117130294,
+        "requiredIncludingReserveBytes": 4841397140
+      },
+      {
+        "index": 14,
+        "sourceBytes": 147767296,
+        "paddedWorkingCopyBytes": 181321728,
+        "projectedArchiveBytes": 99853146,
+        "requiredIncludingReserveBytes": 4873912266
+      },
+      {
+        "index": 15,
+        "sourceBytes": 147767296,
+        "paddedWorkingCopyBytes": 181321728,
+        "projectedArchiveBytes": 99853146,
+        "requiredIncludingReserveBytes": 4973765412
+      }
+    ],
+    "finalRetainedAdditionalBytes": 3439134334,
+    "at": "2026-12-30T05:43:48.039334+00:00",
+    "method": "Exact reproduction of prior chronological model. Completed 2028-YE runner point removed; all seven measured immutable checkpoint sizes update the sixteen audit sources. Remaining eight runner predictions, archive regression, 32MiB/copy, 1GiB reserve and full old report/log allowances unchanged.",
+    "originalModelReproduced": true,
+    "oldProjection": "/workspace/phase2e/capacity-after-archiving.json",
+    "archiveModel": {
+      "points": [
+        [
+          77111296,
+          31153136
+        ],
+        [
+          74465280,
+          30915607
+        ],
+        [
+          94863360,
+          45143495
+        ],
+        [
+          101826560,
+          48414667
+        ],
+        [
+          92790784,
+          44021369
+        ],
+        [
+          62861312,
+          26067799
+        ],
+        [
+          105127936,
+          53180258
+        ],
+        [
+          91680768,
+          42791976
+        ],
+        [
+          63242240,
+          27401984
+        ],
+        [
+          93941760,
+          44503095
+        ],
+        [
+          65949696,
+          27753113
+        ],
+        [
+          96415744,
+          45573405
+        ]
+      ],
+      "slope": 0.6125549909262383,
+      "intercept": -13171308.563561,
+      "maxPositiveResidual": 1954924.6809868366
+    },
+    "currentActiveAllocatedBytes": 116326400,
+    "currentReportBytes": 109334463,
+    "finalProjectedActiveBytes": 147767296,
+    "auditGrowthPaddingPerCopyBytes": 33554432,
+    "actualCheckpoints": [
+      {
+        "label": "2026-year-end",
+        "path": "/workspace/phase2e/browser/checkpoint-2026-year-end-attempt-2",
+        "allocatedBytes": 62857216
+      },
+      {
+        "label": "2026-spring",
+        "path": "/workspace/phase2e/browser/checkpoint-2026-spring-attempt-4",
+        "allocatedBytes": 77111296
+      },
+      {
+        "label": "2026-next-year-first-game",
+        "path": "/workspace/phase2e/browser/checkpoint-2026-next-year-first-game-attempt-4",
+        "allocatedBytes": 74465280
+      },
+      {
+        "label": "2027-year-end",
+        "path": "/workspace/phase2e/browser/checkpoint-2027-year-end-attempt-4",
+        "allocatedBytes": 94859264
+      },
+      {
+        "label": "2027-spring",
+        "path": "/workspace/phase2e/browser/checkpoint-2027-spring-attempt-6",
+        "allocatedBytes": 101826560
+      },
+      {
+        "label": "2027-next-year-first-game",
+        "path": "/workspace/phase2e/browser/checkpoint-2027-next-year-first-game-attempt-6",
+        "allocatedBytes": 92790784
+      },
+      {
+        "label": "2028-year-end",
+        "path": "/workspace/phase2e/browser/checkpoint-2028-year-end-attempt-41",
+        "allocatedBytes": 116322304
+      }
+    ],
+    "remainingRunnerBoundaries": 8,
+    "allAuditPointsRequired": 16,
+    "observedFreeBytes": 4998217728,
+    "marginAboveReserveAndTransientBytes": 24452316,
+    "feasible": true,
+    "mandatory": "Continue only to 2028-spring, then recalculate from measured sizes before first game; no ten-year run."
+  },
+  "monitorRestart": {
+    "pid": 719,
+    "startedAt": "20261230T052211Z",
+    "log": "/workspace/phase2e/monitor-20261230T052211Z.log",
+    "previousLastObservation": "2026-12-29T22:52:26.718925+00:00",
+    "interruption": "Environment was stopped after the planned 2028-year-end STOP; no observations were fabricated for the gap"
+  },
+  "stopRegression": {
+    "sourceFunctionSha256": "7b3ca3c9948b3cbfa250d5afa820cfab35b45f806c1286af36acd8504f34ddf9",
+    "metadataOnlyNoGameCreated": true,
+    "passed": 5,
+    "checks": [
+      {
+        "name": "5y STOP arriving during archive blocks next action",
+        "stoppedBeforeNextAction": true,
+        "restoreProofRetained": true,
+        "archiveCompleted": true
+      },
+      {
+        "name": "5y STOP arriving in final publication without archive blocks next action",
+        "stoppedBeforeNextAction": true,
+        "restoreProofRetained": true,
+        "archiveCompleted": false
+      },
+      {
+        "name": "5y no STOP preserves normal continuation",
+        "stoppedBeforeNextAction": false,
+        "restoreProofRetained": true,
+        "archiveCompleted": true
+      },
+      {
+        "name": "1y behavior unchanged",
+        "stoppedBeforeNextAction": false,
+        "restoreProofRetained": true,
+        "archiveCompleted": false
+      },
+      {
+        "name": "3y behavior unchanged",
+        "stoppedBeforeNextAction": false,
+        "restoreProofRetained": true,
+        "archiveCompleted": false
+      }
+    ]
+  },
+  "baselineRegression": {
+    "source": "/workspace/phase2e/browser/runner-attempt-41.mjs",
+    "sourceSha256": "17244c3b34fa65e519aa1cc6dbb00b27177b6e3cd9045c5ae567e258935e70f5",
+    "exitCode": 1,
+    "assertion": "Missing expected rejection; resource stop expected"
+  },
+  "review": {
+    "agent": "/root/review_capacity_archive",
+    "scope": "One terminal resourceGuard line and 8 runner/16 audit chronological capacity peaks with 7 actual immutable sources",
+    "result": "No P0-P2 findings",
+    "qualification": "Native read and next spring only; recalculate measured capacity, not a five-year completion guarantee"
+  },
+  "retention": "Cloud disk lifetime only; not permanent external backup"
+}
