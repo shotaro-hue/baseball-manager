@@ -200,3 +200,16 @@ growthLinkを実際にclickした5年経路だけで、main.offseason-reviewの�
 cold再開後、成長保存済みならgrowthLinkがなくなるため、5年offseasonでは既存「シーズン終了後の手続きに戻る」が可視なら通常UIで優先復帰する。HubShellの既存retire_phase経路を使い、到達を確認してから既存button有無で保存済み手続きをskip、受信箱の申請拒否を経て契約へ進む。buttonなしは既存contracts/growthLink fallback、既にreview画面ならそのまま。未到達は契約へfallbackせず停止する。1/3年・製品src・既存保存/契約期限は変更しない。旧runner45はcontractsへ先に進んでRED、actual前半/空DOMの直行4、申請拒否順序1、fallback4が同じsource SHAでGREEN。2つの未到達ケースは実120秒でGM操作前の停止を確認し、独立レビューはP0〜P2指摘なし。
 
 [CI874](./ci874.json)は前HEAD819b619bの18/20ジョブ成功、会見toBeHidden5000msのChromium/WebKit各360/390/1440pxの6/18件と集約が失敗（12/18件成功）。基準mainと同じassertion種別、件数/環境差はそのまま残す。新HEADの必須CIはPR本文に記録する。5年・3回目の年度移行・全世代監査は未完了のまま。
+
+
+## 2028年の申請拒否を同じ正式保存から継続
+
+通常UIの復帰から受信箱へ進んだが、最初の「拒否を確定する」clickが既存30000msで入力開始後に失敗。閉copyの正式読取は主保存r496のまま、全13hash/count不変、当年自球団申請13件はすべてpendingで、元profile全manifestも不変。拒否は未保存だった。[失敗・実データ検証・限定継続・局所テスト・独立レビュー](./posting-denial-continuation-2028.json)。
+
+既存read-only180秒観測を、5年/明示flag/当該baseline/at offseason/同名拒否click30000ms/performing inputの全条件へ限定追加した。入力開始logは保存証明ではない。表示中dialog・保存確認中を除外し、要対応button/queue idleの観測後も元errorを再throwする。既存controllerの閉copy/native照合を再利用し、revision+1、transaction/申請履歴各append1、新recordの一致、decide-posting/reject、requestIdによる当年・自球団ownerとの結合、元profile/product不変、全12球団143日分不戦なしを確認する。新規2appendとrevisionだけを除いたread-only economyコピーのhashが直前と完全一致し、非economy12hashも不変のときだけ同じ正式セーブへ進む。未知click・未保存・approve・余分変更・STOPは停止。引退保存は自動継続対象にしない。
+
+通常の拒否成功経路にも同じbaseline/helperと全hash照合を適用し、確認してからposting-rejected stage/進捗を公開する。保存失敗でbutton名が変わり旧名toBeHiddenが通っても、次のGM前に停止する。レビューの両append/通常経路の2件のP2を解消し、追加P0〜P2指摘なし。actual helper13、snapshot9（旧sourceで未保存の誤受入をRED確認）、catch10（旧sourceで未観測をRED確認）、DOM9、controller31（旧17維持/新14）、拒否後照合をawaitする順序1件がGREEN。既存retirement等のcatch11/DOM11も維持した。
+
+正式読込済みの派生copy上で、公式pure reducerを使ってメモリ内候補だけを作る別検証も実施した。前身hash一致、入力objectとnative全world不変、native revision496据置を確認し、保存/React採用はしていない。61,233.6msはこの別検証の値であり、実拒否の正式公開や保存処理単体の時間ではない。候補497を実運営結果として数えない。実際の拒否保存は次の通常UI操作とnative readbackで判定する。ゲームデータ直接改変による進行、製品性能改善、既存期限/テスト/CI変更は行わない。
+
+レビューquotaによる待機中もvalidatorは停止済みで、正式r496・原失敗・ログ・連続資源計測を保持した。再開後にmain同SHA、原セーブ状態と容量を再確認。[CI875](./ci875.json)は18/20ジョブ成功、会見5秒の6/18件と集約が失敗。新HEADのCIを別途記録する。

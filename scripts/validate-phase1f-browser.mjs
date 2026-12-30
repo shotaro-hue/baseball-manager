@@ -76,7 +76,7 @@ async function resourceGuard(extraDiskBytes=0){
 // app or retries the assertion; it only records whether the in-flight UI settles.
 async function observeBatchTimeout(operation='regularSeason'){
  const started=Date.now(),deadline=started+180000;
- const observation={version:'single-pending-read',operation,failureCaughtAt:report.failure.caughtAt,batch:operation==='retirements'?report.lastRetirementRequest:operation==='postseason'?report.lastPostseasonRequest:report.lastBatchRequest,startedAt:new Date(started).toISOString(),samples:[],responseDelayEvents:[]};
+ const observation={version:'single-pending-read',operation,failureCaughtAt:report.failure.caughtAt,batch:operation==='posting-denial'?report.lastPostingDenialRequest:operation==='retirements'?report.lastRetirementRequest:operation==='postseason'?report.lastPostseasonRequest:report.lastBatchRequest,startedAt:new Date(started).toISOString(),samples:[],responseDelayEvents:[]};
  report.timeoutObservations??=[];report.timeoutObservations.push(observation);
  const artifact=out+'/timeout-observation-attempt-'+report.attempts.length+'.json';observation.artifact=artifact;
  const bounded=async operation=>{let timer;try{return await Promise.race([operation,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Observation read budget exceeded')),Math.max(1,Math.min(2000,deadline-Date.now())));})]);}finally{clearTimeout(timer);}};
@@ -91,10 +91,11 @@ async function observeBatchTimeout(operation='regularSeason'){
     const request=page.evaluate(async operation=>{
      const q=(await import('/baseball-manager/src/engine/saveload.js')).getSaveQueueSnapshot();
      const visible=x=>{const r=x.getBoundingClientRect(),v=getComputedStyle(x).visibility;return r.width>0&&r.height>0&&v!=='hidden'&&v!=='collapse';};
-     const statuses=[...document.querySelectorAll('[role="status"]')].filter(x=>!['postseason','retirements'].includes(operation)||visible(x)).map(x=>x.textContent.slice(0,140));
+     const statuses=[...document.querySelectorAll('[role="status"]')].filter(x=>!['postseason','retirements','posting-denial'].includes(operation)||visible(x)).map(x=>x.textContent.slice(0,140));
      const buttons=[...document.querySelectorAll('button')].filter(visible);
      const retirementReady=operation==='retirements'&&![...document.querySelectorAll('[role="dialog"]')].some(visible)&&!statuses.some(x=>x.includes('保存結果を確認しています'))&&buttons.some(x=>!x.disabled&&(x.getAttribute('aria-label')??x.textContent.trim())==='年度末成長・要求年俸を確認する');
-     const resultVisible=operation==='retirements'?retirementReady:operation==='postseason'?statuses.some(x=>x.includes('正式保存済み'))&&!statuses.some(x=>x.includes('正式保存を確認しています'))&&buttons.some(x=>!x.disabled&&['次の1試合を進める','引退・シーズン終了後の手続きへ'].includes(x.getAttribute('aria-label')??x.textContent.trim())):buttons.some(x=>(x.getAttribute('aria-label')??x.textContent.trim())==='ホームへ戻る');
+     const postingDenialReady=operation==='posting-denial'&&![...document.querySelectorAll('[role="dialog"]')].some(visible)&&!statuses.some(x=>x.includes('保存・反映を確認しています'))&&buttons.some(x=>!x.disabled&&(x.getAttribute('aria-label')??x.textContent.trim())==='要対応');
+     const resultVisible=operation==='posting-denial'?postingDenialReady:operation==='retirements'?retirementReady:operation==='postseason'?statuses.some(x=>x.includes('正式保存済み'))&&!statuses.some(x=>x.includes('正式保存を確認しています'))&&buttons.some(x=>!x.disabled&&['次の1試合を進める','引退・シーズン終了後の手続きへ'].includes(x.getAttribute('aria-label')??x.textContent.trim())):buttons.some(x=>(x.getAttribute('aria-label')??x.textContent.trim())==='ホームへ戻る');
      return {sampledAt:new Date().toISOString(),queue:{isSaving:q.isSaving,hasQueuedSave:q.hasQueuedSave},statuses,resultVisible};
     },operation);
     request.then(value=>{if(!ended&&Date.now()<=deadline){entry.value=value;entry.receivedAt=new Date().toISOString();entry.readLatencyMs=Date.now()-entry.requestedMs;entry.settled=true;}},error=>{if(!ended&&Date.now()<=deadline){entry.error=String(error);entry.settled=true;}});
@@ -114,10 +115,22 @@ async function observeBatchTimeout(operation='regularSeason'){
  ended=true;observation.pendingReadAtEnd=Boolean(pending&&!pending.settled);observation.endedAt=new Date().toISOString();observation.wallMs=Date.now()-started;
  await writeFile(artifact,JSON.stringify(observation,null,2));
 }
-async function snapshot(label){
- await idle();await resourceGuard();const data=await page.evaluate(async({label,fiveYear,verificationFromDay})=>{
+async function snapshot(label,postingDenialBefore=null){
+ await idle();await resourceGuard();const data=await page.evaluate(async({label,fiveYear,verificationFromDay,verificationPostingDenial})=>{
   const started=performance.now();const{loadGame,getLastLoadResult}=await import('/baseball-manager/src/engine/saveload.js');const w=await loadGame();if(!w)throw Error('no valid save');
   const hash=async v=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v))))].map(n=>n.toString(16).padStart(2,'0')).join('');
+  async function postingDenialProofForWorld(world,baseline,hash,applicationViews){
+   const e=world.contractEconomy,txs=e.engine.transactions,apps=e.engine.postingApplications??[];
+   const fail=()=>{throw Error('Posting denial readback differs from the requested single rejection');};
+   if(!Number.isSafeInteger(baseline.revision)||baseline.revision<0||!Number.isSafeInteger(baseline.transactions)||baseline.transactions<0||!Number.isSafeInteger(baseline.applications)||baseline.applications<0||e.revision!==baseline.revision+1||txs.length!==baseline.transactions+1||apps.length!==baseline.applications+1)fail();
+   const tx=txs.at(-1),decision=apps.at(-1),command=JSON.parse(tx.signature),identity=JSON.parse(tx.id),request=identity[1];
+   const owner=apps.slice(0,baseline.applications).find(r=>r.kind==='request'&&r.id===command.requestId),application=applicationViews(e.engine).find(r=>r.id===command.requestId);
+   if(identity.length!==2||identity[0]!=='human-posting-decision'||command.id!==tx.id||command.type!=='decide-posting'||command.decision!=='reject'||decision.id!==tx.id||decision.kind!=='decision'||decision.requestId!==command.requestId||decision.decision!=='reject'||JSON.stringify(tx.postingApplication)!==JSON.stringify(decision)||!owner||owner.teamId!==world.myId||owner.season!==world.year||!application||application.status!=='rejected'||application.teamId!==world.myId||application.season!==world.year||!request||request.saveId!==world.saveId||request.epoch!==e.epoch||request.baseRevision!==baseline.revision||request.season!==world.year||request.teamId!==world.myId||request.requestId!==command.requestId||request.decision!=='reject')fail();
+   const predecessor={...e,revision:baseline.revision,engine:{...e.engine,transactions:txs.slice(0,baseline.transactions),postingApplications:apps.slice(0,baseline.applications)}};
+   return {predecessorEconomyHash:await hash(predecessor),transactionId:tx.id,command,sourceRequest:request,decisionRecord:decision,originalRequest:{id:owner.id,teamId:owner.teamId,playerId:owner.playerId,season:owner.season},application:{id:application.id,playerId:application.playerId,teamId:application.teamId,season:application.season,status:application.status},transactions:txs.length,applications:apps.length};
+  }
+  let postingDenialProof;
+  if(fiveYear&&verificationPostingDenial){const{postingApplicationViews}=await import('/baseball-manager/src/engine/annualPostingApplications.js');postingDenialProof=await postingDenialProofForWorld(w,verificationPostingDenial,hash,postingApplicationViews);}
   const{readBattedBallReceipt}=await import('/baseball-manager/src/engine/battedBallReceipts.js');const archive=await readBattedBallReceipt(w.battedBallReceipt);
   let league;
   if(fiveYear&&['native-new-game','regular-complete','spring','completed'].includes(label)){
@@ -130,16 +143,17 @@ async function snapshot(label){
   const clubResultRange=fiveYear&&Number.isInteger(verificationFromDay)&&verificationFromDay>=1&&verificationFromDay<=143?w.teams.map(t=>({teamId:t.id,results:Object.entries(w.allTeamResultsMap[t.id]??{}).filter(([d])=>Number(d)>=verificationFromDay&&Number(d)<w.gameDay).map(([d,r])=>({day:Number(d),outcome:r.outcome??null}))})):undefined;
   const psReceipts=fiveYear?w.contractEconomy.cycle.transitionReceipts.filter(r=>r.kind==='annual-postseason'&&r.season===w.year):null;
   const postseason=psReceipts?{played:psReceipts.reduce((n,r)=>n+r.completed,0),lastReceipt:psReceipts.at(-1)??null,championId:w.offseasonPlan?.playoff?.champion?.id??null,pastHistoryHash:await hash({...w.seasonHistory,championships:w.seasonHistory.championships.filter(c=>c.year!==w.year)})}:undefined;
-  return {league,clubResultRange,postseason,load:getLastLoadResult(),year:w.year,day:w.gameDay,revision:w.contractEconomy.revision,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,
+  return {league,clubResultRange,postseason,postingDenialProof,...(fiveYear?{myId:w.myId}:{}),load:getLastLoadResult(),year:w.year,day:w.gameDay,revision:w.contractEconomy.revision,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,
    loadAndObserveMs:performance.now()-started,logicalBytes:new TextEncoder().encode(JSON.stringify(w)).length,
    hashes:await Promise.all([w.teams,w.contractEconomy,w.seasonHistory,w.scheduleArchive,w.farmCompetition,w.gameResultsMap,w.allTeamResultsMap,w.allTeamBoxScoresMap,w.news,w.faPool,w.faYears,w.battedBallReceipt,w.lastPressDay].map(hash)),
    teams:w.teams.map(t=>({id:t.id,active:t.players.length,farm:t.farm.length,wins:t.wins,losses:t.losses,draws:t.draws??0,noContests:t.noContests??0,budget:t.budget,stadium:t.stadiumLevel??0,coaches:t.coaches})),
    archive:{status:archive.status,recordCount:archive.recordCount},staff:w.contractEconomy.staffContracts,
    results:Object.entries(w.gameResultsMap??{}).map(([day,r])=>({day,log:r.log?.length,outcome:r.outcome})),
    plan:w.offseasonPlan?.stage,allStar:!!w.allStarDone,decisions:w.contractEconomy.decisions.map(d=>({kind:d.kind,status:d.status})),
-   counts:{contracts:w.contractEconomy.engine.spending.ledger.records.length,reservations:w.contractEconomy.engine.spending.reservations.length,resolutions:w.contractEconomy.engine.spending.resolvedReservations.length,transactions:w.contractEconomy.engine.transactions.length,transitionReceipts:w.contractEconomy.cycle.transitionReceipts.length,authorizations:w.contractEconomy.engine.spending.authorizations.length,oneOffCosts:w.contractEconomy.engine.spending.oneOffCosts.length,teamHistory:w.teams.reduce((n,t)=>n+(t.history?.length??0),0)},
+   counts:{contracts:w.contractEconomy.engine.spending.ledger.records.length,reservations:w.contractEconomy.engine.spending.reservations.length,resolutions:w.contractEconomy.engine.spending.resolvedReservations.length,transactions:w.contractEconomy.engine.transactions.length,...(fiveYear?{postingApplications:w.contractEconomy.engine.postingApplications?.length??0}:{}),transitionReceipts:w.contractEconomy.cycle.transitionReceipts.length,authorizations:w.contractEconomy.engine.spending.authorizations.length,oneOffCosts:w.contractEconomy.engine.spending.oneOffCosts.length,teamHistory:w.teams.reduce((n,t)=>n+(t.history?.length??0),0)},
    retirements:w.contractEconomy.engine.transactions.filter(t=>t.yearEndRetirements).length,growth:w.contractEconomy.engine.transactions.filter(t=>t.yearEndGrowth).length};
- },{label,fiveYear:years===5,verificationFromDay:process.argv.includes('--inspect-only')?report.verificationFromDay:null});
+ },{label,fiveYear:years===5,verificationFromDay:process.argv.includes('--inspect-only')?report.verificationFromDay:null,verificationPostingDenial:postingDenialBefore?{revision:postingDenialBefore.revision,transactions:postingDenialBefore.counts.transactions,applications:postingDenialBefore.counts.postingApplications}:process.argv.includes('--inspect-only')?report.verificationPostingDenial:null});
+ if(postingDenialBefore&&(data.year!==postingDenialBefore.year||data.day!==postingDenialBefore.day||data.phase!==postingDenialBefore.phase||data.myId!==postingDenialBefore.myId||data.revision!==postingDenialBefore.revision+1||data.postingDenialProof?.predecessorEconomyHash!==postingDenialBefore.hashes[1]||data.hashes.some((h,i)=>i!==1&&h!==postingDenialBefore.hashes[i])))throw Error('Posting denial changed data beyond one validated rejection');
  const resources=await memory();
  report.stages.push({label:scoped(label),operatingYear,resources,observedAt:new Date().toISOString(),...data});await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));await writeFile(out+'/progress.json',JSON.stringify({year:data.year,operatingYear,label,day:data.day,revision:data.revision,phase:data.phase,resources,bytes:data.logicalBytes,issues:report.failures?.length??0}));console.log(scoped(label),JSON.stringify({year:data.year,day:data.day,revision:data.revision,phase:data.phase,turn:data.turn,bytes:data.logicalBytes}));await resourceGuard();return data;
 }
@@ -375,8 +389,12 @@ async function offseason(){
   await button('要対応').click();
   const requests=page.locator('.reading-row').filter({hasText:'ポスティング申請'});
   while(await requests.count()){
-   await requests.first().click();await button('拒否内容を確認する').click();await button('拒否を確定する').click();
+   await requests.first().click();await button('拒否内容を確認する').click();
+   const postingDenialBefore=years===5?report.stages.at(-1):null;
+   if(years===5){const saved=postingDenialBefore;if(saved.year!==operatingYear||saved.day!==144||saved.phase!=='offseason'||!Number.isSafeInteger(saved.myId)||saved.myId<0||saved.myId>=12||!Number.isSafeInteger(saved.counts.transactions)||!Number.isSafeInteger(saved.counts.postingApplications))throw Error('Posting denial needs a current formal-save snapshot');report.lastPostingDenialRequest={year:saved.year,day:saved.day,teamId:saved.myId,revision:saved.revision,transactions:saved.counts.transactions,applications:saved.counts.postingApplications,count:1,startedAt:new Date().toISOString()};}
+   await button('拒否を確定する').click();
    await expect(button('拒否を確定する')).toBeHidden({timeout:120000});await idle();
+   if(years===5)await snapshot('posting-rejected',postingDenialBefore);
   }
   await contracts();
  }
@@ -517,8 +535,9 @@ try{
  const regularWait=error.matcherResult?.name==='toBeVisible'&&String(error).includes('ホームへ戻る')&&error.stack?.includes('regularSeason');
  const postseasonWait=report.lastPostseasonRequest&&error.stack?.includes('at postseason (')&&((error.matcherResult?.name==='toBeVisible'&&String(error).includes('正式保存済み'))||(error.matcherResult?.name==='toBeEnabled'&&String(error).includes('引退・シーズン終了後の手続きへ'))||(error.matcherResult?.name==='toBeHidden'&&String(error).includes('正式保存を確認しています')));
  const retirementWait=report.lastRetirementRequest&&error.stack?.includes('at offseason (')&&error.matcherResult?.name==='toBeEnabled'&&String(error).includes('年度末成長・要求年俸を確認する');
- if(years===5&&process.argv.includes('--observe-batch-timeout')&&error.matcherResult?.timeout===120000&&(regularWait||postseasonWait||retirementWait)){
-  try{await writeFile(out+'/failure-before-timeout-observation-attempt-'+report.attempts.length+'.json',JSON.stringify(report.failure,null,2));await observeBatchTimeout(retirementWait?'retirements':postseasonWait?'postseason':'regularSeason');}catch(observerError){report.failure.observerError=String(observerError);}
+ const postingDenialWait=report.lastPostingDenialRequest&&error.name==='TimeoutError'&&error.stack?.includes('at offseason (')&&String(error).includes("name: '拒否を確定する'")&&String(error).includes('locator.click: Timeout 30000ms exceeded')&&String(error).includes('performing click action');
+ if(years===5&&process.argv.includes('--observe-batch-timeout')&&((error.matcherResult?.timeout===120000&&(regularWait||postseasonWait||retirementWait))||postingDenialWait)){
+  try{await writeFile(out+'/failure-before-timeout-observation-attempt-'+report.attempts.length+'.json',JSON.stringify(report.failure,null,2));await observeBatchTimeout(postingDenialWait?'posting-denial':retirementWait?'retirements':postseasonWait?'postseason':'regularSeason');}catch(observerError){report.failure.observerError=String(observerError);}
  }
  throw error;
 }
