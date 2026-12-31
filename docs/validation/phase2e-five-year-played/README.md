@@ -1,5 +1,22 @@
 # Phase 2-E — 5年間連続運営検証
 
+## 現在の保全停止（2026-12-31）
+
+正式セーブは2028年offseason/day144/turn0の **r566**。2026〜2027年各143試合/PSと2回の年度移行、2028年全12球団143試合/PS20試合、必須7/15境界まで成立し、更改提示57件を保存した。3回目の年度移行・2029/2030年・2031年開幕保存/完全終了/復元/次戦・全16地点×3世代の最終監査は未達。**5年未完了で、10年着手は保留。**
+
+[停止時の年度別集計](./progress-through-2028-renewal-stop.json)と[容量P2・正式保存・再開条件](./capacity-stop-2028-renewal.json)を最新状態とする。下記の過去の「再開中」記述は当時の履歴。現STOPは容量方針が成立するまで保持する。
+
+更改の既存30秒失敗後は、明示flag/同attemptのread-only180秒観測で実region消失・保存success・queue idleを確認しても元errorを再throwした。既存controllerが閉copy/nativeでexact pending proposal/金額/年数/base/revision+1・取引/留保各+1/他count不変・過去公式11hash・全12球団143日分・元manifest/product不変を確認した回だけ、保存済み提示を繰り返さず通常UIへ進んだ。実r559→560以降の証拠をrawに保持する。これは失敗した待機を成功と扱うものでも、保存処理単体の時間計測でもない。
+
+直近attempt52〜57の画像・runner・失敗/観測JSONは6,336,512B、probe archive類98,304B、約42分の監視logは127,207B増加した。残余約1.4MBの固定予測に対し、今後の16MiB証跡見込みを実測頻度で満たす根拠がなく、独立レビューでP2となった。保持済み量は現在の空きに含まれ、再加算して不足額を作らない。1GiB安全余裕・監査copy32MiB余裕・既存検査/期限は維持し、原本や証跡を削って継続しない。追加容量の計画目安は1GiB以上だが、実測に基づく再評価が必要で完走保証ではない。
+
+STOPを書いた後、controller/validator/browserが静止・終了したことを確認。STOPを残した別copy/inspect-only（GM flagなし）の正式primary読込でr566・13hash/count不変・全12球団143日分・元profile不変を確認し、停止時の次提示は未保存と確定した。読取結果は再開や全工程容量の合格に使わない。成功したprobe reportは実展開照合archiveに保全し、派生copyだけ回収した。監視logの無制限増加を防ぐためMONITOR-DONEを記録し、当該serverも停止。原本・全checkpoint・失敗・計測・元STOPは保持している。
+
+停止時のfull summaryは元byteを検証済みarchiveへ保全した。既存の2028年度末集計と全league/restoreが完全一致したため、Git内の途中集計はその参照と新しい年度値/最終地点に絞る。full attempts/failures/observations/manifestはarchiveと元reportにすべて残り、欠測を0や推測値で補わない。raw保持期間はCloud disk存続期間で、永久external backupではない。
+
+実装HEAD b7b79956のCI878は必須20/20成功。実装レビューに追加P0〜P2はなく、容量P2のみ未解決。最終文書HEADのCIはPRを正本とする。保全停止の文書追加ではゲームのlocal build/単体/E2Eを重ねず、差分・参照・保存証拠を確認する。
+
+
 開始mainは `5a90270c7d952dc18eab1172c68f1797ff23512f`（#592 merge）。AGENTS、ROADMAP、[実3年](../phase2d-three-year-played/README.md)と[再統合](../phase2d-three-year-played/reintegration.md)、[#592](../contract-history-final/README.md)を確認。旧実3年の完全な閉profile・全5storeは本環境にもなく、既存の未回収判定を継承する。打球DBを欠くCI847のJSONを完全セーブとして使わず、正式constructorの新規ゲームから2026〜2030年を連続運営する。
 
 ## 範囲と再現
@@ -239,3 +256,6 @@ r537まで28件を保存後、別提示で同じ入力30秒停止が再発。閉
 actual catch19、DOM12、controller55（旧31維持/新24）がGREEN、旧sourceの正常受入例でRED確認。legacy catch10/11、DOM posting9/retirement11/regular-PS9を維持。要求記録を含む実UI tail6もGREENで現tail SHA一致を進行前に照合。原proposal helper15/snapshot5は関数不変の記録を再利用。独立レビューの追加P0〜P2指摘なし。旧r537失敗を新条件へ遡及適用せず、正式読取から手動再開する。製品・ゲームデータ・保存形式・元30/120秒・観測180秒・CIは不変。
 
 利用上限による自動承認レビュー未完了で前回の記録commit/再開は未実行となり、正式r537で停止した。環境復帰後に差分/検証SHAを再確認し、正式読取と監視を復帰してから同一セーブを継続する。資源計測の空白は補間しない。
+
+
+[CI878](./ci878.json)は実装HEAD b7b79956で必須20/20ジョブ成功。既存test/CI/期限/retry設定は変更していない。成功jobの全ログは再取得せず結果を再利用する。CI876の取消/部分結果、CI877の会見5秒4件失敗は履歴として別に保持し、今回の成功で原因解消とは扱わない。実運営5年と16地点×3世代の最終監査は未達。

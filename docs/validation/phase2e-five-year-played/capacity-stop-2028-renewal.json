@@ -1,0 +1,493 @@
+{
+  "at": "2026-12-31T02:25:15.686439+00:00",
+  "state": "paused-for-resource-review",
+  "stop": {
+    "reason": "Preservation stop: remaining evidence/log allowance needs re-evaluation after repeated renewal input timeouts; no reduced safety reserve or data deletion",
+    "at": "2026-12-31T02:14:44.169892+00:00",
+    "lastConfirmedNativeRevision": 566,
+    "lastConfirmedYear": 2028,
+    "mandatoryBoundaries": 7,
+    "fiveYearComplete": false,
+    "capacity": {
+      "components": {
+        "futureCheckpointCopiesBytes": 1191825408,
+        "futureActiveGrowthBytes": 35311616,
+        "futureClosedProfileArchiveBytes": 640327534,
+        "all16AuditArchivesBytes": 1349901657,
+        "reportGrowthBytes": 208861623,
+        "safetyReserveBytes": 1073741824,
+        "archiveAndExtractionGuardPeakBytes": 460889254,
+        "receiptAndLogAllowanceBytes": 16777216
+      },
+      "requiredIncludingReserveBytes": 4977636132,
+      "sequentialRunnerPeaks": [
+        {
+          "index": 0,
+          "sourceBytes": 126541824,
+          "requiredIncludingReserveBytes": 1836411319
+        },
+        {
+          "index": 1,
+          "sourceBytes": 111116288,
+          "requiredIncludingReserveBytes": 1952122905
+        },
+        {
+          "index": 2,
+          "sourceBytes": 158863360,
+          "requiredIncludingReserveBytes": 2358823006
+        },
+        {
+          "index": 3,
+          "sourceBytes": 151257088,
+          "requiredIncludingReserveBytes": 2565751167
+        },
+        {
+          "index": 4,
+          "sourceBytes": 129441792,
+          "requiredIncludingReserveBytes": 2689368676
+        },
+        {
+          "index": 5,
+          "sourceBytes": 190865408,
+          "requiredIncludingReserveBytes": 3194002380
+        },
+        {
+          "index": 6,
+          "sourceBytes": 175972352,
+          "requiredIncludingReserveBytes": 3416101683
+        },
+        {
+          "index": 7,
+          "sourceBytes": 147767296,
+          "requiredIncludingReserveBytes": 3547625114
+        }
+      ],
+      "sequentialAuditPeaks": [
+        {
+          "index": 0,
+          "sourceBytes": 62857216,
+          "paddedWorkingCopyBytes": 96411648,
+          "projectedArchiveBytes": 47841053,
+          "requiredIncludingReserveBytes": 3472857381
+        },
+        {
+          "index": 1,
+          "sourceBytes": 77111296,
+          "paddedWorkingCopyBytes": 110665728,
+          "projectedArchiveBytes": 56572461,
+          "requiredIncludingReserveBytes": 3563460674
+        },
+        {
+          "index": 2,
+          "sourceBytes": 74465280,
+          "paddedWorkingCopyBytes": 108019712,
+          "projectedArchiveBytes": 54951630,
+          "requiredIncludingReserveBytes": 3612095087
+        },
+        {
+          "index": 3,
+          "sourceBytes": 94859264,
+          "paddedWorkingCopyBytes": 128413696,
+          "projectedArchiveBytes": 67444067,
+          "requiredIncludingReserveBytes": 3728228669
+        },
+        {
+          "index": 4,
+          "sourceBytes": 101826560,
+          "paddedWorkingCopyBytes": 135380992,
+          "projectedArchiveBytes": 71711919,
+          "requiredIncludingReserveBytes": 3816574624
+        },
+        {
+          "index": 5,
+          "sourceBytes": 92790784,
+          "paddedWorkingCopyBytes": 126345216,
+          "projectedArchiveBytes": 66177009,
+          "requiredIncludingReserveBytes": 3861179215
+        },
+        {
+          "index": 6,
+          "sourceBytes": 116322304,
+          "paddedWorkingCopyBytes": 149876736,
+          "projectedArchiveBytes": 80591359,
+          "requiredIncludingReserveBytes": 3997950784
+        },
+        {
+          "index": 7,
+          "sourceBytes": 126541824,
+          "paddedWorkingCopyBytes": 160096256,
+          "projectedArchiveBytes": 86851377,
+          "requiredIncludingReserveBytes": 4109200703
+        },
+        {
+          "index": 8,
+          "sourceBytes": 111116288,
+          "paddedWorkingCopyBytes": 144670720,
+          "projectedArchiveBytes": 77402388,
+          "requiredIncludingReserveBytes": 4149775472
+        },
+        {
+          "index": 9,
+          "sourceBytes": 158863360,
+          "paddedWorkingCopyBytes": 192417792,
+          "projectedArchiveBytes": 106650095,
+          "requiredIncludingReserveBytes": 4370419076
+        },
+        {
+          "index": 10,
+          "sourceBytes": 151257088,
+          "paddedWorkingCopyBytes": 184811520,
+          "projectedArchiveBytes": 101990836,
+          "requiredIncludingReserveBytes": 4454250355
+        },
+        {
+          "index": 11,
+          "sourceBytes": 129441792,
+          "paddedWorkingCopyBytes": 162996224,
+          "projectedArchiveBytes": 88627767,
+          "requiredIncludingReserveBytes": 4490795303
+        },
+        {
+          "index": 12,
+          "sourceBytes": 190865408,
+          "paddedWorkingCopyBytes": 224419840,
+          "projectedArchiveBytes": 126253110,
+          "requiredIncludingReserveBytes": 4763693918
+        },
+        {
+          "index": 13,
+          "sourceBytes": 175972352,
+          "paddedWorkingCopyBytes": 209526784,
+          "projectedArchiveBytes": 117130294,
+          "requiredIncludingReserveBytes": 4845267860
+        },
+        {
+          "index": 14,
+          "sourceBytes": 147767296,
+          "paddedWorkingCopyBytes": 181321728,
+          "projectedArchiveBytes": 99853146,
+          "requiredIncludingReserveBytes": 4877782986
+        },
+        {
+          "index": 15,
+          "sourceBytes": 147767296,
+          "paddedWorkingCopyBytes": 181321728,
+          "projectedArchiveBytes": 99853146,
+          "requiredIncludingReserveBytes": 4977636132
+        }
+      ],
+      "finalRetainedAdditionalBytes": 3443005054,
+      "at": "2026-12-31T02:09:45.242833+00:00",
+      "method": "Exact reproduction of prior chronological model. Completed 2028-YE runner point removed; all seven measured immutable checkpoint sizes update the sixteen audit sources. Remaining eight runner predictions, archive regression, 32MiB/copy, 1GiB reserve and full old report/log allowances unchanged.",
+      "originalModelReproduced": true,
+      "oldProjection": "/workspace/phase2e/capacity-after-archiving.json",
+      "archiveModel": {
+        "points": [
+          [
+            77111296,
+            31153136
+          ],
+          [
+            74465280,
+            30915607
+          ],
+          [
+            94863360,
+            45143495
+          ],
+          [
+            101826560,
+            48414667
+          ],
+          [
+            92790784,
+            44021369
+          ],
+          [
+            62861312,
+            26067799
+          ],
+          [
+            105127936,
+            53180258
+          ],
+          [
+            91680768,
+            42791976
+          ],
+          [
+            63242240,
+            27401984
+          ],
+          [
+            93941760,
+            44503095
+          ],
+          [
+            65949696,
+            27753113
+          ],
+          [
+            96415744,
+            45573405
+          ]
+        ],
+        "slope": 0.6125549909262383,
+        "intercept": -13171308.563561,
+        "maxPositiveResidual": 1954924.6809868366
+      },
+      "currentActiveAllocatedBytes": 112455680,
+      "currentReportBytes": 111244175,
+      "finalProjectedActiveBytes": 147767296,
+      "auditGrowthPaddingPerCopyBytes": 33554432,
+      "actualCheckpoints": [
+        {
+          "label": "2026-year-end",
+          "path": "/workspace/phase2e/browser/checkpoint-2026-year-end-attempt-2",
+          "allocatedBytes": 62857216
+        },
+        {
+          "label": "2026-spring",
+          "path": "/workspace/phase2e/browser/checkpoint-2026-spring-attempt-4",
+          "allocatedBytes": 77111296
+        },
+        {
+          "label": "2026-next-year-first-game",
+          "path": "/workspace/phase2e/browser/checkpoint-2026-next-year-first-game-attempt-4",
+          "allocatedBytes": 74465280
+        },
+        {
+          "label": "2027-year-end",
+          "path": "/workspace/phase2e/browser/checkpoint-2027-year-end-attempt-4",
+          "allocatedBytes": 94859264
+        },
+        {
+          "label": "2027-spring",
+          "path": "/workspace/phase2e/browser/checkpoint-2027-spring-attempt-6",
+          "allocatedBytes": 101826560
+        },
+        {
+          "label": "2027-next-year-first-game",
+          "path": "/workspace/phase2e/browser/checkpoint-2027-next-year-first-game-attempt-6",
+          "allocatedBytes": 92790784
+        },
+        {
+          "label": "2028-year-end",
+          "path": "/workspace/phase2e/browser/checkpoint-2028-year-end-attempt-41",
+          "allocatedBytes": 116322304
+        }
+      ],
+      "remainingRunnerBoundaries": 8,
+      "allAuditPointsRequired": 16,
+      "observedFreeBytes": 4979249152,
+      "marginAboveReserveAndTransientBytes": 1613020,
+      "feasible": true,
+      "mandatory": "Continue only to 2028-spring, then recalculate from measured sizes before first game; no ten-year run."
+    },
+    "review": {
+      "agent": "/root/review_capacity_archive",
+      "priority": "P2",
+      "result": "Cannot establish full remaining operation/48-generation audit fits fixed16MiB evidence allowance at current failure frequency",
+      "attempts52to57RetainedAllocatedBytes": 6336512,
+      "probeArchivesAllocatedBytes": 98304,
+      "resourceLogBytesAbout42Minutes": 127207,
+      "qualification": "Already-retained evidence is reflected in current free space; do not add it again or invent remaining counts."
+    }
+  },
+  "independentResourceReview": {
+    "agent": "/root/review_capacity_archive",
+    "priority": "P2",
+    "result": "Preservation STOP required; whole remaining workflow/48-generation audit is not supported by the unreviewed fixed16MiB future evidence allowance at the observed repeated-timeout frequency.",
+    "measuredAttempts52to57RetainedAllocatedBytes": 6336512,
+    "probeArchivesAllocatedBytes": 98304,
+    "resourceLogBytesOverAbout42Minutes": 127207,
+    "lastObservedFreeBytes": 4979019776,
+    "lastObservedMarginBytes": 1383644,
+    "qualification": "Previously retained evidence is already included in current free space. Do not add it again, invent remaining counts, or equate feasible:true under fixed assumptions with validated future capacity."
+  },
+  "stoppedNativeReadback": {
+    "at": "2026-12-31T02:20:18.515381+00:00",
+    "sourceProfile": "/workspace/phase2e/browser/restored-2028-year-end-attempt-41",
+    "probe": "/workspace/phase2e/stopped-native-inspection-20261231T021902Z",
+    "STOPRetainedUnchanged": true,
+    "originalFileManifestUnchanged": true,
+    "readOnlyNoGMOperations": true,
+    "notCapacityOrResumeApproval": true,
+    "priorRevision": 566,
+    "lastRequest": {
+      "saveId": "budget-forecast",
+      "year": 2028,
+      "day": 144,
+      "teamId": 4,
+      "revision": 566,
+      "playerId": "ktw968d",
+      "salary": 240,
+      "years": 1,
+      "hashes": [
+        "68076d2fe8508075c5ece9964918a3f8578145a6210c64c9f92a90e1c928fd19",
+        "a8355087bbe95bb7746eec9263168a528553b23658492f991bbe1f485ff985e6",
+        "90f78703038fde24daa2e34686e6489ce31588ad035725376f619a00fbbcbf12",
+        "09c5e2845ab80ea53223bfdfdd34cdaa6c3d2f0c546a8ff278e33ad0f6032035",
+        "67900caca44ca5349525c8c96657794eb192eb5682383c865406f939069efe44",
+        "e2d6fa7d489d1c9b7741900c91b258f5f8f9d61ee11e97422c3f9b1155d82b3c",
+        "8f5fa42da7a09dd3f519902c0bff8f03bde5662f589e6f475b81238699cb6010",
+        "150b12a0530ce424370957d1cf590eb0d82b5e126315b1e580ea27b50ccf457c",
+        "69fe55b6adbbcb4f16cf03503b3fe2fab52209a44d5bc2d1ed4f09232deba940",
+        "214a219c72d6cd5786dc9753f25503ba844d9f81c6a2685648fb7502aaa35bd1",
+        "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "35ed7a56db012649863d4e9528dcdf4182af106ebf52690537c626f90a8a3723",
+        "8d27ba37c5d810106b55f3fd6cdb35842007e88754184bfc0e6035f9bcede633"
+      ],
+      "counts": {
+        "contracts": 2513,
+        "reservations": 57,
+        "resolutions": 1490,
+        "transactions": 4923,
+        "postingApplications": 696,
+        "transitionReceipts": 95,
+        "authorizations": 132,
+        "oneOffCosts": 1,
+        "teamHistory": 234
+      },
+      "attempt": 58,
+      "startedAt": "2026-12-31T02:14:54.728Z"
+    },
+    "lastRequestPublished": false,
+    "passes": [
+      {
+        "passNumber": 0,
+        "revision": 566,
+        "load": {
+          "status": "primary",
+          "source": "primary",
+          "generation": "109371a6-9c69-498c-866b-f4fc6f2d9277"
+        }
+      }
+    ],
+    "native": {
+      "label": "2028-cold-after-environment-restart",
+      "year": 2028,
+      "day": 144,
+      "revision": 566,
+      "phase": "offseason",
+      "load": {
+        "status": "primary",
+        "source": "primary",
+        "generation": "109371a6-9c69-498c-866b-f4fc6f2d9277"
+      },
+      "hashes": [
+        "68076d2fe8508075c5ece9964918a3f8578145a6210c64c9f92a90e1c928fd19",
+        "a8355087bbe95bb7746eec9263168a528553b23658492f991bbe1f485ff985e6",
+        "90f78703038fde24daa2e34686e6489ce31588ad035725376f619a00fbbcbf12",
+        "09c5e2845ab80ea53223bfdfdd34cdaa6c3d2f0c546a8ff278e33ad0f6032035",
+        "67900caca44ca5349525c8c96657794eb192eb5682383c865406f939069efe44",
+        "e2d6fa7d489d1c9b7741900c91b258f5f8f9d61ee11e97422c3f9b1155d82b3c",
+        "8f5fa42da7a09dd3f519902c0bff8f03bde5662f589e6f475b81238699cb6010",
+        "150b12a0530ce424370957d1cf590eb0d82b5e126315b1e580ea27b50ccf457c",
+        "69fe55b6adbbcb4f16cf03503b3fe2fab52209a44d5bc2d1ed4f09232deba940",
+        "214a219c72d6cd5786dc9753f25503ba844d9f81c6a2685648fb7502aaa35bd1",
+        "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "35ed7a56db012649863d4e9528dcdf4182af106ebf52690537c626f90a8a3723",
+        "8d27ba37c5d810106b55f3fd6cdb35842007e88754184bfc0e6035f9bcede633"
+      ],
+      "counts": {
+        "contracts": 2513,
+        "reservations": 57,
+        "resolutions": 1490,
+        "transactions": 4923,
+        "postingApplications": 696,
+        "transitionReceipts": 95,
+        "authorizations": 132,
+        "oneOffCosts": 1,
+        "teamHistory": 234
+      },
+      "archive": {
+        "status": "legacy_unverified",
+        "recordCount": 47012
+      },
+      "logicalBytes": 71924939,
+      "renewalOfferProof": null,
+      "myId": 4
+    },
+    "all12Clubs143GamesNoForfeits": true
+  },
+  "preservation": {
+    "at": "2026-12-31T02:22:42.889197+00:00",
+    "state": "paused-for-resource-review",
+    "nativeRevision": 566,
+    "nativeYear": 2028,
+    "phase": "offseason",
+    "savedRenewalOffers": 57,
+    "mandatoryBoundaries": 7,
+    "requiredBoundaries": 15,
+    "fiveYearComplete": false,
+    "generationAuditComplete": false,
+    "sourceProfile": "/workspace/phase2e/browser/restored-2028-year-end-attempt-41",
+    "nativeProof": "/workspace/phase2e/stopped-native-readback-20261231T021902Z.json",
+    "STOPRetained": true,
+    "monitorStoppedToAvoidUnboundedPauseLogs": true,
+    "ownServerStopped": true,
+    "lastResourceSample": {
+      "at": "2026-12-31T02:22:41.882249+00:00",
+      "memoryCurrent": 688111616,
+      "memoryLimit": 8589934592,
+      "inactiveFile": 100630528,
+      "memoryHeadroom": 8002453504,
+      "diskFree": 4977930240,
+      "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+    },
+    "hashes": {
+      "/workspace/phase2e/browser/report.json": "fa6e70ae658affb84fc0ed509f6d5470cb8c3c11fd30987f90165b41423afda5",
+      "/workspace/phase2e/browser/STOP": "5faaf42f2938f578f75d6f01cca18b6a317a819f8d19955cd5ec7b6e247f50d9",
+      "/workspace/phase2e/stopped-native-readback-20261231T021902Z.json": "f0ebdb4c5c7892a18cec1331b64d83497645775dd5efc6e8da4ae87ee8801416",
+      "/workspace/phase2e/resources.jsonl": "e18cf6e4af032ce12642fb0b932f71526a591c14a85221af17919326d08b1d05"
+    },
+    "resumeRequirements": [
+      "Provide additional retained-storage capacity and re-evaluate future evidence/log allowance using observed failure frequency.",
+      "Keep primary/profile/checkpoint originals and archived evidence.",
+      "Use same native save r566 and approved GM policy; current unsubmitted offer was not saved.",
+      "Restart resource monitoring/server only after capacity plan is adequate; preserve STOP record before clearing reviewed pause."
+    ]
+  },
+  "fullSummaryArchive": {
+    "source": "/workspace/phase2e/report-before-stop-progress-summary-20261231.json",
+    "archive": "/workspace/phase2e/archives/report-before-stop-progress-summary-20261231.json-598f510fe4f6cf0c78c6.tar.gz",
+    "archiveBytes": 306475,
+    "archiveSha256": "29f9cfd5ceb0858c4a50f79ab35d92f457d036074663bdd32472df3b48c908bf",
+    "sourceAllocatedBytes": 2265088,
+    "helperSha256": "5baf720dafa3fb3a48587f9bf2ce1a9a7046ca33e3da91ef803df978104f8647",
+    "comparison": "path/type/bytes/SHA256/mode/uid/gid/mtimeNs",
+    "excludedMetadata": [
+      "inode",
+      "ctime",
+      "atime"
+    ],
+    "extractionVerified": true,
+    "sourceCompacted": true,
+    "receipt": "/workspace/phase2e/archives/report-before-stop-progress-summary-20261231.json-598f510fe4f6cf0c78c6.tar.gz.json"
+  },
+  "CI": {
+    "head": "b7b79956fcbee1df5dc594bb10a10a535679d981",
+    "run": 878,
+    "requiredJobsSuccessful": 20,
+    "requiredJobsTotal": 20,
+    "reference": "ci878.json"
+  },
+  "remaining": {
+    "fiveYearComplete": false,
+    "mandatoryBoundariesComplete": 7,
+    "mandatoryBoundariesRequired": 15,
+    "sameSave57RenewalOffersSaved": true,
+    "years2029and2030NotPlayed": true,
+    "year2031OpenerRestoreNextGameNotReached": true,
+    "final16x3GenerationAuditNotComplete": true,
+    "tenYearStart": "deferred until five-year completion/resource review"
+  },
+  "resumePlan": [
+    "Retain STOP and all primary/checkpoint originals, raw failures, resource measurements and reversible archives.",
+    "Provide additional writable retained-storage capacity (planning target at least1GiB, not a completion guarantee).",
+    "Re-evaluate future evidence/log budget from observed costs and known remaining work; preserve1GiB reserve/32MiB audit padding and all assertions.",
+    "Once adequate capacity is established, preserve the STOP record, restart monitoring/server and resume the same native r566 with approved GM policy.",
+    "Do not re-submit saved decisions; the current stopped request was unpublished. No performance workstream/general annual/ten-year run/auto-merge."
+  ]
+}
