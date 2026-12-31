@@ -222,3 +222,20 @@ cold再開後、成長保存済みならgrowthLinkがなくなるため、5年of
 5年ツールだけで入力30秒と保存受入120秒を分け、実際の確認region消失・保存成功表示・一覧戻り有効を待つ。次の操作前にnative保存を読み、pending更改decision/予約各1件・同じ選手/金額/年数/年度/actor・revision+1・過去/公式11hash不変を必須にする。旧dialog-only判定が保存失敗を受け入れるREDを確認し、actual helper15、stage公開前照合5、実DOM6件がGREEN。35秒navigationは実保存表示/照合まで待ち、保存失敗/未到達/不一致は次GM前に停止し、1/3年の30秒挙動は維持した。独立レビューで前回P2解消と追加P0〜P2指摘なしを確認。正式native513由来pure reducer候補514はメモリ内だけで、入力/native不変を確認し正式進行に数えない。製品・保存形式・既存期限・テスト/CIは変更しない。
 
 資源見込みは派生検証copyだけを証跡保全後に回収して再計算し、1GiB余裕と全工程の一時容量込みで14.4MBの残余。完走保証とせず、まず2028翌春で停止・再計算する。必須7/15境界、3回目の年度移行・5年完走・16地点×3世代監査は未達。
+
+
+CI876は初回・再実行後とも18/20成功、annual取消と集約失敗。[再実行後の観測](./ci876-rerun-observation.json)では18予定のうち5pass/9fail/4結果未完了で最終summaryがなく、取消理由と各失敗原因は未確定。CI875の会見失敗へ一括分類しない。対象jobの再実行を要求したが最新attemptに20jobが観測された。既存期限・retries0/workers1・CI定義は不変。新HEAD f2f982c2のCI877を別に確認する。
+
+
+[CI877](./ci877.json)は実装HEAD f2f982c2で18/20ジョブ成功、annual-formal14/18成功。失敗4件はすべて記者会見dialogのtoBeHidden/5000msで、基準と同assertion種別だが件数/環境差を保持する。CI876の取消理由/未完了ケースの未確定は解消したと扱わない。
+
+更改はr524まで15件を通常UIから正式保存し、追加提示の入力30秒失敗で停止した。[閉copy読取](./renewal-input-readback-2028.json)は主保存r524、全13hash/count不変・元profile不変で未保存。既存observerや自動継続の分類は増やさず、証拠保全後に同じr524の通常UIから再開し、当該提示をr525に正式保存した。原失敗は保持し、保存済み15件は重ねて提示しない。
+
+
+## 更改入力の既存期限後を読取専用で確認
+
+r537まで28件を保存後、別提示で同じ入力30秒停止が再発。閉copyは主保存r537・13hash/count不変・元profile不変で未保存だった。[正式読取・限定観測・継続条件・検証/レビュー](./renewal-observer-2028.json)。既存の5年/明示flag/read-only180秒観測をexact更改confirmへ再利用し、当該attempt/時刻/保存地点を必須化した。実確認region/dialog消失・保存成功status・戻り有効・queue idleでも元errorを再throwする。既存controllerの閉copy/native照合でpending proposal/留保/条件・revision+1・取引/留保各+1/他count不変・過去公式11hash・全12球団143日分・元manifest/product不変が揃う場合だけ、保存済み提示を繰り返さず通常UIへ進む。未保存/誤条件/未知/STOPは停止する。
+
+actual catch19、DOM12、controller55（旧31維持/新24）がGREEN、旧sourceの正常受入例でRED確認。legacy catch10/11、DOM posting9/retirement11/regular-PS9を維持。要求記録を含む実UI tail6もGREENで現tail SHA一致を進行前に照合。原proposal helper15/snapshot5は関数不変の記録を再利用。独立レビューの追加P0〜P2指摘なし。旧r537失敗を新条件へ遡及適用せず、正式読取から手動再開する。製品・ゲームデータ・保存形式・元30/120秒・観測180秒・CIは不変。
+
+利用上限による自動承認レビュー未完了で前回の記録commit/再開は未実行となり、正式r537で停止した。環境復帰後に差分/検証SHAを再確認し、正式読取と監視を復帰してから同一セーブを継続する。資源計測の空白は補間しない。

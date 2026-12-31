@@ -1,0 +1,158 @@
+{
+  "head": "e3661576762f461a0681e64054dd57fa13a95b5b",
+  "runId": 52798475659,
+  "runNumber": 876,
+  "requestedSingleJobId": 163429537985,
+  "observedRerunJobId": 163452103033,
+  "conclusion": "cancelled",
+  "successfulJobs": 18,
+  "totalJobs": 20,
+  "gatePassed": false,
+  "partialCases": {
+    "scheduled": 18,
+    "observedPassed": 5,
+    "observedFailed": 9,
+    "withoutCompletedResult": 4
+  },
+  "qualification": "Partial job log, no final test summary. Cancellation cause not established. Requested one-job rerun; observed latest run attempt contains 20 jobs. No deadlines/retries/workers or product/test/CI configuration changed.",
+  "jobUrl": "https://github.com/shotaro-hue/baseball-manager/actions/runs/52798475659/job/163452103033",
+  "jobs": [
+    {
+      "id": 163452101679,
+      "name": "e2e-annual-unplayed-progression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452102527,
+      "name": "e2e-annual-management-costs",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452102647,
+      "name": "e2e-annual-and-extended",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452103033,
+      "name": "e2e-annual-formal-progression",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 163452103266,
+      "name": "e2e-league-and-farm-records",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452103800,
+      "name": "e2e-management-ui",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452104179,
+      "name": "e2e-posting-and-finance",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452104221,
+      "name": "e2e-roster-settings",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452104379,
+      "name": "e2e-save-integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452104993,
+      "name": "e2e-hub-navigation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452105136,
+      "name": "e2e-save-contract-transactions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452105351,
+      "name": "e2e-save-capacity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452105617,
+      "name": "e2e-save-portable-backup-probe",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452105807,
+      "name": "e2e-offseason-save",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452178457,
+      "name": "e2e-progression-roster-and-ui",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452182287,
+      "name": "e2e-initialization-and-progression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452182470,
+      "name": "e2e-match-history",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452188873,
+      "name": "e2e-qa-d1-draft-browser",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163452206303,
+      "name": "build-and-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163470470156,
+      "name": "progression-e2e",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "failureCaseLines": [
+    "2026-12-30T17:46:15.5014814Z   ✘   1 [chromium] › e2e/helpers/annual-formal-progression-cases.js:95:4 › E1 new game annual formal special and postseason › E1 new game annual formal All-Star saves cold-loads and returns at 360px (16.1s)",
+    "2026-12-30T17:48:30.3044907Z   ✘   2 [chromium] › e2e/helpers/annual-formal-progression-cases.js:110:4 › E1 new game annual formal special and postseason › E1 new game annual formal final game and PS resume at 360px (17.8s)",
+    "2026-12-30T17:51:09.4748450Z   ✓   3 [chromium] › e2e/helpers/annual-formal-progression-cases.js:128:4 › E1 new game annual formal special and postseason › E1 new game annual formal PS completion cold resume and offseason at 360px (43.3s)",
+    "2026-12-30T17:51:25.2542655Z   ✘   4 [chromium] › e2e/helpers/annual-formal-progression-cases.js:95:4 › E1 new game annual formal special and postseason › E1 new game annual formal All-Star saves cold-loads and returns at 390px (15.0s)",
+    "2026-12-30T17:53:42.3586538Z   ✘   5 [chromium] › e2e/helpers/annual-formal-progression-cases.js:110:4 › E1 new game annual formal special and postseason › E1 new game annual formal final game and PS resume at 390px (18.0s)",
+    "2026-12-30T17:56:23.1870128Z   ✓   6 [chromium] › e2e/helpers/annual-formal-progression-cases.js:128:4 › E1 new game annual formal special and postseason › E1 new game annual formal PS completion cold resume and offseason at 390px (43.5s)",
+    "2026-12-30T17:56:39.3348219Z   ✘   7 [chromium] › e2e/helpers/annual-formal-progression-cases.js:95:4 › E1 new game annual formal special and postseason › E1 new game annual formal All-Star saves cold-loads and returns at 1440px (15.3s)",
+    "2026-12-30T17:58:56.2399473Z   ✘   8 [chromium] › e2e/helpers/annual-formal-progression-cases.js:110:4 › E1 new game annual formal special and postseason › E1 new game annual formal final game and PS resume at 1440px (18.0s)",
+    "2026-12-30T18:01:36.4583925Z   ✓   9 [chromium] › e2e/helpers/annual-formal-progression-cases.js:128:4 › E1 new game annual formal special and postseason › E1 new game annual formal PS completion cold resume and offseason at 1440px (44.0s)",
+    "2026-12-30T18:04:29.2461552Z   ✓  10 [mobile-webkit] › e2e/helpers/annual-formal-progression-cases.js:95:4 › E1 new game annual formal special and postseason › E1 new game annual formal All-Star saves cold-loads and returns at 360px (55.7s)",
+    "2026-12-30T18:04:49.4621305Z   ✘  11 [mobile-webkit] › e2e/helpers/annual-formal-progression-cases.js:110:4 › E1 new game annual formal special and postseason › E1 new game annual formal final game and PS resume at 360px (19.2s)",
+    "2026-12-30T18:07:36.5969251Z   ✓  12 [mobile-webkit] › e2e/helpers/annual-formal-progression-cases.js:128:4 › E1 new game annual formal special and postseason › E1 new game annual formal PS completion cold resume and offseason at 360px (46.8s)",
+    "2026-12-30T18:07:53.7951389Z   ✘  13 [mobile-webkit] › e2e/helpers/annual-formal-progression-cases.js:95:4 › E1 new game annual formal special and postseason › E1 new game annual formal All-Star saves cold-loads and returns at 390px (16.2s)",
+    "2026-12-30T18:10:15.5592946Z   ✘  14 [mobile-webkit] › e2e/helpers/annual-formal-progression-cases.js:110:4 › E1 new game annual formal special and postseason › E1 new game annual formal final game and PS resume at 390px (19.6s)",
+    "2026-12-30T18:12:40.8224838Z ##[error]The operation was canceled."
+  ]
+}

@@ -76,7 +76,7 @@ async function resourceGuard(extraDiskBytes=0){
 // app or retries the assertion; it only records whether the in-flight UI settles.
 async function observeBatchTimeout(operation='regularSeason'){
  const started=Date.now(),deadline=started+180000;
- const observation={version:'single-pending-read',operation,failureCaughtAt:report.failure.caughtAt,batch:operation==='posting-denial'?report.lastPostingDenialRequest:operation==='retirements'?report.lastRetirementRequest:operation==='postseason'?report.lastPostseasonRequest:report.lastBatchRequest,startedAt:new Date(started).toISOString(),samples:[],responseDelayEvents:[]};
+ const observation={version:'single-pending-read',operation,failureCaughtAt:report.failure.caughtAt,batch:operation==='renewal-offer'?report.lastRenewalOfferRequest:operation==='posting-denial'?report.lastPostingDenialRequest:operation==='retirements'?report.lastRetirementRequest:operation==='postseason'?report.lastPostseasonRequest:report.lastBatchRequest,startedAt:new Date(started).toISOString(),samples:[],responseDelayEvents:[]};
  report.timeoutObservations??=[];report.timeoutObservations.push(observation);
  const artifact=out+'/timeout-observation-attempt-'+report.attempts.length+'.json';observation.artifact=artifact;
  const bounded=async operation=>{let timer;try{return await Promise.race([operation,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Observation read budget exceeded')),Math.max(1,Math.min(2000,deadline-Date.now())));})]);}finally{clearTimeout(timer);}};
@@ -91,11 +91,12 @@ async function observeBatchTimeout(operation='regularSeason'){
     const request=page.evaluate(async operation=>{
      const q=(await import('/baseball-manager/src/engine/saveload.js')).getSaveQueueSnapshot();
      const visible=x=>{const r=x.getBoundingClientRect(),v=getComputedStyle(x).visibility;return r.width>0&&r.height>0&&v!=='hidden'&&v!=='collapse';};
-     const statuses=[...document.querySelectorAll('[role="status"]')].filter(x=>!['postseason','retirements','posting-denial'].includes(operation)||visible(x)).map(x=>x.textContent.slice(0,140));
+     const statuses=[...document.querySelectorAll('[role="status"]')].filter(x=>!['postseason','retirements','posting-denial','renewal-offer'].includes(operation)||visible(x)).map(x=>x.textContent.slice(0,140));
      const buttons=[...document.querySelectorAll('button')].filter(visible);
      const retirementReady=operation==='retirements'&&![...document.querySelectorAll('[role="dialog"]')].some(visible)&&!statuses.some(x=>x.includes('保存結果を確認しています'))&&buttons.some(x=>!x.disabled&&(x.getAttribute('aria-label')??x.textContent.trim())==='年度末成長・要求年俸を確認する');
      const postingDenialReady=operation==='posting-denial'&&![...document.querySelectorAll('[role="dialog"]')].some(visible)&&!statuses.some(x=>x.includes('保存・反映を確認しています'))&&buttons.some(x=>!x.disabled&&(x.getAttribute('aria-label')??x.textContent.trim())==='要対応');
-     const resultVisible=operation==='posting-denial'?postingDenialReady:operation==='retirements'?retirementReady:operation==='postseason'?statuses.some(x=>x.includes('正式保存済み'))&&!statuses.some(x=>x.includes('正式保存を確認しています'))&&buttons.some(x=>!x.disabled&&['次の1試合を進める','引退・シーズン終了後の手続きへ'].includes(x.getAttribute('aria-label')??x.textContent.trim())):buttons.some(x=>(x.getAttribute('aria-label')??x.textContent.trim())==='ホームへ戻る');
+     const renewalOfferReady=operation==='renewal-offer'&&![...document.querySelectorAll('[role="dialog"], [role="region"][aria-label="提示条件の最終確認"]')].some(visible)&&statuses.some(x=>x.trim()==='提示を保存しました。回答待ちです。')&&!statuses.some(x=>x.includes('保存・反映を確認しています'))&&buttons.some(x=>!x.disabled&&(x.getAttribute('aria-label')??x.textContent.trim())==='← 選手一覧に戻る');
+     const resultVisible=operation==='renewal-offer'?renewalOfferReady:operation==='posting-denial'?postingDenialReady:operation==='retirements'?retirementReady:operation==='postseason'?statuses.some(x=>x.includes('正式保存済み'))&&!statuses.some(x=>x.includes('正式保存を確認しています'))&&buttons.some(x=>!x.disabled&&['次の1試合を進める','引退・シーズン終了後の手続きへ'].includes(x.getAttribute('aria-label')??x.textContent.trim())):buttons.some(x=>(x.getAttribute('aria-label')??x.textContent.trim())==='ホームへ戻る');
      return {sampledAt:new Date().toISOString(),queue:{isSaving:q.isSaving,hasQueuedSave:q.hasQueuedSave},statuses,resultVisible};
     },operation);
     request.then(value=>{if(!ended&&Date.now()<=deadline){entry.value=value;entry.receivedAt=new Date().toISOString();entry.readLatencyMs=Date.now()-entry.requestedMs;entry.settled=true;}},error=>{if(!ended&&Date.now()<=deadline){entry.error=String(error);entry.settled=true;}});
@@ -428,7 +429,7 @@ async function offseason(){
   console.log('human renewal',p.name,p.salary,termYears);
   await button(p.name+'の契約を確認').click();await page.getByLabel('提示年俸（万円）',{exact:true}).fill(String(p.salary));const terms=page.getByLabel('契約年数',{exact:true});if(termYears===2&&!await terms.locator('option[value="2"]').count())throw Error('Selected multiyear candidate is ineligible');await terms.selectOption(String(termYears));
   await button('提示条件を確認する').click();
-  if(years===5){const saved=report.stages.at(-1);if(saved.year!==operatingYear||saved.day!==144||saved.phase!=='offseason')throw Error('Renewal offer needs a current formal-save snapshot');report.lastRenewalOfferRequest={saveId:report.saveId,year:saved.year,day:saved.day,teamId:saved.myId,revision:saved.revision,playerId:p.id,salary:p.salary,years:termYears,hashes:saved.hashes};}
+  if(years===5){const saved=report.stages.at(-1);if(saved.year!==operatingYear||saved.day!==144||saved.phase!=='offseason')throw Error('Renewal offer needs a current formal-save snapshot');report.lastRenewalOfferRequest={saveId:report.saveId,year:saved.year,day:saved.day,teamId:saved.myId,revision:saved.revision,playerId:p.id,salary:p.salary,years:termYears,hashes:saved.hashes,counts:saved.counts,attempt:report.attempts.length,startedAt:new Date().toISOString()};}
   await button('この条件で提示する').click(years===5?{noWaitAfter:true}:undefined);
   await expect(page.getByRole('dialog')).toBeHidden({timeout:120000});
   if(years===5){await expect(page.getByRole('region',{name:'提示条件の最終確認',exact:true})).toBeHidden({timeout:120000});await expect(page.getByText('提示を保存しました。回答待ちです。',{exact:true})).toBeVisible({timeout:120000});}
@@ -551,8 +552,10 @@ try{
  const postseasonWait=report.lastPostseasonRequest&&error.stack?.includes('at postseason (')&&((error.matcherResult?.name==='toBeVisible'&&String(error).includes('正式保存済み'))||(error.matcherResult?.name==='toBeEnabled'&&String(error).includes('引退・シーズン終了後の手続きへ'))||(error.matcherResult?.name==='toBeHidden'&&String(error).includes('正式保存を確認しています')));
  const retirementWait=report.lastRetirementRequest&&error.stack?.includes('at offseason (')&&error.matcherResult?.name==='toBeEnabled'&&String(error).includes('年度末成長・要求年俸を確認する');
  const postingDenialWait=report.lastPostingDenialRequest&&error.name==='TimeoutError'&&error.stack?.includes('at offseason (')&&String(error).includes("name: '拒否を確定する'")&&String(error).includes('locator.click: Timeout 30000ms exceeded')&&String(error).includes('performing click action');
- if(years===5&&process.argv.includes('--observe-batch-timeout')&&((error.matcherResult?.timeout===120000&&(regularWait||postseasonWait||retirementWait))||postingDenialWait)){
-  try{await writeFile(out+'/failure-before-timeout-observation-attempt-'+report.attempts.length+'.json',JSON.stringify(report.failure,null,2));await observeBatchTimeout(postingDenialWait?'posting-denial':retirementWait?'retirements':postseasonWait?'postseason':'regularSeason');}catch(observerError){report.failure.observerError=String(observerError);}
+ const renewalRequest=report.lastRenewalOfferRequest,renewalBaseline=report.stages?.at(-1);
+ const renewalOfferWait=renewalRequest&&renewalBaseline&&renewalRequest.attempt===report.attempts.length&&renewalRequest.startedAt>=report.attempts.at(-1).time&&renewalRequest.startedAt<=caughtAt&&renewalRequest.saveId===report.saveId&&renewalRequest.year===operatingYear&&renewalRequest.year===renewalBaseline.year&&renewalRequest.day===renewalBaseline.day&&renewalRequest.day===144&&renewalBaseline.phase==='offseason'&&renewalRequest.revision===renewalBaseline.revision&&renewalRequest.teamId===renewalBaseline.myId&&error.name==='TimeoutError'&&error.stack?.includes('at offseason (')&&String(error).includes("name: 'この条件で提示する'")&&String(error).includes('locator.click: Timeout 30000ms exceeded')&&String(error).includes('performing click action');
+ if(years===5&&process.argv.includes('--observe-batch-timeout')&&((error.matcherResult?.timeout===120000&&(regularWait||postseasonWait||retirementWait))||postingDenialWait||renewalOfferWait)){
+  try{await writeFile(out+'/failure-before-timeout-observation-attempt-'+report.attempts.length+'.json',JSON.stringify(report.failure,null,2));await observeBatchTimeout(renewalOfferWait?'renewal-offer':postingDenialWait?'posting-denial':retirementWait?'retirements':postseasonWait?'postseason':'regularSeason');}catch(observerError){report.failure.observerError=String(observerError);}
  }
  throw error;
 }
