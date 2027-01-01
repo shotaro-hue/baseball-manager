@@ -1,0 +1,324 @@
+[
+  {
+    "case": "club-reading-club-reading--52b8f-ts-remain-visually-distinct-chromium",
+    "artifactTrace": "test-results/club-reading-club-reading--52b8f-ts-remain-visually-distinct-chromium/trace.zip",
+    "goto": [
+      {
+        "type": "before",
+        "callId": "zvmi@2104",
+        "startTime": 142050.025,
+        "class": "Frame",
+        "method": "goto",
+        "params": {
+          "url": "/",
+          "waitUntil": "load"
+        }
+      }
+    ],
+    "gotoEnd": [
+      {
+        "type": "after",
+        "callId": "zvmi@2104",
+        "endTime": 172848.391,
+        "annotations": [],
+        "error": {
+          "name": "",
+          "message": "Error: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5173/\", waiting until \"load\"\u001b[22m\n",
+          "stack": "Error: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5173/\", waiting until \"load\"\u001b[22m\n\n    at prepareClubReading (/home/runner/work/baseball-manager/baseball-manager/e2e/helpers/club-reading.js:19:14)\n    at /home/runner/work/baseball-manager/baseball-manager/e2e/club-reading.spec.js:91:59"
+        }
+      }
+    ],
+    "logs": [
+      {
+        "type": "log",
+        "callId": "zvmi@2104",
+        "time": 142051.501,
+        "message": "navigating to \"http://127.0.0.1:5173/\", waiting until \"load\""
+      }
+    ],
+    "events": [
+      {
+        "type": "event",
+        "time": 142014.375,
+        "class": "BrowserContext",
+        "method": "page",
+        "params": {
+          "pageId": "page@560511db0add4be5abf7353029022453"
+        }
+      }
+    ],
+    "externalRequests": [
+      {
+        "pageref": "page@560511db0add4be5abf7353029022453",
+        "startedDateTime": "2026-12-31T02:33:39.371Z",
+        "time": -1,
+        "request": {
+          "method": "GET",
+          "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Share+Tech+Mono&display=swap",
+          "httpVersion": "HTTP/1.1",
+          "cookies": [],
+          "headers": [
+            {
+              "name": "sec-ch-ua-platform",
+              "value": "\"Windows\""
+            },
+            {
+              "name": "Referer",
+              "value": "http://127.0.0.1:5173/"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36"
+            },
+            {
+              "name": "sec-ch-ua",
+              "value": "\"Not:A-Brand\";v=\"8\", \"Chromium\";v=\"156\", \"HeadlessChrome\";v=\"156\""
+            },
+            {
+              "name": "Accept-Language",
+              "value": "en-US"
+            },
+            {
+              "name": "sec-ch-ua-mobile",
+              "value": "?0"
+            }
+          ],
+          "queryString": [
+            {
+              "name": "family",
+              "value": "Bebas Neue"
+            },
+            {
+              "name": "family",
+              "value": "Noto Sans JP:wght@300;400;500;700"
+            },
+            {
+              "name": "family",
+              "value": "Share Tech Mono"
+            },
+            {
+              "name": "display",
+              "value": "swap"
+            }
+          ],
+          "headersSize": -1,
+          "bodySize": 0
+        },
+        "response": {
+          "status": -1,
+          "statusText": "",
+          "httpVersion": "HTTP/1.1",
+          "cookies": [],
+          "headers": [],
+          "content": {
+            "size": -1,
+            "mimeType": "x-unknown"
+          },
+          "headersSize": -1,
+          "bodySize": -1,
+          "redirectURL": "",
+          "_transferSize": -1
+        },
+        "cache": {},
+        "timings": {
+          "send": -1,
+          "wait": -1,
+          "receive": -1
+        },
+        "_frameref": "frame@36f19bcac9f055e830fcea457de9392f",
+        "_monotonicTime": 143021.2,
+        "_resourceType": "stylesheet"
+      }
+    ],
+    "localRequests": {
+      "count": 309,
+      "maxDurationMs": 139.06,
+      "lastCompletedMs": 143338.063,
+      "notStatus200": [
+        [
+          "http://127.0.0.1:5173/",
+          302
+        ]
+      ]
+    },
+    "console": [
+      {
+        "time": 142089.282,
+        "type": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "time": 142245.128,
+        "type": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "time": 142888.34,
+        "type": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+      }
+    ],
+    "screenshotSha256": "8bc4967a24e4d85f79b5c7c3b511f875d2732c6780e1f61b6873570d27fc0c92"
+  },
+  {
+    "case": "hub-navigation-hub-navigat-2390e-uring-a-notification-detour-chromium",
+    "artifactTrace": "test-results/hub-navigation-hub-navigat-2390e-uring-a-notification-detour-chromium/trace.zip",
+    "goto": [
+      {
+        "type": "before",
+        "callId": "iise@1050",
+        "startTime": 239162.433,
+        "class": "Frame",
+        "method": "goto",
+        "params": {
+          "url": "/",
+          "waitUntil": "load"
+        }
+      }
+    ],
+    "gotoEnd": [
+      {
+        "type": "after",
+        "callId": "iise@1050",
+        "endTime": 269946.905,
+        "annotations": [],
+        "error": {
+          "name": "",
+          "message": "Error: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5173/\", waiting until \"load\"\u001b[22m\n",
+          "stack": "Error: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5173/\", waiting until \"load\"\u001b[22m\n\n    at prepare (/home/runner/work/baseball-manager/baseball-manager/e2e/hub-navigation.spec.js:109:14)\n    at /home/runner/work/baseball-manager/baseball-manager/e2e/hub-navigation.spec.js:55:66"
+        }
+      }
+    ],
+    "logs": [
+      {
+        "type": "log",
+        "callId": "iise@1050",
+        "time": 239164.542,
+        "message": "navigating to \"http://127.0.0.1:5173/\", waiting until \"load\""
+      }
+    ],
+    "events": [
+      {
+        "type": "event",
+        "time": 239110.132,
+        "class": "BrowserContext",
+        "method": "page",
+        "params": {
+          "pageId": "page@7d3ffb10bbf8cc027c9debb43996ca08"
+        }
+      }
+    ],
+    "externalRequests": [
+      {
+        "pageref": "page@7d3ffb10bbf8cc027c9debb43996ca08",
+        "startedDateTime": "2026-12-31T02:35:16.596Z",
+        "time": -1,
+        "request": {
+          "method": "GET",
+          "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Share+Tech+Mono&display=swap",
+          "httpVersion": "HTTP/1.1",
+          "cookies": [],
+          "headers": [
+            {
+              "name": "sec-ch-ua-platform",
+              "value": "\"Windows\""
+            },
+            {
+              "name": "Referer",
+              "value": "http://127.0.0.1:5173/"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36"
+            },
+            {
+              "name": "sec-ch-ua",
+              "value": "\"Not:A-Brand\";v=\"8\", \"Chromium\";v=\"156\", \"HeadlessChrome\";v=\"156\""
+            },
+            {
+              "name": "Accept-Language",
+              "value": "en-US"
+            },
+            {
+              "name": "sec-ch-ua-mobile",
+              "value": "?0"
+            }
+          ],
+          "queryString": [
+            {
+              "name": "family",
+              "value": "Bebas Neue"
+            },
+            {
+              "name": "family",
+              "value": "Noto Sans JP:wght@300;400;500;700"
+            },
+            {
+              "name": "family",
+              "value": "Share Tech Mono"
+            },
+            {
+              "name": "display",
+              "value": "swap"
+            }
+          ],
+          "headersSize": -1,
+          "bodySize": 0
+        },
+        "response": {
+          "status": -1,
+          "statusText": "",
+          "httpVersion": "HTTP/1.1",
+          "cookies": [],
+          "headers": [],
+          "content": {
+            "size": -1,
+            "mimeType": "x-unknown"
+          },
+          "headersSize": -1,
+          "bodySize": -1,
+          "redirectURL": "",
+          "_transferSize": -1
+        },
+        "cache": {},
+        "timings": {
+          "send": -1,
+          "wait": -1,
+          "receive": -1
+        },
+        "_frameref": "frame@74767f8877d10fe34286182a7c036dc2",
+        "_monotonicTime": 240273.916,
+        "_resourceType": "stylesheet"
+      }
+    ],
+    "localRequests": {
+      "count": 309,
+      "maxDurationMs": 157.977,
+      "lastCompletedMs": 240566.04400000002,
+      "notStatus200": [
+        [
+          "http://127.0.0.1:5173/",
+          302
+        ]
+      ]
+    },
+    "console": [
+      {
+        "time": 239236.079,
+        "type": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "time": 239267.286,
+        "type": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "time": 240115.803,
+        "type": "info",
+        "text": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+      }
+    ],
+    "screenshotSha256": "8bc4967a24e4d85f79b5c7c3b511f875d2732c6780e1f61b6873570d27fc0c92"
+  }
+]

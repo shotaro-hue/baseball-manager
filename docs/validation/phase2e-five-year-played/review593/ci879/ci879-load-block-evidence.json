@@ -1,0 +1,181 @@
+{
+  "head": "f9b5247b3f78e009467fa6271a156d49e442d258",
+  "baseline": "5a90270c7d952dc18eab1172c68f1797ff23512f",
+  "run": 879,
+  "runId": 52886464117,
+  "jobId": 163727766576,
+  "url": "https://github.com/shotaro-hue/baseball-manager/actions/runs/52886464117/job/163727766576",
+  "artifactId": 18298262367,
+  "classification": "Previously existing external CSS dependency caused this newly observed load-wait failure; no introduced product regression identified. CI879 remains failed, not waived or replaced by the diagnostic.",
+  "checkedUnchangedPaths": [
+    "src",
+    "e2e",
+    ".github",
+    "package.json",
+    "package-lock.json",
+    "playwright.config.js",
+    "vite.config.js"
+  ],
+  "changedPaths": [],
+  "originalTestTimeoutMs": 30000,
+  "traceCases": [
+    {
+      "case": "club-reading-club-reading--52b8f-ts-remain-visually-distinct-chromium",
+      "navigationWaitUntil": "load",
+      "fixtureSaveReached": false,
+      "localRequestCount": 309,
+      "localMaxDurationMs": 139.06,
+      "lastLocalCompletionAfterGotoMs": 1288.038,
+      "localResponseSummary": "root 302 redirect; other 308 requests 200",
+      "pendingExternalCss": {
+        "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Share+Tech+Mono&display=swap",
+        "startedAfterGotoMs": 971.175,
+        "responseStatus": -1,
+        "durationMs": -1,
+        "qualification": "-1 denotes no completed response in retained trace, not an HTTP status"
+      },
+      "screenshotSha256": "8bc4967a24e4d85f79b5c7c3b511f875d2732c6780e1f61b6873570d27fc0c92"
+    },
+    {
+      "case": "hub-navigation-hub-navigat-2390e-uring-a-notification-detour-chromium",
+      "navigationWaitUntil": "load",
+      "fixtureSaveReached": false,
+      "localRequestCount": 309,
+      "localMaxDurationMs": 157.977,
+      "lastLocalCompletionAfterGotoMs": 1403.611,
+      "localResponseSummary": "root 302 redirect; other 308 requests 200",
+      "pendingExternalCss": {
+        "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Share+Tech+Mono&display=swap",
+        "startedAfterGotoMs": 1111.483,
+        "responseStatus": -1,
+        "durationMs": -1,
+        "qualification": "-1 denotes no completed response in retained trace, not an HTTP status"
+      },
+      "screenshotSha256": "8bc4967a24e4d85f79b5c7c3b511f875d2732c6780e1f61b6873570d27fc0c92"
+    }
+  ],
+  "jobLogEvidence": {
+    "failedExecutionLines": [
+      2117,
+      2340
+    ],
+    "timeoutSummaryLines": [
+      3585,
+      3587,
+      3624,
+      3626
+    ],
+    "sameCasesWebKitPassedLines": [
+      3224,
+      3315
+    ],
+    "browserCrashOomOrNetErrFound": false
+  },
+  "diagnostic": {
+    "description": "Diagnostic causal pair, not a CI pass or a game operation",
+    "navigationTimeoutMs": 30000,
+    "cssImport": "@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Share+Tech+Mono&display=swap');",
+    "cssImportSha256": "2f77b88162ca175d12d0302f63ffeb5702c5d838bdfb6bc8848c5b7c70fd85aa",
+    "cases": [
+      {
+        "mode": "held-through-original-30s-timeout",
+        "events": [
+          {
+            "event": "domcontentloaded",
+            "elapsedMs": 93.39709500000004
+          },
+          {
+            "event": "fonts-request-held",
+            "elapsedMs": 95.08842299999992,
+            "hold": true,
+            "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Share+Tech+Mono&display=swap"
+          },
+          {
+            "event": "release-after-timeout",
+            "elapsedMs": 30047.791866
+          },
+          {
+            "event": "fonts-response-released",
+            "elapsedMs": 30050.278146
+          },
+          {
+            "event": "load",
+            "elapsedMs": 30064.306861999998
+          }
+        ],
+        "goto": "timeout",
+        "error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:33639/\", waiting until \"load\"\u001b[22m\n",
+        "gotoWallMs": 30020.15827,
+        "beforeRelease": {
+          "readyState": "interactive",
+          "moduleRan": "true",
+          "rootText": "Diagnostic content"
+        },
+        "loadBeforeRelease": false,
+        "afterRelease": {
+          "readyState": "complete",
+          "moduleRan": "true"
+        }
+      },
+      {
+        "mode": "immediate-css-response",
+        "events": [
+          {
+            "event": "domcontentloaded",
+            "elapsedMs": 41.37726499999917
+          },
+          {
+            "event": "fonts-request-held",
+            "elapsedMs": 42.5331449999976,
+            "hold": false,
+            "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Share+Tech+Mono&display=swap"
+          },
+          {
+            "event": "fonts-response-released",
+            "elapsedMs": 42.55419399999664
+          },
+          {
+            "event": "load",
+            "elapsedMs": 53.375222999999096
+          }
+        ],
+        "goto": "completed",
+        "gotoWallMs": 53.409647999997105,
+        "beforeRelease": {
+          "readyState": "complete",
+          "moduleRan": "true",
+          "rootText": "Diagnostic content"
+        },
+        "loadBeforeRelease": true
+      }
+    ],
+    "causalObservation": true
+  },
+  "limitations": [
+    "The diagnostic models CSS import loading with an otherwise empty page; it does not execute or pass the two acceptance cases.",
+    "The diagnostic uses a 30000ms navigation deadline; the unchanged acceptance cases failed on their shared 30000ms total test budget.",
+    "The trace records a pending Google Fonts request but does not establish whether DNS, TLS, remote service, or another network layer stalled.",
+    "CI863 focus5000 failure is a different failure class, not historical evidence of this exact failure.",
+    "No successful suite or CI job rerun, test change, timeout extension, game generation, formal save/profile access, or product source change."
+  ],
+  "rawRoot": "/workspace/phase2e/ci879-review",
+  "retention": "Cloud disk lifetime only; raw ZIP outside Git",
+  "manifest": {
+    "artifact.zip": {
+      "bytes": 17023034,
+      "sha256": "7bf2d5ba9f5d26dde798b2896d20f813865d7dbc888b1af002617f77694c84e2"
+    },
+    "job.log": {
+      "bytes": 513739,
+      "sha256": "5b3b78f5b6114778ccc89cb8e7726ff2b8f1a84674b33e10461298c88066c9e9"
+    },
+    "css-load-probe.mjs": {
+      "bytes": 3926,
+      "sha256": "e51b756d48c8578293f4bdcd6305b0e622cbba7a43e686c67c4539c3639bd9ba"
+    },
+    "css-load-probe.json": {
+      "bytes": 2548,
+      "sha256": "74644444490bdf6a16b5890339200429a46f05426d6c93ffc7b56b67be75ae51"
+    }
+  }
+}

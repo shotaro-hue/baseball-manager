@@ -1,0 +1,105 @@
+{
+  "expected": {
+    "saveId": "budget-forecast",
+    "year": 2028,
+    "day": 144,
+    "teamId": 4,
+    "revision": 566,
+    "playerId": "ktw968d",
+    "salary": 240,
+    "years": 1,
+    "counts": {
+      "contracts": 2513,
+      "reservations": 57,
+      "resolutions": 1490,
+      "transactions": 4923,
+      "postingApplications": 696,
+      "transitionReceipts": 95,
+      "authorizations": 132,
+      "oneOffCosts": 1,
+      "teamHistory": 234
+    },
+    "hashes": [
+      "68076d2fe8508075c5ece9964918a3f8578145a6210c64c9f92a90e1c928fd19",
+      "a8355087bbe95bb7746eec9263168a528553b23658492f991bbe1f485ff985e6",
+      "90f78703038fde24daa2e34686e6489ce31588ad035725376f619a00fbbcbf12",
+      "09c5e2845ab80ea53223bfdfdd34cdaa6c3d2f0c546a8ff278e33ad0f6032035",
+      "67900caca44ca5349525c8c96657794eb192eb5682383c865406f939069efe44",
+      "e2d6fa7d489d1c9b7741900c91b258f5f8f9d61ee11e97422c3f9b1155d82b3c",
+      "8f5fa42da7a09dd3f519902c0bff8f03bde5662f589e6f475b81238699cb6010",
+      "150b12a0530ce424370957d1cf590eb0d82b5e126315b1e580ea27b50ccf457c",
+      "69fe55b6adbbcb4f16cf03503b3fe2fab52209a44d5bc2d1ed4f09232deba940",
+      "214a219c72d6cd5786dc9753f25503ba844d9f81c6a2685648fb7502aaa35bd1",
+      "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "35ed7a56db012649863d4e9528dcdf4182af106ebf52690537c626f90a8a3723",
+      "8d27ba37c5d810106b55f3fd6cdb35842007e88754184bfc0e6035f9bcede633"
+    ],
+    "invariantHash": "4433574333a4a58a6b7c1342765cbde82e21fe6197c003363c3a4c698f2370dc"
+  },
+  "data": {
+    "saveId": "budget-forecast",
+    "year": 2028,
+    "day": 144,
+    "myId": 4,
+    "phase": "offseason",
+    "revision": 567,
+    "counts": {
+      "contracts": 2513,
+      "reservations": 58,
+      "resolutions": 1490,
+      "transactions": 4924,
+      "postingApplications": 696,
+      "transitionReceipts": 95,
+      "authorizations": 132,
+      "oneOffCosts": 1,
+      "teamHistory": 234
+    },
+    "hashes": [
+      "ae0bb9ef5dab28aae5a4fa66d1fd5a85ff241d19939cf3a4f3497775b2b4b02e",
+      "f81cce2cc08f7b67b2895619c6a5e7216063964b1eb968153dd98e69e35d3ecc",
+      "90f78703038fde24daa2e34686e6489ce31588ad035725376f619a00fbbcbf12",
+      "09c5e2845ab80ea53223bfdfdd34cdaa6c3d2f0c546a8ff278e33ad0f6032035",
+      "67900caca44ca5349525c8c96657794eb192eb5682383c865406f939069efe44",
+      "e2d6fa7d489d1c9b7741900c91b258f5f8f9d61ee11e97422c3f9b1155d82b3c",
+      "8f5fa42da7a09dd3f519902c0bff8f03bde5662f589e6f475b81238699cb6010",
+      "150b12a0530ce424370957d1cf590eb0d82b5e126315b1e580ea27b50ccf457c",
+      "69fe55b6adbbcb4f16cf03503b3fe2fab52209a44d5bc2d1ed4f09232deba940",
+      "214a219c72d6cd5786dc9753f25503ba844d9f81c6a2685648fb7502aaa35bd1",
+      "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "35ed7a56db012649863d4e9528dcdf4182af106ebf52690537c626f90a8a3723",
+      "8d27ba37c5d810106b55f3fd6cdb35842007e88754184bfc0e6035f9bcede633"
+    ],
+    "renewalOfferProof": {
+      "proposalId": "[\"human-renewal\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",566,\"ktw968d\"]",
+      "playerId": "ktw968d",
+      "teamId": 4,
+      "season": 2028,
+      "status": "pending",
+      "baseRevision": 566,
+      "revision": 567,
+      "salary": 240,
+      "years": 1,
+      "startSeason": 2029,
+      "guaranteed": true
+    },
+    "renewalInvariantHash": "4433574333a4a58a6b7c1342765cbde82e21fe6197c003363c3a4c698f2370dc",
+    "load": {
+      "status": "primary",
+      "source": "primary",
+      "generation": "109371a6-9c69-498c-866b-f4fc6f2d9277"
+    },
+    "archive": {
+      "status": "legacy_unverified"
+    }
+  },
+  "inputWorldSha256": "f7d696490bf6a257d176a37bad9c556e5398f4df28e31e03545c63b6929bd710",
+  "nativeRevisionAfter": 566,
+  "load": {
+    "status": "primary",
+    "source": "primary",
+    "generation": "109371a6-9c69-498c-866b-f4fc6f2d9277"
+  },
+  "inMemoryCandidateOnly": true,
+  "noSaveOrUICommitInvoked": true,
+  "originalInputUnchanged": true
+}

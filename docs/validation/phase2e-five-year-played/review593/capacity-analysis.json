@@ -1,0 +1,653 @@
+{
+  "version": 1,
+  "at": "2026-12-31T16:52:08.993570+00:00",
+  "head": "f9b5247b3f78e009467fa6271a156d49e442d258",
+  "scope": {
+    "noGameProfileOpened": true,
+    "noGameOperations": true,
+    "noDeletion": true,
+    "unchangedReserveAndAuditPadding": true,
+    "writesRestrictedTo": "/workspace/phase2e/review593-capacity",
+    "STOPUnchanged": true,
+    "MONITOR_DONEUnchanged": true
+  },
+  "state": {
+    "nativeYear": 2028,
+    "nativeDay": 144,
+    "nativeRevision": 566,
+    "originalManifestUnchanged": true,
+    "mandatoryBoundaries": 7,
+    "requiredBoundaries": 15,
+    "allAuditPoints": 16,
+    "auditGenerationsPerPoint": 3
+  },
+  "inputs": {
+    "capacity-after-archiving.json": {
+      "sha256": "5c50446578b5fca67a4a88a60f64c223205a3859cb05049b7d19e19ffb25633f",
+      "bytes": 6165
+    },
+    "capacity-at-2028-year-end.json": {
+      "sha256": "f49a5439a3c3d67f679628f6dbbfaf4a7c7120833b60464ce8bedcaf93b10df7",
+      "bytes": 7474
+    },
+    "capacity-preservation-stop-20261231.json": {
+      "sha256": "636a050f220a7d6e8594335c5bf66ec8de7fa26687efe8b0909e6ea7a4aacc73",
+      "bytes": 8883
+    },
+    "recalculate-capacity-2028-year-end.py": {
+      "sha256": "071c69cbfde560982e66da8e95d273f9617384d218d0dcad4410723608158543",
+      "bytes": 4598
+    },
+    "stopped-native-readback-20261231T021902Z.json": {
+      "sha256": "f0ebdb4c5c7892a18cec1331b64d83497645775dd5efc6e8da4ae87ee8801416",
+      "bytes": 3887
+    },
+    "continuation-20261231T013248Z.json": {
+      "sha256": "946c97db6e7c8ca1b41dee6c2bf9bb5b719720ae3b8a4b85e26ce305bfe323c1",
+      "bytes": 49184
+    }
+  },
+  "arithmetic": {
+    "oldModelExactReproduction": true,
+    "frozenCurrentModelExactReproduction": true,
+    "originalRequiredBytes": 5184774056,
+    "frozenActiveAllocatedBytes": 112455680,
+    "activeMeasurementAt": "2026-12-31T02:09:45.242833+00:00",
+    "activeProfileNotRemeasured": true,
+    "requiredUsingFrozenInputsBytes": 4977636132,
+    "observedFreeBytes": 4959395840,
+    "nominalMarginBytes": -18240292,
+    "extraEvidenceAllowanceNeededAbove16MiBFormula": "max(0, E_future - 16777216)",
+    "capacityFormula": "required = 4960858916 + E_future - delta_active + other_model_corrections",
+    "additionalUsableStorageFormula": "max(0, 4960858916 + E_future - delta_active + other_model_corrections - free)",
+    "deltaActiveMeaning": "Fresh measured active allocated bytes minus 112455680; unknown here.",
+    "retainedEvidenceNotAddedAgain": true,
+    "projection": {
+      "components": {
+        "futureCheckpointCopiesBytes": 1191825408,
+        "futureActiveGrowthBytes": 35311616,
+        "futureClosedProfileArchiveBytes": 640327534,
+        "all16AuditArchivesBytes": 1349901657,
+        "reportGrowthBytes": 208861623,
+        "safetyReserveBytes": 1073741824,
+        "archiveAndExtractionGuardPeakBytes": 460889254,
+        "receiptAndLogAllowanceBytes": 16777216
+      },
+      "requiredIncludingReserveBytes": 4977636132,
+      "sequentialRunnerPeaks": [
+        {
+          "index": 0,
+          "sourceBytes": 126541824,
+          "requiredIncludingReserveBytes": 1836411319
+        },
+        {
+          "index": 1,
+          "sourceBytes": 111116288,
+          "requiredIncludingReserveBytes": 1952122905
+        },
+        {
+          "index": 2,
+          "sourceBytes": 158863360,
+          "requiredIncludingReserveBytes": 2358823006
+        },
+        {
+          "index": 3,
+          "sourceBytes": 151257088,
+          "requiredIncludingReserveBytes": 2565751167
+        },
+        {
+          "index": 4,
+          "sourceBytes": 129441792,
+          "requiredIncludingReserveBytes": 2689368676
+        },
+        {
+          "index": 5,
+          "sourceBytes": 190865408,
+          "requiredIncludingReserveBytes": 3194002380
+        },
+        {
+          "index": 6,
+          "sourceBytes": 175972352,
+          "requiredIncludingReserveBytes": 3416101683
+        },
+        {
+          "index": 7,
+          "sourceBytes": 147767296,
+          "requiredIncludingReserveBytes": 3547625114
+        }
+      ],
+      "sequentialAuditPeaks": [
+        {
+          "index": 0,
+          "sourceBytes": 62857216,
+          "paddedWorkingCopyBytes": 96411648,
+          "projectedArchiveBytes": 47841053,
+          "requiredIncludingReserveBytes": 3472857381
+        },
+        {
+          "index": 1,
+          "sourceBytes": 77111296,
+          "paddedWorkingCopyBytes": 110665728,
+          "projectedArchiveBytes": 56572461,
+          "requiredIncludingReserveBytes": 3563460674
+        },
+        {
+          "index": 2,
+          "sourceBytes": 74465280,
+          "paddedWorkingCopyBytes": 108019712,
+          "projectedArchiveBytes": 54951630,
+          "requiredIncludingReserveBytes": 3612095087
+        },
+        {
+          "index": 3,
+          "sourceBytes": 94859264,
+          "paddedWorkingCopyBytes": 128413696,
+          "projectedArchiveBytes": 67444067,
+          "requiredIncludingReserveBytes": 3728228669
+        },
+        {
+          "index": 4,
+          "sourceBytes": 101826560,
+          "paddedWorkingCopyBytes": 135380992,
+          "projectedArchiveBytes": 71711919,
+          "requiredIncludingReserveBytes": 3816574624
+        },
+        {
+          "index": 5,
+          "sourceBytes": 92790784,
+          "paddedWorkingCopyBytes": 126345216,
+          "projectedArchiveBytes": 66177009,
+          "requiredIncludingReserveBytes": 3861179215
+        },
+        {
+          "index": 6,
+          "sourceBytes": 116322304,
+          "paddedWorkingCopyBytes": 149876736,
+          "projectedArchiveBytes": 80591359,
+          "requiredIncludingReserveBytes": 3997950784
+        },
+        {
+          "index": 7,
+          "sourceBytes": 126541824,
+          "paddedWorkingCopyBytes": 160096256,
+          "projectedArchiveBytes": 86851377,
+          "requiredIncludingReserveBytes": 4109200703
+        },
+        {
+          "index": 8,
+          "sourceBytes": 111116288,
+          "paddedWorkingCopyBytes": 144670720,
+          "projectedArchiveBytes": 77402388,
+          "requiredIncludingReserveBytes": 4149775472
+        },
+        {
+          "index": 9,
+          "sourceBytes": 158863360,
+          "paddedWorkingCopyBytes": 192417792,
+          "projectedArchiveBytes": 106650095,
+          "requiredIncludingReserveBytes": 4370419076
+        },
+        {
+          "index": 10,
+          "sourceBytes": 151257088,
+          "paddedWorkingCopyBytes": 184811520,
+          "projectedArchiveBytes": 101990836,
+          "requiredIncludingReserveBytes": 4454250355
+        },
+        {
+          "index": 11,
+          "sourceBytes": 129441792,
+          "paddedWorkingCopyBytes": 162996224,
+          "projectedArchiveBytes": 88627767,
+          "requiredIncludingReserveBytes": 4490795303
+        },
+        {
+          "index": 12,
+          "sourceBytes": 190865408,
+          "paddedWorkingCopyBytes": 224419840,
+          "projectedArchiveBytes": 126253110,
+          "requiredIncludingReserveBytes": 4763693918
+        },
+        {
+          "index": 13,
+          "sourceBytes": 175972352,
+          "paddedWorkingCopyBytes": 209526784,
+          "projectedArchiveBytes": 117130294,
+          "requiredIncludingReserveBytes": 4845267860
+        },
+        {
+          "index": 14,
+          "sourceBytes": 147767296,
+          "paddedWorkingCopyBytes": 181321728,
+          "projectedArchiveBytes": 99853146,
+          "requiredIncludingReserveBytes": 4877782986
+        },
+        {
+          "index": 15,
+          "sourceBytes": 147767296,
+          "paddedWorkingCopyBytes": 181321728,
+          "projectedArchiveBytes": 99853146,
+          "requiredIncludingReserveBytes": 4977636132
+        }
+      ],
+      "finalRetainedAdditionalBytes": 3443005054
+    }
+  },
+  "recentEvidence": {
+    "attempts": [
+      {
+        "attempt": 52,
+        "files": [
+          {
+            "path": "browser/runner-attempt-52.mjs",
+            "logicalBytes": 68753,
+            "allocatedBytes": 69632
+          },
+          {
+            "path": "browser/failure-before-timeout-observation-attempt-52.json",
+            "logicalBytes": 11700,
+            "allocatedBytes": 12288
+          },
+          {
+            "path": "browser/timeout-observation-attempt-52.json",
+            "logicalBytes": 4373,
+            "allocatedBytes": 8192
+          },
+          {
+            "path": "browser/attempt-52/2028-failure.png",
+            "logicalBytes": 967193,
+            "allocatedBytes": 970752
+          }
+        ],
+        "allocatedBytes": 1060864
+      },
+      {
+        "attempt": 53,
+        "files": [
+          {
+            "path": "browser/runner-attempt-53.mjs",
+            "logicalBytes": 68753,
+            "allocatedBytes": 69632
+          },
+          {
+            "path": "browser/failure-before-timeout-observation-attempt-53.json",
+            "logicalBytes": 11694,
+            "allocatedBytes": 12288
+          },
+          {
+            "path": "browser/timeout-observation-attempt-53.json",
+            "logicalBytes": 5225,
+            "allocatedBytes": 8192
+          },
+          {
+            "path": "browser/attempt-53/2028-failure.png",
+            "logicalBytes": 966205,
+            "allocatedBytes": 966656
+          }
+        ],
+        "allocatedBytes": 1056768
+      },
+      {
+        "attempt": 54,
+        "files": [
+          {
+            "path": "browser/runner-attempt-54.mjs",
+            "logicalBytes": 68753,
+            "allocatedBytes": 69632
+          },
+          {
+            "path": "browser/failure-before-timeout-observation-attempt-54.json",
+            "logicalBytes": 11688,
+            "allocatedBytes": 12288
+          },
+          {
+            "path": "browser/timeout-observation-attempt-54.json",
+            "logicalBytes": 5222,
+            "allocatedBytes": 8192
+          },
+          {
+            "path": "browser/attempt-54/2028-failure.png",
+            "logicalBytes": 965713,
+            "allocatedBytes": 966656
+          }
+        ],
+        "allocatedBytes": 1056768
+      },
+      {
+        "attempt": 55,
+        "files": [
+          {
+            "path": "browser/runner-attempt-55.mjs",
+            "logicalBytes": 68753,
+            "allocatedBytes": 69632
+          },
+          {
+            "path": "browser/failure-before-timeout-observation-attempt-55.json",
+            "logicalBytes": 11685,
+            "allocatedBytes": 12288
+          },
+          {
+            "path": "browser/timeout-observation-attempt-55.json",
+            "logicalBytes": 4372,
+            "allocatedBytes": 8192
+          },
+          {
+            "path": "browser/attempt-55/2028-failure.png",
+            "logicalBytes": 964975,
+            "allocatedBytes": 966656
+          }
+        ],
+        "allocatedBytes": 1056768
+      },
+      {
+        "attempt": 56,
+        "files": [
+          {
+            "path": "browser/runner-attempt-56.mjs",
+            "logicalBytes": 68753,
+            "allocatedBytes": 69632
+          },
+          {
+            "path": "browser/failure-before-timeout-observation-attempt-56.json",
+            "logicalBytes": 11670,
+            "allocatedBytes": 12288
+          },
+          {
+            "path": "browser/timeout-observation-attempt-56.json",
+            "logicalBytes": 3754,
+            "allocatedBytes": 4096
+          },
+          {
+            "path": "browser/attempt-56/2028-failure.png",
+            "logicalBytes": 963373,
+            "allocatedBytes": 966656
+          }
+        ],
+        "allocatedBytes": 1052672
+      },
+      {
+        "attempt": 57,
+        "files": [
+          {
+            "path": "browser/runner-attempt-57.mjs",
+            "logicalBytes": 68753,
+            "allocatedBytes": 69632
+          },
+          {
+            "path": "browser/failure-before-timeout-observation-attempt-57.json",
+            "logicalBytes": 11664,
+            "allocatedBytes": 12288
+          },
+          {
+            "path": "browser/timeout-observation-attempt-57.json",
+            "logicalBytes": 4733,
+            "allocatedBytes": 8192
+          },
+          {
+            "path": "browser/attempt-57/2028-failure.png",
+            "logicalBytes": 962326,
+            "allocatedBytes": 962560
+          }
+        ],
+        "allocatedBytes": 1052672
+      },
+      {
+        "attempt": 58,
+        "files": [
+          {
+            "path": "browser/runner-attempt-58.mjs",
+            "logicalBytes": 68753,
+            "allocatedBytes": 69632
+          },
+          {
+            "path": "browser/failure-before-timeout-observation-attempt-58.json",
+            "logicalBytes": 11660,
+            "allocatedBytes": 12288
+          },
+          {
+            "path": "browser/timeout-observation-attempt-58.json",
+            "logicalBytes": 1914,
+            "allocatedBytes": 4096
+          },
+          {
+            "path": "browser/attempt-58/2028-failure.png",
+            "logicalBytes": 960184,
+            "allocatedBytes": 962560
+          }
+        ],
+        "allocatedBytes": 1048576
+      }
+    ],
+    "attempts52to57AllocatedBytes": 6336512,
+    "attempt58SeparatePreservationStop": true,
+    "probeArchives": [
+      {
+        "at": "2026-12-31T01:34:16.156460+00:00",
+        "archiveBytes": 10072,
+        "sourceAllocatedBytes": 143360,
+        "retainedAllocatedBytes": 16384
+      },
+      {
+        "at": "2026-12-31T01:41:31.687036+00:00",
+        "archiveBytes": 10115,
+        "sourceAllocatedBytes": 143360,
+        "retainedAllocatedBytes": 16384
+      },
+      {
+        "at": "2026-12-31T01:48:23.504403+00:00",
+        "archiveBytes": 10088,
+        "sourceAllocatedBytes": 143360,
+        "retainedAllocatedBytes": 16384
+      },
+      {
+        "at": "2026-12-31T01:55:42.905473+00:00",
+        "archiveBytes": 10090,
+        "sourceAllocatedBytes": 143360,
+        "retainedAllocatedBytes": 16384
+      },
+      {
+        "at": "2026-12-31T02:04:39.413269+00:00",
+        "archiveBytes": 10100,
+        "sourceAllocatedBytes": 143360,
+        "retainedAllocatedBytes": 16384
+      },
+      {
+        "at": "2026-12-31T02:11:32.903098+00:00",
+        "archiveBytes": 10079,
+        "sourceAllocatedBytes": 143360,
+        "retainedAllocatedBytes": 16384
+      }
+    ],
+    "probeArchiveAllocatedBytes": 98304,
+    "rawControllerJournal": {
+      "path": "continuation-20261231T013248Z.json",
+      "logicalBytes": 49184,
+      "allocatedBytes": 53248
+    },
+    "successfulAndInspectionLogsAreAdditional": true,
+    "futureExpression": "E_future = sum(actual_future_attempt_evidence) + probe_archive_receipts + controller_and_operation_logs + monitor_rate*T_seconds + other_receipts",
+    "unknownFutureFailureCount": null,
+    "unknownFutureDurationSeconds": null,
+    "resourceLog": {
+      "firstAt": "2026-12-28T01:56:32.383965+00:00",
+      "lastAt": "2026-12-31T02:22:41.882249+00:00",
+      "samples": 44938,
+      "bytes": 11254248,
+      "allocatedBytes": 11280384,
+      "recentWindowSeconds": 2511.876707,
+      "recentWindowBytes": 127207,
+      "recentObservedBytesPerSecond": 50.64221490071726,
+      "recentObservedBytesPerHour": 182311.97364258216,
+      "measurementIsNotAnUpperBound": true,
+      "monitorStopped": true
+    }
+  },
+  "temporaryCopies": {
+    "currentPreservationProbeGuardBytes": 1521246378,
+    "futureReportBytesWithFullExistingAllowance": 320158220,
+    "sequentialDiagnosticPeaks": [
+      {
+        "index": 0,
+        "sourceBytes": 126541824,
+        "requiredIncludingReserveBytes": 2223644111
+      },
+      {
+        "index": 1,
+        "sourceBytes": 111116288,
+        "requiredIncludingReserveBytes": 2370206769
+      },
+      {
+        "index": 2,
+        "sourceBytes": 158863360,
+        "requiredIncludingReserveBytes": 2681412726
+      },
+      {
+        "index": 3,
+        "sourceBytes": 151257088,
+        "requiredIncludingReserveBytes": 2903553431
+      },
+      {
+        "index": 4,
+        "sourceBytes": 129441792,
+        "requiredIncludingReserveBytes": 3070801532
+      },
+      {
+        "index": 5,
+        "sourceBytes": 190865408,
+        "requiredIncludingReserveBytes": 3452588004
+      },
+      {
+        "index": 6,
+        "sourceBytes": 175972352,
+        "requiredIncludingReserveBytes": 3704473419
+      },
+      {
+        "index": 7,
+        "sourceBytes": 147767296,
+        "requiredIncludingReserveBytes": 3892406962
+      }
+    ],
+    "largestDiagnosticRequiredIncludingReserveBytes": 3892406962,
+    "largestAuditRequiredIncludingReserveBytes": 4977636132,
+    "singleSerialDiagnosticNotNewOverallPeakUnderExistingPredictions": true,
+    "concurrencyNotAllowedByModel": true,
+    "observedProfileAuditSaveGrowthBytes": [
+      3092480,
+      1556480
+    ],
+    "auditPaddingBytesUnchanged": 33554432
+  },
+  "alternatives": [
+    {
+      "name": "no_change",
+      "addedOrRecoveredUsableBytes": 0,
+      "nominalMarginBytes": -18240292,
+      "completeRunCapacityEstablished": false,
+      "reason": "Future failed-operation count/duration and source/archive extrapolation remain unbounded."
+    },
+    {
+      "name": "additional_1GiB_usable",
+      "addedOrRecoveredUsableBytes": 1073741824,
+      "nominalMarginBytes": 1055501532,
+      "completeRunCapacityEstablished": false,
+      "reason": "Future failed-operation count/duration and source/archive extrapolation remain unbounded."
+    },
+    {
+      "name": "hypothetical_verified_auxiliary_archive",
+      "addedOrRecoveredUsableBytes": 4874240,
+      "nominalMarginBytes": -13366052,
+      "completeRunCapacityEstablished": false,
+      "reason": "Future failed-operation count/duration and source/archive extrapolation remain unbounded."
+    },
+    {
+      "name": "future_audit_archives_on_verified_durable_other_storage",
+      "maximumEventualLocalRetentionAvoidedBytes": 1349901657,
+      "localRequiredIncludingReserveBytesUnderCounterfactual": 3892406962,
+      "nominalMarginUnderCounterfactualBytes": 1066988878,
+      "bareProjectedArchivePayloadOtherStorageBytes": 1349901657,
+      "completeRunCapacityEstablished": false,
+      "reason": "Counterfactual only: no durable target established; capacity must be recomputed chronologically after connection/retrieval verification."
+    }
+  ],
+  "auxiliaryCompressionMeasurement": {
+    "files": 180,
+    "currentAllocatedBytes": 23207936,
+    "inMemoryTarGzipBytes": 18316501,
+    "roundedContainerBytes": 18317312,
+    "receiptAllowanceBytes": 16384,
+    "hypotheticalNetRecoveryBytes": 4874240,
+    "noArchiveWritten": true,
+    "noSourceRemoved": true,
+    "notExtractionOrPreservationProof": true,
+    "helperAllowlistAndIndependentPreservationReviewRequiredBeforeAnyCompaction": true
+  },
+  "threeYearComparison": {
+    "sources": [
+      "/workspace/baseball-manager/docs/validation/phase2d-three-year-played/README.md",
+      "/workspace/baseball-manager/docs/validation/phase2d-three-year-played/environment.json",
+      "/workspace/baseball-manager/docs/validation/phase2d-three-year-played/reintegration.md",
+      "/workspace/baseball-manager/docs/validation/phase2e-five-year-played/environment.json"
+    ],
+    "sameReportedConditions": [
+      "seed20261129, human team and approved GM policy",
+      "save schema1/DB5 and native Chromium storage workflow",
+      "Node v24.22.3, Playwright1.64.0 and 8GiB cgroup memory limit"
+    ],
+    "differences": [
+      {
+        "topic": "Storage units",
+        "threeYear": "Published capacity table is five-store value JSON MiB and localStorage UTF-16 KiB.",
+        "fiveYear": "This capacity model uses filesystem allocated bytes and gzip container bytes.",
+        "implication": "Do not compare those figures as physical-disk improvement or use the three-year table as a physical-space ceiling."
+      },
+      {
+        "topic": "End state and audit extent",
+        "threeYear": "Completed 2029 day3, ten points / thirty generations.",
+        "fiveYear": "Stopped 2028 offseason r566, seven mandatory boundaries; target sixteen points / forty-eight generations.",
+        "implication": "Different horizon and number of retained audit copies/archives."
+      },
+      {
+        "topic": "Process/operation history",
+        "threeYear": "Seventeen attempts, initial runner bodies1-3 not retained; original raw profiles unavailable here; 25-game exception later ten.",
+        "fiveYear": "Fifty-eight attempts recorded; ten then five-game batches and single-step postseason; repeated offer failure/native proof cycles.",
+        "implication": "Neither elapsed time nor auxiliary evidence growth is matched operation for operation."
+      },
+      {
+        "topic": "Evidence representation",
+        "threeYear": "Historical raw kept original closed/restored profiles; no equivalent gzip/minified-report capacity table.",
+        "fiveYear": "Verified reversible archives for closed working profiles and minified report; active/checkpoint originals protected.",
+        "implication": "Compression/layout changes affect retained physical bytes independently of game-save schema."
+      },
+      {
+        "topic": "Environment",
+        "threeYear": "AMD EPYC9V74, three logical CPUs reported.",
+        "fiveYear": "Intel Xeon8573C, cpuQuota200000/100000 recorded.",
+        "implication": "Same 8GiB cap does not make time/RSS samples a matched performance comparison."
+      },
+      {
+        "topic": "Code/input version",
+        "threeYear": "Product changed during run; final run src ed389d8e, later mutable-return repair ca9d806e; reintegration did not rerun three years.",
+        "fiveYear": "Fresh constructor run from main5a90270c/#592; original three-year complete profile not recovered.",
+        "implication": "Functional inheritance and same schema do not establish identical native input or capacity/performance equality."
+      }
+    ],
+    "narrowConclusion": "Three-year results support historical functional context, not a current five-year physical-space or performance bound."
+  },
+  "uncertainties": [
+    "No current original-profile size measurement was made; frozen active allocation predates final r566 closure.",
+    "Future profile sizes are linear extrapolations of 2026/2027, not upper bounds.",
+    "Archive regression is based on 12 closed profiles/copies plus maximum observed positive residual, not an upper bound.",
+    "Future failed-operation count, successful-operation count, run duration and additional receipts are unknown.",
+    "208861623 future report bytes and 16MiB receipt/log allowance remain unchanged; they are allowances, not measured bounds.",
+    "Current free already includes all retained old evidence; same bytes must not be added to requirements again.",
+    "Any concurrent diagnostic copy or changed archive retention order needs a new chronological peak calculation."
+  ],
+  "decision": {
+    "noAdditionalStorageSafeToResumeFullOperation": false,
+    "retainSTOP": true,
+    "retainMONITOR_DONE": true,
+    "preservationOnlyDerivedCopyMeasurementsAreSeparateFromResume": true,
+    "additionalStorage1GiBIsOnlyConditionalCandidate": true,
+    "reason": "Even the frozen nominal model has no reliable margin; future evidence and extrapolated growth are not bounded."
+  }
+}

@@ -50,6 +50,8 @@ def overlaps(a, b):
 
 
 def protect(source, root, report):
+    if any((p/'HOLD.json').exists() for p in [root/'browser', report.parent, *source.parents] if p==root or root in p.parents):
+        raise ValueError('Unsettled validation HOLD prohibits archival')
     if source.is_symlink() or source.resolve() != source:
         raise ValueError('Source path contains a symlink')
     if source == root or root not in source.parents:
@@ -77,6 +79,10 @@ def protect(source, root, report):
             f"inspected-world-{last['year']}-day-{last['day']}-r{last['revision']}-attempt-*.json"))
     if any(overlaps(source, p.resolve()) for p in protected):
         raise ValueError('Protected evidence source')
+    assert_closed(source)
+
+
+def assert_closed(source):
     if source.is_dir() and any(source.glob('Singleton*')):
         raise ValueError('Browser singleton marker: source not confirmed closed')
     # Observe open descriptors as an additional check, not a substitute for

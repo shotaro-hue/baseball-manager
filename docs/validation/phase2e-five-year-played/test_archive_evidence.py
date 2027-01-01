@@ -31,6 +31,14 @@ class ArchiveEvidenceTests(unittest.TestCase):
     def run_archive(self):
         return a.archive(self.source, self.root, self.report)
 
+    def test_hold_refuses_archive_even_with_an_alternate_protection_report(self):
+        (self.root/'browser/HOLD.json').write_text('{}')
+        alternate=self.root/'alternate';alternate.mkdir();report=alternate/'report.json'
+        report.write_text(self.report.read_text())
+        with self.assertRaisesRegex(ValueError,'HOLD'):
+            a.archive(self.source,self.root,report)
+        self.assertTrue(self.source.exists())
+
     def test_real_extract_roundtrip_preserves_bytes_mode_and_ns(self):
         expected = a.tree(self.source)
         result = self.run_archive()

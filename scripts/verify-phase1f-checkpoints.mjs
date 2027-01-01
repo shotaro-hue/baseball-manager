@@ -6,6 +6,8 @@ import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const out=resolve(process.argv[2]??'/workspace/phase1f/browser');
+const {existsSync}=await import('node:fs');
+if(existsSync(out+'/HOLD.json'))throw Error('Unsettled validation HOLD prohibits audit');
 const base=process.env.PHASE1F_URL??'http://127.0.0.1:5173';
 import {createServer} from 'vite';
 const vite=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom'});
@@ -17,6 +19,9 @@ import {browserBoundary} from './annual-played/checkpoint.js';
 import {browserResourceStatus} from './annual-played/browserResources.js';
 import {execFileSync} from 'node:child_process';
 const report=JSON.parse(await readFile(out+'/report.json','utf8'));
+const controlDirectories=new Set([out,resolve(report.activeProfile,'..')]);
+function rejectAuditHold(){if(report.years===5&&[...controlDirectories].some(p=>existsSync(p+'/HOLD.json')))throw Error('Held source profile prohibits audit');}
+rejectAuditHold();
 const audit={startedAt:new Date().toISOString(),head:(await import('node:child_process')).execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),boundaries:[],complete:false};let baseline,previousDomain;const historyProofs=new Map(),careerProofs=new Map();
 const runDir=out+'/audit-'+audit.startedAt.replaceAll(':','-');await mkdir(runDir,{recursive:true});
 async function publishAudit(){const json=JSON.stringify(audit,null,2);await writeFile(runDir+'/checkpoint-audit.json',json);await writeFile(out+'/checkpoint-audit.json',json);}
@@ -33,10 +38,12 @@ for(const {label,kind,year} of boundaries){
   audit.resourceCheck=await browserResourceStatus(out,bytes);
   if(audit.resourceCheck.stop)throw Error('Resource guard: audit stopped before copy; source evidence preserved');
  }
+ controlDirectories.add(resolve(source,'..'));rejectAuditHold();
  const target=runDir+'/'+label;await cp(source,target,{recursive:true});
  const context=await chromium.launchPersistentContext(target,{headless:true});
  try{
   const page=await context.newPage();
+  await page.exposeFunction('__phase2eAuditAdmission',async()=>{if(years===5){rejectAuditHold();const status=await browserResourceStatus(out,32*1024**2);rejectAuditHold();if(status.stop)throw Error('STOP/resource guard prohibits audit save');}});
   await page.route('**/phase1f-empty',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Checkpoint audit</title>'}));
   await page.goto(base+'/phase1f-empty');
   // Keep both complete worlds for the existing strict comparison, transported
@@ -166,7 +173,7 @@ for(const {label,kind,year} of boundaries){
     multiyearContracts:e.engine.spending.ledger.records.filter(r=>r.contract.termYears>1).map(r=>({playerId:r.contract.playerId,start:r.contract.startSeason,end:r.contract.endSeason,salary:r.contract.annualSalaryManYen,guaranteed:r.contract.guaranteed,teamId:r.initialTeamId})),
     reservations:e.engine.spending.reservations.length,resolutions:e.engine.spending.resolvedReservations.length,transitionReceipts:e.cycle.transitionReceipts.length,
     staff:e.staffContracts.map(c=>({id:c.id,teamId:c.teamId,season:c.season,salary:c.annualSalaryManYen,ended:!!c.endedBy})),stadiums:primary.teams.map(t=>[t.id,t.stadiumLevel??0])};
-   const saveStarted=performance.now(),saveResult=await sl.saveGame(primary);const formalSaveMs=performance.now()-saveStarted;if(!saveResult.ok)fail('audit copy formal save failed: '+JSON.stringify(saveResult));
+   await window.__phase2eAuditAdmission();const saveStarted=performance.now(),saveResult=await sl.saveGame(primary);const formalSaveMs=performance.now()-saveStarted;if(!saveResult.ok)fail('audit copy formal save failed: '+JSON.stringify(saveResult));
    const reloadStarted=performance.now();const roundtrip=await sl.loadGame();const formalLoadMs=performance.now()-reloadStarted;if(await hash(await readCareerGeneration(roundtrip))!==await hash(await readCareerGeneration(primary)))fail('audit copy full career readback');
    if(!roundtrip||roundtrip.saveId!==primary.saveId||roundtrip.contractEconomy.revision!==primary.contractEconomy.revision)fail('audit copy save readback');
    return JSON.stringify({sourceWorld:primary,roundtripWorld:roundtrip,sourceLoadMs,formalLoadMs,formalSaveMs,historical,archiveRows,financialRows,careerRows,saveId:primary.saveId,storage,label,year:primary.year,day:primary.gameDay,revision:e.revision,semantic,generations,activity,baseline:nextBaseline});

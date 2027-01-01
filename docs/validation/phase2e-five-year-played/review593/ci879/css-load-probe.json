@@ -1,0 +1,80 @@
+{
+  "description": "Diagnostic causal pair, not a CI pass or a game operation",
+  "navigationTimeoutMs": 30000,
+  "cssImport": "@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Share+Tech+Mono&display=swap');",
+  "cssImportSha256": "2f77b88162ca175d12d0302f63ffeb5702c5d838bdfb6bc8848c5b7c70fd85aa",
+  "cases": [
+    {
+      "mode": "held-through-original-30s-timeout",
+      "events": [
+        {
+          "event": "domcontentloaded",
+          "elapsedMs": 93.39709500000004
+        },
+        {
+          "event": "fonts-request-held",
+          "elapsedMs": 95.08842299999992,
+          "hold": true,
+          "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Share+Tech+Mono&display=swap"
+        },
+        {
+          "event": "release-after-timeout",
+          "elapsedMs": 30047.791866
+        },
+        {
+          "event": "fonts-response-released",
+          "elapsedMs": 30050.278146
+        },
+        {
+          "event": "load",
+          "elapsedMs": 30064.306861999998
+        }
+      ],
+      "goto": "timeout",
+      "error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:33639/\", waiting until \"load\"\u001b[22m\n",
+      "gotoWallMs": 30020.15827,
+      "beforeRelease": {
+        "readyState": "interactive",
+        "moduleRan": "true",
+        "rootText": "Diagnostic content"
+      },
+      "loadBeforeRelease": false,
+      "afterRelease": {
+        "readyState": "complete",
+        "moduleRan": "true"
+      }
+    },
+    {
+      "mode": "immediate-css-response",
+      "events": [
+        {
+          "event": "domcontentloaded",
+          "elapsedMs": 41.37726499999917
+        },
+        {
+          "event": "fonts-request-held",
+          "elapsedMs": 42.5331449999976,
+          "hold": false,
+          "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Share+Tech+Mono&display=swap"
+        },
+        {
+          "event": "fonts-response-released",
+          "elapsedMs": 42.55419399999664
+        },
+        {
+          "event": "load",
+          "elapsedMs": 53.375222999999096
+        }
+      ],
+      "goto": "completed",
+      "gotoWallMs": 53.409647999997105,
+      "beforeRelease": {
+        "readyState": "complete",
+        "moduleRan": "true",
+        "rootText": "Diagnostic content"
+      },
+      "loadBeforeRelease": true
+    }
+  ],
+  "causalObservation": true
+}

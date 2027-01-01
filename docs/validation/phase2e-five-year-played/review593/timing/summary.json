@@ -1,0 +1,1123 @@
+{
+  "scope": "One native game on a checkpoint copy, one native renewal attempt on a r566 copy, three native input reads, one current compact report serialization. No continuous-play progress.",
+  "head": "f9b5247b3f78e009467fa6271a156d49e442d258",
+  "instrumented": true,
+  "instrumentationOverheadQuantified": false,
+  "functionCounters": "Calls are recorded on function completion/finally. Missing async spans mean no completion observed, not zero entries or zero work.",
+  "sixCategories": {
+    "gameCalculation": {
+      "workerAnnualProducerInclusiveMs": 29617.5,
+      "pureSimulationEngineMs": null,
+      "note": "Producer includes contract/domain checks; do not add overlapping history timings."
+    },
+    "contractHistory": {
+      "gameWorkerInspectInclusiveMs": 19266.30000000447,
+      "gameMainInspectInclusiveMs": 14835.70000001043,
+      "gameMainVisits": {
+        "ledgerRecordVisits": 237789,
+        "transactionVisits": 42309,
+        "resolutionVisits": 28310
+      },
+      "gameWorkerVisits": {
+        "ledgerRecordVisits": 357481,
+        "transactionVisits": 33848,
+        "resolutionVisits": 17880
+      },
+      "renewalContractTabInspectInclusiveMs": 11259.79999999702,
+      "renewalSubmitInspectInclusiveMs": 20909.20000001043,
+      "renewalSubmitSpendingPrepareInclusiveMs": 5324.19999999553,
+      "renewalAllUiVisits": {
+        "ledgerRecordVisits": 1728388,
+        "transactionVisits": 49234,
+        "resolutionVisits": 31290
+      },
+      "note": "Nested/inclusive; these times are not a disjoint total or removable savings."
+    },
+    "saveWrite": {
+      "gameSaveImplInclusiveMs": 19066.30000000447,
+      "gameCommitCasReadbackAdoptionInclusiveMs": 40884.39999999851,
+      "gameNativeDevPerf": [
+        {
+          "at": "2026-12-31T17:04:51.442Z",
+          "indexedDbMs": 1516.6000000014901,
+          "indexedDbWriteCount": 4,
+          "writeMainSaveMs": 0.29999999701976776,
+          "rotateBackupMs": 0.20000000298023224,
+          "writeMetaMs": 16.200000002980232,
+          "cleanupMs": 20.600000001490116,
+          "totalMs": 19064.5,
+          "jsonLength": 34565394,
+          "compressedLength": 4519959
+        }
+      ],
+      "pureIdbTransactionWriteMs": null,
+      "renewalCompletedSaveMs": null,
+      "renewalCompletedCommitMs": null,
+      "note": "indexedDbMs includes preparation/validation/encoding. Renewal timed out with unchanged primary and no new completed save record; in-flight work was not classified as 0."
+    },
+    "loadValidation": {
+      "readings": [
+        {
+          "label": "2027-day2: boundary operating2026",
+          "year": 2027,
+          "day": 2,
+          "revision": 204,
+          "worldBytes": 29369320,
+          "worldSha256": "99475db0727d1510d0171c0ead192d081bc9fad3aa4d14e33f3eb26fd4246f3e",
+          "careerSha256": "70ca8198ff0bd7540f6d66819bb853a2822c60f26016671e2182d90f83090aec",
+          "careerEntries": 4459,
+          "load": {
+            "status": "primary",
+            "source": "primary",
+            "generation": "ceea482d-b316-4f59-830d-309356009595"
+          },
+          "archive": {
+            "status": "legacy_unverified",
+            "records": 15784
+          },
+          "nativeDb": {
+            "version": 5,
+            "stores": [
+              "batted_ball_aggregates",
+              "batted_ball_batches",
+              "batted_ball_meta",
+              "career_logs",
+              "save_chunks"
+            ]
+          },
+          "loadWallMs": 2927.7000000029802,
+          "economyValidationInclusiveMs": 1966.3999999985099,
+          "annualTransactionsInspectInclusiveMs": 1180.7000000029802,
+          "rootReadInclusiveMs": 427.3999999985099,
+          "hydrateInclusiveMs": 145.10000000149012,
+          "worldHashMs": 688.6999999955297,
+          "archiveProofMs": 1366.2000000029802,
+          "careerProofAndHashMs": 135.39999999850988,
+          "counts": {
+            "contracts": 2089,
+            "transactions": 2695,
+            "resolutions": 1034,
+            "holds": 0
+          },
+          "completedCalls": {
+            "saveload.readSaveRoot": {
+              "calls": 1,
+              "inclusiveMs": 427.3999999985099
+            },
+            "saveGenerations.readRows": {
+              "calls": 1,
+              "inclusiveMs": 61.599999994039536
+            },
+            "saveGenerations.readGeneration": {
+              "calls": 1,
+              "inclusiveMs": 144.89999999850988
+            },
+            "saveload.hydrateSaveCandidate": {
+              "calls": 1,
+              "inclusiveMs": 145.10000000149012
+            },
+            "contractLedger.projectRecord": {
+              "calls": 10387,
+              "inclusiveMs": 30.999999955296516
+            },
+            "contractLedger.rowsFor": {
+              "calls": 10387,
+              "inclusiveMs": 62.1000000089407
+            },
+            "contractLedger.viewsFor": {
+              "calls": 12420,
+              "inclusiveMs": 148.59999994933605
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 2,
+              "inclusiveMs": 249.80000000447035
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 1,
+              "inclusiveMs": 68.30000000447035
+            },
+            "contractLedger.employmentAt": {
+              "calls": 30,
+              "inclusiveMs": 26.299999997019768
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 6196,
+              "inclusiveMs": 110.6000000089407
+            },
+            "annualSpending.prepare": {
+              "calls": 2,
+              "inclusiveMs": 156.19999999552965
+            },
+            "annualTransactions.inspect": {
+              "calls": 1,
+              "inclusiveMs": 1180.7000000029802
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 1,
+              "inclusiveMs": 13.900000005960464
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 1,
+              "inclusiveMs": 1345.5
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 1,
+              "inclusiveMs": 1966.3999999985099
+            },
+            "saveload.validateAndMigrateSave": {
+              "calls": 1,
+              "inclusiveMs": 2015.6000000014901
+            },
+            "saveload.loadGame": {
+              "calls": 1,
+              "inclusiveMs": 2927.5
+            }
+          },
+          "visits": {
+            "ledgerRecordVisits": 10387,
+            "transactionVisits": 2695,
+            "resolutionVisits": 2068
+          }
+        },
+        {
+          "label": "2028-day2: boundary operating2027",
+          "year": 2028,
+          "day": 2,
+          "revision": 414,
+          "worldBytes": 46205654,
+          "worldSha256": "0caf4599147465d18a5db759ad7b36b0cfcdedf8ff9a1f419bd1499a1e8f9722",
+          "careerSha256": "3c2226a4756930fb699aa4428596311fd44f9b7c49c0e798f9b4893b3e60497c",
+          "careerEntries": 5171,
+          "load": {
+            "status": "primary",
+            "source": "primary",
+            "generation": "00e61c65-b6be-4eb7-8054-c9f67e817682"
+          },
+          "archive": {
+            "status": "legacy_unverified",
+            "records": 31467
+          },
+          "nativeDb": {
+            "version": 5,
+            "stores": [
+              "batted_ball_aggregates",
+              "batted_ball_batches",
+              "batted_ball_meta",
+              "career_logs",
+              "save_chunks"
+            ]
+          },
+          "loadWallMs": 5954.89999999851,
+          "economyValidationInclusiveMs": 3229.60000000149,
+          "annualTransactionsInspectInclusiveMs": 1835.0999999940395,
+          "rootReadInclusiveMs": 1458.8999999985099,
+          "hydrateInclusiveMs": 449.8999999985099,
+          "worldHashMs": 1513.8999999985099,
+          "archiveProofMs": 2636,
+          "careerProofAndHashMs": 107.80000000447035,
+          "counts": {
+            "contracts": 2513,
+            "transactions": 4231,
+            "resolutions": 1490,
+            "holds": 0
+          },
+          "completedCalls": {
+            "saveload.readSaveRoot": {
+              "calls": 1,
+              "inclusiveMs": 1458.8999999985099
+            },
+            "saveGenerations.readRows": {
+              "calls": 1,
+              "inclusiveMs": 145.10000000149012
+            },
+            "saveGenerations.readGeneration": {
+              "calls": 1,
+              "inclusiveMs": 449.70000000298023
+            },
+            "saveload.hydrateSaveCandidate": {
+              "calls": 1,
+              "inclusiveMs": 449.8999999985099
+            },
+            "contractLedger.projectRecord": {
+              "calls": 13919,
+              "inclusiveMs": 52.39999993890524
+            },
+            "contractLedger.rowsFor": {
+              "calls": 13919,
+              "inclusiveMs": 92.29999995231628
+            },
+            "contractLedger.viewsFor": {
+              "calls": 17783,
+              "inclusiveMs": 217.7999999448657
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 2,
+              "inclusiveMs": 601.1000000014901
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 1,
+              "inclusiveMs": 78.80000000447035
+            },
+            "contractLedger.employmentAt": {
+              "calls": 49,
+              "inclusiveMs": 37.19999999552965
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 8868,
+              "inclusiveMs": 161.59999997913837
+            },
+            "annualSpending.prepare": {
+              "calls": 2,
+              "inclusiveMs": 216.19999999552965
+            },
+            "annualTransactions.inspect": {
+              "calls": 1,
+              "inclusiveMs": 1835.0999999940395
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 1,
+              "inclusiveMs": 13.900000005960464
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 1,
+              "inclusiveMs": 2063.2999999970198
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 1,
+              "inclusiveMs": 3229.60000000149
+            },
+            "saveload.validateAndMigrateSave": {
+              "calls": 1,
+              "inclusiveMs": 3289.5
+            },
+            "saveload.loadGame": {
+              "calls": 1,
+              "inclusiveMs": 5954.79999999702
+            }
+          },
+          "visits": {
+            "ledgerRecordVisits": 13919,
+            "transactionVisits": 4231,
+            "resolutionVisits": 2980
+          }
+        },
+        {
+          "label": "2028-offseason-r566",
+          "year": 2028,
+          "day": 144,
+          "revision": 566,
+          "worldBytes": 71924939,
+          "worldSha256": "f7d696490bf6a257d176a37bad9c556e5398f4df28e31e03545c63b6929bd710",
+          "careerSha256": "4ab70dd3abd55628095f3c354cd3bbf581cec2ffac0c0f8f93dbc6dc73b95c5f",
+          "careerEntries": 5187,
+          "load": {
+            "status": "primary",
+            "source": "primary",
+            "generation": "109371a6-9c69-498c-866b-f4fc6f2d9277"
+          },
+          "archive": {
+            "status": "legacy_unverified",
+            "records": 47012
+          },
+          "nativeDb": {
+            "version": 5,
+            "stores": [
+              "batted_ball_aggregates",
+              "batted_ball_batches",
+              "batted_ball_meta",
+              "career_logs",
+              "save_chunks"
+            ]
+          },
+          "loadWallMs": 8639.89999999851,
+          "economyValidationInclusiveMs": 4937.5,
+          "annualTransactionsInspectInclusiveMs": 2893.2000000029802,
+          "rootReadInclusiveMs": 2319.7999999970198,
+          "hydrateInclusiveMs": 631.6999999955297,
+          "worldHashMs": 3878.60000000149,
+          "archiveProofMs": 2988,
+          "careerProofAndHashMs": 312.5,
+          "counts": {
+            "contracts": 2513,
+            "transactions": 4923,
+            "resolutions": 1490,
+            "holds": 57
+          },
+          "completedCalls": {
+            "saveload.readSaveRoot": {
+              "calls": 1,
+              "inclusiveMs": 2319.7999999970198
+            },
+            "saveGenerations.readRows": {
+              "calls": 1,
+              "inclusiveMs": 326.69999999552965
+            },
+            "saveGenerations.readGeneration": {
+              "calls": 1,
+              "inclusiveMs": 630.8999999985099
+            },
+            "saveload.hydrateSaveCandidate": {
+              "calls": 1,
+              "inclusiveMs": 631.6999999955297
+            },
+            "contractLedger.projectRecord": {
+              "calls": 14391,
+              "inclusiveMs": 80.0999999716878
+            },
+            "contractLedger.rowsFor": {
+              "calls": 14391,
+              "inclusiveMs": 82.99999995529652
+            },
+            "contractLedger.viewsFor": {
+              "calls": 18488,
+              "inclusiveMs": 257.69999998807907
+            },
+            "contractEconomy.inspectEnvelope": {
+              "calls": 2,
+              "inclusiveMs": 618.6999999955297
+            },
+            "contractLedger.snapshotContractLedger": {
+              "calls": 1,
+              "inclusiveMs": 118.10000000149012
+            },
+            "contractLedger.employmentAt": {
+              "calls": 70,
+              "inclusiveMs": 59.80000002682209
+            },
+            "annualSpending.normalizedProposal": {
+              "calls": 8982,
+              "inclusiveMs": 150.59999999403954
+            },
+            "annualSpending.prepare": {
+              "calls": 2,
+              "inclusiveMs": 469.09999999403954
+            },
+            "annualTransactions.inspect": {
+              "calls": 1,
+              "inclusiveMs": 2893.2000000029802
+            },
+            "annualTransactions.withRosterFloors": {
+              "calls": 1,
+              "inclusiveMs": 10.199999995529652
+            },
+            "contractEconomy.toAnnualState": {
+              "calls": 1,
+              "inclusiveMs": 3191.1999999955297
+            },
+            "economyPersistence.validateEconomySave": {
+              "calls": 1,
+              "inclusiveMs": 4937.5
+            },
+            "saveload.validateAndMigrateSave": {
+              "calls": 1,
+              "inclusiveMs": 5048.89999999851
+            },
+            "saveload.loadGame": {
+              "calls": 1,
+              "inclusiveMs": 8639.79999999702
+            }
+          },
+          "visits": {
+            "ledgerRecordVisits": 14277,
+            "transactionVisits": 4923,
+            "resolutionVisits": 2980
+          }
+        }
+      ],
+      "note": "Timed loadGame begins after the module import; cold application startup/transport is a separate measurement. Different years/phases are not controlled repeats."
+    },
+    "uiReflection": {
+      "gameClickToResultWallMs": 80533.801074,
+      "gamePostCommitResultObservationUpperBoundMs": 1044,
+      "pureReactPaintMs": null,
+      "gameExistingWaitPassed": true,
+      "renewalUiWallMs": 48345.491613,
+      "renewalSteps": [
+        {
+          "label": "open-management",
+          "actionWallMs": 318.7261440000002,
+          "postActionObservationMs": 3.362082999999984,
+          "failure": null,
+          "delta": {
+            "stats": {},
+            "visits": {}
+          }
+        },
+        {
+          "label": "open-contracts",
+          "actionWallMs": 14854.858627000001,
+          "postActionObservationMs": 13.42848899999808,
+          "failure": null,
+          "delta": {
+            "stats": {
+              "contractLedger.projectRecord": {
+                "calls": 996651,
+                "inclusiveMs": 1952.6000005751848
+              },
+              "contractLedger.rowsFor": {
+                "calls": 996651,
+                "inclusiveMs": 3843.7999996095896
+              },
+              "contractLedger.viewsFor": {
+                "calls": 27932,
+                "inclusiveMs": 7787.600000061095
+              },
+              "contractEconomy.inspectEnvelope": {
+                "calls": 2,
+                "inclusiveMs": 541.3999999985099
+              },
+              "contractLedger.employmentAt": {
+                "calls": 140,
+                "inclusiveMs": 44.49999999254942
+              },
+              "annualSpending.normalizedProposal": {
+                "calls": 13473,
+                "inclusiveMs": 206.6999999433756
+              },
+              "annualSpending.prepare": {
+                "calls": 3,
+                "inclusiveMs": 6804.79999999702
+              },
+              "annualTransactions.inspect": {
+                "calls": 2,
+                "inclusiveMs": 11259.79999999702
+              },
+              "annualTransactions.withRosterFloors": {
+                "calls": 2,
+                "inclusiveMs": 47.20000000298023
+              },
+              "contractEconomy.toAnnualState": {
+                "calls": 2,
+                "inclusiveMs": 11905.19999999553
+              }
+            },
+            "visits": {
+              "ledgerRecordVisits": 996651,
+              "transactionVisits": 9846,
+              "resolutionVisits": 4470
+            }
+          }
+        },
+        {
+          "label": "open-selected-player",
+          "actionWallMs": 145.39323200000217,
+          "postActionObservationMs": 4.036048000009032,
+          "failure": null,
+          "delta": {
+            "stats": {
+              "contractLedger.projectRecord": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractLedger.rowsFor": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractLedger.viewsFor": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractEconomy.inspectEnvelope": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractLedger.employmentAt": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualSpending.normalizedProposal": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualSpending.prepare": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualTransactions.inspect": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualTransactions.withRosterFloors": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractEconomy.toAnnualState": {
+                "calls": 0,
+                "inclusiveMs": 0
+              }
+            },
+            "visits": {
+              "ledgerRecordVisits": 0,
+              "transactionVisits": 0,
+              "resolutionVisits": 0
+            }
+          }
+        },
+        {
+          "label": "fill-demand100",
+          "actionWallMs": 29.414424000002327,
+          "postActionObservationMs": 5.767005999994581,
+          "failure": null,
+          "delta": {
+            "stats": {
+              "contractLedger.projectRecord": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractLedger.rowsFor": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractLedger.viewsFor": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractEconomy.inspectEnvelope": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractLedger.employmentAt": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualSpending.normalizedProposal": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualSpending.prepare": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualTransactions.inspect": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualTransactions.withRosterFloors": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractEconomy.toAnnualState": {
+                "calls": 0,
+                "inclusiveMs": 0
+              }
+            },
+            "visits": {
+              "ledgerRecordVisits": 0,
+              "transactionVisits": 0,
+              "resolutionVisits": 0
+            }
+          }
+        },
+        {
+          "label": "select-one-year",
+          "actionWallMs": 34.19630899999174,
+          "postActionObservationMs": 8.787527000007685,
+          "failure": null,
+          "delta": {
+            "stats": {
+              "contractLedger.projectRecord": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractLedger.rowsFor": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractLedger.viewsFor": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractEconomy.inspectEnvelope": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractLedger.employmentAt": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualSpending.normalizedProposal": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualSpending.prepare": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualTransactions.inspect": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualTransactions.withRosterFloors": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractEconomy.toAnnualState": {
+                "calls": 0,
+                "inclusiveMs": 0
+              }
+            },
+            "visits": {
+              "ledgerRecordVisits": 0,
+              "transactionVisits": 0,
+              "resolutionVisits": 0
+            }
+          }
+        },
+        {
+          "label": "preview-offer",
+          "actionWallMs": 89.00199200000498,
+          "postActionObservationMs": 5.1348309999884805,
+          "failure": null,
+          "delta": {
+            "stats": {
+              "contractLedger.projectRecord": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractLedger.rowsFor": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractLedger.viewsFor": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractEconomy.inspectEnvelope": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractLedger.employmentAt": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualSpending.normalizedProposal": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualSpending.prepare": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualTransactions.inspect": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "annualTransactions.withRosterFloors": {
+                "calls": 0,
+                "inclusiveMs": 0
+              },
+              "contractEconomy.toAnnualState": {
+                "calls": 0,
+                "inclusiveMs": 0
+              }
+            },
+            "visits": {
+              "ledgerRecordVisits": 0,
+              "transactionVisits": 0,
+              "resolutionVisits": 0
+            }
+          }
+        },
+        {
+          "label": "submit-one-offer",
+          "actionWallMs": 30010.928547999996,
+          "postActionObservationMs": 359.32249999999476,
+          "failure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'この条件で提示する', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-ds=\"button\" data-variant=\"primary\">この条件で提示する</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\n    at /workspace/phase2e/review593-timing/native-timing.mjs:126:93\n    at step (/workspace/phase2e/review593-timing/native-timing.mjs:114:50)\n    at /workspace/phase2e/review593-timing/native-timing.mjs:126:10",
+          "delta": {
+            "stats": {
+              "contractLedger.projectRecord": {
+                "calls": 731918,
+                "inclusiveMs": 1383.8000001981854
+              },
+              "contractLedger.rowsFor": {
+                "calls": 731918,
+                "inclusiveMs": 2775.9999995455146
+              },
+              "contractLedger.viewsFor": {
+                "calls": 40877,
+                "inclusiveMs": 5572.799999810755
+              },
+              "contractEconomy.inspectEnvelope": {
+                "calls": 8,
+                "inclusiveMs": 2163.200000010431
+              },
+              "contractLedger.employmentAt": {
+                "calls": 556,
+                "inclusiveMs": 358.1000000089407
+              },
+              "annualSpending.normalizedProposal": {
+                "calls": 23301,
+                "inclusiveMs": 216.29999990016222
+              },
+              "annualSpending.prepare": {
+                "calls": 18,
+                "inclusiveMs": 5324.19999999553
+              },
+              "annualTransactions.inspect": {
+                "calls": 8,
+                "inclusiveMs": 20909.20000001043
+              },
+              "annualTransactions.withRosterFloors": {
+                "calls": 8,
+                "inclusiveMs": 115.70000000298023
+              },
+              "contractEconomy.toAnnualState": {
+                "calls": 4,
+                "inclusiveMs": 13578.29999999702
+              },
+              "contractLedger.snapshotContractLedger": {
+                "calls": 2,
+                "inclusiveMs": 99
+              },
+              "contractLedger.isContractLedgerExtension": {
+                "calls": 2,
+                "inclusiveMs": 1.8000000044703484
+              },
+              "contractEconomy.fromAnnualState": {
+                "calls": 1,
+                "inclusiveMs": 4648.5999999940395
+              },
+              "economyPersistence.validateEconomySave": {
+                "calls": 1,
+                "inclusiveMs": 2639
+              }
+            },
+            "visits": {
+              "ledgerRecordVisits": 731737,
+              "transactionVisits": 39388,
+              "resolutionVisits": 26820
+            }
+          }
+        }
+      ],
+      "renewalInputClickTimeoutMs": 30000,
+      "renewalFailure": "Error: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'この条件で提示する', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-ds=\"button\" data-variant=\"primary\">この条件で提示する</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\n    at /workspace/phase2e/review593-timing/native-timing.mjs:126:93\n    at step (/workspace/phase2e/review593-timing/native-timing.mjs:114:50)\n    at /workspace/phase2e/review593-timing/native-timing.mjs:126:10\n    at step (file:///workspace/phase2e/review593-timing/native-timing.mjs:117:213)\n    at async file:///workspace/phase2e/review593-timing/native-timing.mjs:126:4",
+      "note": "UI observation includes Playwright polling; no user action was retried after timeout."
+    },
+    "toolHashReport": {
+      "worldHashMs": [
+        {
+          "label": "2027-day2: boundary operating2026",
+          "ms": 688.6999999955297
+        },
+        {
+          "label": "2028-day2: boundary operating2027",
+          "ms": 1513.8999999985099
+        },
+        {
+          "label": "2028-offseason-r566",
+          "ms": 3878.60000000149
+        }
+      ],
+      "archiveProofMs": [
+        {
+          "label": "2027-day2: boundary operating2026",
+          "ms": 1366.2000000029802
+        },
+        {
+          "label": "2028-day2: boundary operating2027",
+          "ms": 2636
+        },
+        {
+          "label": "2028-offseason-r566",
+          "ms": 2988
+        }
+      ],
+      "careerProofAndHashMs": [
+        {
+          "label": "2027-day2: boundary operating2026",
+          "ms": 135.39999999850988
+        },
+        {
+          "label": "2028-day2: boundary operating2027",
+          "ms": 107.80000000447035
+        },
+        {
+          "label": "2028-offseason-r566",
+          "ms": 312.5
+        }
+      ],
+      "compactReport": {
+        "source": "/workspace/phase2e/browser/report.json",
+        "sourceBytes": 111296597,
+        "profileBytes": 112455680,
+        "startedAt": "2026-12-31T17:11:57.289Z",
+        "method": "Same five-year JSON.stringify(report,null,undefined) and UTF-8 writeFile as f9b5247 runner, isolated fixed native report input; not concurrent renderer/operation latency",
+        "stages": {
+          "sourceRead": {
+            "ms": 744.5688869999999
+          },
+          "sourceHash": {
+            "ms": 129.573978
+          },
+          "jsonParse": {
+            "ms": 3119.6353
+          },
+          "jsonStringifyCompact": {
+            "ms": 3159.82445
+          },
+          "writeReportCopy": {
+            "ms": 1115.5836520000003
+          }
+        },
+        "preflight": {
+          "freeBytes": 4422733824,
+          "memoryHeadroomBytes": 7884374016,
+          "requiredFreeBytes": 1521246378
+        },
+        "sourceSha256": "fa6e70ae658affb84fc0ed509f6d5470cb8c3c11fd30987f90165b41423afda5",
+        "outputBytes": 111296597,
+        "outputSha256": "fa6e70ae658affb84fc0ed509f6d5470cb8c3c11fd30987f90165b41423afda5",
+        "sourceSha256After": "fa6e70ae658affb84fc0ed509f6d5470cb8c3c11fd30987f90165b41423afda5",
+        "sourceUnchanged": true,
+        "maxRssKiB": 959976,
+        "memory": {
+          "rss": 276492288,
+          "heapTotal": 276090880,
+          "heapUsed": 143171016,
+          "external": 52259096,
+          "arrayBuffers": 50032996
+        },
+        "completedAt": "2026-12-31T17:12:06.646Z",
+        "limitations": [
+          "One fixed input, one sample. No general performance improvement claimed.",
+          "Parse is diagnostic setup, not part of the live runner report write.",
+          "SHA measurement is a tool observation; the live runner does not hash its whole report on every snapshot.",
+          "The output copy is diagnostic evidence, not a new game save or continuous-play stage."
+        ]
+      },
+      "note": "Only compact stringify+write model the current runner per report. Parse/hash are diagnostic setup; game and renewal ran without large report serialization/compression concurrently."
+    }
+  },
+  "gameNativeOutcome": {
+    "before": {
+      "year": 2028,
+      "day": 2,
+      "revision": 414,
+      "worldSha256": "0caf4599147465d18a5db759ad7b36b0cfcdedf8ff9a1f419bd1499a1e8f9722",
+      "careerSha256": "3c2226a4756930fb699aa4428596311fd44f9b7c49c0e798f9b4893b3e60497c"
+    },
+    "after": {
+      "year": 2028,
+      "day": 3,
+      "revision": 415,
+      "worldSha256": "946ce4bdf90e445ec126b3ed524e0e5e7a365106db55ef39abdec9a697b214c4",
+      "careerSha256": "3c2226a4756930fb699aa4428596311fd44f9b7c49c0e798f9b4893b3e60497c",
+      "load": {
+        "status": "primary",
+        "source": "primary",
+        "generation": "5a0c8df7-feaa-41c5-9a8a-68af72b74c69"
+      },
+      "archive": {
+        "status": "legacy_unverified",
+        "records": 31579
+      },
+      "teams": [
+        {
+          "id": 0,
+          "played": 2
+        },
+        {
+          "id": 1,
+          "played": 2
+        },
+        {
+          "id": 2,
+          "played": 2
+        },
+        {
+          "id": 3,
+          "played": 2
+        },
+        {
+          "id": 4,
+          "played": 2
+        },
+        {
+          "id": 5,
+          "played": 2
+        },
+        {
+          "id": 6,
+          "played": 2
+        },
+        {
+          "id": 7,
+          "played": 2
+        },
+        {
+          "id": 8,
+          "played": 2
+        },
+        {
+          "id": 9,
+          "played": 2
+        },
+        {
+          "id": 10,
+          "played": 2
+        },
+        {
+          "id": 11,
+          "played": 2
+        }
+      ],
+      "lastGameLog": 72
+    },
+    "notContinuousPlay": true
+  },
+  "renewalSelection": {
+    "id": "ktw968d",
+    "name": "Ｊ．ティマ",
+    "salary": 240,
+    "years": 1,
+    "season": 2028,
+    "reason": "First unoffered current player with expiring employment and no next-year job; saved demand100%, 1yr; official budget review required"
+  },
+  "renewalNativeCheck": {
+    "sameSave": true,
+    "primary": true,
+    "revisionDelta": 0,
+    "holdsDelta": 0,
+    "addedPendingProposals": [],
+    "selectedPlayer": [],
+    "other11TeamHashesUnchanged": true
+  },
+  "renewalBeforeWorldSha256": "f7d696490bf6a257d176a37bad9c556e5398f4df28e31e03545c63b6929bd710",
+  "renewalAfterWorldSha256": "f7d696490bf6a257d176a37bad9c556e5398f4df28e31e03545c63b6929bd710",
+  "newPendingProposals": 0,
+  "sourceProfiles": [
+    {
+      "source": "/workspace/phase2e/browser/checkpoint-2026-next-year-first-game-attempt-4",
+      "before": {
+        "sha256": "ffff60996c9168b3e09409a47316a15762e9b1ce5efc237ebb47a23c604b69b1",
+        "files": 777,
+        "bytes": 72110265,
+        "wallMs": 1969.8097659999999
+      },
+      "after": {
+        "sha256": "ffff60996c9168b3e09409a47316a15762e9b1ce5efc237ebb47a23c604b69b1",
+        "files": 777,
+        "bytes": 72110265,
+        "wallMs": 1229.2951270000012
+      },
+      "same": true
+    },
+    {
+      "source": "/workspace/phase2e/browser/checkpoint-2027-next-year-first-game-attempt-6",
+      "before": {
+        "sha256": "ce8d5b3a457f4c8f6277531df943be14f4e8a8d56191684c9055f240e1f36625",
+        "files": 788,
+        "bytes": 90413741,
+        "wallMs": 2401.7264370000003
+      },
+      "after": {
+        "sha256": "ce8d5b3a457f4c8f6277531df943be14f4e8a8d56191684c9055f240e1f36625",
+        "files": 788,
+        "bytes": 90413741,
+        "wallMs": 1042.5731009999872
+      },
+      "same": true
+    },
+    {
+      "source": "/workspace/phase2e/browser/restored-2028-year-end-attempt-41",
+      "before": {
+        "sha256": "95d6cd6fa0aba3733dc08997efb11c36972aaee25b685a005e7adfbe79c40606",
+        "files": 787,
+        "bytes": 110024497,
+        "wallMs": 2858.144821
+      },
+      "after": {
+        "sha256": "95d6cd6fa0aba3733dc08997efb11c36972aaee25b685a005e7adfbe79c40606",
+        "files": 787,
+        "bytes": 110024497,
+        "wallMs": 1467.798941000001
+      },
+      "same": true
+    }
+  ],
+  "mainPreservation": [
+    {
+      "path": "/workspace/phase2e/browser/report.json",
+      "sha256": "fa6e70ae658affb84fc0ed509f6d5470cb8c3c11fd30987f90165b41423afda5",
+      "matchesPreexistingPreservationRecord": true
+    },
+    {
+      "path": "/workspace/phase2e/browser/STOP",
+      "sha256": "5faaf42f2938f578f75d6f01cca18b6a317a819f8d19955cd5ec7b6e247f50d9",
+      "matchesPreexistingPreservationRecord": true
+    },
+    {
+      "path": "/workspace/phase2e/resources.jsonl",
+      "sha256": "e18cf6e4af032ce12642fb0b932f71526a591c14a85221af17919326d08b1d05",
+      "matchesPreexistingPreservationRecord": true
+    }
+  ],
+  "excluded": [
+    {
+      "path": "report-tool/result.json",
+      "reason": "Initial diagnostic mistakenly used legacy pretty=2 representation. Current five-year f9 code uses compact. Original files retained; values excluded from current-runner conclusions."
+    },
+    {
+      "path": "2028-game/result.json",
+      "reason": "Original slice(count) missed a rotated full 30-entry perf ring; derived result-enriched.json recovers the one new entry via exact old/new log set difference. Original retained."
+    }
+  ],
+  "conclusions": [
+    "The native one-game sample spends substantial time in worker domain computation and CAS/readback/adoption; save metadata/root localStorage writes are sub-millisecond to tens of milliseconds in its dev log, not the whole 19s save call.",
+    "The isolated r566 30s submit-click failure occurs without concurrent large report writes. History inspection takes 20.9s inclusive in that interval; report I/O is not a necessary condition for this failure. Instrumentation overhead is not quantified.",
+    "Do not interpret fast salary input in this fresh derived context as disproving earlier long-running-profile input timeouts.",
+    "Potential investigation target is repeated domain/history inspection at the contract read/submit boundaries, preserving full admission/CAS/validation. No product change, safe replacement design, gain percentage, or further optimization workstream is implemented or authorized by this diagnostic."
+  ],
+  "limitations": [
+    "Each native input/operation has one sample; host/JIT/cache/phase conditions differ. No general scaling limit or performance improvement is claimed.",
+    "All native archives were readable but carry existing legacy_unverified status. This is not certification of a complete backup or the final 48-generation audit.",
+    "Async work still pending when the click deadline fired and context closed has no completed-span timing; missing means unmeasured, not measured0.",
+    "The native profiles are complete copies of the source files. JSON-only/fake-IDB fixtures are not used as native acceptance here.",
+    "The successful diagnostic game and the failed renewal do not advance the preserved main r566 or satisfy five-year completion."
+  ],
+  "rawRoot": "/workspace/phase2e/review593-timing",
+  "retention": "Cloud disk lifetime only; native profile copies and large report copies outside Git",
+  "manifest": {
+    "native-timing.mjs": {
+      "bytes": 21386,
+      "sha256": "379133c7c620828842cac98f7ddc7504eda5b2c506245c7daa6ea98e9ac31410"
+    },
+    "native-timing-game-attempt1.mjs": {
+      "bytes": 15351,
+      "sha256": "209961ebdd0618d952ae63e26240c21af7d76e78d54b0edfa98ec8e56ce02c32"
+    },
+    "report-tool.mjs": {
+      "bytes": 3073,
+      "sha256": "4a28a72aa37697b778af3ce3c31ae98472add4c35c65bc9103fbafdc6abff49b"
+    },
+    "report-tool-pretty-excluded.mjs": {
+      "bytes": 2968,
+      "sha256": "e6750948b5dbe8770bb8a42e885bde7504452b8c439d1cae376cdbb79c026698"
+    },
+    "2027-read/result.json": {
+      "bytes": 20940,
+      "sha256": "57a7ba57c453879a037423c7385cd8c156d5f492aad6f4e73a7ca65c0fd90d78"
+    },
+    "2028-game/result.json": {
+      "bytes": 50732,
+      "sha256": "3024665931e8539f331930a1114f6a0fa126cf535e45619cc2fb04c955c80a45"
+    },
+    "2028-game/result-enriched.json": {
+      "bytes": 51480,
+      "sha256": "692d5a935c6a06745b8f8624308a653e562b98de5a29188c47c845002c237bfd"
+    },
+    "r566-offer/result.json": {
+      "bytes": 87044,
+      "sha256": "504f9f45f044660cb197c8a4c89641376508b32b9b7ed106bdc86e45b6496506"
+    },
+    "report-tool/result.json": {
+      "bytes": 1669,
+      "sha256": "ebdf979d60821b10a831a6420e86467d9cd455f9f7ebb8ec5e5ce526afb4e44c"
+    },
+    "report-tool-compact/result.json": {
+      "bytes": 1685,
+      "sha256": "6f088effe802ca38d16b8b33fe092058b66755ee53fc3de34dba43d61279900c"
+    }
+  }
+}
