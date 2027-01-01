@@ -1,5 +1,10 @@
 # 変更履歴
 
+## 2027-01-01 — PR #593 P2停止・証跡修正と長期データ方針
+
+- 検証runnerで保存確認済み正常closeと未確認終了を区別し、再起動前STOPの不要HOLDを防止。試行UUIDと排他的な証跡予約でreport未保存時の上書きを防ぐ。[再現・回帰・独立レビュー](./docs/validation/phase2e-five-year-played/review593/p2-followup.md)。
+- 既存調査と現行実装から通算/球歴を含む長期データの正本・4分類・処理経路と次工程候補を整理。[方針・受入/撤退条件](./docs/validation/long-term-data-boundaries/review593-policy.md)。製品src/保存形式/既存CI・期限は不変、r566の正式STOPと一般annual公開OFFを維持。
+
 ## 2026-12-28 — annual記者会見の表示時保存を除去
 
 - 未回答会見を確定済み試合日・最終会見日から再現し、表示専用の変更によるdirty/追加保存をなくした。旧保存済みの質問、回答効果、正式commit/CAS、legacy経路を維持。

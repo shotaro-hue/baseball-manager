@@ -1,5 +1,7 @@
 # PR #593 再レビュー対応
 
+**追加P2対応:** [正常close/STOP・証跡一意化・回帰とレビュー](./p2-followup.md)。[長期データ横断管理・通算/球歴・性能候補と次工程条件](../../long-term-data-boundaries/review593-policy.md)。以下A〜Eは既往の診断として保持する。最新HEADのCIはPR本文を参照。
+
 正式運営は再開しない。2028年offseason/day144/turn0のr566、提示留保57件、必須7/15境界のまま。5年・16地点×3世代監査は未完了で、10年着手は保留する。一般annual公開OFF、schema1/DB5、製品src、既存CI・テスト・操作期限は変更しない。
 
 開始HEADはf9b5247b、mainは5a90270c（#592）。AGENTS・ROADMAP・Phase 2-D・#592の既存調査を継承した。過去の解消済み性能候補を再実装していない。以下の診断は別copyだけで、正式セーブの進行には加算しない。

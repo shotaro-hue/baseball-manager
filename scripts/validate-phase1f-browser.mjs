@@ -14,6 +14,8 @@ import {browserResourceStatus} from './annual-played/browserResources.js';
 import {assertRenewalReadback} from './annual-played/renewalReadback.js';
 import {readBrowserCompletion} from './annual-played/browserCompletion.js';
 import {createOperationGate,createSettlementProbe} from './annual-played/operationGate.js';
+import {createValidationContext} from './annual-played/validationContext.js';
+import {reserveAttemptEvidence} from './annual-played/attemptEvidence.js';
 import {acquireControllerAdmission} from './annual-played/controllerAdmission.js';
 const out=resolve(process.argv[2]??'/workspace/phase1f/browser');await mkdir(out,{recursive:true});
 const base=process.env.PHASE1F_URL??'http://127.0.0.1:5173';
@@ -21,6 +23,7 @@ const url=base+'/baseball-manager/e2e/fixtures/phase1d/index.html';
 const resume=process.argv.includes('--resume');
 const years=browserRunYears(process.argv.find(a=>a.startsWith('--years='))?.split('=')[1]);
 let operatingYear=2026,context,page,terminalError,contextClosed=false;
+const contextLifecycle=createValidationContext();
 const admission=years===5?await acquireControllerAdmission(process.argv.find(a=>a.startsWith('--control-state='))?.slice(16),out):null;
 process.chdir(fileURLToPath(new URL('..',import.meta.url)));
 
@@ -56,34 +59,51 @@ const productDiffSha256=createHash('sha256').update(execFileSync('git',['diff','
 const productChangeReview=process.argv.find(a=>a.startsWith('--reviewed-product-change='))?.slice('--reviewed-product-change='.length);
 if(resume&&(priorProductTree!==productTree||report.attempts?.at(-1)?.productDiffSha256!==productDiffSha256)&&!productChangeReview?.trim())throw Error('Product source changed: assess affected checkpoint before resuming');
 if(admission){await admission.check();const initialResources=await browserResourceStatus(out);if(initialResources.stop)throw Error('Resources/STOP forbid attempt creation');}
-report.attempts??=[];await writeFile(out+'/runner-attempt-'+(report.attempts.length+1)+'.mjs',runnerSource);report.attempts.push({time:new Date().toISOString(),head:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),runnerSha256:createHash('sha256').update(await readFile(new URL(import.meta.url))).digest('hex'),productTree,productDiffSha256,...(productChangeReview?{productChangeReview}:{}),batchCap,...(years===5?{postseasonSingle,...(postseasonStepReason?{postseasonStepReason}:{})}:{}),...(batchCapReason?{priorBatchCap,batchCapReason}:{}),startStage:report.stages.length});
+report.attempts??=[];const attempt=await reserveAttemptEvidence(out,{time:new Date().toISOString(),head:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),runnerSha256:createHash('sha256').update(await readFile(new URL(import.meta.url))).digest('hex'),productTree,productDiffSha256,...(productChangeReview?{productChangeReview}:{}),batchCap,...(years===5?{postseasonSingle,...(postseasonStepReason?{postseasonStepReason}:{})}:{}),...(batchCapReason?{priorBatchCap,batchCapReason}:{}),startStage:report.stages.length},runnerSource);report.attempts.push(attempt);
+const attemptId=attempt.id;let stopSequence=0,captureSequence=0;
 async function launch(profile=report.activeProfile??out+'/profile'){
  if(admission)await admission.check({profile});
  report.activeProfile=profile;
- context=await chromium.launchPersistentContext(profile,{headless:true,viewport:{width:1440,height:1000}});contextClosed=false;const opened=context;context.on('close',()=>{if(context===opened)contextClosed=true;});page=await context.newPage();for(const other of context.pages())if(other!==page)await other.close();page.setDefaultTimeout(30000);
+ contextLifecycle.beginLaunch();
+ context=await chromium.launchPersistentContext(profile,{headless:true,viewport:{width:1440,height:1000}});contextClosed=false;contextLifecycle.opened(context);const opened=context;context.on('close',()=>{if(context===opened)contextClosed=true;});page=await context.newPage();for(const other of context.pages())if(other!==page)await other.close();page.setDefaultTimeout(30000);
  await page.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));
  page.on('pageerror',e=>report.pageErrors.push(e.message));
 }
 const button=name=>page.getByRole('button',{name,exact:true});
 const operationGate=createOperationGate({check:async()=>{await resourceGuard();await admission?.check({profile:report.activeProfile});},
  stopRequested:()=>years===5&&(existsSync(admission.state.formalOut+'/HOLD.json')||(admission.state.mode!=='preservation'&&[out,admission.state.formalOut].some(p=>existsSync(p+'/STOP')))),
- record:event=>{if(years===5)appendFileSync(out+'/actions-attempt-'+report.attempts.length+'.jsonl',JSON.stringify(event)+'\n');}});
+ record:event=>{if(years===5)appendFileSync(out+'/actions-attempt-'+attemptId+'.jsonl',JSON.stringify(event)+'\n');}});
 async function dispatchAction(method,target,args,metadata){
  if(years!==5)return target[method](...args);
  if(admission.state.mode==='preservation')throw Error('Preservation forbids UI/GM operations');
  return operationGate.perform(target.toString(),()=>target[method](...args),metadata);
 }
-async function finishValidationContext(){
- if(!context)return;
- if(years!==5){await writeFile(out+'/report.json',JSON.stringify(report,null,2));await context.close();return;}
+function contextSettlementProbe(){
  const action=operationGate.shutdownAction;
  const probe=createSettlementProbe({action,settledId:operationGate.settledId,
   physicalResources:()=>browserResourceStatus(out),
   sample:()=>page.evaluate(readBrowserCompletion,{operation:action?.operation??'unknown',actionId:action?.id??null})});
- let settlement=await probe.observe();
+ return {observe:windowMs=>contextLifecycle.settlement(()=>probe.observe(windowMs))};
+}
+async function closeValidationContext(proof){
+ if(years!==5)return context.close();
+ return contextLifecycle.closeVerified(()=>proof??contextSettlementProbe().observe());
+}
+async function finishValidationContext(){
+ if(!context)return;
+ if(years!==5){await writeFile(out+'/report.json',JSON.stringify(report,null,2));await closeValidationContext();return;}
+ const action=operationGate.shutdownAction;
+ const probe=contextSettlementProbe();
+ const settleAndClose=async(windowMs)=>{
+  const result=await probe.observe(windowMs);
+  if(!result.safe)return result;
+  try{await closeValidationContext(result);return result;}
+  catch(error){return {safe:false,reason:'context-close-unconfirmed',lastError:String(error)};}
+ };
+ let settlement=await settleAndClose();
  const controlOut=admission.state.formalOut;
- const retain=async(path,value)=>{try{await writeFile(path,value);}catch(error){console.error('Shutdown receipt write failed; context/lock retained:',String(error));}};
- const stopRecord=async()=>retain(out+'/stop-attempt-'+report.attempts.length+'.json',JSON.stringify({
+ const retain=async(path,value)=>{try{await writeFile(path,value,{flag:'wx'});return true;}catch(error){console.error('Shutdown receipt write failed; context/lock retained:',String(error));return false;}};
+ const stopRecord=async()=>retain(attempt.directory+'/stop-'+(++stopSequence)+'.json',JSON.stringify({
   at:new Date().toISOString(),activeProfile:report.activeProfile,action,settlement,
   originalError:terminalError?.stack,exitPending:!settlement.safe,lastRenewalOfferRequest:report.lastRenewalOfferRequest,
   lastStage:report.stages.at(-1)&&Object.fromEntries(['label','saveId','year','day','revision','phase','hashes','counts'].map(k=>[k,report.stages.at(-1)[k]]))},null,2));
@@ -94,22 +114,23 @@ async function finishValidationContext(){
  if(!settlement.safe){
   operationGate.latch();
   const hold=controlOut+'/HOLD.json';
-  await retain(hold,JSON.stringify({pid:process.pid,profile:report.activeProfile,action,
+  await retain(attempt.directory+'/hold.json',JSON.stringify({pid:process.pid,profile:report.activeProfile,action,
+   reason:settlement.reason,originalError:terminalError?.stack,exitPending:true}));
+  const ownsHold=await retain(hold,JSON.stringify({pid:process.pid,attemptId,evidence:attempt.directory+'/hold.json',profile:report.activeProfile,action,
    reason:settlement.reason,originalError:terminalError?.stack,exitPending:true}));
   // Keep the child connection and the parent's exclusive lock alive. The
   // original failure remains a failure; only read-only shutdown may continue.
   while(!settlement.safe){
    await new Promise(r=>setTimeout(r,10000));
    if(contextClosed){terminalError??=Error('Context closed before quiescence was confirmed');break;}
-   settlement=await probe.observe(2000);await stopRecord();
+   settlement=await settleAndClose(2000);await stopRecord();
   }
-  if(settlement.safe){
+  if(settlement.safe&&ownsHold){
    const {rename}=await import('node:fs/promises');
-   try{await rename(hold,controlOut+'/HOLD-resolved-attempt-'+report.attempts.length+'.json');}catch(error){console.error('HOLD receipt retained:',String(error));}
+   try{await rename(hold,controlOut+'/HOLD-resolved-attempt-'+attemptId+'.json');}catch(error){console.error('HOLD receipt retained:',String(error));}
   }
  }
  if(!stopped&&settlement.safe)await writeFile(out+'/report.json',JSON.stringify(report));
- if(settlement.safe)await context.close();
 }
 
 async function idle(){await expect.poll(()=>page.evaluate(async()=>{const q=(await import('/baseball-manager/src/engine/saveload.js')).getSaveQueueSnapshot();return !q.isSaving&&!q.hasQueuedSave;}),{timeout:120000}).toBe(true);}
@@ -137,7 +158,7 @@ async function observeBatchTimeout(operation='regularSeason'){
  const started=Date.now(),deadline=started+180000;
  const observation={version:'single-pending-read',operation,failureCaughtAt:report.failure.caughtAt,batch:operation==='renewal-offer'?report.lastRenewalOfferRequest:operation==='posting-denial'?report.lastPostingDenialRequest:operation==='retirements'?report.lastRetirementRequest:operation==='postseason'?report.lastPostseasonRequest:report.lastBatchRequest,startedAt:new Date(started).toISOString(),samples:[],responseDelayEvents:[]};
  report.timeoutObservations??=[];report.timeoutObservations.push(observation);
- const artifact=out+'/timeout-observation-attempt-'+report.attempts.length+'.json';observation.artifact=artifact;
+ const artifact=out+'/timeout-observation-attempt-'+attemptId+'.json';observation.artifact=artifact;
  const bounded=async operation=>{let timer;try{return await Promise.race([operation,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Observation read budget exceeded')),Math.max(1,Math.min(2000,deadline-Date.now())));})]);}finally{clearTimeout(timer);}};
  let pending=null,ended=false;
  try{
@@ -213,7 +234,7 @@ async function snapshot(label,postingDenialBefore=null){
  const resources=await memory();
  report.stages.push({label:scoped(label),operatingYear,resources,observedAt:new Date().toISOString(),...data});await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));await writeFile(out+'/progress.json',JSON.stringify({year:data.year,operatingYear,label,day:data.day,revision:data.revision,phase:data.phase,resources,bytes:data.logicalBytes,issues:report.failures?.length??0}));console.log(scoped(label),JSON.stringify({year:data.year,day:data.day,revision:data.revision,phase:data.phase,turn:data.turn,bytes:data.logicalBytes}));await resourceGuard();return data;
 }
-async function capture(label){const dir=out+'/attempt-'+report.attempts.length;await mkdir(dir,{recursive:true});await page.screenshot({path:dir+'/'+scoped(label)+'.png',fullPage:true});}
+async function capture(label){const dir=attempt.directory;await mkdir(dir,{recursive:true});await page.screenshot({path:dir+'/'+scoped(label)+'-'+(++captureSequence)+'.png',fullPage:true});}
 async function current(){return page.evaluate(async()=>{const w=await(await import('/baseball-manager/src/engine/saveload.js')).loadGame();return {saveId:w.saveId,started:w.contractEconomy.cycle.transitionReceipts.some(r=>r.kind==='annual-season-start'&&r.season===w.year),coach:w.contractEconomy.staffContracts.some(c=>c.teamId===w.myId&&c.kind==='specialist-coach'&&c.role==='batting'&&c.season===w.year&&!c.endedBy),stadium:w.teams.find(t=>t.id===w.myId).stadiumLevel??0,year:w.year,day:w.gameDay,phase:w.contractEconomy.clock.phase,stage:w.contractEconomy.cycle.stage,turn:w.contractEconomy.clock.offseasonTurn,lastPressDay:w.lastPressDay??0,pressEvent:!!w.pressEvent,plan:w.offseasonPlan?.stage,playoffDone:!!w.offseasonPlan?.playoff?.champion,revision:w.contractEconomy.revision,postseasonPlayed:w.contractEconomy.cycle.transitionReceipts.filter(r=>r.kind==='annual-postseason'&&r.season===w.year).reduce((n,r)=>n+r.completed,0)};});}
 async function press(){
  const state=await current(),dialog=page.getByRole('dialog',{name:'記者会見',exact:true});
@@ -228,7 +249,7 @@ async function press(){
   await page.evaluate(()=>{Storage.prototype.setItem=window.__pressWrite;});const primaryWriteThrows=await page.evaluate(()=>window.__pressWriteThrows);expect(primaryWriteThrows).toBeGreaterThan(0);const after=await snapshot('press-fault-retained');expect(after.hashes).toEqual(before.hashes);expect(await page.evaluate(()=>localStorage.getItem('baseball_manager_v1'))).toBe(root);
   for(const width of [360,390,1440]){await page.setViewportSize({width,height:844});await capture('press-failed-'+width);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);}
   report.pressFault={primaryWriteThrows,year:before.year,day:before.day,revision:before.revision,rootRetained:true,hashesRetained:true};await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));
-  if(process.argv.includes('--stop-after-press-fault')){await context.close();console.log('Paused after verified press write failure; saved world retained.');process.exit(0);}
+  if(process.argv.includes('--stop-after-press-fault')){await closeValidationContext();console.log('Paused after verified press write failure; saved world retained.');process.exit(0);}
   await choose();
  }
  await dispatchAction("click",(confirm),[],{"scope":"press","operation":"unknown","uiOnly":false});await expect.poll(()=>page.evaluate(()=>{const d=document.querySelector('[role=dialog][aria-label=記者会見]');return !d?'done':d.querySelector('[role=alert]')?'failed':'waiting';}),{timeout:120000}).not.toBe('waiting');
@@ -254,7 +275,7 @@ async function waitForHub(){
  if(outcome!=='ready')throw Error('Cold hydration failed: '+await page.locator('body').innerText());
 }
 async function hub(){if(await button('ホームに戻る').isVisible())await dispatchAction("click",(button('ホームに戻る')),[],{"scope":"hub","operation":"unknown","uiOnly":false});if(await button('ホームへ戻る').isVisible())await dispatchAction("click",(button('ホームへ戻る')),[],{"scope":"hub","operation":"unknown","uiOnly":false});await waitForHub();await press();await interviews();}
-async function cold(label){const before=await snapshot(label+'-before');await context.close();await launch();await page.goto(url);await waitForHub();const after=await snapshot(label+'-cold');expect(after.hashes).toEqual(before.hashes);await hub();return after;}
+async function cold(label){const before=await snapshot(label+'-before');await closeValidationContext();await launch();await page.goto(url);await waitForHub();const after=await snapshot(label+'-cold');expect(after.hashes).toEqual(before.hashes);await hub();return after;}
 async function storageProof(){return page.evaluate(async()=>{
  const {BASEBALL_MANAGER_DB_NAME,BASEBALL_MANAGER_DB_VERSION,BASEBALL_MANAGER_DB_STORES}=await import('/baseball-manager/src/engine/baseballManagerDb.js');
  const hash=async v=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v,(_,x)=>x instanceof ArrayBuffer?{buffer:[...new Uint8Array(x)]}:ArrayBuffer.isView(x)?{view:x.constructor.name,bytes:[...new Uint8Array(x.buffer,x.byteOffset,x.byteLength)]}:x))))].map(n=>n.toString(16).padStart(2,'0')).join('');
@@ -275,12 +296,12 @@ async function restoreCheckpoint(label){
  await idle();await resourceGuard();
  const started=Date.now(),domainBefore=await domainProof();
  report.saveId??=domainBefore.saveId;expect(domainBefore.saveId).toBe(report.saveId);
- const before=await snapshot(label+'-source');await context.close();
+ const before=await snapshot(label+'-source');await closeValidationContext();
  // Inspect the quiescent source profile without mounting the app or lease writers.
- await launch();await page.route('**/phase1f-empty',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Storage transport verification</title>'}));await page.goto(base+'/phase1f-empty');const proof=await storageProof();await context.close();
+ await launch();await page.route('**/phase1f-empty',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Storage transport verification</title>'}));await page.goto(base+'/phase1f-empty');const proof=await storageProof();await closeValidationContext({safe:true,reason:'empty-page-storage-proof',proof});
  if(years===5){const profileBytes=Number(execFileSync('du',['-sb',report.activeProfile],{encoding:'utf8'}).split(/\s/)[0]);await resourceGuard(2*profileBytes);}
- const backup=out+'/checkpoint-'+scoped(label)+'-attempt-'+report.attempts.length;await cp(report.activeProfile,backup,{recursive:true});
- const target=out+'/restored-'+scoped(label)+'-attempt-'+report.attempts.length;await cp(backup,target,{recursive:true});await launch(target);
+ const backup=out+'/checkpoint-'+scoped(label)+'-attempt-'+attemptId;await cp(report.activeProfile,backup,{recursive:true});
+ const target=out+'/restored-'+scoped(label)+'-attempt-'+attemptId;await cp(backup,target,{recursive:true});await launch(target);
  // Title does not hydrate/publish the annual world. Compare all five stores and
  // localStorage generations first, then resume via the validated internal UI.
  await page.route('**/phase1f-empty',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Storage transport verification</title>'}));
@@ -290,8 +311,8 @@ async function restoreCheckpoint(label){
  if(years===5&&process.argv.includes('--archive-closed-profiles')){
   await idle();await resourceGuard();
   const helper=fileURLToPath(new URL('../docs/validation/phase2e-five-year-played/archive_evidence.py',import.meta.url));
-  const last=report.stages.at(-1),protection=out+'/archive-protected.json';
-  await writeFile(protection,JSON.stringify({protectedReport:out+'/report.json',activeProfile:report.activeProfile,restores:report.restores.map(({backup})=>({backup})),stages:[{year:last.year,day:last.day,revision:last.revision}],lastBoundary:scoped(label)}));
+  const last=report.stages.at(-1),protection=out+'/archive-protected-'+scoped(label)+'-attempt-'+attemptId+'.json';
+  await writeFile(protection,JSON.stringify({protectedReport:out+'/report.json',activeProfile:report.activeProfile,restores:report.restores.map(({backup})=>({backup})),stages:[{year:last.year,day:last.day,revision:last.revision}],lastBoundary:scoped(label)}),{flag:'wx'});
   report.restores.at(-1).priorProfileArchive=JSON.parse(execFileSync('python3',[helper,priorProfile,'--root',resolve(out,'..'),'--report',protection],{encoding:'utf8'}));
   await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));
  }
@@ -345,7 +366,7 @@ async function postseason(){
    if(years===5)report.lastPostseasonRequest={year:w.year,count:1,fromPlayed:w.postseasonPlayed,revision:w.revision,startedAt:new Date().toISOString()};
    await dispatchAction("click",(button('次の1試合を進める').first()),[],{"scope":"postseason","operation":"postseason","uiOnly":false});await expect(page.getByRole('status').filter({hasText:'正式保存済み'})).toBeVisible({timeout:120000});await snapshot('postseason-first');
   }
-  await context.close();await launch();await page.goto(url);await hub();await dispatchAction("click",(button('ポストシーズンに戻る')),[],{"scope":"postseason","operation":"unknown","uiOnly":false});
+  await closeValidationContext();await launch();await page.goto(url);await hub();await dispatchAction("click",(button('ポストシーズンに戻る')),[],{"scope":"postseason","operation":"unknown","uiOnly":false});
   if(postseasonSingle){
    let saved=await current();
    while(!saved.playoffDone){
@@ -580,7 +601,7 @@ try{
  if(!resume){await page.goto(url+'?new');await dispatchAction("click",(button('読売ジャイアンツ')),[],{"scope":"module","operation":"unknown","uiOnly":false});await expect(page.locator('.topbar')).toBeVisible({timeout:120000});await snapshot('native-new-game');await capture('native-new-game');}
  else {await page.goto(url);await waitForHub();const saved=await current();operatingYear=Math.min(saved.year,2025+years);if(report.saveId)expect(saved.saveId).toBe(report.saveId);await snapshot('resume-cold');}
  if(process.argv.includes('--expiry-preview-only')){await expiryPreview('expiry-before',process.argv.includes('--expect-expiry-missing'));console.log('Captured expiry preview without GM operations.');}
- else if(process.argv.includes('--inspect-only')){if(process.argv.includes('--export-world')){const saved=await current(),json=await page.evaluate(async()=>JSON.stringify(await(await import('/baseball-manager/src/engine/saveload.js')).loadGame()));await writeFile(out+'/inspected-world-'+saved.year+'-day-'+saved.day+'-r'+JSON.parse(json).contractEconomy.revision+'-attempt-'+report.attempts.length+'.json',json);}await snapshot('cold-after-environment-restart');console.log('Inspected the persisted world without GM operations.');}
+ else if(process.argv.includes('--inspect-only')){if(process.argv.includes('--export-world')){const saved=await current(),json=await page.evaluate(async()=>JSON.stringify(await(await import('/baseball-manager/src/engine/saveload.js')).loadGame()));await writeFile(out+'/inspected-world-'+saved.year+'-day-'+saved.day+'-r'+JSON.parse(json).contractEconomy.revision+'-attempt-'+attemptId+'.json',json);}await snapshot('cold-after-environment-restart');console.log('Inspected the persisted world without GM operations.');}
  else {
  if(!report.restores?.length)await restoreCheckpoint('initial');
  if(!process.argv.includes('--gm-policy-approved')){await writeFile(out+'/report.json',JSON.stringify(report,null,years===5?undefined:2));console.log('Stopped before GM decisions; rerun with --resume --gm-policy-approved after authorization.');}
@@ -614,9 +635,10 @@ try{
  const renewalRequest=report.lastRenewalOfferRequest,renewalBaseline=report.stages?.at(-1);
  const renewalOfferWait=renewalRequest&&renewalBaseline&&renewalRequest.attempt===report.attempts.length&&renewalRequest.startedAt>=report.attempts.at(-1).time&&renewalRequest.startedAt<=caughtAt&&renewalRequest.saveId===report.saveId&&renewalRequest.year===operatingYear&&renewalRequest.year===renewalBaseline.year&&renewalRequest.day===renewalBaseline.day&&renewalRequest.day===144&&renewalBaseline.phase==='offseason'&&renewalRequest.revision===renewalBaseline.revision&&renewalRequest.teamId===renewalBaseline.myId&&error.name==='TimeoutError'&&error.stack?.includes('at offseason (')&&String(error).includes("name: 'この条件で提示する'")&&String(error).includes('locator.click: Timeout 30000ms exceeded')&&String(error).includes('performing click action');
  if(years===5&&process.argv.includes('--observe-batch-timeout')&&((error.matcherResult?.timeout===120000&&(regularWait||postseasonWait||retirementWait))||postingDenialWait||renewalOfferWait)){
-  try{await writeFile(out+'/failure-before-timeout-observation-attempt-'+report.attempts.length+'.json',JSON.stringify(report.failure,null,2));await observeBatchTimeout(renewalOfferWait?'renewal-offer':postingDenialWait?'posting-denial':retirementWait?'retirements':postseasonWait?'postseason':'regularSeason');}catch(observerError){report.failure.observerError=String(observerError);}
+  try{await writeFile(out+'/failure-before-timeout-observation-attempt-'+attemptId+'.json',JSON.stringify(report.failure,null,2));await observeBatchTimeout(renewalOfferWait?'renewal-offer':postingDenialWait?'posting-denial':retirementWait?'retirements':postseasonWait?'postseason':'regularSeason');}catch(observerError){report.failure.observerError=String(observerError);}
  }
  terminalError=error;
+ try{await writeFile(attempt.directory+'/error.json',JSON.stringify(report.failure,null,2),{flag:'wx'});}catch(receiptError){console.error('Failure receipt could not be saved:',String(receiptError));}
 }
 finally{await finishValidationContext();}
 if(terminalError)throw terminalError;
