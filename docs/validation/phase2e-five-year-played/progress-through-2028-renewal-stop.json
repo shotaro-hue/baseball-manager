@@ -1,0 +1,561 @@
+{
+  "sourceReport": {
+    "path": "/workspace/phase2e/browser/report.json",
+    "uncompressedBytes": 111296597,
+    "uncompressedSha256": "fa6e70ae658affb84fc0ed509f6d5470cb8c3c11fd30987f90165b41423afda5",
+    "containerBytes": 111296597,
+    "containerSha256": "fa6e70ae658affb84fc0ed509f6d5470cb8c3c11fd30987f90165b41423afda5"
+  },
+  "baseline": "5a90270c7d952dc18eab1172c68f1797ff23512f",
+  "saveId": "budget-forecast",
+  "complete": false,
+  "auditComplete": false,
+  "requiredBoundaries": [
+    "2026-year-end",
+    "2026-spring",
+    "2026-next-year-first-game",
+    "2027-year-end",
+    "2027-spring",
+    "2027-next-year-first-game",
+    "2028-year-end",
+    "2028-spring",
+    "2028-next-year-first-game",
+    "2029-year-end",
+    "2029-spring",
+    "2029-next-year-first-game",
+    "2030-year-end",
+    "2030-spring",
+    "2030-next-year-first-game"
+  ],
+  "completedBoundaries": [
+    "2026-year-end",
+    "2026-spring",
+    "2026-next-year-first-game",
+    "2027-year-end",
+    "2027-spring",
+    "2027-next-year-first-game",
+    "2028-year-end"
+  ],
+  "final": {
+    "label": "2028-resume-cold",
+    "year": 2028,
+    "day": 144,
+    "revision": 566,
+    "phase": "offseason",
+    "logicalBytes": 71924939,
+    "counts": {
+      "contracts": 2513,
+      "reservations": 57,
+      "resolutions": 1490,
+      "transactions": 4923,
+      "postingApplications": 696,
+      "transitionReceipts": 95,
+      "authorizations": 132,
+      "oneOffCosts": 1,
+      "teamHistory": 234
+    }
+  },
+  "years": [
+    {
+      "year": 2026,
+      "observed": true,
+      "last": "2026-completed",
+      "batchGames": 132,
+      "batchWallMs": 531246,
+      "cpuContracts": [
+        {
+          "year": 2026,
+          "wallMs": 140816
+        }
+      ],
+      "marketTurns": [
+        {
+          "year": 2026,
+          "turn": 1,
+          "wallMs": 71277
+        },
+        {
+          "year": 2026,
+          "turn": 2,
+          "wallMs": 44147
+        },
+        {
+          "year": 2026,
+          "turn": 3,
+          "wallMs": 72721
+        },
+        {
+          "year": 2026,
+          "turn": 4,
+          "wallMs": 56862
+        },
+        {
+          "year": 2026,
+          "turn": 5,
+          "wallMs": 32886
+        },
+        {
+          "year": 2026,
+          "turn": 6,
+          "wallMs": 26268
+        },
+        {
+          "year": 2026,
+          "turn": 7,
+          "wallMs": 32216
+        },
+        {
+          "year": 2026,
+          "turn": 8,
+          "wallMs": 35251
+        },
+        {
+          "year": 2026,
+          "turn": 9,
+          "wallMs": 28447
+        },
+        {
+          "year": 2026,
+          "turn": 10,
+          "wallMs": 30290
+        },
+        {
+          "year": 2026,
+          "turn": 11,
+          "wallMs": 30370
+        },
+        {
+          "year": 2026,
+          "turn": 12,
+          "wallMs": 26850
+        },
+        {
+          "year": 2026,
+          "turn": 13,
+          "wallMs": 24667
+        },
+        {
+          "year": 2026,
+          "turn": 14,
+          "wallMs": 25685
+        },
+        {
+          "year": 2026,
+          "turn": 15,
+          "wallMs": 24590
+        },
+        {
+          "year": 2026,
+          "turn": 16,
+          "wallMs": 26015
+        },
+        {
+          "year": 2026,
+          "turn": 17,
+          "wallMs": 25997
+        },
+        {
+          "year": 2026,
+          "turn": 18,
+          "wallMs": 25943
+        },
+        {
+          "year": 2026,
+          "turn": 19,
+          "wallMs": 29249
+        },
+        {
+          "year": 2026,
+          "turn": 20,
+          "wallMs": 25544
+        },
+        {
+          "year": 2026,
+          "turn": 21,
+          "wallMs": 24103
+        },
+        {
+          "year": 2026,
+          "turn": 22,
+          "wallMs": 23953
+        },
+        {
+          "year": 2026,
+          "turn": 23,
+          "wallMs": 24089
+        },
+        {
+          "year": 2026,
+          "turn": 24,
+          "wallMs": 24674
+        },
+        {
+          "year": 2026,
+          "turn": 25,
+          "wallMs": 25145
+        },
+        {
+          "year": 2026,
+          "turn": 26,
+          "wallMs": 25520
+        },
+        {
+          "year": 2026,
+          "turn": 27,
+          "wallMs": 25845
+        },
+        {
+          "year": 2026,
+          "turn": 28,
+          "wallMs": 26515
+        },
+        {
+          "year": 2026,
+          "turn": 29,
+          "wallMs": 31927
+        },
+        {
+          "year": 2026,
+          "turn": 30,
+          "wallMs": 27592
+        },
+        {
+          "year": 2026,
+          "turn": 31,
+          "wallMs": 25357
+        },
+        {
+          "year": 2026,
+          "turn": 32,
+          "wallMs": 23136
+        },
+        {
+          "year": 2026,
+          "turn": 33,
+          "wallMs": 23919
+        },
+        {
+          "year": 2026,
+          "turn": 34,
+          "wallMs": 24456
+        },
+        {
+          "year": 2026,
+          "turn": 35,
+          "wallMs": 25456
+        },
+        {
+          "year": 2026,
+          "turn": 36,
+          "wallMs": 25118
+        },
+        {
+          "year": 2026,
+          "turn": 37,
+          "wallMs": 24122
+        }
+      ],
+      "springTransitions": [
+        {
+          "year": 2026,
+          "wallMs": 63777
+        }
+      ],
+      "maxObservedNodeRssBytes": 859090944,
+      "maxObservedBrowserRssKiB": 3579700,
+      "maxObservedWorldBytes": 45443834
+    },
+    {
+      "year": 2027,
+      "observed": true,
+      "last": "2027-completed",
+      "batchGames": 141,
+      "batchWallMs": 1933621,
+      "cpuContracts": [
+        {
+          "year": 2027,
+          "wallMs": 144321
+        }
+      ],
+      "marketTurns": [
+        {
+          "year": 2027,
+          "turn": 1,
+          "wallMs": 140339
+        },
+        {
+          "year": 2027,
+          "turn": 2,
+          "wallMs": 71995
+        },
+        {
+          "year": 2027,
+          "turn": 3,
+          "wallMs": 111264
+        },
+        {
+          "year": 2027,
+          "turn": 4,
+          "wallMs": 93576
+        },
+        {
+          "year": 2027,
+          "turn": 5,
+          "wallMs": 51649
+        },
+        {
+          "year": 2027,
+          "turn": 6,
+          "wallMs": 57181
+        },
+        {
+          "year": 2027,
+          "turn": 7,
+          "wallMs": 67173
+        },
+        {
+          "year": 2027,
+          "turn": 8,
+          "wallMs": 66592
+        },
+        {
+          "year": 2027,
+          "turn": 9,
+          "wallMs": 39059
+        },
+        {
+          "year": 2027,
+          "turn": 10,
+          "wallMs": 50588
+        },
+        {
+          "year": 2027,
+          "turn": 11,
+          "wallMs": 45068
+        },
+        {
+          "year": 2027,
+          "turn": 12,
+          "wallMs": 44467
+        },
+        {
+          "year": 2027,
+          "turn": 13,
+          "wallMs": 36578
+        },
+        {
+          "year": 2027,
+          "turn": 14,
+          "wallMs": 40701
+        },
+        {
+          "year": 2027,
+          "turn": 15,
+          "wallMs": 40211
+        },
+        {
+          "year": 2027,
+          "turn": 16,
+          "wallMs": 40100
+        },
+        {
+          "year": 2027,
+          "turn": 17,
+          "wallMs": 40131
+        },
+        {
+          "year": 2027,
+          "turn": 18,
+          "wallMs": 49393
+        },
+        {
+          "year": 2027,
+          "turn": 19,
+          "wallMs": 47863
+        },
+        {
+          "year": 2027,
+          "turn": 20,
+          "wallMs": 43674
+        },
+        {
+          "year": 2027,
+          "turn": 21,
+          "wallMs": 48732
+        },
+        {
+          "year": 2027,
+          "turn": 22,
+          "wallMs": 38688
+        },
+        {
+          "year": 2027,
+          "turn": 23,
+          "wallMs": 52523
+        },
+        {
+          "year": 2027,
+          "turn": 24,
+          "wallMs": 43143
+        },
+        {
+          "year": 2027,
+          "turn": 25,
+          "wallMs": 50171
+        },
+        {
+          "year": 2027,
+          "turn": 26,
+          "wallMs": 48862
+        },
+        {
+          "year": 2027,
+          "turn": 27,
+          "wallMs": 38725
+        },
+        {
+          "year": 2027,
+          "turn": 28,
+          "wallMs": 62968
+        },
+        {
+          "year": 2027,
+          "turn": 29,
+          "wallMs": 44521
+        },
+        {
+          "year": 2027,
+          "turn": 30,
+          "wallMs": 57733
+        },
+        {
+          "year": 2027,
+          "turn": 31,
+          "wallMs": 43867
+        },
+        {
+          "year": 2027,
+          "turn": 32,
+          "wallMs": 40106
+        },
+        {
+          "year": 2027,
+          "turn": 33,
+          "wallMs": 51166
+        },
+        {
+          "year": 2027,
+          "turn": 34,
+          "wallMs": 38181
+        },
+        {
+          "year": 2027,
+          "turn": 35,
+          "wallMs": 47312
+        },
+        {
+          "year": 2027,
+          "turn": 36,
+          "wallMs": 45134
+        },
+        {
+          "year": 2027,
+          "turn": 37,
+          "wallMs": 43610
+        }
+      ],
+      "springTransitions": [
+        {
+          "year": 2027,
+          "wallMs": 97664
+        }
+      ],
+      "maxObservedNodeRssBytes": 828760064,
+      "maxObservedBrowserRssKiB": 4200760,
+      "maxObservedWorldBytes": 62295511
+    },
+    {
+      "year": 2028,
+      "observed": true,
+      "last": "2028-resume-cold",
+      "batchGames": 71,
+      "batchWallMs": 2936992,
+      "cpuContracts": [],
+      "marketTurns": [],
+      "springTransitions": [],
+      "maxObservedNodeRssBytes": 997027840,
+      "maxObservedBrowserRssKiB": 3148524,
+      "maxObservedWorldBytes": 71924939
+    },
+    {
+      "year": 2029,
+      "observed": false,
+      "last": null,
+      "batchGames": null,
+      "batchWallMs": null,
+      "cpuContracts": [],
+      "marketTurns": [],
+      "springTransitions": [],
+      "maxObservedNodeRssBytes": null,
+      "maxObservedBrowserRssKiB": null,
+      "maxObservedWorldBytes": null
+    },
+    {
+      "year": 2030,
+      "observed": false,
+      "last": null,
+      "batchGames": null,
+      "batchWallMs": null,
+      "cpuContracts": [],
+      "marketTurns": [],
+      "springTransitions": [],
+      "maxObservedNodeRssBytes": null,
+      "maxObservedBrowserRssKiB": null,
+      "maxObservedWorldBytes": null
+    }
+  ],
+  "resources": {
+    "samples": 44938,
+    "memoryLimit": 8589934592,
+    "minimumMemoryHeadroom": 3288268800,
+    "minimumDiskFree": 4143304704,
+    "lastEvents": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+  },
+  "pageErrors": [],
+  "rawRoot": "/workspace/phase2e",
+  "retention": "Cloud disk lifetime only; not permanent external backup",
+  "derivedAt": "2026-12-31T02:25:15.400776+00:00",
+  "fullSummaryArchive": {
+    "source": "/workspace/phase2e/report-before-stop-progress-summary-20261231.json",
+    "archive": "/workspace/phase2e/archives/report-before-stop-progress-summary-20261231.json-598f510fe4f6cf0c78c6.tar.gz",
+    "archiveBytes": 306475,
+    "archiveSha256": "29f9cfd5ceb0858c4a50f79ab35d92f457d036074663bdd32472df3b48c908bf",
+    "sourceAllocatedBytes": 2265088,
+    "helperSha256": "5baf720dafa3fb3a48587f9bf2ce1a9a7046ca33e3da91ef803df978104f8647",
+    "comparison": "path/type/bytes/SHA256/mode/uid/gid/mtimeNs",
+    "excludedMetadata": [
+      "inode",
+      "ctime",
+      "atime"
+    ],
+    "extractionVerified": true,
+    "sourceCompacted": true,
+    "receipt": "/workspace/phase2e/archives/report-before-stop-progress-summary-20261231.json-598f510fe4f6cf0c78c6.tar.gz.json"
+  },
+  "unchangedEvidence": {
+    "reference": "progress-through-2028-year-end.json",
+    "leaguesExactlyEqual": true,
+    "restoresExactlyEqual": true
+  },
+  "observations": {
+    "attemptCount": 58,
+    "failureCount": 50,
+    "timeoutObservationCount": 37,
+    "qualification": "All full attempts/failures/observations/manifest retained in byte-verified summary archive and source report; original timeouts remain failures."
+  },
+  "nativeStopProof": {
+    "result": "/workspace/phase2e/stopped-native-readback-20261231T021902Z.json",
+    "probe": "/workspace/phase2e/stopped-native-inspection-20261231T021902Z"
+  },
+  "reproduce": "python docs/validation/phase2e-five-year-played/summarize.py /workspace/phase2e DESTINATION --partial (while source report remains stopped); retrieve original full summary via archive_evidence.py --restore-receipt RECEIPT --destination FRESH."
+}

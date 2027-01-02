@@ -1,0 +1,152 @@
+{
+  "head": "e895123391527b36f5a570e3e525933a8fd5754b",
+  "runNumber": 875,
+  "runId": 52746729167,
+  "url": "https://github.com/shotaro-hue/baseball-manager/actions/runs/52746729167",
+  "gatePassed": false,
+  "successfulJobs": 18,
+  "totalJobs": 20,
+  "jobs": [
+    {
+      "id": 163253206355,
+      "name": "build-and-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253206778,
+      "name": "e2e-annual-and-extended",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207026,
+      "name": "e2e-annual-formal-progression",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 163253207088,
+      "name": "e2e-roster-settings",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207100,
+      "name": "e2e-annual-management-costs",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207150,
+      "name": "e2e-match-history",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207169,
+      "name": "e2e-posting-and-finance",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207181,
+      "name": "e2e-initialization-and-progression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207242,
+      "name": "e2e-hub-navigation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207306,
+      "name": "e2e-annual-unplayed-progression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207321,
+      "name": "e2e-qa-d1-draft-browser",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207358,
+      "name": "e2e-management-ui",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207366,
+      "name": "e2e-league-and-farm-records",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207418,
+      "name": "e2e-save-integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207472,
+      "name": "e2e-offseason-save",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207486,
+      "name": "e2e-save-portable-backup-probe",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207490,
+      "name": "e2e-save-capacity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207553,
+      "name": "e2e-save-contract-transactions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163253207567,
+      "name": "e2e-progression-roster-and-ui",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163266301223,
+      "name": "progression-e2e",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "annual": {
+    "passed": 12,
+    "failed": 6,
+    "total": 18,
+    "failures": [
+      "1) [chromium] › e2e/helpers/annual-formal-progression-cases.js:110:4 › E1 new game annual formal special and postseason › E1 new game annual formal final game and PS resume at 360px",
+      "2) [chromium] › e2e/helpers/annual-formal-progression-cases.js:110:4 › E1 new game annual formal special and postseason › E1 new game annual formal final game and PS resume at 390px",
+      "3) [chromium] › e2e/helpers/annual-formal-progression-cases.js:110:4 › E1 new game annual formal special and postseason › E1 new game annual formal final game and PS resume at 1440px",
+      "4) [mobile-webkit] › e2e/helpers/annual-formal-progression-cases.js:110:4 › E1 new game annual formal special and postseason › E1 new game annual formal final game and PS resume at 360px",
+      "5) [mobile-webkit] › e2e/helpers/annual-formal-progression-cases.js:110:4 › E1 new game annual formal special and postseason › E1 new game annual formal final game and PS resume at 390px",
+      "6) [mobile-webkit] › e2e/helpers/annual-formal-progression-cases.js:110:4 › E1 new game annual formal special and postseason › E1 new game annual formal final game and PS resume at 1440px"
+    ],
+    "location": "e2e/helpers/annual-formal-progression-cases.js:42",
+    "dialog": "記者会見",
+    "assertion": "toBeHidden",
+    "timeoutMs": 5000,
+    "artifactId": 18239119613,
+    "artifactBytes": 88191734,
+    "artifactRetentionDays": 14
+  },
+  "classification": "Same press-conference assertion class as baseline CI861; observed counts and browsers/widths remain recorded. Aggregate failed. No product src, tests, retries or CI deadlines changed; historical CI863 hub-focus observation remains separate."
+}

@@ -85,6 +85,24 @@ Phase 1-D-3の追加レビューは[B〜Dの検証記録](./docs/validation/phas
 
 **#590・#591後の契約・取引最終性能調査（df81d377起点）:** [計測・単一候補・撤退判断](./docs/validation/contract-history-final/README.md)。回収CI847の通常1試合は共通commit、既存合成冬fixtureのCPU契約は支出集計・照合が主。受諾履歴の重複正規化だけを隔離試作し、更改1件＋保存は3組で17.6%/1.7%/10.3%短縮、中央値14.4%減だが範囲が重なり、安定した全体効果は確認できず製品採用を見送る。確実な正規化回数削減も評価した上で本計画的性能改善工程を終了し、製品src・既存テスト/CI・schema1/DB5・一般annual公開OFFを維持する。実3年rawは未回収、打球DB欠落と小規模springの全world復元不一致を受入済みとしない。次工程はPhase 2-Eの5年連続運営だが、開発者の本PR確認・マージ判断と別の着手指示を待ち、3年再実行・5/10年運営・自動マージは行わない。
 
+**PR #593再レビュー:** [対応・実測・再構築](./docs/validation/phase2e-five-year-played/review593/README.md)。正式r566/提示留保57件/必須7/15境界とSTOPを保持し、運営再開はしない。STOPから10.558秒後の次提示準備を直前gateと安全なdrain/HOLDで防ぎ、正常/復帰の更改検証を共通化して旧履歴/他球団の不変hashも追加した。必須controller/監視/補助sourceと回帰・手順をGitへ収録。派生copyの限定計測では契約/取引履歴の反復審査とcommit/readbackが主要な観測負荷で、report出力を止めても更改30秒失敗を再現した。単発inclusive値から改善率は出さず、製品改善は開発者判断待ち。現実測による全残工程名目必要約4.978GBに対し空き約4.311GBで少なくとも約667MB不足、将来証跡は未確定。1GiB/監査32MiB余裕を維持し、永続保全先と追加容量/有限区間予算の成立まで同じr566を再開しない。CI879の2件は既存Google Fonts CSSのload依存で、新製品回帰の証拠はないが元CI失敗は保持。最新HEAD必須CI/独立レビューはPRに記録し、5年/最終監査未達・10年保留・一般annual OFF・自動マージ禁止を維持する。
+
+**PR #593追加P2・長期管理方針:** [正常close/STOP・試行UUID・回帰](./docs/validation/phase2e-five-year-played/review593/p2-followup.md)、[4分類・通算/球歴・候補比較・次工程条件](./docs/validation/long-term-data-boundaries/review593-policy.md)。製品改修は行わず、既存の差分summary/recent3年度/世代圧縮・参照再利用と、全career展開/確定履歴反復走査の残負荷を区別した。次の限定候補は一同期区間の既存不変snapshotによる検査/投影再利用で、効果確認と開発者の着手承認が先。通算索引/保存形式/履歴所有権変更は別判断。元r566のSTOP・容量不足・外部永続バックアップ未確立・一般annual OFFを維持し、5/10年再実行や自動マージへ進めない。最新HEADの必須CI・独立レビューはPR本文を正本とする。
+
+**Phase 2-E（5年連続運営・容量保全で停止）:** #592後main `5a90270c` から旧3年ツールを最小拡張し、完全な旧セーブ未回収のため新規2026〜2030年の同一系統を承認済みGM方針で運営。2026〜2027年各143試合/PS・2回の年度移行、2028年全12球団143試合/PS20試合、必須7/15境界の保存・完全終了・復元まで通過した。2028年度末r492から引退/成長/希望確認、申請拒否13件、更改提示57件を正式保存し、現在は2028年offseason/day144/turn0のr566。STOP後も別copyの正式primary読込で13hash/count・全12球団143日分・元profile不変を確認し、直後の提示は未保存だった。主保存・checkpoint原本・全失敗/計測/可逆archiveを保全し、validator/server/監視を停止した。[年度別途中結果](./docs/validation/phase2e-five-year-played/progress-through-2028-renewal-stop.json)、[保全・容量P2・再開条件](./docs/validation/phase2e-five-year-played/capacity-stop-2028-renewal.json)、[Draft #593](https://github.com/shotaro-hue/baseball-manager/pull/593)。
+
+既存10試合待機失敗後は5試合、PS一括の未保存確認後は理由付き単試合UI。更改の入力30秒失敗は元errorを残し、5年/同attemptの既存read-only180秒観測と閉copy/native照合でpending proposal/条件・取引/留保各+1・他count/過去公式11hash・元manifest/product不変が揃う場合だけ次の通常UIへ進めた。期限・CI・製品src/schema1/DB5・一般annual公開OFFは不変。実装HEAD `b7b79956`のCI878は必須20/20成功、過去CIの会見失敗/取消とは別記録。独立実装レビューの追加P0〜P2指摘なしだが、容量レビューのP2は未解決。
+
+現行固定仮定では約4.98GBの空きに対する全残工程見込みの残余が約1.4MBまで減り、直近6attemptの画像/runner/失敗/観測JSONだけで約6.3MB増えた。今後の固定16MiB証跡見込みをこの頻度で満たす根拠がなく、開発者依頼の資源保全条件でSTOPした。保持済み量を再加算して不足額を作らず、1GiB安全余裕/監査32MiB paddingを維持する。追加保存領域（計画目安1GiB以上、完走保証ではない）と実測に基づく容量方針が成立するまで、同じr566を再開しない。残り8境界、3回目以降の年度移行、2031年開幕保存/復元/次戦、16地点×3世代の最終累積監査は未達。5年は未完了、10年着手は保留。最終文書HEADの必須CI/レビューはPRを正本とし、追加性能工程・一般annual公開・10年実行・自動マージは行わない。
+
+**Phase 2-E容量対処（2026-12-29）:** 増量機能が利用できないため、使用済みコピーを全内容/metadata実展開照合＋元再照合後のtar.gz/receiptへ保全し、未使用の再取得可能な依存cacheを整理した。activeProfile・全checkpoint原本・現report/exportは無変更で、ゲーム保存形式は維持。既存年度末監査の2地点/主予備3世代を容量パイロットとして通過し、未到達2028年度末でcomplete=falseを保持。5年限定の明示flagで今後の旧復元/監査コピーも直列保全する。[実測と旧パス対応](./docs/validation/phase2e-five-year-played/capacity-recovery.json)。一時容量と1GiB余裕を含む見込み5.18GBに対し実空き5.31GBを独立再計算し、同一r451からまず2028年度末へ継続する。物理増量や完走保証ではなく、各3境界で再評価して不足予測時は再停止する。上記の追加容量推奨は未圧縮全コピー保持時の履歴として残す。5年/10年合格は未達のまま。
+
+**Phase 2-E再開:** 既存120秒の結果画面待機失敗は保持し、追加の読取専用観測で結果表示/保存queue idleを確認した試行だけ、閉セーブの一時copyを既存inspect-onlyで正式読込して照合する。2028年99日目/r456、全12球団98試合と追加5日分の不戦試合なし、元profileの全file manifest不変を確認して同じ99日目から継続中。[読取証跡](./docs/validation/phase2e-five-year-played/timeout-readback-2028-day99.json)。assertion/期限/ゲーム処理の変更や元失敗の成功扱いは行わず、未知不一致・資源不足・STOPでは再開しない。必須6/15境界のままで、5年成立・最終世代監査は未達。
+
+**Phase 2-E PS:** その後、2028年全12球団143試合とPS初戦を正式保存し、r473を元profile不変の閉copyで復元。既存PS validator2種と過年度/公式戦等のhash照合を通過した。PS一括要求は元120秒＋180秒観測後も未保存で、正式worldはr473と全byte一致。期限延長せず既存単試合UIへ5年限定の理由付き例外切替を行う。[PS単試合の条件・証跡](./docs/validation/phase2e-five-year-played/postseason-single-2028.json)。各操作の新receiptを確認し、未知失敗・未保存・資源不足は停止する。必須6/15境界と最終監査は未達で、10年は引続き保留。
+
+**Phase 2-E証跡容量:** 単試合PSのr474 cold・r475/r476正式receiptまで確認した後、再開ごとの大きなleague観測重複によるreport増加を予測し正式停止。全431stageを保持し、新しい正式cold snapshotと同year/day/revision/phaseが揃うときだけ143試合assertionを再利用する。5年report JSONの整形空白だけを省略し、元byteは実展開照合archiveへ保全、canonical同一性とatomic置換を確認した。ゲーム保存形式・一般annual公開・1/3年・元の期限は不変。[容量実測と残余](./docs/validation/phase2e-five-year-played/report-storage-2028.json)。1GiB/一時guard/32MiB監査余裕を維持した全工程見込みに対し残余約23.8MiBと小さいため、まず2028年度末まで限定再開し各3境界で再評価する。5年・最終世代監査・10年着手は未達。
+
 <details>
 <summary>#586分離・#587最終検証の履歴（旧待機条件）</summary>
 

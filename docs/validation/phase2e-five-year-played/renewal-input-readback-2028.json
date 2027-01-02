@@ -1,0 +1,507 @@
+{
+  "at": "2026-12-30T18:40:24.481065+00:00",
+  "inspection": {
+    "at": "2026-12-30T18:38:53.267478+00:00",
+    "probe": "/workspace/phase2e/renewal-input-inspection-20261230T183752Z",
+    "code": 0,
+    "sourceProfile": "/workspace/phase2e/browser/restored-2028-year-end-attempt-41",
+    "originalFileManifestUnchanged": true,
+    "failedReportArchive": null,
+    "originalFailure": {
+      "caughtAt": "2026-12-30T18:35:23.292Z",
+      "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'この条件で提示する', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-ds=\"button\" data-variant=\"primary\">この条件で提示する</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\n    at offseason (/workspace/baseball-manager/scripts/validate-phase1f-browser.mjs:432:29)\n    at async file:///workspace/baseball-manager/scripts/validate-phase1f-browser.mjs:544:45",
+      "observerError": null
+    },
+    "before": {
+      "label": "2028-renewal-offer-g8ig2m2",
+      "year": 2028,
+      "day": 144,
+      "revision": 524,
+      "phase": "offseason",
+      "load": {
+        "status": "primary",
+        "source": "primary",
+        "generation": "6401239d-6feb-4d75-b7f9-e7b6f25c16d7"
+      },
+      "archive": {
+        "status": "legacy_unverified",
+        "recordCount": 47012
+      },
+      "hashes": [
+        "bc555783212661b2f6332db818d2bf19b9c5ef17932d659f0f90051d4105c235",
+        "584b25795c0230d8c29450247554f64cfa18edb64490a72cf5cbdb223fc813bf",
+        "90f78703038fde24daa2e34686e6489ce31588ad035725376f619a00fbbcbf12",
+        "09c5e2845ab80ea53223bfdfdd34cdaa6c3d2f0c546a8ff278e33ad0f6032035",
+        "67900caca44ca5349525c8c96657794eb192eb5682383c865406f939069efe44",
+        "e2d6fa7d489d1c9b7741900c91b258f5f8f9d61ee11e97422c3f9b1155d82b3c",
+        "8f5fa42da7a09dd3f519902c0bff8f03bde5662f589e6f475b81238699cb6010",
+        "150b12a0530ce424370957d1cf590eb0d82b5e126315b1e580ea27b50ccf457c",
+        "69fe55b6adbbcb4f16cf03503b3fe2fab52209a44d5bc2d1ed4f09232deba940",
+        "214a219c72d6cd5786dc9753f25503ba844d9f81c6a2685648fb7502aaa35bd1",
+        "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "35ed7a56db012649863d4e9528dcdf4182af106ebf52690537c626f90a8a3723",
+        "8d27ba37c5d810106b55f3fd6cdb35842007e88754184bfc0e6035f9bcede633"
+      ],
+      "resources": {
+        "nodeRssBytes": 405123072,
+        "nodeMaxRssKiB": 1240904,
+        "browserRssKiB": 1992316,
+        "browserPids": [
+          9130,
+          9208,
+          9170,
+          9173
+        ]
+      },
+      "logicalBytes": 71685423,
+      "counts": {
+        "contracts": 2513,
+        "reservations": 15,
+        "resolutions": 1490,
+        "transactions": 4881,
+        "postingApplications": 696,
+        "transitionReceipts": 95,
+        "authorizations": 132,
+        "oneOffCosts": 1,
+        "teamHistory": 234
+      },
+      "observedAt": "2026-12-30T18:34:50.779Z",
+      "loadAndObserveMs": 9945.79999999702,
+      "postseason": {
+        "played": 20,
+        "lastReceipt": {
+          "id": "[\"annual-postseason\",2028,[[\"cs1_se\",3,{}],[\"cs1_pa\",3,{}],[\"cs2_se\",5,{}],[\"cs2_pa\",5,{}],[\"jpSeries\",3,{}]],[[\"cs1_se\",3,{}],[\"cs1_pa\",3,{}],[\"cs2_se\",5,{}],[\"cs2_pa\",5,{}],[\"jpSeries\",4,{}]]]",
+          "kind": "annual-postseason",
+          "version": 1,
+          "season": 2028,
+          "baseRevision": 491,
+          "revision": 492,
+          "start": [
+            [
+              "cs1_se",
+              3,
+              {}
+            ],
+            [
+              "cs1_pa",
+              3,
+              {}
+            ],
+            [
+              "cs2_se",
+              5,
+              {}
+            ],
+            [
+              "cs2_pa",
+              5,
+              {}
+            ],
+            [
+              "jpSeries",
+              3,
+              {}
+            ]
+          ],
+          "next": [
+            [
+              "cs1_se",
+              3,
+              {}
+            ],
+            [
+              "cs1_pa",
+              3,
+              {}
+            ],
+            [
+              "cs2_se",
+              5,
+              {}
+            ],
+            [
+              "cs2_pa",
+              5,
+              {}
+            ],
+            [
+              "jpSeries",
+              4,
+              {}
+            ]
+          ],
+          "dates": [
+            "2028-10-05"
+          ],
+          "completed": 1,
+          "steps": [
+            {
+              "kind": "game",
+              "phase": "jpSeries",
+              "number": 4,
+              "date": "2028-10-05"
+            }
+          ],
+          "proof": "096a69308f8fdc727fd3980a79106a3e"
+        },
+        "championId": 1,
+        "pastHistoryHash": "fee35e0a82148dbad7a05454be0a5dc5009cfaa1e652e37766d0048971b69105"
+      },
+      "myId": 4,
+      "postingDenialProof": null
+    },
+    "nativeGameOperations": false
+  },
+  "request": {
+    "saveId": "budget-forecast",
+    "year": 2028,
+    "day": 144,
+    "teamId": 4,
+    "revision": 524,
+    "playerId": "cdo75ln",
+    "salary": 9300,
+    "years": 1,
+    "hashes": [
+      "bc555783212661b2f6332db818d2bf19b9c5ef17932d659f0f90051d4105c235",
+      "584b25795c0230d8c29450247554f64cfa18edb64490a72cf5cbdb223fc813bf",
+      "90f78703038fde24daa2e34686e6489ce31588ad035725376f619a00fbbcbf12",
+      "09c5e2845ab80ea53223bfdfdd34cdaa6c3d2f0c546a8ff278e33ad0f6032035",
+      "67900caca44ca5349525c8c96657794eb192eb5682383c865406f939069efe44",
+      "e2d6fa7d489d1c9b7741900c91b258f5f8f9d61ee11e97422c3f9b1155d82b3c",
+      "8f5fa42da7a09dd3f519902c0bff8f03bde5662f589e6f475b81238699cb6010",
+      "150b12a0530ce424370957d1cf590eb0d82b5e126315b1e580ea27b50ccf457c",
+      "69fe55b6adbbcb4f16cf03503b3fe2fab52209a44d5bc2d1ed4f09232deba940",
+      "214a219c72d6cd5786dc9753f25503ba844d9f81c6a2685648fb7502aaa35bd1",
+      "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "35ed7a56db012649863d4e9528dcdf4182af106ebf52690537c626f90a8a3723",
+      "8d27ba37c5d810106b55f3fd6cdb35842007e88754184bfc0e6035f9bcede633"
+    ]
+  },
+  "native": {
+    "label": "2028-cold-after-environment-restart",
+    "year": 2028,
+    "day": 144,
+    "revision": 524,
+    "phase": "offseason",
+    "load": {
+      "status": "primary",
+      "source": "primary",
+      "generation": "6401239d-6feb-4d75-b7f9-e7b6f25c16d7"
+    },
+    "hashes": [
+      "bc555783212661b2f6332db818d2bf19b9c5ef17932d659f0f90051d4105c235",
+      "584b25795c0230d8c29450247554f64cfa18edb64490a72cf5cbdb223fc813bf",
+      "90f78703038fde24daa2e34686e6489ce31588ad035725376f619a00fbbcbf12",
+      "09c5e2845ab80ea53223bfdfdd34cdaa6c3d2f0c546a8ff278e33ad0f6032035",
+      "67900caca44ca5349525c8c96657794eb192eb5682383c865406f939069efe44",
+      "e2d6fa7d489d1c9b7741900c91b258f5f8f9d61ee11e97422c3f9b1155d82b3c",
+      "8f5fa42da7a09dd3f519902c0bff8f03bde5662f589e6f475b81238699cb6010",
+      "150b12a0530ce424370957d1cf590eb0d82b5e126315b1e580ea27b50ccf457c",
+      "69fe55b6adbbcb4f16cf03503b3fe2fab52209a44d5bc2d1ed4f09232deba940",
+      "214a219c72d6cd5786dc9753f25503ba844d9f81c6a2685648fb7502aaa35bd1",
+      "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "35ed7a56db012649863d4e9528dcdf4182af106ebf52690537c626f90a8a3723",
+      "8d27ba37c5d810106b55f3fd6cdb35842007e88754184bfc0e6035f9bcede633"
+    ],
+    "counts": {
+      "contracts": 2513,
+      "reservations": 15,
+      "resolutions": 1490,
+      "transactions": 4881,
+      "postingApplications": 696,
+      "transitionReceipts": 95,
+      "authorizations": 132,
+      "oneOffCosts": 1,
+      "teamHistory": 234
+    },
+    "archive": {
+      "status": "legacy_unverified",
+      "recordCount": 47012
+    },
+    "logicalBytes": 71685423
+  },
+  "all13HashesAndCountsEqualBefore": true,
+  "offerPublished": false,
+  "savedOffers": [
+    {
+      "label": "2028-renewal-offer-yw8upvm",
+      "year": 2028,
+      "day": 144,
+      "revision": 510,
+      "renewalOfferProof": null,
+      "observedAt": "2026-12-30T17:40:22.359Z"
+    },
+    {
+      "label": "2028-renewal-offer-nzinw2w",
+      "year": 2028,
+      "day": 144,
+      "revision": 511,
+      "renewalOfferProof": null,
+      "observedAt": "2026-12-30T17:42:12.270Z"
+    },
+    {
+      "label": "2028-renewal-offer-hdgqs2x",
+      "year": 2028,
+      "day": 144,
+      "revision": 512,
+      "renewalOfferProof": null,
+      "observedAt": "2026-12-30T17:44:03.606Z"
+    },
+    {
+      "label": "2028-renewal-offer-qyn1yae",
+      "year": 2028,
+      "day": 144,
+      "revision": 513,
+      "renewalOfferProof": null,
+      "observedAt": "2026-12-30T17:46:11.813Z"
+    },
+    {
+      "label": "2028-renewal-offer-2hizdo9",
+      "year": 2028,
+      "day": 144,
+      "revision": 514,
+      "renewalOfferProof": {
+        "proposalId": "[\"human-renewal\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",513,\"2hizdo9\"]",
+        "playerId": "2hizdo9",
+        "teamId": 4,
+        "season": 2028,
+        "status": "pending",
+        "baseRevision": 513,
+        "revision": 514,
+        "salary": 12900,
+        "years": 1,
+        "startSeason": 2029,
+        "guaranteed": true
+      },
+      "observedAt": "2026-12-30T18:17:04.990Z"
+    },
+    {
+      "label": "2028-renewal-offer-jhf6kwj",
+      "year": 2028,
+      "day": 144,
+      "revision": 515,
+      "renewalOfferProof": {
+        "proposalId": "[\"human-renewal\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",514,\"jhf6kwj\"]",
+        "playerId": "jhf6kwj",
+        "teamId": 4,
+        "season": 2028,
+        "status": "pending",
+        "baseRevision": 514,
+        "revision": 515,
+        "salary": 27800,
+        "years": 1,
+        "startSeason": 2029,
+        "guaranteed": true
+      },
+      "observedAt": "2026-12-30T18:18:49.680Z"
+    },
+    {
+      "label": "2028-renewal-offer-g5m2etn",
+      "year": 2028,
+      "day": 144,
+      "revision": 516,
+      "renewalOfferProof": {
+        "proposalId": "[\"human-renewal\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",515,\"g5m2etn\"]",
+        "playerId": "g5m2etn",
+        "teamId": 4,
+        "season": 2028,
+        "status": "pending",
+        "baseRevision": 515,
+        "revision": 516,
+        "salary": 11700,
+        "years": 1,
+        "startSeason": 2029,
+        "guaranteed": true
+      },
+      "observedAt": "2026-12-30T18:20:33.728Z"
+    },
+    {
+      "label": "2028-renewal-offer-pe3mzub",
+      "year": 2028,
+      "day": 144,
+      "revision": 517,
+      "renewalOfferProof": {
+        "proposalId": "[\"human-renewal\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",516,\"pe3mzub\"]",
+        "playerId": "pe3mzub",
+        "teamId": 4,
+        "season": 2028,
+        "status": "pending",
+        "baseRevision": 516,
+        "revision": 517,
+        "salary": 8600,
+        "years": 1,
+        "startSeason": 2029,
+        "guaranteed": true
+      },
+      "observedAt": "2026-12-30T18:22:47.319Z"
+    },
+    {
+      "label": "2028-renewal-offer-912hbdi",
+      "year": 2028,
+      "day": 144,
+      "revision": 518,
+      "renewalOfferProof": {
+        "proposalId": "[\"human-renewal\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",517,\"912hbdi\"]",
+        "playerId": "912hbdi",
+        "teamId": 4,
+        "season": 2028,
+        "status": "pending",
+        "baseRevision": 517,
+        "revision": 518,
+        "salary": 5300,
+        "years": 1,
+        "startSeason": 2029,
+        "guaranteed": true
+      },
+      "observedAt": "2026-12-30T18:24:49.273Z"
+    },
+    {
+      "label": "2028-renewal-offer-7rty0yp",
+      "year": 2028,
+      "day": 144,
+      "revision": 519,
+      "renewalOfferProof": {
+        "proposalId": "[\"human-renewal\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",518,\"7rty0yp\"]",
+        "playerId": "7rty0yp",
+        "teamId": 4,
+        "season": 2028,
+        "status": "pending",
+        "baseRevision": 518,
+        "revision": 519,
+        "salary": 5600,
+        "years": 1,
+        "startSeason": 2029,
+        "guaranteed": true
+      },
+      "observedAt": "2026-12-30T18:26:26.800Z"
+    },
+    {
+      "label": "2028-renewal-offer-qvogygk",
+      "year": 2028,
+      "day": 144,
+      "revision": 520,
+      "renewalOfferProof": {
+        "proposalId": "[\"human-renewal\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",519,\"qvogygk\"]",
+        "playerId": "qvogygk",
+        "teamId": 4,
+        "season": 2028,
+        "status": "pending",
+        "baseRevision": 519,
+        "revision": 520,
+        "salary": 1600,
+        "years": 1,
+        "startSeason": 2029,
+        "guaranteed": true
+      },
+      "observedAt": "2026-12-30T18:28:10.187Z"
+    },
+    {
+      "label": "2028-renewal-offer-ds6k6yp",
+      "year": 2028,
+      "day": 144,
+      "revision": 521,
+      "renewalOfferProof": {
+        "proposalId": "[\"human-renewal\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",520,\"ds6k6yp\"]",
+        "playerId": "ds6k6yp",
+        "teamId": 4,
+        "season": 2028,
+        "status": "pending",
+        "baseRevision": 520,
+        "revision": 521,
+        "salary": 5800,
+        "years": 1,
+        "startSeason": 2029,
+        "guaranteed": true
+      },
+      "observedAt": "2026-12-30T18:29:48.088Z"
+    },
+    {
+      "label": "2028-renewal-offer-50xz6df",
+      "year": 2028,
+      "day": 144,
+      "revision": 522,
+      "renewalOfferProof": {
+        "proposalId": "[\"human-renewal\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",521,\"50xz6df\"]",
+        "playerId": "50xz6df",
+        "teamId": 4,
+        "season": 2028,
+        "status": "pending",
+        "baseRevision": 521,
+        "revision": 522,
+        "salary": 3800,
+        "years": 1,
+        "startSeason": 2029,
+        "guaranteed": true
+      },
+      "observedAt": "2026-12-30T18:31:22.511Z"
+    },
+    {
+      "label": "2028-renewal-offer-2bqustl",
+      "year": 2028,
+      "day": 144,
+      "revision": 523,
+      "renewalOfferProof": {
+        "proposalId": "[\"human-renewal\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",522,\"2bqustl\"]",
+        "playerId": "2bqustl",
+        "teamId": 4,
+        "season": 2028,
+        "status": "pending",
+        "baseRevision": 522,
+        "revision": 523,
+        "salary": 3500,
+        "years": 1,
+        "startSeason": 2029,
+        "guaranteed": true
+      },
+      "observedAt": "2026-12-30T18:32:55.339Z"
+    },
+    {
+      "label": "2028-renewal-offer-g8ig2m2",
+      "year": 2028,
+      "day": 144,
+      "revision": 524,
+      "renewalOfferProof": {
+        "proposalId": "[\"human-renewal\",\"budget-forecast\",\"[\\\"new-game\\\",\\\"budget-forecast\\\"]\",523,\"g8ig2m2\"]",
+        "playerId": "g8ig2m2",
+        "teamId": 4,
+        "season": 2028,
+        "status": "pending",
+        "baseRevision": 523,
+        "revision": 524,
+        "salary": 12500,
+        "years": 1,
+        "startSeason": 2029,
+        "guaranteed": true
+      },
+      "observedAt": "2026-12-30T18:34:50.779Z"
+    }
+  ],
+  "savedOfferCount": 15,
+  "originalFailureRetained": true,
+  "sourceUnchanged": true,
+  "fiveYearComplete": false,
+  "mandatoryBoundaries": 7,
+  "automaticContinuationForThisFailure": false,
+  "qualification": "Manual positive closed-copy native proof using existing inspector; no game operations/data edits. Resume unchanged regular UI from original r524, saved decisions excluded. No new observer classification or deadline changes.",
+  "retention": {
+    "archive": {
+      "source": "/workspace/phase2e/report-before-renewal-input-unpublished-20261230T183752Z.json",
+      "archive": "/workspace/phase2e/archives/report-before-renewal-input-unpublished-20261230T183752Z.json-1cf67a914cb40df12e05.tar.gz",
+      "archiveBytes": 9684,
+      "archiveSha256": "b8f3515c183f649bef566f96ac3f38f8e9a6225cd0f5a5673da02288135e2ae3",
+      "sourceAllocatedBytes": 135168,
+      "helperSha256": "5baf720dafa3fb3a48587f9bf2ce1a9a7046ca33e3da91ef803df978104f8647",
+      "comparison": "path/type/bytes/SHA256/mode/uid/gid/mtimeNs",
+      "excludedMetadata": [
+        "inode",
+        "ctime",
+        "atime"
+      ],
+      "extractionVerified": true,
+      "sourceCompacted": true,
+      "receipt": "/workspace/phase2e/archives/report-before-renewal-input-unpublished-20261230T183752Z.json-1cf67a914cb40df12e05.tar.gz.json"
+    },
+    "onlyDerivedProfileRetired": "/workspace/phase2e/renewal-input-inspection-20261230T183752Z/profile",
+    "proof": "/workspace/phase2e/renewal-input-2028-unpublished-proof.json"
+  }
+}

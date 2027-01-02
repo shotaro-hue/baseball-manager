@@ -1,0 +1,359 @@
+{
+  "scope": "PS bulk request did not publish; single-step UI exception prepared, not five-year acceptance",
+  "bulkObservation": {
+    "version": "single-pending-read",
+    "operation": "postseason",
+    "failureCaughtAt": "2026-12-29T15:31:32.503Z",
+    "batch": {
+      "year": 2028,
+      "count": 40,
+      "fromPlayed": 1,
+      "revision": 473,
+      "startedAt": "2026-12-29T15:29:27.672Z"
+    },
+    "startedAt": "2026-12-29T15:31:33.518Z",
+    "samples": [
+      {
+        "requestedAt": "2026-12-29T15:31:33.548Z",
+        "receivedAt": "2026-12-29T15:31:33.614Z",
+        "readLatencyMs": 66,
+        "elapsedMs": 96,
+        "sampledAt": "2026-12-29T15:31:33.610Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:31:43.635Z",
+        "receivedAt": "2026-12-29T15:31:43.710Z",
+        "readLatencyMs": 75,
+        "elapsedMs": 10192,
+        "sampledAt": "2026-12-29T15:31:43.686Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:31:53.727Z",
+        "receivedAt": "2026-12-29T15:31:53.756Z",
+        "readLatencyMs": 29,
+        "elapsedMs": 20238,
+        "sampledAt": "2026-12-29T15:31:53.747Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:32:03.764Z",
+        "receivedAt": "2026-12-29T15:32:03.870Z",
+        "readLatencyMs": 106,
+        "elapsedMs": 30352,
+        "sampledAt": "2026-12-29T15:32:03.829Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:32:13.877Z",
+        "receivedAt": "2026-12-29T15:32:13.903Z",
+        "readLatencyMs": 26,
+        "elapsedMs": 40385,
+        "sampledAt": "2026-12-29T15:32:13.900Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:32:23.924Z",
+        "receivedAt": "2026-12-29T15:32:23.942Z",
+        "readLatencyMs": 18,
+        "elapsedMs": 50424,
+        "sampledAt": "2026-12-29T15:32:23.935Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:32:34.031Z",
+        "receivedAt": "2026-12-29T15:32:34.228Z",
+        "readLatencyMs": 197,
+        "elapsedMs": 60710,
+        "sampledAt": "2026-12-29T15:32:34.213Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:32:44.288Z",
+        "receivedAt": "2026-12-29T15:32:44.372Z",
+        "readLatencyMs": 84,
+        "elapsedMs": 70854,
+        "sampledAt": "2026-12-29T15:32:44.364Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:32:54.395Z",
+        "receivedAt": "2026-12-29T15:32:54.425Z",
+        "readLatencyMs": 30,
+        "elapsedMs": 80907,
+        "sampledAt": "2026-12-29T15:32:54.417Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:33:04.445Z",
+        "receivedAt": "2026-12-29T15:33:04.472Z",
+        "readLatencyMs": 27,
+        "elapsedMs": 90954,
+        "sampledAt": "2026-12-29T15:33:04.464Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:33:14.494Z",
+        "receivedAt": "2026-12-29T15:33:14.539Z",
+        "readLatencyMs": 45,
+        "elapsedMs": 101021,
+        "sampledAt": "2026-12-29T15:33:14.526Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:33:24.551Z",
+        "receivedAt": "2026-12-29T15:33:24.592Z",
+        "readLatencyMs": 41,
+        "elapsedMs": 111074,
+        "sampledAt": "2026-12-29T15:33:24.575Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:33:34.612Z",
+        "receivedAt": "2026-12-29T15:33:34.631Z",
+        "readLatencyMs": 19,
+        "elapsedMs": 121113,
+        "sampledAt": "2026-12-29T15:33:34.620Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:33:44.640Z",
+        "receivedAt": "2026-12-29T15:33:44.689Z",
+        "readLatencyMs": 49,
+        "elapsedMs": 131171,
+        "sampledAt": "2026-12-29T15:33:44.671Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:33:54.709Z",
+        "receivedAt": "2026-12-29T15:33:54.752Z",
+        "readLatencyMs": 43,
+        "elapsedMs": 141234,
+        "sampledAt": "2026-12-29T15:33:54.737Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:34:04.756Z",
+        "receivedAt": "2026-12-29T15:34:04.779Z",
+        "readLatencyMs": 23,
+        "elapsedMs": 151261,
+        "sampledAt": "2026-12-29T15:34:04.770Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:34:14.786Z",
+        "receivedAt": "2026-12-29T15:34:14.817Z",
+        "readLatencyMs": 31,
+        "elapsedMs": 161299,
+        "sampledAt": "2026-12-29T15:34:14.799Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      },
+      {
+        "requestedAt": "2026-12-29T15:34:24.837Z",
+        "receivedAt": "2026-12-29T15:34:24.882Z",
+        "readLatencyMs": 45,
+        "elapsedMs": 171364,
+        "sampledAt": "2026-12-29T15:34:24.870Z",
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        },
+        "statuses": [
+          "正式保存を確認しています。完了後に次の操作を選べます。"
+        ],
+        "resultVisible": false
+      }
+    ],
+    "responseDelayEvents": [],
+    "artifact": "/workspace/phase2e/browser/timeout-observation-attempt-25.json",
+    "endReason": "observation-window-ended",
+    "pendingReadAtEnd": false,
+    "endedAt": "2026-12-29T15:34:33.518Z",
+    "wallMs": 180000
+  },
+  "coldReadback": {
+    "probe": "/workspace/phase2e/postseason-inspection-20261229T153804Z",
+    "code": 0,
+    "originalUnchanged": true,
+    "stage": {
+      "year": 2028,
+      "day": 144,
+      "revision": 473,
+      "load": {
+        "status": "primary",
+        "source": "primary",
+        "generation": "04d75b72-65a9-44bb-adc3-eed86a041e3c"
+      },
+      "archive": {
+        "status": "legacy_unverified",
+        "recordCount": 47012
+      }
+    },
+    "pageErrors": [],
+    "worldSha256": "759755f47e9f14d17642973ed738ab585c5402b440d0318371a66101af2120b1",
+    "identicalToValidatedR473": true,
+    "duplicateWorldRetainedAt": "/workspace/phase2e/postseason-inspection-20261229T131344Z/inspected-world-2028-day-144-r473-attempt-2.json",
+    "temporaryProfileRetired": true,
+    "originalSourceRetained": "/workspace/phase2e/browser/restored-2027-next-year-first-game-attempt-6"
+  },
+  "localChecks": {
+    "argumentRejections": [
+      {
+        "years": 3,
+        "rejectedBeforeBrowser": true,
+        "expected": "only available"
+      },
+      {
+        "years": 5,
+        "rejectedBeforeBrowser": true,
+        "expected": "recorded exception reason"
+      }
+    ],
+    "observerCallbackUnchangedFromFa3b1d2c": true,
+    "observerCallbackSha256": "5964614b69894b6ee1cc49666e230b0281712f069a27cc020c3af8fe5859e0b6",
+    "existingBrowserCallbackCasesReused": 9
+  },
+  "checkpointTests": {
+    "passed": 14,
+    "newNormalAndRejectCases": 6,
+    "redBeforeImplementation": true
+  },
+  "continuationTests": {
+    "passed": 17
+  },
+  "independentReview": "P2 stale saved-status issue fixed with new validated receipt before next UI request; no unresolved P0-P2",
+  "rawHelpers": [
+    {
+      "path": "/workspace/phase2e/continue-validated-save.py",
+      "sha256": "f4e96887c73c5875312af9b9f619683bdd1a0bd73a77a858e5f770ed9e1ee7f0"
+    },
+    {
+      "path": "/workspace/phase2e/read-validation-state.py",
+      "sha256": "70a8a6fc70a710c0238c7618d6542241023ca6ce3742e93bb64c5351c1573bbc"
+    },
+    {
+      "path": "/workspace/phase2e/test_continuation.py",
+      "sha256": "289037dcaa4d78a59e8b9e15ad414f3585f6a4f0dad897b508bf4e9768462622"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "observedAt": "2027-01-01T13:08:02Z",
+  "expectedOriginal": "/workspace/phase2e/browser/restored-2028-year-end-attempt-41",
+  "sourceDirectories": [
+    {
+      "path": "/workspace/phase2e",
+      "present": false
+    },
+    {
+      "path": "/workspace/phase2d",
+      "present": false
+    }
+  ],
+  "libraryFilesPresent": 0,
+  "sharedDownloadFilesPresent": 0,
+  "connectedSpaces": {
+    "count": 0,
+    "paginationComplete": true
+  },
+  "accessiblePages": {
+    "count": 1,
+    "paginationComplete": true,
+    "relevantPageMatches": 0,
+    "linkedFileSearchMatches": 0,
+    "linkedFileSearchIncompleteReasons": []
+  },
+  "checkedCiRuns": [
+    {
+      "runId": 53082402773,
+      "artifacts": [
+        {
+          "id": 18380225382,
+          "name": "progression-e2e-match-history-report",
+          "expiresAt": "2027-01-15T03:52:54Z"
+        },
+        {
+          "id": 18379945027,
+          "name": "progression-e2e-progression-roster-and-ui-report",
+          "expiresAt": "2027-01-15T03:45:33Z"
+        },
+        {
+          "id": 18379850914,
+          "name": "progression-e2e-hub-navigation-report",
+          "expiresAt": "2027-01-15T03:47:49Z"
+        },
+        {
+          "id": 18379432000,
+          "name": "progression-e2e-management-ui-report",
+          "expiresAt": "2027-01-15T03:43:54Z"
+        },
+        {
+          "id": 18379251025,
+          "name": "progression-e2e-posting-and-finance-report",
+          "expiresAt": "2027-01-15T03:37:50Z"
+        },
+        {
+          "id": 18379051645,
+          "name": "progression-e2e-initialization-and-progression-report",
+          "expiresAt": "2027-01-15T03:39:20Z"
+        },
+        {
+          "id": 18378997250,
+          "name": "progression-e2e-annual-formal-progression-report",
+          "expiresAt": "2027-01-15T03:46:11Z"
+        },
+        {
+          "id": 18378913618,
+          "name": "progression-e2e-save-contract-transactions-report",
+          "expiresAt": "2027-01-15T03:38:53Z"
+        },
+        {
+          "id": 18378877769,
+          "name": "progression-e2e-qa-d1-draft-browser-report",
+          "expiresAt": "2027-01-15T03:42:20Z"
+        },
+        {
+          "id": 18378852371,
+          "name": "progression-e2e-roster-settings-report",
+          "expiresAt": "2027-01-15T03:39:02Z"
+        },
+        {
+          "id": 18378837378,
+          "name": "progression-e2e-annual-and-extended-report",
+          "expiresAt": "2027-01-15T03:38:21Z"
+        },
+        {
+          "id": 18378627521,
+          "name": "progression-e2e-offseason-save-report",
+          "expiresAt": "2027-01-15T03:34:26Z"
+        },
+        {
+          "id": 18378364702,
+          "name": "progression-e2e-annual-unplayed-progression-report",
+          "expiresAt": "2027-01-15T03:33:30Z"
+        },
+        {
+          "id": 18378228178,
+          "name": "progression-e2e-league-and-farm-records-report",
+          "expiresAt": "2027-01-15T03:39:25Z"
+        },
+        {
+          "id": 18378163550,
+          "name": "progression-e2e-save-integrity-report",
+          "expiresAt": "2027-01-15T03:41:52Z"
+        },
+        {
+          "id": 18378162714,
+          "name": "progression-e2e-save-capacity-report",
+          "expiresAt": "2027-01-15T03:33:56Z"
+        },
+        {
+          "id": 18378108678,
+          "name": "progression-e2e-save-portable-backup-probe-report",
+          "expiresAt": "2027-01-15T03:35:50Z"
+        },
+        {
+          "id": 18377594811,
+          "name": "progression-e2e-annual-management-costs-report",
+          "expiresAt": "2027-01-15T03:33:38Z"
+        }
+      ],
+      "note": "Listed artifacts are E2E reports; CI upload paths are playwright-report/ and test-results/, not the manual formal phase2e profile/raw."
+    },
+    {
+      "runId": 53135747791,
+      "artifacts": [
+        {
+          "id": 18401306198,
+          "name": "progression-e2e-management-ui-report",
+          "expiresAt": "2027-01-15T12:19:15Z"
+        },
+        {
+          "id": 18401210747,
+          "name": "progression-e2e-league-and-farm-records-report",
+          "expiresAt": "2027-01-15T12:16:47Z"
+        },
+        {
+          "id": 18401098206,
+          "name": "progression-e2e-annual-formal-progression-report",
+          "expiresAt": "2027-01-15T12:33:39Z"
+        },
+        {
+          "id": 18401025054,
+          "name": "progression-e2e-annual-unplayed-progression-report",
+          "expiresAt": "2027-01-15T12:07:08Z"
+        },
+        {
+          "id": 18400948331,
+          "name": "progression-e2e-progression-roster-and-ui-report",
+          "expiresAt": "2027-01-15T12:22:29Z"
+        },
+        {
+          "id": 18400900421,
+          "name": "progression-e2e-offseason-save-report",
+          "expiresAt": "2027-01-15T12:08:28Z"
+        },
+        {
+          "id": 18400785929,
+          "name": "progression-e2e-initialization-and-progression-report",
+          "expiresAt": "2027-01-15T12:13:27Z"
+        },
+        {
+          "id": 18400780835,
+          "name": "progression-e2e-save-contract-transactions-report",
+          "expiresAt": "2027-01-15T12:13:51Z"
+        },
+        {
+          "id": 18400746981,
+          "name": "progression-e2e-qa-d1-draft-browser-report",
+          "expiresAt": "2027-01-15T12:14:50Z"
+        },
+        {
+          "id": 18400702457,
+          "name": "progression-e2e-match-history-report",
+          "expiresAt": "2027-01-15T12:20:51Z"
+        },
+        {
+          "id": 18400480835,
+          "name": "progression-e2e-save-portable-backup-probe-report",
+          "expiresAt": "2027-01-15T12:08:00Z"
+        },
+        {
+          "id": 18400284248,
+          "name": "progression-e2e-save-integrity-report",
+          "expiresAt": "2027-01-15T12:15:06Z"
+        },
+        {
+          "id": 18400216554,
+          "name": "progression-e2e-save-capacity-report",
+          "expiresAt": "2027-01-15T12:07:37Z"
+        },
+        {
+          "id": 18400212117,
+          "name": "progression-e2e-annual-and-extended-report",
+          "expiresAt": "2027-01-15T12:12:33Z"
+        },
+        {
+          "id": 18400136651,
+          "name": "progression-e2e-annual-management-costs-report",
+          "expiresAt": "2027-01-15T12:08:58Z"
+        },
+        {
+          "id": 18399703766,
+          "name": "progression-e2e-posting-and-finance-report",
+          "expiresAt": "2027-01-15T12:13:02Z"
+        },
+        {
+          "id": 18399609704,
+          "name": "progression-e2e-hub-navigation-report",
+          "expiresAt": "2027-01-15T12:22:27Z"
+        },
+        {
+          "id": 18399504916,
+          "name": "progression-e2e-roster-settings-report",
+          "expiresAt": "2027-01-15T12:11:37Z"
+        }
+      ],
+      "note": "Listed artifacts are E2E reports; CI upload paths are playwright-report/ and test-results/, not the manual formal phase2e profile/raw."
+    }
+  ],
+  "retainedEvidence": {
+    "ci881Zip": "/workspace/scratch/ci881-annual-formal-progression.zip",
+    "zipSha256": "51003c24237455fd90e69c33f121ac98697fbf1b71611f62cda47bb7bcce0907",
+    "scope": "CI test evidence only, not original r566; local Cloud lifetime only"
+  },
+  "recovery": {
+    "originalR566Recovered": false,
+    "externalDurableBackupEstablished": false,
+    "newSaveSubstitution": false,
+    "originalCloudStillExists": "unknown",
+    "nextRequirement": "Access to the original Cloud/files and an agreed durable destination with retrieval/hash/full-generation verification"
+  }
+}

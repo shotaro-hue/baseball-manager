@@ -1,0 +1,362 @@
+{
+  "at": "2026-12-30T11:34:58.896800+00:00",
+  "failure": {
+    "stage": {
+      "label": "2028-resume-cold",
+      "revision": 493,
+      "phase": "offseason",
+      "stage": "offseason-open",
+      "turn": 0
+    },
+    "lastRetirementRequest": null,
+    "failure": {
+      "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '山瀬 慎之助の契約を確認', exact: true })\u001b[22m\n\n    at offseason (/workspace/baseball-manager/scripts/validate-phase1f-browser.mjs:394:33)\n    at async file:///workspace/baseball-manager/scripts/validate-phase1f-browser.mjs:503:45",
+      "caughtAt": "2026-12-30T06:02:56.492Z",
+      "url": "http://127.0.0.1:5173/baseball-manager/e2e/fixtures/phase1d/index.html#hub/contract",
+      "text": "オフシーズン · 2028年\n\n引退予約と海外挑戦\n\n自球団の期末引退を判断します。引き留めの結果とCPU球団の判断は、保存時に一度だけ確定します。\n\n期末の引退判断\n則本 昂大\n\n抑え · 37歳 · 年俸 4.40億円\n\n則本 昂大の成績・詳細\n\n二軍 · 引退意欲 45（ゲーム内判定）\n\n選択：未選択\n\n引退を受け入れる\n引き留めを試みる\n\n引き留めは成功しない場合があります。保存失敗・再開で結果を引き直しません。\n\n高梨 雄平\n\n中継ぎ · 35歳 · 年俸 7,300万円\n\n高梨 雄平の成績・詳細\n\n二軍 · 引退意欲 32（ゲーム内判定）\n\n選択：未選択\n\n引退を受け入れる\n引き留めを試みる\n\n引き留めは成功しない場合があります。保存失敗・再開で結果を引き直しません。\n\n引退予約 0人\n未確定 0人\n対象 12球団\n\n保存済みの引退予約はありません。\n\n当年成績を引退選手の記録に残します。残存契約の保証と欠員補充費用は年度予算へ反映します。\n\n期末の引退判断を確認する\n受信箱へ\n\n契約更改・翌春への年度進行は後続工程です。この操作では年度を進めません。"
+    },
+    "attempt": {
+      "time": "2026-12-30T05:59:32.442Z",
+      "head": "7f28c2bb410c33eee6a60f26e77e8d615f1a8840",
+      "runnerSha256": "defe5ae17c7e27beb6c14e6e0a3207a41a9ec4cc17382d367a362277d2bd416c",
+      "productTree": "6b26752e9886ff12de437d3059ef8a37f0826a4f",
+      "productDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "batchCap": 5,
+      "postseasonSingle": true,
+      "startStage": 466
+    }
+  },
+  "diagnosis": "Cold offseason routes through contracts. Clicking the existing growth link starts an asynchronous transition. The immediate isVisible check could skip the retirement/growth block; the later renewal button is then sought on the retirement screen. No retirement request was submitted in this run.",
+  "productEntry": "src/components/tabs/AnnualContractTab.jsx:111 -> setScreen(retire_phase)",
+  "change": "After the existing growth-link click, only five-year runs assert main.offseason-review visible before reading that branch. New destination-readiness assertion uses 120000ms; existing 30000ms contract click and 120000ms save assertions unchanged.",
+  "baselineRegression": {
+    "source": "/workspace/phase2e/browser/runner-attempt-43.mjs",
+    "sourceSha256": "defe5ae17c7e27beb6c14e6e0a3207a41a9ec4cc17382d367a362277d2bd416c",
+    "exitCode": 1,
+    "expected": "retirement save metadata snapshot reached",
+    "actual": "prefix returned without entering retirement block after delayed route"
+  },
+  "tests": {
+    "actualPrefixSha256": "1848b4e3402e969481c63cf0b9d1a724e627e5f055654d5eeea77a25c652f290",
+    "emptyPageNoGameCreated": true,
+    "passed": 4,
+    "checks": [
+      {
+        "name": "delayed route reaches retirement before any renewal",
+        "actions": [
+          "route",
+          "accept1",
+          "accept2",
+          "review",
+          "save"
+        ],
+        "reachedRetirementSnapshot": true,
+        "noGameCreated": true
+      },
+      {
+        "name": "ready route continues normally",
+        "actions": [
+          "accept1",
+          "accept2",
+          "review",
+          "save"
+        ],
+        "reachedRetirementSnapshot": true,
+        "noGameCreated": true
+      },
+      {
+        "name": "missing destination fails before retirement or renewal",
+        "wallMs": 120108,
+        "noGameCreated": true,
+        "noGameAction": true
+      },
+      {
+        "name": "non-offseason remains no-op",
+        "noGameCreated": true
+      }
+    ]
+  },
+  "review": {
+    "agent": "/root/review_capacity_archive",
+    "sourceResult": "No P0-P2 findings; five-year clicked path only, missing destination stops before renewal, no observer classification for navigation failure",
+    "testQualification": "Four tests completed after source review; negative case waited actual 120000ms and performed no GM action"
+  },
+  "capacity": {
+    "components": {
+      "futureCheckpointCopiesBytes": 1191825408,
+      "futureActiveGrowthBytes": 33681408,
+      "futureClosedProfileArchiveBytes": 640327534,
+      "all16AuditArchivesBytes": 1349901657,
+      "reportGrowthBytes": 208861623,
+      "safetyReserveBytes": 1073741824,
+      "archiveAndExtractionGuardPeakBytes": 460889254,
+      "receiptAndLogAllowanceBytes": 16777216
+    },
+    "requiredIncludingReserveBytes": 4976005924,
+    "sequentialRunnerPeaks": [
+      {
+        "index": 0,
+        "sourceBytes": 126541824,
+        "requiredIncludingReserveBytes": 1834781111
+      },
+      {
+        "index": 1,
+        "sourceBytes": 111116288,
+        "requiredIncludingReserveBytes": 1950492697
+      },
+      {
+        "index": 2,
+        "sourceBytes": 158863360,
+        "requiredIncludingReserveBytes": 2357192798
+      },
+      {
+        "index": 3,
+        "sourceBytes": 151257088,
+        "requiredIncludingReserveBytes": 2564120959
+      },
+      {
+        "index": 4,
+        "sourceBytes": 129441792,
+        "requiredIncludingReserveBytes": 2687738468
+      },
+      {
+        "index": 5,
+        "sourceBytes": 190865408,
+        "requiredIncludingReserveBytes": 3192372172
+      },
+      {
+        "index": 6,
+        "sourceBytes": 175972352,
+        "requiredIncludingReserveBytes": 3414471475
+      },
+      {
+        "index": 7,
+        "sourceBytes": 147767296,
+        "requiredIncludingReserveBytes": 3545994906
+      }
+    ],
+    "sequentialAuditPeaks": [
+      {
+        "index": 0,
+        "sourceBytes": 62857216,
+        "paddedWorkingCopyBytes": 96411648,
+        "projectedArchiveBytes": 47841053,
+        "requiredIncludingReserveBytes": 3471227173
+      },
+      {
+        "index": 1,
+        "sourceBytes": 77111296,
+        "paddedWorkingCopyBytes": 110665728,
+        "projectedArchiveBytes": 56572461,
+        "requiredIncludingReserveBytes": 3561830466
+      },
+      {
+        "index": 2,
+        "sourceBytes": 74465280,
+        "paddedWorkingCopyBytes": 108019712,
+        "projectedArchiveBytes": 54951630,
+        "requiredIncludingReserveBytes": 3610464879
+      },
+      {
+        "index": 3,
+        "sourceBytes": 94859264,
+        "paddedWorkingCopyBytes": 128413696,
+        "projectedArchiveBytes": 67444067,
+        "requiredIncludingReserveBytes": 3726598461
+      },
+      {
+        "index": 4,
+        "sourceBytes": 101826560,
+        "paddedWorkingCopyBytes": 135380992,
+        "projectedArchiveBytes": 71711919,
+        "requiredIncludingReserveBytes": 3814944416
+      },
+      {
+        "index": 5,
+        "sourceBytes": 92790784,
+        "paddedWorkingCopyBytes": 126345216,
+        "projectedArchiveBytes": 66177009,
+        "requiredIncludingReserveBytes": 3859549007
+      },
+      {
+        "index": 6,
+        "sourceBytes": 116322304,
+        "paddedWorkingCopyBytes": 149876736,
+        "projectedArchiveBytes": 80591359,
+        "requiredIncludingReserveBytes": 3996320576
+      },
+      {
+        "index": 7,
+        "sourceBytes": 126541824,
+        "paddedWorkingCopyBytes": 160096256,
+        "projectedArchiveBytes": 86851377,
+        "requiredIncludingReserveBytes": 4107570495
+      },
+      {
+        "index": 8,
+        "sourceBytes": 111116288,
+        "paddedWorkingCopyBytes": 144670720,
+        "projectedArchiveBytes": 77402388,
+        "requiredIncludingReserveBytes": 4148145264
+      },
+      {
+        "index": 9,
+        "sourceBytes": 158863360,
+        "paddedWorkingCopyBytes": 192417792,
+        "projectedArchiveBytes": 106650095,
+        "requiredIncludingReserveBytes": 4368788868
+      },
+      {
+        "index": 10,
+        "sourceBytes": 151257088,
+        "paddedWorkingCopyBytes": 184811520,
+        "projectedArchiveBytes": 101990836,
+        "requiredIncludingReserveBytes": 4452620147
+      },
+      {
+        "index": 11,
+        "sourceBytes": 129441792,
+        "paddedWorkingCopyBytes": 162996224,
+        "projectedArchiveBytes": 88627767,
+        "requiredIncludingReserveBytes": 4489165095
+      },
+      {
+        "index": 12,
+        "sourceBytes": 190865408,
+        "paddedWorkingCopyBytes": 224419840,
+        "projectedArchiveBytes": 126253110,
+        "requiredIncludingReserveBytes": 4762063710
+      },
+      {
+        "index": 13,
+        "sourceBytes": 175972352,
+        "paddedWorkingCopyBytes": 209526784,
+        "projectedArchiveBytes": 117130294,
+        "requiredIncludingReserveBytes": 4843637652
+      },
+      {
+        "index": 14,
+        "sourceBytes": 147767296,
+        "paddedWorkingCopyBytes": 181321728,
+        "projectedArchiveBytes": 99853146,
+        "requiredIncludingReserveBytes": 4876152778
+      },
+      {
+        "index": 15,
+        "sourceBytes": 147767296,
+        "paddedWorkingCopyBytes": 181321728,
+        "projectedArchiveBytes": 99853146,
+        "requiredIncludingReserveBytes": 4976005924
+      }
+    ],
+    "finalRetainedAdditionalBytes": 3441374846,
+    "at": "2026-12-30T11:32:29.472272+00:00",
+    "method": "Exact reproduction of prior chronological model. Completed 2028-YE runner point removed; all seven measured immutable checkpoint sizes update the sixteen audit sources. Remaining eight runner predictions, archive regression, 32MiB/copy, 1GiB reserve and full old report/log allowances unchanged.",
+    "originalModelReproduced": true,
+    "oldProjection": "/workspace/phase2e/capacity-after-archiving.json",
+    "archiveModel": {
+      "points": [
+        [
+          77111296,
+          31153136
+        ],
+        [
+          74465280,
+          30915607
+        ],
+        [
+          94863360,
+          45143495
+        ],
+        [
+          101826560,
+          48414667
+        ],
+        [
+          92790784,
+          44021369
+        ],
+        [
+          62861312,
+          26067799
+        ],
+        [
+          105127936,
+          53180258
+        ],
+        [
+          91680768,
+          42791976
+        ],
+        [
+          63242240,
+          27401984
+        ],
+        [
+          93941760,
+          44503095
+        ],
+        [
+          65949696,
+          27753113
+        ],
+        [
+          96415744,
+          45573405
+        ]
+      ],
+      "slope": 0.6125549909262383,
+      "intercept": -13171308.563561,
+      "maxPositiveResidual": 1954924.6809868366
+    },
+    "currentActiveAllocatedBytes": 114085888,
+    "currentReportBytes": 109401830,
+    "finalProjectedActiveBytes": 147767296,
+    "auditGrowthPaddingPerCopyBytes": 33554432,
+    "actualCheckpoints": [
+      {
+        "label": "2026-year-end",
+        "path": "/workspace/phase2e/browser/checkpoint-2026-year-end-attempt-2",
+        "allocatedBytes": 62857216
+      },
+      {
+        "label": "2026-spring",
+        "path": "/workspace/phase2e/browser/checkpoint-2026-spring-attempt-4",
+        "allocatedBytes": 77111296
+      },
+      {
+        "label": "2026-next-year-first-game",
+        "path": "/workspace/phase2e/browser/checkpoint-2026-next-year-first-game-attempt-4",
+        "allocatedBytes": 74465280
+      },
+      {
+        "label": "2027-year-end",
+        "path": "/workspace/phase2e/browser/checkpoint-2027-year-end-attempt-4",
+        "allocatedBytes": 94859264
+      },
+      {
+        "label": "2027-spring",
+        "path": "/workspace/phase2e/browser/checkpoint-2027-spring-attempt-6",
+        "allocatedBytes": 101826560
+      },
+      {
+        "label": "2027-next-year-first-game",
+        "path": "/workspace/phase2e/browser/checkpoint-2027-next-year-first-game-attempt-6",
+        "allocatedBytes": 92790784
+      },
+      {
+        "label": "2028-year-end",
+        "path": "/workspace/phase2e/browser/checkpoint-2028-year-end-attempt-41",
+        "allocatedBytes": 116322304
+      }
+    ],
+    "remainingRunnerBoundaries": 8,
+    "allAuditPointsRequired": 16,
+    "observedFreeBytes": 4997935104,
+    "marginAboveReserveAndTransientBytes": 21929180,
+    "feasible": true,
+    "mandatory": "Continue only to 2028-spring, then recalculate from measured sizes before first game; no ten-year run."
+  },
+  "environment": "User resumed at 11:31 UTC. The existing monitor, Vite, and spring watcher were still running; no duplicate restart was performed.",
+  "retention": "Cloud disk lifetime only; not permanent external backup"
+}

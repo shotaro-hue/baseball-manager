@@ -1,0 +1,148 @@
+{
+  "head": "e3661576762f461a0681e64054dd57fa13a95b5b",
+  "runNumber": 876,
+  "runId": 52798475659,
+  "url": "https://github.com/shotaro-hue/baseball-manager/actions/runs/52798475659",
+  "observedConclusion": "cancelled",
+  "gatePassed": false,
+  "successfulJobs": 18,
+  "totalJobs": 20,
+  "jobs": [
+    {
+      "id": 163429536641,
+      "name": "build-and-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429537406,
+      "name": "e2e-save-portable-backup-probe",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429537657,
+      "name": "e2e-annual-unplayed-progression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429537702,
+      "name": "e2e-roster-settings",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429537771,
+      "name": "e2e-league-and-farm-records",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429537782,
+      "name": "e2e-initialization-and-progression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429537849,
+      "name": "e2e-qa-d1-draft-browser",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429537853,
+      "name": "e2e-management-ui",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429537924,
+      "name": "e2e-save-integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429537952,
+      "name": "e2e-progression-roster-and-ui",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429537966,
+      "name": "e2e-save-contract-transactions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429537985,
+      "name": "e2e-annual-formal-progression",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 163429537987,
+      "name": "e2e-match-history",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429537999,
+      "name": "e2e-save-capacity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429538050,
+      "name": "e2e-hub-navigation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429538099,
+      "name": "e2e-annual-and-extended",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429538113,
+      "name": "e2e-posting-and-finance",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429538115,
+      "name": "e2e-annual-management-costs",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163429538346,
+      "name": "e2e-offseason-save",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163448155374,
+      "name": "progression-e2e",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "annual": {
+    "jobId": 163429537985,
+    "conclusion": "cancelled",
+    "expectedCases": 18,
+    "completedCaseCounts": "Not established from cancelled log; no final summary",
+    "logMessage": "The operation was canceled.",
+    "cause": "Not established; do not label all unfinished cases as known press failures"
+  },
+  "targetedRerun": {
+    "requested": true,
+    "jobId": 163429537985,
+    "reason": "Complete cancelled annual cases on the same HEAD without rerunning successful suites",
+    "result": "Pending",
+    "sameDeadlinesWorkersRetries": true
+  },
+  "classification": "Unlike CI875's confirmed six press toBeHidden5000 failures, this observation is incomplete. Aggregate failed because annual was cancelled. No CI/tests/timeouts/retries changed."
+}

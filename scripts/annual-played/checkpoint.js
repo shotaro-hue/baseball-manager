@@ -24,7 +24,7 @@ export function writeCheckpoint(file, result, world) {
 // Browser acceptance identity, separate from game state and its formal loader.
 export function browserRunYears(value = 1) {
   const years = Number(value);
-  if (![1, 3].includes(years)) throw Error('browser acceptance supports 1 or 3 years');
+  if (![1, 3, 5].includes(years)) throw Error('browser acceptance supports 1, 3 or 5 years');
   return years;
 }
 export function browserBoundary(year, label, years = 1) {
@@ -39,6 +39,19 @@ export function assertBrowserCompletion(report, state, years = 1) {
         throw Error(`missing restored boundary:${year}:${label}`);
     }
   }
+}
+
+// A stale saved-status message is not proof that the latest UI request saved.
+// The formal loader has already validated the receipt and its game/rest proof.
+export function assertSavedPostseasonStep(before, after) {
+  const receipt = after.postseason?.lastReceipt, steps = receipt?.steps;
+  if (after.year !== before.year || after.day !== 144 || after.revision !== before.revision + 1
+      || receipt?.kind !== 'annual-postseason' || receipt.season !== before.year
+      || receipt.baseRevision !== before.revision || receipt.revision !== after.revision
+      || steps?.length !== 1 || !['game', 'rest'].includes(steps[0].kind)
+      || receipt.completed !== Number(steps[0].kind === 'game')
+      || after.postseason.played !== before.postseasonPlayed + receipt.completed)
+    throw Error('postseason step did not publish one validated formal receipt');
 }
 
 // The public tab's accessible name includes its pending-count badge.

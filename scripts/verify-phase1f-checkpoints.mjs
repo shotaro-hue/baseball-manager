@@ -4,7 +4,10 @@
 import {chromium,expect} from '@playwright/test';
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 const out=resolve(process.argv[2]??'/workspace/phase1f/browser');
+const {existsSync}=await import('node:fs');
+if(existsSync(out+'/HOLD.json'))throw Error('Unsettled validation HOLD prohibits audit');
 const base=process.env.PHASE1F_URL??'http://127.0.0.1:5173';
 import {createServer} from 'vite';
 const vite=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom'});
@@ -13,7 +16,12 @@ const {isContractLedgerExtension}=await vite.ssrLoadModule('/src/engine/contract
 const {preservesRenewalDecisions}=await vite.ssrLoadModule('/src/engine/renewalDecisions.js');
 const {preservesAcquisitionDecisions}=await vite.ssrLoadModule('/src/engine/acquisitionDecisions.js');await vite.close();
 import {browserBoundary} from './annual-played/checkpoint.js';
+import {browserResourceStatus} from './annual-played/browserResources.js';
+import {execFileSync} from 'node:child_process';
 const report=JSON.parse(await readFile(out+'/report.json','utf8'));
+const controlDirectories=new Set([out,resolve(report.activeProfile,'..')]);
+function rejectAuditHold(){if(report.years===5&&[...controlDirectories].some(p=>existsSync(p+'/HOLD.json')))throw Error('Held source profile prohibits audit');}
+rejectAuditHold();
 const audit={startedAt:new Date().toISOString(),head:(await import('node:child_process')).execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),boundaries:[],complete:false};let baseline,previousDomain;const historyProofs=new Map(),careerProofs=new Map();
 const runDir=out+'/audit-'+audit.startedAt.replaceAll(':','-');await mkdir(runDir,{recursive:true});
 async function publishAudit(){const json=JSON.stringify(audit,null,2);await writeFile(runDir+'/checkpoint-audit.json',json);await writeFile(out+'/checkpoint-audit.json',json);}
@@ -25,10 +33,17 @@ for(const {label,kind,year} of boundaries){
  const checkpoint=report.restores.find(r=>r.label===label);
  const source=kind==='continued'?report.activeProfile:checkpoint?.backup;
  if(!source)throw Error('Missing completed checkpoint: '+label);
+ if(years===5){
+  const bytes=Number(execFileSync('du',['-sb',source],{encoding:'utf8'}).split(/\s/)[0]);
+  audit.resourceCheck=await browserResourceStatus(out,bytes);
+  if(audit.resourceCheck.stop)throw Error('Resource guard: audit stopped before copy; source evidence preserved');
+ }
+ controlDirectories.add(resolve(source,'..'));rejectAuditHold();
  const target=runDir+'/'+label;await cp(source,target,{recursive:true});
  const context=await chromium.launchPersistentContext(target,{headless:true});
  try{
   const page=await context.newPage();
+  await page.exposeFunction('__phase2eAuditAdmission',async()=>{if(years===5){rejectAuditHold();const status=await browserResourceStatus(out,32*1024**2);rejectAuditHold();if(status.stop)throw Error('STOP/resource guard prohibits audit save');}});
   await page.route('**/phase1f-empty',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Checkpoint audit</title>'}));
   await page.goto(base+'/phase1f-empty');
   // Keep both complete worlds for the existing strict comparison, transported
@@ -144,7 +159,13 @@ for(const {label,kind,year} of boundaries){
     if(row.resolution!=='pending')historical.push(['compensation-resolved:'+row.proposalId,await hash(row)]);
    }
    const financialRows=historical.length-archiveRows;
-   const activity={selectedMultiyearContracts,departures:counts(primary.teams.flatMap(t=>t.history??[]).map(p=>p.exitYear+':'+p.exitReason)),ledgerRecords:e.engine.spending.ledger.records.length,transactions:e.engine.transactions.length,
+   const activity={selectedMultiyearContracts,
+    clubs:primary.teams.map(t=>({teamId:t.id,wins:t.wins,losses:t.losses,draws:t.draws??0,noContests:t.noContests??0,
+     outcomes:counts(Object.values(primary.allTeamResultsMap[t.id]??{}).map(r=>r.outcome==null?'played':typeof r.outcome==='string'?r.outcome:JSON.stringify(r.outcome)))})),
+    rookiesAtSpring:kind==='spring'?e.engine.spending.resolvedReservations.filter(h=>h.kind==='rookie'&&h.proposal.contract.signedSeason===year)
+     .map(h=>({playerId:h.proposal.contract.playerId,teamId:h.proposal.teamId,season:h.proposal.contract.signedSeason,
+      registrationType:h.proposal.contract.registrationType,salary:h.proposal.contract.annualSalaryManYen,resolution:h.resolution})):undefined,
+    departures:counts(primary.teams.flatMap(t=>t.history??[]).map(p=>p.exitYear+':'+p.exitReason)),ledgerRecords:e.engine.spending.ledger.records.length,transactions:e.engine.transactions.length,
     decisions:counts(e.decisions.map(d=>d.kind+':'+d.status)),faDeclarations:(e.engine.faDeclarations??[]).length,
     acquisitions:(e.engine.acquisitions??[]).map(a=>({playerId:a.player.id,joinedDate:a.joinedDate??null,marketKind:a.player.marketEntry?.kind??null})),
     compensationResolutions:Array.isArray(e.engine.spending.faCompensations)?counts(e.engine.spending.faCompensations.map(c=>c.resolution)):null,
@@ -152,7 +173,7 @@ for(const {label,kind,year} of boundaries){
     multiyearContracts:e.engine.spending.ledger.records.filter(r=>r.contract.termYears>1).map(r=>({playerId:r.contract.playerId,start:r.contract.startSeason,end:r.contract.endSeason,salary:r.contract.annualSalaryManYen,guaranteed:r.contract.guaranteed,teamId:r.initialTeamId})),
     reservations:e.engine.spending.reservations.length,resolutions:e.engine.spending.resolvedReservations.length,transitionReceipts:e.cycle.transitionReceipts.length,
     staff:e.staffContracts.map(c=>({id:c.id,teamId:c.teamId,season:c.season,salary:c.annualSalaryManYen,ended:!!c.endedBy})),stadiums:primary.teams.map(t=>[t.id,t.stadiumLevel??0])};
-   const saveStarted=performance.now(),saveResult=await sl.saveGame(primary);const formalSaveMs=performance.now()-saveStarted;if(!saveResult.ok)fail('audit copy formal save failed: '+JSON.stringify(saveResult));
+   await window.__phase2eAuditAdmission();const saveStarted=performance.now(),saveResult=await sl.saveGame(primary);const formalSaveMs=performance.now()-saveStarted;if(!saveResult.ok)fail('audit copy formal save failed: '+JSON.stringify(saveResult));
    const reloadStarted=performance.now();const roundtrip=await sl.loadGame();const formalLoadMs=performance.now()-reloadStarted;if(await hash(await readCareerGeneration(roundtrip))!==await hash(await readCareerGeneration(primary)))fail('audit copy full career readback');
    if(!roundtrip||roundtrip.saveId!==primary.saveId||roundtrip.contractEconomy.revision!==primary.contractEconomy.revision)fail('audit copy save readback');
    return JSON.stringify({sourceWorld:primary,roundtripWorld:roundtrip,sourceLoadMs,formalLoadMs,formalSaveMs,historical,archiveRows,financialRows,careerRows,saveId:primary.saveId,storage,label,year:primary.year,day:primary.gameDay,revision:e.revision,semantic,generations,activity,baseline:nextBaseline});
@@ -171,6 +192,16 @@ for(const {label,kind,year} of boundaries){
   if(checkpoint){expect(Object.keys(data.storage.databases)).toEqual(['baseball_manager_storage']);expect(data.storage.databases.baseball_manager_storage).toEqual({version:checkpoint.proof.version,stores:checkpoint.proof.stores});expect(data.storage.localStorage).toBe(checkpoint.proof.localStorage);}
   expect(data.generations).toHaveLength(3);audit.boundaries.push(data);await publishAudit();console.log(label,JSON.stringify({year:data.year,day:data.day,revision:data.revision,semantic:data.semantic,generations:data.generations.length,careerRows:data.careerRowsCount}));
  }finally{await context.close();}
+ // The source checkpoint remains mounted on disk. Retain the closed audit
+ // working copy losslessly after all existing checks, with a real extraction
+ // comparison before its uncompressed representation is compacted.
+ if(years===5&&process.argv.includes('--archive-copies')){
+  const helper=fileURLToPath(new URL('../docs/validation/phase2e-five-year-played/archive_evidence.py',import.meta.url));
+  const last=report.stages.at(-1),protection=out+'/archive-protected.json';
+  await writeFile(protection,JSON.stringify({protectedReport:out+'/report.json',activeProfile:report.activeProfile,restores:report.restores.map(({backup})=>({backup})),stages:[{year:last.year,day:last.day,revision:last.revision}],lastBoundary:label}));
+  audit.boundaries.at(-1).profileArchive=JSON.parse(execFileSync('python3',[helper,target,'--root',resolve(out,'..'),'--report',protection],{encoding:'utf8'}));
+  await publishAudit();
+ }
 }
 
 audit.complete=audit.boundaries.length===boundaries.length&&!process.argv.includes('--year-end-only');await publishAudit();

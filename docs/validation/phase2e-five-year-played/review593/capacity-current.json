@@ -1,0 +1,330 @@
+{
+  "at": "2027-01-01T03:21:31.067783+00:00",
+  "activeAllocatedBytes": 112410624,
+  "frozenActiveAllocatedBytes": 112455680,
+  "activeDeltaBytes": -45056,
+  "requiredIncludingReserveBytes": 4977681188,
+  "observedFreeBytes": 4311035904,
+  "nominalShortfallBytes": 666645284,
+  "requiredExtraEvidenceBytes": null,
+  "futureFailureCount": null,
+  "futureDurationSeconds": null,
+  "safetyReserveBytes": 1073741824,
+  "auditCopyPaddingBytes": 33554432,
+  "recentEvidence": {
+    "attempts": [
+      {
+        "attempt": 52,
+        "files": [
+          {
+            "path": "browser/runner-attempt-52.mjs",
+            "logicalBytes": 68753,
+            "allocatedBytes": 69632
+          },
+          {
+            "path": "browser/failure-before-timeout-observation-attempt-52.json",
+            "logicalBytes": 11700,
+            "allocatedBytes": 12288
+          },
+          {
+            "path": "browser/timeout-observation-attempt-52.json",
+            "logicalBytes": 4373,
+            "allocatedBytes": 8192
+          },
+          {
+            "path": "browser/attempt-52/2028-failure.png",
+            "logicalBytes": 967193,
+            "allocatedBytes": 970752
+          }
+        ],
+        "allocatedBytes": 1060864
+      },
+      {
+        "attempt": 53,
+        "files": [
+          {
+            "path": "browser/runner-attempt-53.mjs",
+            "logicalBytes": 68753,
+            "allocatedBytes": 69632
+          },
+          {
+            "path": "browser/failure-before-timeout-observation-attempt-53.json",
+            "logicalBytes": 11694,
+            "allocatedBytes": 12288
+          },
+          {
+            "path": "browser/timeout-observation-attempt-53.json",
+            "logicalBytes": 5225,
+            "allocatedBytes": 8192
+          },
+          {
+            "path": "browser/attempt-53/2028-failure.png",
+            "logicalBytes": 966205,
+            "allocatedBytes": 966656
+          }
+        ],
+        "allocatedBytes": 1056768
+      },
+      {
+        "attempt": 54,
+        "files": [
+          {
+            "path": "browser/runner-attempt-54.mjs",
+            "logicalBytes": 68753,
+            "allocatedBytes": 69632
+          },
+          {
+            "path": "browser/failure-before-timeout-observation-attempt-54.json",
+            "logicalBytes": 11688,
+            "allocatedBytes": 12288
+          },
+          {
+            "path": "browser/timeout-observation-attempt-54.json",
+            "logicalBytes": 5222,
+            "allocatedBytes": 8192
+          },
+          {
+            "path": "browser/attempt-54/2028-failure.png",
+            "logicalBytes": 965713,
+            "allocatedBytes": 966656
+          }
+        ],
+        "allocatedBytes": 1056768
+      },
+      {
+        "attempt": 55,
+        "files": [
+          {
+            "path": "browser/runner-attempt-55.mjs",
+            "logicalBytes": 68753,
+            "allocatedBytes": 69632
+          },
+          {
+            "path": "browser/failure-before-timeout-observation-attempt-55.json",
+            "logicalBytes": 11685,
+            "allocatedBytes": 12288
+          },
+          {
+            "path": "browser/timeout-observation-attempt-55.json",
+            "logicalBytes": 4372,
+            "allocatedBytes": 8192
+          },
+          {
+            "path": "browser/attempt-55/2028-failure.png",
+            "logicalBytes": 964975,
+            "allocatedBytes": 966656
+          }
+        ],
+        "allocatedBytes": 1056768
+      },
+      {
+        "attempt": 56,
+        "files": [
+          {
+            "path": "browser/runner-attempt-56.mjs",
+            "logicalBytes": 68753,
+            "allocatedBytes": 69632
+          },
+          {
+            "path": "browser/failure-before-timeout-observation-attempt-56.json",
+            "logicalBytes": 11670,
+            "allocatedBytes": 12288
+          },
+          {
+            "path": "browser/timeout-observation-attempt-56.json",
+            "logicalBytes": 3754,
+            "allocatedBytes": 4096
+          },
+          {
+            "path": "browser/attempt-56/2028-failure.png",
+            "logicalBytes": 963373,
+            "allocatedBytes": 966656
+          }
+        ],
+        "allocatedBytes": 1052672
+      },
+      {
+        "attempt": 57,
+        "files": [
+          {
+            "path": "browser/runner-attempt-57.mjs",
+            "logicalBytes": 68753,
+            "allocatedBytes": 69632
+          },
+          {
+            "path": "browser/failure-before-timeout-observation-attempt-57.json",
+            "logicalBytes": 11664,
+            "allocatedBytes": 12288
+          },
+          {
+            "path": "browser/timeout-observation-attempt-57.json",
+            "logicalBytes": 4733,
+            "allocatedBytes": 8192
+          },
+          {
+            "path": "browser/attempt-57/2028-failure.png",
+            "logicalBytes": 962326,
+            "allocatedBytes": 962560
+          }
+        ],
+        "allocatedBytes": 1052672
+      },
+      {
+        "attempt": 58,
+        "files": [
+          {
+            "path": "browser/runner-attempt-58.mjs",
+            "logicalBytes": 68753,
+            "allocatedBytes": 69632
+          },
+          {
+            "path": "browser/failure-before-timeout-observation-attempt-58.json",
+            "logicalBytes": 11660,
+            "allocatedBytes": 12288
+          },
+          {
+            "path": "browser/timeout-observation-attempt-58.json",
+            "logicalBytes": 1914,
+            "allocatedBytes": 4096
+          },
+          {
+            "path": "browser/attempt-58/2028-failure.png",
+            "logicalBytes": 960184,
+            "allocatedBytes": 962560
+          }
+        ],
+        "allocatedBytes": 1048576
+      }
+    ],
+    "attempts52to57AllocatedBytes": 6336512,
+    "attempt58SeparatePreservationStop": true,
+    "probeArchives": [
+      {
+        "at": "2026-12-31T01:34:16.156460+00:00",
+        "archiveBytes": 10072,
+        "sourceAllocatedBytes": 143360,
+        "retainedAllocatedBytes": 16384
+      },
+      {
+        "at": "2026-12-31T01:41:31.687036+00:00",
+        "archiveBytes": 10115,
+        "sourceAllocatedBytes": 143360,
+        "retainedAllocatedBytes": 16384
+      },
+      {
+        "at": "2026-12-31T01:48:23.504403+00:00",
+        "archiveBytes": 10088,
+        "sourceAllocatedBytes": 143360,
+        "retainedAllocatedBytes": 16384
+      },
+      {
+        "at": "2026-12-31T01:55:42.905473+00:00",
+        "archiveBytes": 10090,
+        "sourceAllocatedBytes": 143360,
+        "retainedAllocatedBytes": 16384
+      },
+      {
+        "at": "2026-12-31T02:04:39.413269+00:00",
+        "archiveBytes": 10100,
+        "sourceAllocatedBytes": 143360,
+        "retainedAllocatedBytes": 16384
+      },
+      {
+        "at": "2026-12-31T02:11:32.903098+00:00",
+        "archiveBytes": 10079,
+        "sourceAllocatedBytes": 143360,
+        "retainedAllocatedBytes": 16384
+      }
+    ],
+    "probeArchiveAllocatedBytes": 98304,
+    "rawControllerJournal": {
+      "path": "continuation-20261231T013248Z.json",
+      "logicalBytes": 49184,
+      "allocatedBytes": 53248
+    },
+    "successfulAndInspectionLogsAreAdditional": true,
+    "futureExpression": "E_future = sum(actual_future_attempt_evidence) + probe_archive_receipts + controller_and_operation_logs + monitor_rate*T_seconds + other_receipts",
+    "unknownFutureFailureCount": null,
+    "unknownFutureDurationSeconds": null,
+    "resourceLog": {
+      "firstAt": "2026-12-28T01:56:32.383965+00:00",
+      "lastAt": "2026-12-31T02:22:41.882249+00:00",
+      "samples": 44938,
+      "bytes": 11254248,
+      "allocatedBytes": 11280384,
+      "recentWindowSeconds": 2511.876707,
+      "recentWindowBytes": 127207,
+      "recentObservedBytesPerSecond": 50.64221490071726,
+      "recentObservedBytesPerHour": 182311.97364258216,
+      "measurementIsNotAnUpperBound": true,
+      "monitorStopped": true
+    }
+  },
+  "temporaryCopies": {
+    "currentPreservationProbeGuardBytes": 1521246378,
+    "futureReportBytesWithFullExistingAllowance": 320158220,
+    "sequentialDiagnosticPeaks": [
+      {
+        "index": 0,
+        "sourceBytes": 126541824,
+        "requiredIncludingReserveBytes": 2223644111
+      },
+      {
+        "index": 1,
+        "sourceBytes": 111116288,
+        "requiredIncludingReserveBytes": 2370206769
+      },
+      {
+        "index": 2,
+        "sourceBytes": 158863360,
+        "requiredIncludingReserveBytes": 2681412726
+      },
+      {
+        "index": 3,
+        "sourceBytes": 151257088,
+        "requiredIncludingReserveBytes": 2903553431
+      },
+      {
+        "index": 4,
+        "sourceBytes": 129441792,
+        "requiredIncludingReserveBytes": 3070801532
+      },
+      {
+        "index": 5,
+        "sourceBytes": 190865408,
+        "requiredIncludingReserveBytes": 3452588004
+      },
+      {
+        "index": 6,
+        "sourceBytes": 175972352,
+        "requiredIncludingReserveBytes": 3704473419
+      },
+      {
+        "index": 7,
+        "sourceBytes": 147767296,
+        "requiredIncludingReserveBytes": 3892406962
+      }
+    ],
+    "largestDiagnosticRequiredIncludingReserveBytes": 3892406962,
+    "largestAuditRequiredIncludingReserveBytes": 4977636132,
+    "singleSerialDiagnosticNotNewOverallPeakUnderExistingPredictions": true,
+    "concurrencyNotAllowedByModel": true,
+    "observedProfileAuditSaveGrowthBytes": [
+      3092480,
+      1556480
+    ],
+    "auditPaddingBytesUnchanged": 33554432
+  },
+  "STOPRequestAt": "2026-12-31T02:14:44.169892+00:00",
+  "nextRequestStartedAt": "2026-12-31T02:14:54.728Z",
+  "STOPToNextRequestSeconds": 10.558108,
+  "originalHashesStillMatch": {
+    "browser/report.json": true,
+    "browser/STOP": true,
+    "stopped-native-readback-20261231T021902Z.json": true,
+    "resources.jsonl": true
+  },
+  "resumeAllowed": false,
+  "additional1GiBConditionalMarginBytes": 407096540,
+  "largeDiagnosticRawRetainedBytes": 647942144
+}

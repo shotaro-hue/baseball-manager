@@ -1,0 +1,514 @@
+{
+  "at": "2026-12-30T05:58:15.288221+00:00",
+  "attemptHead": "18a769b39aa58b179991f8082c355aca7a33f794",
+  "attemptRunnerSha256": "8e56e3224c23db67da92739f7f0c454b4e4ddfb9682b5e98d19ad4de2f14c007",
+  "sourceReport": "/workspace/phase2e/browser/report.json",
+  "originalFailure": {
+    "caughtAt": "2026-12-30T05:50:44.153Z",
+    "message": "Error: expect(locator).toBeEnabled() failed\n\nLocator: getByRole('button', { name: '年度末成長・要求年俸を確認する', exact: true })\nExpected: enabled\nTimeout: 120000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeEnabled\" getByRole('button', { name: '年度末成長・要求年俸を確認する', exact: true }) with timeout 120000ms\n  - waiting for getByRole('button', { name: '年度末成長・要求年俸を確認する', exact: true })\n\n    at captureRawStack (/workspace/baseball-manager/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/workspace/baseball-manager/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBeEnabled (/workspace/baseball-manager/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at offseason (/workspace/baseball-manager/scripts/validate-phase1f-browser.mjs:353:44)\n    at async file:///workspace/baseball-manager/scripts/validate-phase1f-browser.mjs:500:45",
+    "observerError": null
+  },
+  "nativeProof": {
+    "at": "20261230T055432Z",
+    "sourceProfile": "/workspace/phase2e/browser/restored-2028-year-end-attempt-41",
+    "sourceFileManifestUnchanged": true,
+    "year": 2028,
+    "day": 144,
+    "revision": 493,
+    "phase": "offseason",
+    "load": {
+      "status": "primary",
+      "source": "primary",
+      "generation": "7921701c-c7c3-4cba-877e-1d71aabef42c"
+    },
+    "all13HashesEqual": true,
+    "all12Clubs143GamesNoForfeit": true,
+    "retirementSavePublished": false,
+    "nativeReportArchive": {
+      "source": "/workspace/phase2e/report-before-retirement-native-read-20261230T055432Z.json",
+      "archive": "/workspace/phase2e/archives/report-before-retirement-native-read-20261230T055432Z.json-a1cb768c1d2b3d3118aa.tar.gz",
+      "archiveBytes": 9340,
+      "archiveSha256": "39e8e0b0305c2366fd3bc390128f98456b6f967515bec3c79139f8af2b3f5a21",
+      "sourceAllocatedBytes": 135168,
+      "helperSha256": "5baf720dafa3fb3a48587f9bf2ce1a9a7046ca33e3da91ef803df978104f8647",
+      "comparison": "path/type/bytes/SHA256/mode/uid/gid/mtimeNs",
+      "excludedMetadata": [
+        "inode",
+        "ctime",
+        "atime"
+      ],
+      "extractionVerified": true,
+      "sourceCompacted": true,
+      "receipt": "/workspace/phase2e/archives/report-before-retirement-native-read-20261230T055432Z.json-a1cb768c1d2b3d3118aa.tar.gz.json"
+    },
+    "originalWaitPassed": false,
+    "derivedVerificationProfileRetiredAfterPositiveProof": true
+  },
+  "capacityAfterProofRetention": {
+    "components": {
+      "futureCheckpointCopiesBytes": 1191825408,
+      "futureActiveGrowthBytes": 33542144,
+      "futureClosedProfileArchiveBytes": 640327534,
+      "all16AuditArchivesBytes": 1349901657,
+      "reportGrowthBytes": 208861623,
+      "safetyReserveBytes": 1073741824,
+      "archiveAndExtractionGuardPeakBytes": 460889254,
+      "receiptAndLogAllowanceBytes": 16777216
+    },
+    "requiredIncludingReserveBytes": 4975866660,
+    "sequentialRunnerPeaks": [
+      {
+        "index": 0,
+        "sourceBytes": 126541824,
+        "requiredIncludingReserveBytes": 1834641847
+      },
+      {
+        "index": 1,
+        "sourceBytes": 111116288,
+        "requiredIncludingReserveBytes": 1950353433
+      },
+      {
+        "index": 2,
+        "sourceBytes": 158863360,
+        "requiredIncludingReserveBytes": 2357053534
+      },
+      {
+        "index": 3,
+        "sourceBytes": 151257088,
+        "requiredIncludingReserveBytes": 2563981695
+      },
+      {
+        "index": 4,
+        "sourceBytes": 129441792,
+        "requiredIncludingReserveBytes": 2687599204
+      },
+      {
+        "index": 5,
+        "sourceBytes": 190865408,
+        "requiredIncludingReserveBytes": 3192232908
+      },
+      {
+        "index": 6,
+        "sourceBytes": 175972352,
+        "requiredIncludingReserveBytes": 3414332211
+      },
+      {
+        "index": 7,
+        "sourceBytes": 147767296,
+        "requiredIncludingReserveBytes": 3545855642
+      }
+    ],
+    "sequentialAuditPeaks": [
+      {
+        "index": 0,
+        "sourceBytes": 62857216,
+        "paddedWorkingCopyBytes": 96411648,
+        "projectedArchiveBytes": 47841053,
+        "requiredIncludingReserveBytes": 3471087909
+      },
+      {
+        "index": 1,
+        "sourceBytes": 77111296,
+        "paddedWorkingCopyBytes": 110665728,
+        "projectedArchiveBytes": 56572461,
+        "requiredIncludingReserveBytes": 3561691202
+      },
+      {
+        "index": 2,
+        "sourceBytes": 74465280,
+        "paddedWorkingCopyBytes": 108019712,
+        "projectedArchiveBytes": 54951630,
+        "requiredIncludingReserveBytes": 3610325615
+      },
+      {
+        "index": 3,
+        "sourceBytes": 94859264,
+        "paddedWorkingCopyBytes": 128413696,
+        "projectedArchiveBytes": 67444067,
+        "requiredIncludingReserveBytes": 3726459197
+      },
+      {
+        "index": 4,
+        "sourceBytes": 101826560,
+        "paddedWorkingCopyBytes": 135380992,
+        "projectedArchiveBytes": 71711919,
+        "requiredIncludingReserveBytes": 3814805152
+      },
+      {
+        "index": 5,
+        "sourceBytes": 92790784,
+        "paddedWorkingCopyBytes": 126345216,
+        "projectedArchiveBytes": 66177009,
+        "requiredIncludingReserveBytes": 3859409743
+      },
+      {
+        "index": 6,
+        "sourceBytes": 116322304,
+        "paddedWorkingCopyBytes": 149876736,
+        "projectedArchiveBytes": 80591359,
+        "requiredIncludingReserveBytes": 3996181312
+      },
+      {
+        "index": 7,
+        "sourceBytes": 126541824,
+        "paddedWorkingCopyBytes": 160096256,
+        "projectedArchiveBytes": 86851377,
+        "requiredIncludingReserveBytes": 4107431231
+      },
+      {
+        "index": 8,
+        "sourceBytes": 111116288,
+        "paddedWorkingCopyBytes": 144670720,
+        "projectedArchiveBytes": 77402388,
+        "requiredIncludingReserveBytes": 4148006000
+      },
+      {
+        "index": 9,
+        "sourceBytes": 158863360,
+        "paddedWorkingCopyBytes": 192417792,
+        "projectedArchiveBytes": 106650095,
+        "requiredIncludingReserveBytes": 4368649604
+      },
+      {
+        "index": 10,
+        "sourceBytes": 151257088,
+        "paddedWorkingCopyBytes": 184811520,
+        "projectedArchiveBytes": 101990836,
+        "requiredIncludingReserveBytes": 4452480883
+      },
+      {
+        "index": 11,
+        "sourceBytes": 129441792,
+        "paddedWorkingCopyBytes": 162996224,
+        "projectedArchiveBytes": 88627767,
+        "requiredIncludingReserveBytes": 4489025831
+      },
+      {
+        "index": 12,
+        "sourceBytes": 190865408,
+        "paddedWorkingCopyBytes": 224419840,
+        "projectedArchiveBytes": 126253110,
+        "requiredIncludingReserveBytes": 4761924446
+      },
+      {
+        "index": 13,
+        "sourceBytes": 175972352,
+        "paddedWorkingCopyBytes": 209526784,
+        "projectedArchiveBytes": 117130294,
+        "requiredIncludingReserveBytes": 4843498388
+      },
+      {
+        "index": 14,
+        "sourceBytes": 147767296,
+        "paddedWorkingCopyBytes": 181321728,
+        "projectedArchiveBytes": 99853146,
+        "requiredIncludingReserveBytes": 4876013514
+      },
+      {
+        "index": 15,
+        "sourceBytes": 147767296,
+        "paddedWorkingCopyBytes": 181321728,
+        "projectedArchiveBytes": 99853146,
+        "requiredIncludingReserveBytes": 4975866660
+      }
+    ],
+    "finalRetainedAdditionalBytes": 3441235582,
+    "at": "2026-12-30T05:57:21.243347+00:00",
+    "method": "Exact reproduction of prior chronological model. Completed 2028-YE runner point removed; all seven measured immutable checkpoint sizes update the sixteen audit sources. Remaining eight runner predictions, archive regression, 32MiB/copy, 1GiB reserve and full old report/log allowances unchanged.",
+    "originalModelReproduced": true,
+    "oldProjection": "/workspace/phase2e/capacity-after-archiving.json",
+    "archiveModel": {
+      "points": [
+        [
+          77111296,
+          31153136
+        ],
+        [
+          74465280,
+          30915607
+        ],
+        [
+          94863360,
+          45143495
+        ],
+        [
+          101826560,
+          48414667
+        ],
+        [
+          92790784,
+          44021369
+        ],
+        [
+          62861312,
+          26067799
+        ],
+        [
+          105127936,
+          53180258
+        ],
+        [
+          91680768,
+          42791976
+        ],
+        [
+          63242240,
+          27401984
+        ],
+        [
+          93941760,
+          44503095
+        ],
+        [
+          65949696,
+          27753113
+        ],
+        [
+          96415744,
+          45573405
+        ]
+      ],
+      "slope": 0.6125549909262383,
+      "intercept": -13171308.563561,
+      "maxPositiveResidual": 1954924.6809868366
+    },
+    "currentActiveAllocatedBytes": 114225152,
+    "currentReportBytes": 109378932,
+    "finalProjectedActiveBytes": 147767296,
+    "auditGrowthPaddingPerCopyBytes": 33554432,
+    "actualCheckpoints": [
+      {
+        "label": "2026-year-end",
+        "path": "/workspace/phase2e/browser/checkpoint-2026-year-end-attempt-2",
+        "allocatedBytes": 62857216
+      },
+      {
+        "label": "2026-spring",
+        "path": "/workspace/phase2e/browser/checkpoint-2026-spring-attempt-4",
+        "allocatedBytes": 77111296
+      },
+      {
+        "label": "2026-next-year-first-game",
+        "path": "/workspace/phase2e/browser/checkpoint-2026-next-year-first-game-attempt-4",
+        "allocatedBytes": 74465280
+      },
+      {
+        "label": "2027-year-end",
+        "path": "/workspace/phase2e/browser/checkpoint-2027-year-end-attempt-4",
+        "allocatedBytes": 94859264
+      },
+      {
+        "label": "2027-spring",
+        "path": "/workspace/phase2e/browser/checkpoint-2027-spring-attempt-6",
+        "allocatedBytes": 101826560
+      },
+      {
+        "label": "2027-next-year-first-game",
+        "path": "/workspace/phase2e/browser/checkpoint-2027-next-year-first-game-attempt-6",
+        "allocatedBytes": 92790784
+      },
+      {
+        "label": "2028-year-end",
+        "path": "/workspace/phase2e/browser/checkpoint-2028-year-end-attempt-41",
+        "allocatedBytes": 116322304
+      }
+    ],
+    "remainingRunnerBoundaries": 8,
+    "allAuditPointsRequired": 16,
+    "observedFreeBytes": 4999397376,
+    "marginAboveReserveAndTransientBytes": 23530716,
+    "feasible": true,
+    "mandatory": "Continue only to 2028-spring, then recalculate from measured sizes before first game; no ten-year run."
+  },
+  "triggerTests": {
+    "actualCatchSha256": "e558e9546ec3ff8e94bfc7d83b0a2e5a73133b0680fd29eaf63ad0c6e36257c6",
+    "metadataOnlyNoGameCreated": true,
+    "passed": 11,
+    "checks": [
+      {
+        "name": "exact retirement save wait is observed",
+        "observed": [
+          "retirements"
+        ],
+        "originalErrorRethrown": true
+      },
+      {
+        "name": "flag required",
+        "observed": [],
+        "originalErrorRethrown": true
+      },
+      {
+        "name": "1y unchanged",
+        "observed": [],
+        "originalErrorRethrown": true
+      },
+      {
+        "name": "3y unchanged",
+        "observed": [],
+        "originalErrorRethrown": true
+      },
+      {
+        "name": "unknown timeout remains fail closed",
+        "observed": [],
+        "originalErrorRethrown": true
+      },
+      {
+        "name": "wrong matcher rejected",
+        "observed": [],
+        "originalErrorRethrown": true
+      },
+      {
+        "name": "wrong target rejected",
+        "observed": [],
+        "originalErrorRethrown": true
+      },
+      {
+        "name": "wrong scope rejected",
+        "observed": [],
+        "originalErrorRethrown": true
+      },
+      {
+        "name": "request required",
+        "observed": [],
+        "originalErrorRethrown": true
+      },
+      {
+        "name": "existing regular wait unchanged",
+        "observed": [
+          "regularSeason"
+        ],
+        "originalErrorRethrown": true
+      },
+      {
+        "name": "existing PS wait unchanged",
+        "observed": [
+          "postseason"
+        ],
+        "originalErrorRethrown": true
+      }
+    ]
+  },
+  "domTests": {
+    "actualCallbackSha256": "aeb1beb5c066e97cf5928c05b2587672be65249393d9fc0dfd72aaf704860a76",
+    "emptyPageNoGameCreated": true,
+    "passed": 11,
+    "checks": [
+      {
+        "name": "retirement ready",
+        "operation": "retirements",
+        "resultVisible": true,
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        }
+      },
+      {
+        "name": "disabled target",
+        "operation": "retirements",
+        "resultVisible": false,
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        }
+      },
+      {
+        "name": "hidden target",
+        "operation": "retirements",
+        "resultVisible": false,
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        }
+      },
+      {
+        "name": "unrelated target",
+        "operation": "retirements",
+        "resultVisible": false,
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        }
+      },
+      {
+        "name": "saving status",
+        "operation": "retirements",
+        "resultVisible": false,
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        }
+      },
+      {
+        "name": "hidden saving status",
+        "operation": "retirements",
+        "resultVisible": true,
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        }
+      },
+      {
+        "name": "processing modal excludes enabled background",
+        "operation": "retirements",
+        "resultVisible": false,
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        }
+      },
+      {
+        "name": "confirmation modal excludes enabled background",
+        "operation": "retirements",
+        "resultVisible": false,
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        }
+      },
+      {
+        "name": "hidden modal",
+        "operation": "retirements",
+        "resultVisible": true,
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        }
+      },
+      {
+        "name": "existing regular result",
+        "operation": "regularSeason",
+        "resultVisible": true,
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        }
+      },
+      {
+        "name": "existing PS result",
+        "operation": "postseason",
+        "resultVisible": true,
+        "queue": {
+          "isSaving": false,
+          "hasQueuedSave": false
+        }
+      }
+    ]
+  },
+  "baselineRegression": {
+    "source": "/workspace/phase2e/browser/runner-attempt-42.mjs",
+    "sourceSha256": "8e56e3224c23db67da92739f7f0c454b4e4ddfb9682b5e98d19ad4de2f14c007",
+    "exitCode": 1,
+    "actualObserved": [],
+    "expectedObserved": [
+      "retirements"
+    ]
+  },
+  "scope": "Existing read-only 180s observer only after exact 5y opt-in retirement-save toBeEnabled120000 failure. No operation, reload, snapshot, loadGame, assertion retry or automatic continuation.",
+  "outcome": "Not yet retried with observation; no retirement save published at native r493. Original assertion remains failed.",
+  "retention": "Cloud disk lifetime only; not permanent external backup",
+  "review": {
+    "agent": "/root/review_capacity_archive",
+    "scope": "Exact retirement wait read-only observer, actual processing modal, metadata and DOM cases, native unpublished proof; no automatic retirement continuation",
+    "result": "No P0-P2 findings"
+  }
+}

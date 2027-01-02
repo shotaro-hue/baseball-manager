@@ -17,3 +17,6 @@ test-results/
 playwright-report/
 
 scripts/mc-results.json
+
+# Python validation helpers
+__pycache__/

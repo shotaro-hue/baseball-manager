@@ -1,0 +1,334 @@
+{
+  "readOnly": true,
+  "sourceWorld": "/workspace/phase2e/postseason-inspection-20261229T131344Z/inspected-world-2028-day-144-r473-attempt-2.json",
+  "sourceSha256": "759755f47e9f14d17642973ed738ab585c5402b440d0318371a66101af2120b1",
+  "year": 2028,
+  "day": 144,
+  "revision": 473,
+  "saveId": "budget-forecast",
+  "load": {
+    "status": "primary",
+    "source": "primary",
+    "generation": "04d75b72-65a9-44bb-adc3-eed86a041e3c"
+  },
+  "pageErrors": [],
+  "postseasonSaveValidatorPassed": true,
+  "annualPostseasonReceiptValidatorPassed": true,
+  "regularRecordHashesRetained": [
+    {
+      "index": 2,
+      "retained": true
+    },
+    {
+      "index": 3,
+      "retained": true
+    },
+    {
+      "index": 4,
+      "retained": true
+    },
+    {
+      "index": 5,
+      "retained": true
+    },
+    {
+      "index": 6,
+      "retained": true
+    },
+    {
+      "index": 7,
+      "retained": true
+    }
+  ],
+  "teamDays": [
+    {
+      "teamId": 0,
+      "total": 143
+    },
+    {
+      "teamId": 1,
+      "total": 143
+    },
+    {
+      "teamId": 2,
+      "total": 143
+    },
+    {
+      "teamId": 3,
+      "total": 143
+    },
+    {
+      "teamId": 4,
+      "total": 143
+    },
+    {
+      "teamId": 5,
+      "total": 143
+    },
+    {
+      "teamId": 6,
+      "total": 143
+    },
+    {
+      "teamId": 7,
+      "total": 143
+    },
+    {
+      "teamId": 8,
+      "total": 143
+    },
+    {
+      "teamId": 9,
+      "total": 143
+    },
+    {
+      "teamId": 10,
+      "total": 143
+    },
+    {
+      "teamId": 11,
+      "total": 143
+    }
+  ],
+  "postseasonPosition": [
+    {
+      "series": "cs1_se",
+      "games": 1,
+      "results": [
+        {
+          "scores": [
+            1,
+            3
+          ],
+          "date": "2028-09-19"
+        }
+      ]
+    },
+    {
+      "series": "cs1_pa",
+      "games": 0,
+      "results": []
+    }
+  ],
+  "receipts": [
+    {
+      "id": "[\"annual-postseason\",2028,[[\"cs1_se\",0,{}],[\"cs1_pa\",0,{}],[\"cs2_se\",0,{}],[\"cs2_pa\",0,{}],[\"jpSeries\",0,{}]],[[\"cs1_se\",1,{}],[\"cs1_pa\",0,{}],[\"cs2_se\",0,{}],[\"cs2_pa\",0,{}],[\"jpSeries\",0,{}]]]",
+      "kind": "annual-postseason",
+      "version": 1,
+      "season": 2028,
+      "baseRevision": 472,
+      "revision": 473,
+      "start": [
+        [
+          "cs1_se",
+          0,
+          {}
+        ],
+        [
+          "cs1_pa",
+          0,
+          {}
+        ],
+        [
+          "cs2_se",
+          0,
+          {}
+        ],
+        [
+          "cs2_pa",
+          0,
+          {}
+        ],
+        [
+          "jpSeries",
+          0,
+          {}
+        ]
+      ],
+      "next": [
+        [
+          "cs1_se",
+          1,
+          {}
+        ],
+        [
+          "cs1_pa",
+          0,
+          {}
+        ],
+        [
+          "cs2_se",
+          0,
+          {}
+        ],
+        [
+          "cs2_pa",
+          0,
+          {}
+        ],
+        [
+          "jpSeries",
+          0,
+          {}
+        ]
+      ],
+      "dates": [
+        "2028-09-19"
+      ],
+      "completed": 1,
+      "steps": [
+        {
+          "kind": "game",
+          "phase": "cs1_se",
+          "number": 1,
+          "date": "2028-09-19"
+        }
+      ],
+      "proof": "99b325d996ac8e59f3ed54c7e30e3f39"
+    }
+  ],
+  "archive": {
+    "status": "legacy_unverified",
+    "recordCount": 47012
+  },
+  "scope": "Partial readback after the original PS wait failed; not year-end or five-year acceptance.",
+  "originalWaitPassed": false,
+  "inspection": {
+    "at": "2026-12-29T13:15:26.491339+00:00",
+    "probe": "/workspace/phase2e/postseason-inspection-20261229T131344Z",
+    "code": 0,
+    "sourceProfile": "/workspace/phase2e/browser/restored-2027-next-year-first-game-attempt-6",
+    "originalFileManifestUnchanged": true,
+    "failedReportArchive": {
+      "source": "/workspace/phase2e/report-before-postseason-first-save-20261229T131344Z.json",
+      "archive": "/workspace/phase2e/archives/report-before-postseason-first-save-20261229T131344Z.json-b259aeaa9a72ec102d77.tar.gz",
+      "archiveBytes": 16029916,
+      "archiveSha256": "567785288cb61314c893ff12288ae26a0a2ebfab1592b2084d2d9aac651c6090",
+      "sourceAllocatedBytes": 174219264,
+      "helperSha256": "5baf720dafa3fb3a48587f9bf2ce1a9a7046ca33e3da91ef803df978104f8647",
+      "comparison": "path/type/bytes/SHA256/mode/uid/gid/mtimeNs",
+      "excludedMetadata": [
+        "inode",
+        "ctime",
+        "atime"
+      ],
+      "extractionVerified": true,
+      "sourceCompacted": true,
+      "receipt": "/workspace/phase2e/archives/report-before-postseason-first-save-20261229T131344Z.json-b259aeaa9a72ec102d77.tar.gz.json"
+    },
+    "originalFailure": {
+      "caughtAt": "2026-12-29T13:10:43.821Z",
+      "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('status').filter({ hasText: '正式保存済み' })\nExpected: visible\nTimeout: 120000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('status').filter({ hasText: '正式保存済み' }) with timeout 120000ms\n  - waiting for getByRole('status').filter({ hasText: '正式保存済み' })\n\n    at captureRawStack (/workspace/baseball-manager/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/workspace/baseball-manager/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBeVisible (/workspace/baseball-manager/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at postseason (/workspace/baseball-manager/scripts/validate-phase1f-browser.mjs:251:111)\n    at async file:///workspace/baseball-manager/scripts/validate-phase1f-browser.mjs:463:26",
+      "observerError": null
+    },
+    "before": {
+      "label": "2028-regular-complete",
+      "year": 2028,
+      "day": 144,
+      "revision": 472,
+      "phase": "season",
+      "load": {
+        "status": "primary",
+        "source": "primary",
+        "generation": "f4938475-bbdf-47ac-827c-48491382f593"
+      },
+      "archive": {
+        "status": "legacy_unverified",
+        "recordCount": 47012
+      },
+      "hashes": [
+        "92f6bee31267a9765f7c41f7fcffbd2d8e4eba9d8d8b964c712b5060d9766b2d",
+        "2b86398cdcbe1797a5ea00be0bf304d06d6c644b4a63176bac291a7651eb82cc",
+        "fee35e0a82148dbad7a05454be0a5dc5009cfaa1e652e37766d0048971b69105",
+        "09c5e2845ab80ea53223bfdfdd34cdaa6c3d2f0c546a8ff278e33ad0f6032035",
+        "67900caca44ca5349525c8c96657794eb192eb5682383c865406f939069efe44",
+        "e2d6fa7d489d1c9b7741900c91b258f5f8f9d61ee11e97422c3f9b1155d82b3c",
+        "8f5fa42da7a09dd3f519902c0bff8f03bde5662f589e6f475b81238699cb6010",
+        "150b12a0530ce424370957d1cf590eb0d82b5e126315b1e580ea27b50ccf457c",
+        "69fe55b6adbbcb4f16cf03503b3fe2fab52209a44d5bc2d1ed4f09232deba940",
+        "214a219c72d6cd5786dc9753f25503ba844d9f81c6a2685648fb7502aaa35bd1",
+        "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "cd7b4d444b84629cae86edc401168dcf723e93501962666a28c15d5d8257c672",
+        "8d27ba37c5d810106b55f3fd6cdb35842007e88754184bfc0e6035f9bcede633"
+      ],
+      "resources": {
+        "nodeRssBytes": 686202880,
+        "nodeMaxRssKiB": 897956,
+        "browserRssKiB": 590396,
+        "browserPids": [
+          11872,
+          11933,
+          11891,
+          11894
+        ]
+      },
+      "logicalBytes": 66573099,
+      "counts": {
+        "contracts": 2513,
+        "reservations": 0,
+        "resolutions": 1490,
+        "transactions": 4261,
+        "transitionReceipts": 74,
+        "authorizations": 120,
+        "oneOffCosts": 1,
+        "teamHistory": 186
+      },
+      "observedAt": "2026-12-29T13:08:24.606Z",
+      "loadAndObserveMs": 13986.29999999702
+    },
+    "nativeGameOperations": false
+  },
+  "observerUiChecks": {
+    "sourceSha256": "086e340f2e02d151ba448557afecc48a22d03fc033e9477d3eeb80b1dc87e470",
+    "freshContextNoGameCreated": true,
+    "passed": 9,
+    "checks": [
+      {
+        "name": "PS ready next",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "PS ready final",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "PS stale message while busy",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "PS disabled action",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "PS hidden saved message",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "PS no saved message",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "regular ready",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "name": "regular hidden result",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "name": "regular does not accept PS UI",
+        "expected": false,
+        "actual": false
+      }
+    ]
+  },
+  "readbackAndResumeReview": "Independent P0-P2 review: no unresolved findings. UI settled does not itself prove postseason completion."
+}

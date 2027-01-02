@@ -1,0 +1,142 @@
+{
+  "head": "b7b79956fcbee1df5dc594bb10a10a535679d981",
+  "runId": 52873062929,
+  "runNumber": 878,
+  "url": "https://github.com/shotaro-hue/baseball-manager/actions/runs/52873062929",
+  "gatePassed": true,
+  "totalJobs": 20,
+  "successfulJobs": 20,
+  "run": {
+    "id": 52873062929,
+    "name": "CI",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 878,
+    "jobs_url": "https://api.github.com/repos/shotaro-hue/baseball-manager/actions/runs/52873062929/jobs",
+    "logs_url": "https://api.github.com/repos/shotaro-hue/baseball-manager/actions/runs/52873062929/logs",
+    "workflow_id": 270597653
+  },
+  "jobs": [
+    {
+      "id": 163683025047,
+      "name": "build-and-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683025548,
+      "name": "e2e-qa-d1-draft-browser",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683025712,
+      "name": "e2e-posting-and-finance",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683025783,
+      "name": "e2e-progression-roster-and-ui",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683025802,
+      "name": "e2e-hub-navigation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683025804,
+      "name": "e2e-annual-management-costs",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683025883,
+      "name": "e2e-save-contract-transactions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683025913,
+      "name": "e2e-initialization-and-progression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683025961,
+      "name": "e2e-match-history",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683025975,
+      "name": "e2e-annual-and-extended",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683025999,
+      "name": "e2e-annual-formal-progression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683026042,
+      "name": "e2e-save-integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683026047,
+      "name": "e2e-save-portable-backup-probe",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683026049,
+      "name": "e2e-management-ui",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683026065,
+      "name": "e2e-roster-settings",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683026069,
+      "name": "e2e-annual-unplayed-progression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683026085,
+      "name": "e2e-league-and-farm-records",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683026098,
+      "name": "e2e-offseason-save",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163683026265,
+      "name": "e2e-save-capacity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163691820670,
+      "name": "progression-e2e",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "qualification": "Exact implementation HEAD; required CI/test/deadline/retry settings unchanged. Prior CI876 cancellation/partial cases and CI877 four press-dialog5000ms failures retained separately. Passing CI does not establish five-year operation or final generation audit. No successful-job logs downloaded."
+}

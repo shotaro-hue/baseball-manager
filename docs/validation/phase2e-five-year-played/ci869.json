@@ -1,0 +1,151 @@
+{
+  "head": "fa3b1d2cc8b887f053a625ec880cf03f68d6729d",
+  "run": 52529751775,
+  "runNumber": 869,
+  "status": "completed",
+  "conclusion": "cancelled",
+  "jobs": [
+    {
+      "id": 162519859762,
+      "name": "build-and-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519859925,
+      "name": "e2e-management-ui",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860133,
+      "name": "e2e-save-capacity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860179,
+      "name": "e2e-match-history",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860244,
+      "name": "e2e-annual-management-costs",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860268,
+      "name": "e2e-progression-roster-and-ui",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860276,
+      "name": "e2e-initialization-and-progression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860311,
+      "name": "e2e-league-and-farm-records",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860323,
+      "name": "e2e-annual-unplayed-progression",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860343,
+      "name": "e2e-roster-settings",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860376,
+      "name": "e2e-annual-and-extended",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860385,
+      "name": "e2e-annual-formal-progression",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 162519860411,
+      "name": "e2e-posting-and-finance",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860432,
+      "name": "e2e-qa-d1-draft-browser",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860471,
+      "name": "e2e-save-contract-transactions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860472,
+      "name": "e2e-offseason-save",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860513,
+      "name": "e2e-save-integrity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860529,
+      "name": "e2e-hub-navigation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162519860575,
+      "name": "e2e-save-portable-backup-probe",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 162537926424,
+      "name": "progression-e2e",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "annual": {
+    "passed": 7,
+    "traceConfirmedFailures": 9,
+    "incomplete": 2,
+    "failureClass": "press dialog toBeHidden 5000ms; same assertion class as baseline with expanded cases",
+    "failedCases": [
+      "test-results/annual-formal-progression--22abb-ame-and-PS-resume-at-1440px-chromium/trace.zip",
+      "test-results/annual-formal-progression--502e1--loads-and-returns-at-390px-mobile-webkit/trace.zip",
+      "test-results/annual-formal-progression--a0175--loads-and-returns-at-360px-chromium/trace.zip",
+      "test-results/annual-formal-progression--a0175--loads-and-returns-at-360px-mobile-webkit/trace.zip",
+      "test-results/annual-formal-progression--d7aea-game-and-PS-resume-at-360px-chromium/trace.zip",
+      "test-results/annual-formal-progression--d7aea-game-and-PS-resume-at-360px-mobile-webkit/trace.zip",
+      "test-results/annual-formal-progression--e7e54-game-and-PS-resume-at-390px-chromium/trace.zip",
+      "test-results/annual-formal-progression--e7e54-game-and-PS-resume-at-390px-mobile-webkit/trace.zip",
+      "test-results/annual-formal-progression--faa8a-loads-and-returns-at-1440px-mobile-webkit/trace.zip"
+    ],
+    "artifactId": 18149702765,
+    "artifactSha256": "be2648e7ef77f6ee82d85744628f248b4e6f399d56c21cbe27a6209226c6f39d",
+    "rawZip": "/workspace/phase2e/ci869-annual-artifact.zip",
+    "cancellationReason": "Not established by connector job logs; existing job budget is 30 minutes. Do not claim all 18 cases completed."
+  },
+  "gatePassed": false
+}
