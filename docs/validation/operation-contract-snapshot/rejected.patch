@@ -1,0 +1,115 @@
+diff --git a/src/engine/annualTransactions.js b/src/engine/annualTransactions.js
+index f95ca81..f47f1e5 100644
+--- a/src/engine/annualTransactions.js
++++ b/src/engine/annualTransactions.js
+@@ -134,7 +134,7 @@ export function annualDraftCapacity(state,teamId) {
+   const team=state.teams.find(t=>t.id===teamId);if(!team)fail('球団名簿を確認してください。');
+   return checkedDraftCapacity(state,team,inspectAnnualAcquisitions(state),inspectFaPersonnelMoves(state));
+ }
+-function inspect(state) {
++function inspect(state, snapshotSpending = false) {
+   if (!state || ![1, 2].includes(state.version) || !Array.isArray(state.teams) || !Array.isArray(state.faPool)
+     || !Array.isArray(state.transactions) || !Array.isArray(state.rosterRequirements)
+     || !state.draftContext || !Array.isArray(state.draftContext.draftPool)) fail('新制度の取引状態が未確認です。');
+@@ -172,7 +172,8 @@ function inspect(state) {
+   // Project only the records validated above. Share this snapshot with floors;
+   // neither a caller-supplied projection nor a second inspection is needed.
+   const { offseasonDepartures: previousProjection, ...spending } = state.spending;
+-  state = { ...state, spending: { ...spending, ...(departures.length ? { offseasonDepartures: departures } : {}) } };
++  const sourceSpending = { ...spending, ...(departures.length ? { offseasonDepartures: departures } : {}) };
++  state = { ...state, spending: snapshotSpending ? snapshotAnnualSpendingProposals(sourceSpending) : sourceSpending };
+   const pendingAcquisitions = inspectAnnualAcquisitions(state);
+   const pendingPersonnel = inspectFaPersonnelMoves(state);
+   const teams = new Map(), players = new Map(), owners = new Map(), receipts = new Set(), acceptedRookies = new Map();
+@@ -270,7 +271,7 @@ function inspect(state) {
+   }
+   inspectFaProtectionLists(state);
+   quoteAnnualSpendingPlan(state.spending);
+-  return { state, teams, players, employed };
++  return { state, teams, players, employed, sourceSpending };
+ }
+ 
+ // Planner counts belong to the trusted snapshot, never the incoming command.
+@@ -724,7 +725,18 @@ export async function applyAnnualTransactionAsync(state, command) {
+ }
+ 
+ // The world adapter shares this exact validation/floor projection with v1.
+-export function projectAnnualState(state) { return withFloors(state); }
++export function projectAnnualState(state) {
++  // The existing immutable spending snapshot lives only inside this synchronous
++  // projection, after the real departure evidence has been checked and derived.
++  const { state: checked, teams, players, sourceSpending } = inspect(state, true);
++  const projected = withRosterFloors(checked, teams, players);
++  // Return the original public terms/unknown fields, not private frozen copies.
++  // Roster projection changes only the derived authorization floor amounts.
++  const spending = projected.spending === checked.spending ? sourceSpending : {
++    ...sourceSpending, authorizations: sourceSpending.authorizations.map((row, i) => ({ ...row,
++      minimumRosterReserveManYen: projected.spending.authorizations[i].minimumRosterReserveManYen })) };
++  return { ...projected, spending };
++}
+ 
+ export function quoteFaProtectionList(state, selector) {
+   try { return { ok: true, protection: faProtectionView(withFloors(state), selector) }; }
+diff --git a/src/engine/__tests__/annualProjectionSnapshot.test.js b/src/engine/__tests__/annualProjectionSnapshot.test.js
+new file mode 100644
+index 0000000..1071b33
+--- /dev/null
++++ b/src/engine/__tests__/annualProjectionSnapshot.test.js
+@@ -0,0 +1,57 @@
++import { expect, it } from 'vitest';
++import { createAnnualNewGameWorld, toAnnualState } from '../contractEconomy';
++import { createWinterDeparture } from '../annualDepartures';
++import { projectAnnualState } from '../annualTransactions';
++import { economyFixture, economyPolicy } from './fixtures/economyWorld';
++
++function departedPlans() {
++  const teams = [{ id: 0, players: [0, 1].map(id => ({ id, name: `Player ${id}`, pos: '一塁手', salary: 1000, contractYearsLeft: 1 })), farm: [] }];
++  const world = createAnnualNewGameWorld({ teams, faPool: [], myId: 0, saveId: 'projection', season: 2026,
++    policy: economyPolicy(teams), randomRoot: { algorithmVersion: 1, seed: 'projection' } });
++  let state = toAnnualState(world);
++  state = { ...state, phase: 'offseason', date: '2026-12-01', spending: { ...state.spending, budgetSeason: 2027 } };
++  for (const p of [...state.teams[0].players]) {
++    const command = { id: `exit-${p.id}`, type: 'enter-market', teamId: 0, playerId: p.id, contractId: p.contractId, reason: 'expiry' };
++    const signature = JSON.stringify(Object.fromEntries(Object.keys(command).sort().map(k => [k, command[k]])));
++    state = createWinterDeparture(state, command, signature);
++  }
++  state.spending.renewalPlans = state.spending.ledger.records.map(r => ({ teamId: 0, playerId: r.contract.playerId,
++    sourceContractId: r.contract.contractId, season: 2027, amountManYen: Number.MAX_SAFE_INTEGER, basis: 'observed' }));
++  delete state.spending.offseasonDepartures;
++  return state;
++}
++it('derives verified departures before aggregating retained renewal plans', () => {
++  const state = departedPlans(), before = JSON.stringify(state), result = projectAnnualState(state);
++  expect(result.offseasonDepartures).toHaveLength(2);
++  expect(result.spending.renewalPlans).toEqual(state.spending.renewalPlans);
++  expect(JSON.stringify(state)).toBe(before);
++});
++it('rejects forged departure evidence instead of trusting a supplied spending projection', () => {
++  const state = departedPlans();
++  state.offseasonDepartures[0].player.name = 'forged';
++  state.spending.offseasonDepartures = [];
++  expect(() => projectAnnualState(state)).toThrow('退団・元契約・確定履歴を確認してください。');
++});
++it.each([1, 2])('preserves public mutable terms and unknown fields for v%s', version => {
++  const state = toAnnualState(economyFixture()); state.version = version;
++  if (version === 1) { delete state.faExerciseBirth; delete state.faExerciseOrigins; }
++  state.spending.legacyMetadata = { when: new Date('2026-01-01'), nested: { note: 'original' } };
++  state.spending.authorizations[0].unknown = { note: 'row' };
++  const result = projectAnnualState(state);
++  expect(result.spending.ledger).toBe(state.spending.ledger);
++  expect(result.spending.reservations).toBe(state.spending.reservations);
++  expect(result.spending.legacyMetadata).toBe(state.spending.legacyMetadata);
++  expect(result.spending.legacyMetadata.when).toBeInstanceOf(Date);
++  expect(Object.isFrozen(result.spending.ledger.records[0].contract)).toBe(false);
++  expect(Object.isFrozen(result.spending.authorizations[0].unknown)).toBe(false);
++  result.spending.legacyMetadata.nested.note = 'editable';
++  expect(state.spending.legacyMetadata.nested.note).toBe('editable');
++});
++it('rechecks a caller mutation after an earlier successful projection and after JSON load', () => {
++  const state = toAnnualState(economyFixture()); projectAnnualState(state);
++  const cold = JSON.parse(JSON.stringify(state));
++  state.spending.ledger.records[0].contract.annualSalaryManYen = -1;
++  cold.spending.authorizations[0].approvedManYen = -1;
++  expect(() => projectAnnualState(state)).toThrow();
++  expect(() => projectAnnualState(cold)).toThrow();
++});
