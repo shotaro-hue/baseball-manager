@@ -16,6 +16,7 @@ import {readBrowserCompletion} from './annual-played/browserCompletion.js';
 import {createOperationGate,createSettlementProbe} from './annual-played/operationGate.js';
 import {createValidationContext} from './annual-played/validationContext.js';
 import {reserveAttemptEvidence} from './annual-played/attemptEvidence.js';
+import {createStopEvidenceRecorder} from './annual-played/stopEvidence.js';
 import {acquireControllerAdmission} from './annual-played/controllerAdmission.js';
 const out=resolve(process.argv[2]??'/workspace/phase1f/browser');await mkdir(out,{recursive:true});
 const base=process.env.PHASE1F_URL??'http://127.0.0.1:5173';
@@ -60,7 +61,7 @@ const productChangeReview=process.argv.find(a=>a.startsWith('--reviewed-product-
 if(resume&&(priorProductTree!==productTree||report.attempts?.at(-1)?.productDiffSha256!==productDiffSha256)&&!productChangeReview?.trim())throw Error('Product source changed: assess affected checkpoint before resuming');
 if(admission){await admission.check();const initialResources=await browserResourceStatus(out);if(initialResources.stop)throw Error('Resources/STOP forbid attempt creation');}
 report.attempts??=[];const attempt=await reserveAttemptEvidence(out,{time:new Date().toISOString(),head:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),runnerSha256:createHash('sha256').update(await readFile(new URL(import.meta.url))).digest('hex'),productTree,productDiffSha256,...(productChangeReview?{productChangeReview}:{}),batchCap,...(years===5?{postseasonSingle,...(postseasonStepReason?{postseasonStepReason}:{})}:{}),...(batchCapReason?{priorBatchCap,batchCapReason}:{}),startStage:report.stages.length},runnerSource);report.attempts.push(attempt);
-const attemptId=attempt.id;let stopSequence=0,captureSequence=0;
+const attemptId=attempt.id;let captureSequence=0;
 async function launch(profile=report.activeProfile??out+'/profile'){
  if(admission)await admission.check({profile});
  report.activeProfile=profile;
@@ -102,15 +103,21 @@ async function finishValidationContext(){
  };
  let settlement=await settleAndClose();
  const controlOut=admission.state.formalOut;
- const retain=async(path,value)=>{try{await writeFile(path,value,{flag:'wx'});return true;}catch(error){console.error('Shutdown receipt write failed; context/lock retained:',String(error));return false;}};
- const stopRecord=async()=>retain(attempt.directory+'/stop-'+(++stopSequence)+'.json',JSON.stringify({
-  at:new Date().toISOString(),activeProfile:report.activeProfile,action,settlement,
+ const receiptWriteErrors=new Map();
+ const retain=async(path,value)=>{
+  try{await writeFile(path,value,{flag:'wx'});receiptWriteErrors.delete(path);return true;}
+  catch(error){const message=String(error);if(receiptWriteErrors.get(path)!==message)console.error('Shutdown receipt write failed:',path,message);receiptWriteErrors.set(path,message);return false;}
+ };
+ const recordStop=createStopEvidenceRecorder({write:(sequence,value)=>retain(attempt.directory+'/stop-'+sequence+'.json',JSON.stringify(value,null,2))});
+ const stopRecord=(final=false)=>recordStop({
+  activeProfile:report.activeProfile,action,settlement,contextClosed,
   originalError:terminalError?.stack,exitPending:!settlement.safe,lastRenewalOfferRequest:report.lastRenewalOfferRequest,
-  lastStage:report.stages.at(-1)&&Object.fromEntries(['label','saveId','year','day','revision','phase','hashes','counts'].map(k=>[k,report.stages.at(-1)[k]]))},null,2));
+  lastStage:report.stages.at(-1)&&Object.fromEntries(['label','saveId','year','day','revision','phase','hashes','counts'].map(k=>[k,report.stages.at(-1)[k]]))},{final});
  // A stop/error record is deliberately small. It does not re-materialize the
  // 100MB+ report or generate an image while resources are in doubt.
  const stopped=operationGate.stopped||report.safeInterruption||existsSync(controlOut+'/STOP');
- if(stopped||!settlement.safe)await stopRecord();
+ const recordingStop=stopped||!settlement.safe;
+ if(recordingStop)await stopRecord();
  if(!settlement.safe){
   operationGate.latch();
   const hold=controlOut+'/HOLD.json';
@@ -122,7 +129,7 @@ async function finishValidationContext(){
   // original failure remains a failure; only read-only shutdown may continue.
   while(!settlement.safe){
    await new Promise(r=>setTimeout(r,10000));
-   if(contextClosed){terminalError??=Error('Context closed before quiescence was confirmed');break;}
+   if(contextClosed){terminalError??=Error('Context closed before quiescence was confirmed');settlement={...settlement,safe:false,reason:'context-closed-before-quiescence',priorReason:settlement.reason};break;}
    settlement=await settleAndClose(2000);await stopRecord();
   }
   if(settlement.safe&&ownsHold){
@@ -130,6 +137,7 @@ async function finishValidationContext(){
    try{await rename(hold,controlOut+'/HOLD-resolved-attempt-'+attemptId+'.json');}catch(error){console.error('HOLD receipt retained:',String(error));}
   }
  }
+ if(recordingStop)await stopRecord(true);
  if(!stopped&&settlement.safe)await writeFile(out+'/report.json',JSON.stringify(report));
 }
 

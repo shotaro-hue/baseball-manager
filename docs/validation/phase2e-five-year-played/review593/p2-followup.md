@@ -47,3 +47,17 @@ VALIDATION_RUNNER_SOURCE="$EVIDENCE/runner-before-p2.mjs" \
 [横断分類・通算/球歴方針・候補比較・実装/受入/撤退条件](../../long-term-data-boundaries/review593-policy.md)を参照。年度別を基礎記録、summaryを従属投影として扱い、新しい独立通算正本を増やさない。最有力の製品候補は**一つの同期区間の既存private不変snapshotに限る検査・投影再利用**であり、保存/CAS/readback検査の省略や不採用patchの再実装ではない。現時点の効果は未評価、開発者の着手承認前に製品へ導入しない。
 
 優先判断は永続退避/元環境の容量成立と、限定性能改善着手の可否。career個人索引・通算投影拡張・確定契約参照閉包・過年度試合詳細の全履歴保全は別承認とする。正式r566のSTOP・提示留保57件・必須7/15境界・5年未完了を維持し、5/10年の新規実行、正式運営再開、マージ/自動マージは行わない。
+
+## 追加依頼: HOLDの重複証跡抑制・原本回収可否
+
+2027-01-01の追加依頼では、HOLD中の10秒ごとの同状態pollが新しい`stop-N.json`を無制限に生成する経路を修正した。`stopEvidence`は初回、意味のある状態変化、明示的な最終結果を排他保存し、同状態の再観測では新規ファイルを作らない。比較から除くのは`settlement.lastSample.sampledAt`だけで、safe/reason、busy/queue/result/statuses、error、contextClosed、未知fieldの変化は記録する。初回/変化時の完全な観測値と時刻はそのまま保持し、既存証跡は削除・置換しない。書込失敗時は同じ専用pathを再試行し、失敗pollごとの新規path生成も防ぐ。書込失敗通知も同path/同errorでは初回だけにし、errorの変化は通知する。最終結果は別の専用pathで書込・失敗通知を必ず試みるため、ENOSPC等で同一警告がcontrollerの追記logへ無制限に増える経路も抑える。
+
+安全性の判定、read-only drain、HOLD、排他lock、10秒pollと既存期限は変えない。未確認のcontext終了ではunsafeの最終理由を記録する。正常に保存確認・closeした最終結果と、未知のまま終了した最終結果を区別し、元errorも維持する。正常終了時の明示最終記録は、直前の変化記録と内容が同じでも残す。
+
+実runnerの終了関数を100回同状態HOLDで実行する回帰は修正前に101ファイルでRED、修正版は初回/安全状態変化/最終の3ファイルでGREEN。新helper12件では1万回の同状態poll、各state/未知field変化、正常結果、書込失敗/throwを検証した。初回の関連9ファイル96件（Python general/renewal/admission全60件を含む）と既存archive9件が成功。独立レビューで書込失敗時のstderr反復を再現し、実runnerで102回のstop書込試行に対し、旧103警告から初回/error変化/状態変化/最終/既存HOLDの5警告へ抑える回帰を追加した。修正後は影響5ファイル41件を作者・独立担当がそれぞれ成功確認し、追加の確定P2以上なし。無変更の残る4ファイル56件は同workspaceの先行成功結果を再利用する（関連対象は計97件、修正後に全9ファイルを再実行したという意味ではない）。テスト・assertion・timeout/retry・CI設定は変更していない。最新HEADの必須CIはPR本文に記録する。
+
+[回収可否の確認記録](./recovery-availability.json): このタスクの`/workspace/phase2e`と`/workspace/phase2d`は不在、`library-files`と`shared/downloads`に原本はない。接続Space・アクセス可能Pageをcursor終端まで確認し、関連Page/リンクファイルも見つからなかった。CI880/881の取得可能artifact各18個はE2E reportで、CIのupload対象は`playwright-report/`と`test-results/`であり、手動5年運営の正式profile/元rawは含める設定ではない。Gitにあるr566の3,972B fixtureはexpected/readback/hashを持つ小さな証明であり、LS＋DB5全5store・各世代・全打球/archiveを持つ原本セーブではない。
+
+**原r566と元の大型証跡は、今回確認できたローカル/接続元からは回収できず、外部永続保全も未成立。** 原Cloud自体の消失までは断定しない。新規セーブ・CI fixtureで代替したことにはせず、正式5/10年運営を実行しない。旧原本の現在位置/アクセスと永続受入先が得られた時に、既存の全内容/metadata/全世代の取得照合手順へ戻る。このCloud内にあるCI881 ZIP・要約とGitの小資料は保持するが、元r566の保全完了とは扱わない。
+
+PR #593のマージ判断では、検証runnerのP2/重複証跡抑制の回帰・独立レビューと、最新HEADの必須CI成功を確認する必要がある。CI881の会見5秒失敗/年間正式進行中断・集約失敗は未達のまま保持し、別PRの製品性能改善の結果を根拠なくこのHEADの合格に転記しない。必要な製品改善の取り込み方と再検証は開発者が判断する。原本回収・永続保全と容量成立は正式運営再開の別条件であり、runner修正のマージだけでは再開を許可しない。
